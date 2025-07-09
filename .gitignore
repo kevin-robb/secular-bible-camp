@@ -14,3 +14,12 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Ignore builds of game executables
+*.x86_64
+*.exe
+*.out
+
+# Extra files created for scripts
+*.uid
+*.import
