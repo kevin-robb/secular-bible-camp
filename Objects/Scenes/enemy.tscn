@@ -1,15 +1,15 @@
 [gd_scene load_steps=26 format=3 uid="uid://ckfohqhp1io7i"]
 
-[ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
+[ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
 [ext_resource type="Texture2D" uid="uid://eb28cx5toii3" path="res://Art/Arks/DinoSprites - vita.png" id="5_8jp15"]
-[ext_resource type="Script" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
-[ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_animation.gd" id="7_136f6"]
-[ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_chase.gd" id="10_1a1ec"]
-[ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_health.gd" id="10_uthop"]
-[ext_resource type="Script" path="res://Objects/Scripts/stun_handler.gd" id="11_drljl"]
-[ext_resource type="Script" path="res://Util/Components/hurtbox.gd" id="12_42qi7"]
-[ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_health_bar.gd" id="13_5fmek"]
+[ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
+[ext_resource type="Script" uid="uid://clemw2v53wh5f" path="res://Objects/Scripts/Enemy/enemy_animation.gd" id="7_136f6"]
+[ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_tapsp"]
+[ext_resource type="Script" uid="uid://bpc51gvm4dv2s" path="res://Objects/Scripts/Enemy/enemy_chase.gd" id="10_1a1ec"]
+[ext_resource type="Script" uid="uid://icprevbn0kgl" path="res://Objects/Scripts/stun_handler.gd" id="11_drljl"]
+[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="12_42qi7"]
+[ext_resource type="Script" uid="uid://dv2efx5prdv02" path="res://Objects/Scripts/Enemy/enemy_health_bar.gd" id="13_5fmek"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ufao"]
 radius = 13.0
@@ -348,14 +348,14 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sxd88"]
 _data = {
-"RESET": SubResource("Animation_3rrto"),
-"death": SubResource("Animation_o6yyx"),
-"idle": SubResource("Animation_qhy7m"),
-"run_left": SubResource("Animation_nwual"),
-"run_right": SubResource("Animation_jubin"),
-"stunned": SubResource("Animation_whn11"),
-"walk_left": SubResource("Animation_xm4x4"),
-"walk_right": SubResource("Animation_sirhc")
+&"RESET": SubResource("Animation_3rrto"),
+&"death": SubResource("Animation_o6yyx"),
+&"idle": SubResource("Animation_qhy7m"),
+&"run_left": SubResource("Animation_nwual"),
+&"run_right": SubResource("Animation_jubin"),
+&"stunned": SubResource("Animation_whn11"),
+&"walk_left": SubResource("Animation_xm4x4"),
+&"walk_right": SubResource("Animation_sirhc")
 }
 
 [sub_resource type="Curve" id="Curve_2q65h"]
@@ -405,7 +405,7 @@ hframes = 24
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_sxd88")
+&"": SubResource("AnimationLibrary_sxd88")
 }
 autoplay = "idle"
 
@@ -415,9 +415,10 @@ animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../Sprite2D")
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player")]
-script = ExtResource("10_uthop")
+script = ExtResource("7_tapsp")
 hitbox = NodePath("../Hitbox")
 animation_player = NodePath("../AnimationPlayer")
+invincibility_time = 0.1
 
 [node name="EnemyChase" type="Node" parent="."]
 script = ExtResource("10_1a1ec")

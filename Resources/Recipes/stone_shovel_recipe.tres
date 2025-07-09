@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CraftingRecipe" load_steps=9 format=3 uid="uid://bka4ew20mrmf2"]
 
-[ext_resource type="Script" path="res://Util/Items/crafting_ingredient.gd" id="1_usuf2"]
-[ext_resource type="Script" path="res://Util/Items/crafting_recipe.gd" id="2_1x4ch"]
+[ext_resource type="Script" uid="uid://dke7if7f0r0mt" path="res://Util/Items/crafting_ingredient.gd" id="1_usuf2"]
+[ext_resource type="Script" uid="uid://xwsqr7ymrclu" path="res://Util/Items/crafting_recipe.gd" id="2_1x4ch"]
 [ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="2_x5uv7"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="3_khfy2"]
 [ext_resource type="Resource" uid="uid://ct5oncxj1qalo" path="res://Resources/Items/Weapons/stone_shovel.tres" id="4_ukw3q"]

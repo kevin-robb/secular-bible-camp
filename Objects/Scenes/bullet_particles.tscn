@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://drl8260u6fogv"]
 
-[ext_resource type="Script" path="res://Objects/Scripts/bullet_particles.gd" id="1_0u1m1"]
+[ext_resource type="Script" uid="uid://deamt8xshbn2i" path="res://Objects/Scripts/bullet_particles.gd" id="1_0u1m1"]
 
 [sub_resource type="Gradient" id="Gradient_jr0ln"]
 offsets = PackedFloat32Array(0, 0.828729, 0.872928)

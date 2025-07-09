@@ -18,7 +18,7 @@ func _ready():
 	animation_tree.active = true
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if !player.alive:
 		animation_tree.active = false
 		return
@@ -26,6 +26,9 @@ func _physics_process(delta: float) -> void:
 	var velocity = player.velocity
 	
 	#TODO: Replace this with a nested AnimationTree/AnimationStateMachine
+	
+	# TODO: fix idle animation only facing right
+	# TODO: make sprite flash while i-frames are active. might need to move invulnerable variable out of Health class like 'alive'
 	
 	if velocity:
 		var time_scale = 1

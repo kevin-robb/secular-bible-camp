@@ -17,7 +17,7 @@ var enemy_stats: Array[EnemyStats] = [
 ]
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	for i in enemy_stats.size():
 		if Input.is_action_just_pressed("spawn_" + str(i+1)):
 			spawn_enemy(enemy_stats[i])

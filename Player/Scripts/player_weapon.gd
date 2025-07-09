@@ -26,7 +26,7 @@ func _ready():
 	add_child(cooldown_timer)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if debug_disable:
 		return
 	if !player.alive || player.crafting:

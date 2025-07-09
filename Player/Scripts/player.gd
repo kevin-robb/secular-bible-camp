@@ -13,7 +13,6 @@ signal test_signal
 var aim_position : Vector2 = Vector2(1, 0)
 
 var alive := true
-var invincible := false
 
 var inventory : Inventory = Inventory.new()
 

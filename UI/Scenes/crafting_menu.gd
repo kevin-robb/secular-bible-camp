@@ -44,18 +44,16 @@ func show_recipe(recipe: CraftingRecipe) -> void:
 		c.queue_free()
 	
 	for ingredient in recipe.ingredients:
-		var spawned := ingredient_scene.instantiate()
-		spawned.crafting_ingredient = ingredient
-		
-		ingredient_container.add_child(spawned)
+		var spawned_in := ingredient_scene.instantiate()
+		spawned_in.crafting_ingredient = ingredient
+		ingredient_container.add_child(spawned_in)
 	
 	for c in output_container.get_children():
 		c.queue_free()
 	
-	var spawned := ingredient_scene.instantiate()
-	spawned.crafting_ingredient = recipe.output
-	
-	output_container.add_child(spawned)
+	var spawned_out := ingredient_scene.instantiate()
+	spawned_out.crafting_ingredient = recipe.output
+	output_container.add_child(spawned_out)
 	
 	craft_button.set_craftable(recipe.can_craft(player.inventory))
 

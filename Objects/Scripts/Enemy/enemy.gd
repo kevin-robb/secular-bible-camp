@@ -27,7 +27,7 @@ var acceleration_time : float
 var friction : float
 
 @onready var sprite : Sprite2D = $Sprite2D
-@onready var health: EnemyHealth = $Health
+@onready var health: Health = $Health
 
 var alive := true
 var stunned := false

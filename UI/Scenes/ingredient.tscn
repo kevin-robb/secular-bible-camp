@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dim3jrs64lx8s"]
 
 [ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="1_7vsxu"]
-[ext_resource type="Script" path="res://UI/Scenes/ingredient.gd" id="1_w8xpa"]
+[ext_resource type="Script" uid="uid://3ymqmh3f080e" path="res://UI/Scenes/ingredient.gd" id="1_w8xpa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m36yp"]
 atlas = ExtResource("1_7vsxu")

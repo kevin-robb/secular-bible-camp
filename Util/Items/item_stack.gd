@@ -14,7 +14,7 @@ var item : Item:
 
 var count : int
 
-
+@warning_ignore("shadowed_variable")
 func _init(item: Item, count: int = 0):
 	self.item = item
 	self.count = count
