@@ -12,7 +12,7 @@ func _ready():
 	reparent(get_tree().root)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if target && is_instance_valid(target):
 		global_position = target.global_position
 	else:

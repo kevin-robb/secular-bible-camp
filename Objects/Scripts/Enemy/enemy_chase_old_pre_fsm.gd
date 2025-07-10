@@ -16,12 +16,12 @@ func _physics_process(delta: float) -> void:
 	if !direction || enemy.current_speed >= 0:
 		direction = player.global_position - enemy.global_position
 	
-	var acceleration_step := enemy.stats.max_speed * (1.0 / enemy.acceleration_time) * delta
+	var acceleration_step := enemy.chase_speed * (1.0 / enemy.acceleration_time) * delta
 	
 	if enemy.current_speed < 0:
 		acceleration_step *= enemy.friction
 	
-	var target_speed := enemy.stats.max_speed
+	var target_speed := enemy.chase_speed
 	
 	if !player.alive:
 		target_speed = 0

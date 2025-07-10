@@ -14,15 +14,12 @@ extends CharacterBody2D
 # and calling move_and_slide()
 ########################################################
 
-
 signal damaged(attack: Attack)
-
-
 
 @export var stats: EnemyStats
 
-var max_speed : float
-var variation_range : float
+var chase_speed : float
+var wander_speed : float
 var acceleration_time : float
 var friction : float
 
@@ -43,14 +40,22 @@ func _ready():
 	# Distribute stats where they need to be
 	health.max_health = stats.max_health
 	
-	max_speed = stats.max_speed
-	variation_range = stats.variation_range
+	chase_speed = stats.chase_speed_mean + randf_range(-stats.chase_speed_variation, stats.chase_speed_variation)
+	wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
 	acceleration_time = stats.acceleration_time
 	friction = stats.friction
 	
 	sprite.texture = stats.texture
 	
-	max_speed += randf_range(-variation_range, variation_range)
+	if stats.friendly:
+		# make the health bar green if friendly
+		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)
+		# can't hurt the player, don't need a hurtbox
+		$Hurtbox.queue_free()
+		## TODO make an aggro system (friendly but attacks if provoked)
+		##   --> will require doing something besides freeing the Hurtbox at the start here
+	else:
+		stats.follow_radius = 0.0  # no following for baddies :/
 
 
 func on_damaged(attack: Attack) -> void:

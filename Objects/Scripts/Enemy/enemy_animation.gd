@@ -32,8 +32,11 @@ func _physics_process(_delta: float) -> void:
 		animation_player.play("idle")
 		return
 	
-	var direction = player.global_position - enemy.global_position
-	sprite.flip_h = direction.x < 0
+	# Face toward player
+	#var direction = player.global_position - enemy.global_position
+	#sprite.flip_h = direction.x < 0
+	# Face toward current motion
+	sprite.flip_h = enemy.velocity.x < 0
 	
 	var animation_name = "walk"
 	

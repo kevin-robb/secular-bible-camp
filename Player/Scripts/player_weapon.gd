@@ -34,8 +34,8 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_pressed("primary_fire") && !is_cooldown:
 		
-		# Spawn a bullet and give it a rotation based on the angle between the firing position and
-		# the cursor's position.
+		# Spawn a bullet and give it a rotation based on the angle between
+		# the firing position and the cursor's position.
 		# The bullet will use this rotation to decide its direction.
 		var spawned_bullet : Bullet = bullet_scene.instantiate()
 		var mouse_angle := (get_global_mouse_position() - global_position).angle() + deg_to_rad(randf_range(-inaccuracy, inaccuracy))
@@ -48,6 +48,15 @@ func _physics_process(_delta: float) -> void:
 		
 		spawned_bullet.global_position = global_position + Vector2(15, 0).rotated(mouse_angle)
 		spawned_bullet.rotation = mouse_angle
+		
+		##################################################
+		# Strategy Relevant Code:
+		# Here, we loop over all of the upgrades currently
+		# on the player, and apply their upgrade to the
+		# spawned bullet.
+		##################################################
+		for strategy in player.upgrades:
+			strategy.apply_upgrade(spawned_bullet)
 		
 		get_tree().root.add_child(spawned_bullet)
 		

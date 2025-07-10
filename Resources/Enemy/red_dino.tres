@@ -7,9 +7,18 @@
 [resource]
 script = ExtResource("1_aj1hj")
 texture = ExtResource("2_el33b")
+loot_table = ExtResource("1_u7fct")
 max_health = 10.0
-max_speed = 100.0
-variation_range = 10.0
+friendly = false
+ignore_player = false
 acceleration_time = 2.5
 friction = 1.0
-loot_table = ExtResource("1_u7fct")
+chase_speed_mean = 100.0
+chase_speed_variation = 10.0
+wander_speed_mean = 5.0
+wander_speed_variation = 3.0
+min_wander_time = 2.5
+max_wander_time = 10.0
+detection_radius = 100.0
+chase_radius = 200.0
+follow_radius = 0.0

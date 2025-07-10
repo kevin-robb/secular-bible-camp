@@ -4,11 +4,18 @@ extends CharacterBody2D
 
 signal damaged
 
+@warning_ignore("unused_signal")
 signal test_signal
 
 @export var c: Color
 
 @export var inventory_ui : Control
+
+############################################
+# Strategy Relevant Code:
+# This is where the upgrades are stored
+############################################
+var upgrades : Array[BaseBulletStrategy] = []
 
 var aim_position : Vector2 = Vector2(1, 0)
 
