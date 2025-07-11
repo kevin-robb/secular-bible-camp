@@ -14,20 +14,20 @@ var player : Player
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
-	
-	enemy.damaged.connect(on_damaged)
-	player.damaged.connect(on_player_damaged)
-
-
-func on_damaged(attack: Attack):
-	enemy.current_speed -= attack.knockback
-
-
-func on_player_damaged(_attack: Attack):
-	var distance = enemy.global_position.distance_to(player.global_position)
-	
-	var impact_scale = distance_curve.sample(distance / distance_range)
-	var scaled_knockback = -player_knockback_power*impact_scale
-	
-	if abs(scaled_knockback) > 0:
-		enemy.current_speed = scaled_knockback
+	#
+	#enemy.damaged.connect(on_damaged)
+	#player.damaged.connect(on_player_damaged)
+#
+#
+#func on_damaged(attack: Attack):
+	#enemy.current_speed -= attack.knockback
+#
+#
+#func on_player_damaged(_attack: Attack):
+	#var distance = enemy.global_position.distance_to(player.global_position)
+	#
+	#var impact_scale = distance_curve.sample(distance / distance_range)
+	#var scaled_knockback = -player_knockback_power*impact_scale
+	#
+	#if abs(scaled_knockback) > 0:
+		#enemy.current_speed = scaled_knockback

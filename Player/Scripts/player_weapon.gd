@@ -1,12 +1,9 @@
 extends Node2D
 
-
+@export var fire_button := "primary_fire"
 @export var stats : WeaponStats
 
 @export var camera_shake_amount : float = 15.0
-
-## Random variation, in degrees
-@export var inaccuracy : float = 10.0
 
 @export var debug_disable := false
 
@@ -32,13 +29,13 @@ func _physics_process(_delta: float) -> void:
 	if !player.alive || player.crafting:
 		return
 	
-	if Input.is_action_pressed("primary_fire") && !is_cooldown:
+	if Input.is_action_pressed(fire_button) && !is_cooldown:
 		
 		# Spawn a bullet and give it a rotation based on the angle between
 		# the firing position and the cursor's position.
 		# The bullet will use this rotation to decide its direction.
 		var spawned_bullet : Bullet = bullet_scene.instantiate()
-		var mouse_angle := (get_global_mouse_position() - global_position).angle() + deg_to_rad(randf_range(-inaccuracy, inaccuracy))
+		var mouse_angle := (get_global_mouse_position() - global_position).angle() + deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 		
 		# Assign attack information to bullet
 		spawned_bullet.speed = stats.speed

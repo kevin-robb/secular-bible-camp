@@ -9,3 +9,6 @@ extends Resource
 @export var damage := 5.0
 @export var max_pierce := 1
 @export var knockback_force := 1.0
+
+## Random variation, in degrees
+@export var inaccuracy : float = 10.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=28 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="8_pcl1g"]
 [ext_resource type="Resource" uid="uid://cve0rukfuwve0" path="res://Resources/WeaponStats/machine_gun.tres" id="9_dj0eo"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="12_ixdkl"]
+[ext_resource type="Resource" uid="uid://di8qxum2o13ku" path="res://Resources/WeaponStats/big_shot.tres" id="12_o28un"]
 [ext_resource type="Script" uid="uid://chwj0ussonmos" path="res://UI/Scripts/inventory_display.gd" id="12_pqah6"]
 [ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="13_3osdq"]
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
@@ -54,7 +55,6 @@ nodes/WalkDirection/position = Vector2(-540, 60)
 node_connections = [&"TimeScale", 0, &"WalkDirection", &"output", 0, &"TimeScale"]
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("inventory_ui") groups=["player"]]
-collision_layer = 5
 collision_mask = 128
 script = ExtResource("1_8rogi")
 inventory_ui = NodePath("CanvasLayer/FullScreenWidth/Control/InventoryDisplay")
@@ -105,6 +105,13 @@ sprite = NodePath("../PlayerSprite")
 position = Vector2(0, -4)
 script = ExtResource("4_rntaj")
 stats = ExtResource("9_dj0eo")
+camera_shake_amount = 1.0
+
+[node name="PlayerWeaponSecondary" type="Node2D" parent="."]
+position = Vector2(0, -8)
+script = ExtResource("4_rntaj")
+fire_button = "secondary_fire"
+stats = ExtResource("12_o28un")
 camera_shake_amount = 1.0
 
 [node name="PlayerCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
