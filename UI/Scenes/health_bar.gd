@@ -1,0 +1,32 @@
+extends ProgressBar
+class_name HealthBar
+
+@export var health: Health
+@export var color: Color = Color("f77664")
+@export var y_offset: float = -17.405
+
+@export var show_verbose_info: bool = false
+
+var max_health := 0.0
+
+func _ready() -> void:
+	if health:
+		health.health_changed.connect(on_health_changed)
+		health.max_health_changed.connect(on_max_health_changed)
+	if color:
+		self_modulate = color
+	if y_offset:
+		position.y = y_offset
+	# don't need the label if verbose info is off
+	if not show_verbose_info:
+		$Label.queue_free()
+
+func on_health_changed(new_health):
+	value = new_health / max_health
+	if show_verbose_info:
+		#var health_str = "%.2f" % new_health
+		$Label.text = "Health: " + str(int(new_health))
+
+
+func on_max_health_changed(new_max_health: float):
+	self.max_health = new_max_health

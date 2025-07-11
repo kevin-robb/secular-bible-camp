@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://cs2tmj6ktvng3"]
+
+[ext_resource type="Script" uid="uid://dv2efx5prdv02" path="res://UI/Scenes/health_bar.gd" id="1_un8si"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83vmd"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwf2k"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="HealthBar" type="ProgressBar"]
+offset_left = -12.0
+offset_top = -17.405
+offset_right = 12.0
+offset_bottom = -15.405
+theme_override_styles/background = SubResource("StyleBoxFlat_83vmd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bwf2k")
+max_value = 1.0
+value = 0.5
+show_percentage = false
+script = ExtResource("1_un8si")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_top = 2.405
+offset_right = 50.0
+offset_bottom = 14.405
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8

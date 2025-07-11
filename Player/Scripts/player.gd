@@ -7,8 +7,6 @@ signal damaged
 @warning_ignore("unused_signal")
 signal test_signal
 
-@export var c: Color
-
 @export var inventory_ui : Control
 
 ############################################
@@ -54,5 +52,5 @@ func on_hitbox_damaged(attack: Attack) -> void:
 	damaged.emit(attack)
 
 
-func on_health_changed(health: float):
-	print("Health changed to " + str(health) + "!")
+#func on_health_changed(health: float):
+	#print("Health changed to " + str(health) + "!")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://ckfohqhp1io7i"]
+[gd_scene load_steps=29 format=3 uid="uid://ckfohqhp1io7i"]
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://fj7yya40f40q" path="res://Objects/Scripts/Enemy/States/enemy_chase.gd" id="11_pwkdx"]
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="12_42qi7"]
 [ext_resource type="Script" uid="uid://cdt5v4p8nwyiy" path="res://Objects/Scripts/Enemy/States/enemy_stun.gd" id="12_wj4lm"]
-[ext_resource type="Script" uid="uid://dv2efx5prdv02" path="res://Objects/Scripts/Enemy/enemy_health_bar.gd" id="13_5fmek"]
+[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="15_7xgv2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ufao"]
 radius = 13.0
@@ -367,12 +367,6 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.32967, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83vmd"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwf2k"]
-bg_color = Color(0.968627, 0.462745, 0.392157, 1)
-
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 196
@@ -419,6 +413,9 @@ script = ExtResource("7_136f6")
 animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../Sprite2D")
 
+[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_7xgv2")]
+health = NodePath("../Health")
+
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("7_tapsp")
 hitbox = NodePath("../Hitbox")
@@ -447,19 +444,5 @@ script = ExtResource("11_drljl")
 distance_curve = SubResource("Curve_2q65h")
 distance_range = 75.0
 
-[node name="HealthBar" type="ProgressBar" parent="."]
-offset_left = -12.0
-offset_top = -17.405
-offset_right = 12.0
-offset_bottom = -15.405
-theme_override_styles/background = SubResource("StyleBoxFlat_83vmd")
-theme_override_styles/fill = SubResource("StyleBoxFlat_bwf2k")
-max_value = 1.0
-value = 0.5
-show_percentage = false
-script = ExtResource("13_5fmek")
-
 [connection signal="damaged" from="Hitbox" to="." method="on_damaged"]
 [connection signal="died" from="Health" to="." method="on_death"]
-[connection signal="health_changed" from="Health" to="HealthBar" method="on_health_changed"]
-[connection signal="max_health_changed" from="Health" to="HealthBar" method="on_max_health_changed"]

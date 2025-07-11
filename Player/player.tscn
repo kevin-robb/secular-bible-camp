@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=27 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="13_3osdq"]
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
 [ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
+[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
@@ -57,6 +58,11 @@ collision_layer = 5
 collision_mask = 128
 script = ExtResource("1_8rogi")
 inventory_ui = NodePath("CanvasLayer/FullScreenWidth/Control/InventoryDisplay")
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("18_b1ygp")]
+health = NodePath("../Health")
+color = Color(0, 0.490196, 0, 1)
+y_offset = -25.0
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("2_lfmf2")

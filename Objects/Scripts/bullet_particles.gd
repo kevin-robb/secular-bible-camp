@@ -9,7 +9,8 @@ func _ready():
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
 	finished.connect(on_finished)
-	reparent(get_tree().root)
+	#reparent(get_tree().root)
+	call_deferred("reparent", get_tree().root)
 
 
 func _physics_process(_delta: float) -> void:
