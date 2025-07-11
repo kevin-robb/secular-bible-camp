@@ -11,6 +11,7 @@ signal died()
 
 @export var hitbox : Hitbox
 @export var animation_player : AnimationPlayer
+@export var hurt_sound : AudioStream
 
 @export var invincibility_time: float = 0.0 #1.5
 var invincible := false
@@ -50,7 +51,10 @@ func on_damaged(attack: Attack):
 	
 	health -= attack.damage
 	health = max(0, health)
-	
+
+	if hurt_sound:	
+		SoundManager.play_sound(hurt_sound)
+
 	if health <= 0:
 		died.emit()
 		player_or_enemy.alive = false

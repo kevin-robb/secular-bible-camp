@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://ckfohqhp1io7i"]
+[gd_scene load_steps=31 format=3 uid="uid://ckfohqhp1io7i"]
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
 [ext_resource type="Script" uid="uid://clemw2v53wh5f" path="res://Objects/Scripts/Enemy/enemy_animation.gd" id="7_136f6"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_tapsp"]
+[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="8_7xgv2"]
 [ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_state_machine.gd" id="8_tapsp"]
 [ext_resource type="Script" uid="uid://c4dqfbyjgoi3g" path="res://Objects/Scripts/Enemy/States/enemy_idle.gd" id="9_viqy0"]
 [ext_resource type="Script" uid="uid://drann0q6pov1h" path="res://Objects/Scripts/Enemy/States/enemy_wander.gd" id="10_7xgv2"]
@@ -422,6 +423,7 @@ sprite = NodePath("../Sprite2D")
 script = ExtResource("7_tapsp")
 hitbox = NodePath("../Hitbox")
 animation_player = NodePath("../AnimationPlayer")
+hurt_sound = ExtResource("8_7xgv2")
 invincibility_time = 0.1
 
 [node name="EnemyStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
