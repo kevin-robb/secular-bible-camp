@@ -49,6 +49,8 @@ func exit():
 
 # Attempts to switch to chase state if it detects the player
 func try_chase() -> bool:
+	if enemy.stats.ignore_player:
+		return false
 	if get_distance_to_player() <= enemy.stats.detection_radius:
 		transitioned.emit(self, "chase")
 		return true

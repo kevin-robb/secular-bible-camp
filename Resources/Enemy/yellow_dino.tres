@@ -5,13 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://cqcr6ctruxfn5" path="res://Art/Arks/DinoSprites - tard.png" id="2_vvh3a"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_k8twp")
 texture = ExtResource("2_vvh3a")
 loot_table = ExtResource("1_rgl1g")
-max_health = 5.0
-friendly = false
-ignore_player = false
+max_health = 50.0
+friendly = true
+ignore_player = true
+can_aggro = true
+aggro_group = ""
 acceleration_time = 1.5
+knockback_recovery_time = 0.75
 friction = 1.0
 chase_speed_mean = 120.0
 chase_speed_variation = 10.0
@@ -22,3 +26,6 @@ max_wander_time = 10.0
 detection_radius = 100.0
 chase_radius = 200.0
 follow_radius = 25.0
+stunnable = true
+stun_time = 1.0
+distance_range = 50.0

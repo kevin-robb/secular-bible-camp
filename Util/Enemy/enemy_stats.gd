@@ -11,6 +11,10 @@ extends Resource
 @export var friendly := false
 ## Whether the enemy will ignore the player, or chase/follow
 @export var ignore_player := false
+## If damaged by the player, disable friendly/ignore_player and become aggro
+@export var can_aggro := false
+## If can_aggro, and a group is set, ALL enemies with this group will aggro!
+@export var aggro_group: String
 
 @export_group("Movement")
 ## Time in seconds to accelerate to full speed from 0
@@ -37,6 +41,8 @@ var wander_speed : float
 @export var chase_radius := 200.0
 ## If friendly, try to get this close to the player (instead of attacking)
 @export var follow_radius := 25.0
+## Distance from aggressor to become aggro when group is attacked
+@export var aggro_radius := 350.0
 
 @export_group("On-Hit Effects")
 ## Whether the enemy will be stunned on hit; otherwise will be knocked back but continue chasing

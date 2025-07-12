@@ -3,9 +3,14 @@ extends Area2D
 
 signal hit_enemy
 
-
 var bullet : Bullet
 
+## flag to allow disabling this node for friendly enemies to not hurt the player
+var disabled := false :
+	set(val):
+		disabled = val
+		for c in get_children():
+			c.set_deferred("disabled", val)
 
 func _ready() -> void:
 	if owner is Bullet:
@@ -15,6 +20,8 @@ func _ready() -> void:
 
 
 func on_area_entered(area: Area2D):
+	if disabled:
+		return
 	var valid := true
 	if bullet && bullet.is_queued_for_deletion():
 		valid = false

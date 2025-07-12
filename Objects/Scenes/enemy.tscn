@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://ckfohqhp1io7i"]
+[gd_scene load_steps=27 format=3 uid="uid://ckfohqhp1io7i"]
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
@@ -10,7 +10,6 @@
 [ext_resource type="Script" path="res://Objects/Scripts/Enemy/enemy_state_machine.gd" id="8_tapsp"]
 [ext_resource type="Script" uid="uid://c4dqfbyjgoi3g" path="res://Objects/Scripts/Enemy/States/enemy_idle.gd" id="9_viqy0"]
 [ext_resource type="Script" uid="uid://drann0q6pov1h" path="res://Objects/Scripts/Enemy/States/enemy_wander.gd" id="10_7xgv2"]
-[ext_resource type="Script" uid="uid://icprevbn0kgl" path="res://Objects/Scripts/stun_handler.gd" id="11_drljl"]
 [ext_resource type="Script" uid="uid://fj7yya40f40q" path="res://Objects/Scripts/Enemy/States/enemy_chase.gd" id="11_pwkdx"]
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="12_42qi7"]
 [ext_resource type="Script" uid="uid://cdt5v4p8nwyiy" path="res://Objects/Scripts/Enemy/States/enemy_stun.gd" id="12_wj4lm"]
@@ -363,10 +362,6 @@ _data = {
 &"walk_right": SubResource("Animation_sirhc")
 }
 
-[sub_resource type="Curve" id="Curve_2q65h"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.32967, 0.0, 0, 0]
-point_count = 2
-
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 196
@@ -438,11 +433,6 @@ script = ExtResource("11_pwkdx")
 
 [node name="Stun" type="Node" parent="EnemyStateMachine"]
 script = ExtResource("12_wj4lm")
-
-[node name="StunHandler" type="Node" parent="."]
-script = ExtResource("11_drljl")
-distance_curve = SubResource("Curve_2q65h")
-distance_range = 75.0
 
 [connection signal="damaged" from="Hitbox" to="." method="on_damaged"]
 [connection signal="died" from="Health" to="." method="on_death"]

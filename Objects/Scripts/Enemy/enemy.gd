@@ -23,6 +23,7 @@ signal damaged(attack: Attack)
 
 var alive := true
 var stunned := false
+var aggro := false  # whether currently aggressive towards player
 
 var current_speed := 0.0
 
@@ -31,7 +32,7 @@ var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
 func _ready():
 	randomize()
-	
+	stats = stats.duplicate()  # <-- makes any changes to stats at runtime affect only one individual enemy
 	# Distribute stats where they need to be
 	health.max_health = stats.max_health
 	# Compute randomized stats for this entity
@@ -40,18 +41,37 @@ func _ready():
 	
 	sprite.texture = stats.texture
 	
+	# Setup aggro group
+	if stats.aggro_group:
+		stats.aggro_group = "enemy_" + stats.aggro_group
+		add_to_group(stats.aggro_group)
+	
+	aggro = not stats.friendly and not stats.ignore_player
+	
 	if stats.friendly:
-		# make the health bar green if friendly
-		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)
-		# can't hurt the player, don't need a hurtbox
-		$Hurtbox.queue_free()
-		## TODO make an aggro system (friendly but attacks if provoked)
-		##   --> will require doing something besides freeing the Hurtbox at the start here
+		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
+		$Hurtbox.disabled = true  # can't hurt the player, don't need a hurtbox
 	else:
-		stats.follow_radius = 0.0  # no following for baddies :/
+		stats.follow_radius = 0.0
+
+## Make this enemy aggressive to the player, unless it is too far away from the originally damaged enemy "aggressor"
+func enable_aggro(aggressor_position: Vector2) -> void:
+	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius: return
+	aggro = true
+	stats.friendly = false
+	stats.ignore_player = false
+	$HealthBar.self_modulate = $HealthBar.color  # set back to red
+	$Hurtbox.disabled = false
+	stats.follow_radius = 0.0  # no following for baddies :/
+	stats.chase_radius = 1.5 * stats.aggro_radius  # immediately start chasing after detection
+	stats.detection_radius = stats.aggro_radius
 
 
 func on_damaged(attack: Attack) -> void:
+	if stats.aggro_group:
+		get_tree().call_group(stats.aggro_group, "enable_aggro", global_position)
+	elif (stats.friendly or stats.ignore_player) and stats.can_aggro:
+		enable_aggro(global_position)
 	damaged.emit(attack)
 
 
