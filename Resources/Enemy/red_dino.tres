@@ -25,6 +25,7 @@ max_wander_time = 10.0
 detection_radius = 100.0
 chase_radius = 200.0
 follow_radius = 25.0
+aggro_radius = 350.0
 stunnable = true
 stun_time = 1.0
 distance_range = 50.0
