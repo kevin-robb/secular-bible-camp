@@ -1,8 +1,16 @@
 class_name EnemyStats
 extends Resource
 
-
+## Sprite sheet texture expected format: 24 rows  x 576 columns
+## Where animation sprites have the following index-wise correspondence:
+## Reset: 0
+## Idle: 0, 1, 2, 1, 2,  1, 2, 1, 0
+## Walk: 4, 5, 6, 7, 8, 9
+## Run: 18, 19, 20, 21, 22, 23
+## Stun: 14, 15(all white), 16, 14, 13
+## Death: 14, 15, 16
 @export var texture: Texture2D
+
 @export var loot_table : LootTable
 @export var max_health := 10.0
 
