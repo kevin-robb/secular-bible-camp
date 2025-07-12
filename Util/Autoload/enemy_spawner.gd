@@ -14,6 +14,7 @@ var enemy_stats: Array[EnemyStats] = [
 	preload("res://Resources/Enemy/red_dino.tres"),
 	preload("res://Resources/Enemy/blue_dino.tres"),
 	preload("res://Resources/Enemy/green_dino.tres"),
+	preload("res://Resources/Enemy/chicken.tres"),
 ]
 
 

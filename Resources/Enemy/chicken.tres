@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=3 format=3 uid="uid://chtlku3uac0f5"]
+
+[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="2_deq7v"]
+[ext_resource type="Texture2D" uid="uid://b26upcit0s6tc" path="res://Art/Arks/chicken24.png" id="3_1ry0c"]
+
+[resource]
+script = ExtResource("2_deq7v")
+texture = ExtResource("3_1ry0c")
+max_health = 5.0
+friendly = true
+ignore_player = false
+can_aggro = true
+aggro_group = "chicken"
+acceleration_time = 2.5
+knockback_recovery_time = 0.75
+friction = 1.0
+chase_speed_mean = 90.0
+chase_speed_variation = 10.0
+wander_speed_mean = 30.0
+wander_speed_variation = 10.0
+min_wander_time = 2.5
+max_wander_time = 10.0
+detection_radius = 50.0
+chase_radius = 100.0
+follow_radius = 25.0
+aggro_radius = 350.0
+stunnable = true
+stun_time = 1.0
+distance_range = 50.0
