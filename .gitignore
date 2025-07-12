@@ -23,3 +23,7 @@ mono_crash.*.json
 # Extra files created for scripts
 *.uid
 *.import
+
+# Art assets to not upload
+Art/sprout_lands_sprites_basic_pack/
+
