@@ -10,11 +10,14 @@ extends Resource
 ## Stun: 14, 15(all white), 16, 14, 13a
 ## Death: 14, 15, 16
 @export var texture: Texture2D
+# TODO animation speed? better would be to just actually generalize the animation player
 
 @export var loot_table : LootTable
 @export var max_health := 10.0
-# TODO var for damage to player
-# TODO animation speed? better would be to just actually generalize the animation player
+## Damage dealt on contact with the player
+@export var contact_damage := 1.0
+## Knockback dealt to the player on dealing contact damage
+@export var knockback := 10.0
 
 @export_group("Behavior")
 ## Whether the enemy will hurt the player

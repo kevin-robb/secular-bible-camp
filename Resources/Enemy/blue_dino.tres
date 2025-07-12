@@ -9,6 +9,7 @@ script = ExtResource("1_s12a1")
 texture = ExtResource("2_binn3")
 loot_table = ExtResource("1_ruu1y")
 max_health = 25.0
+damage = 10.0
 friendly = true
 ignore_player = false
 can_aggro = false

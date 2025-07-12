@@ -11,6 +11,7 @@ point_count = 2
 script = ExtResource("1_7rk43")
 texture = ExtResource("2_t7fky")
 max_health = 150.0
+damage = 10.0
 friendly = false
 ignore_player = false
 can_aggro = false
