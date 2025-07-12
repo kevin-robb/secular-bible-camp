@@ -17,7 +17,7 @@ func enter():
 
 
 func physics_process_state(_delta: float):
-	enemy.velocity = wander_direction * enemy.wander_speed
+	enemy.velocity = wander_direction * enemy.stats.wander_speed
 	enemy.move_and_slide()
 	
 	try_chase()

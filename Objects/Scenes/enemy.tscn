@@ -438,8 +438,6 @@ script = ExtResource("11_pwkdx")
 
 [node name="Stun" type="Node" parent="EnemyStateMachine"]
 script = ExtResource("12_wj4lm")
-distance_curve = SubResource("Curve_2q65h")
-distance_range = 75.0
 
 [node name="StunHandler" type="Node" parent="."]
 script = ExtResource("11_drljl")

@@ -19,10 +19,11 @@ func physics_process_state(delta: float):
 		transitioned.emit(self, "wander")
 		return
 	
-	var acceleration_step: float = enemy.chase_speed * (1.0 / enemy.acceleration_time) * delta
+	var accel_time: float = enemy.stats.acceleration_time if enemy.current_speed >= 0 else enemy.stats.knockback_recovery_time
+	var acceleration_step: float = enemy.stats.chase_speed * (1.0 / accel_time) * delta
 	if enemy.current_speed < 0:
-		acceleration_step *= enemy.friction
-	var target_speed: float = enemy.chase_speed
+		acceleration_step *= enemy.stats.friction
+	var target_speed: float = enemy.stats.chase_speed
 	
 	enemy.current_speed = move_toward(enemy.current_speed, target_speed, acceleration_step)
 	

@@ -1,7 +1,11 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=3 format=3 uid="uid://kj6u0tgjjfkx"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://kj6u0tgjjfkx"]
 
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="1_7rk43"]
 [ext_resource type="Texture2D" uid="uid://eb28cx5toii3" path="res://Art/Arks/DinoSprites - vita.png" id="2_t7fky"]
+
+[sub_resource type="Curve" id="Curve_2q65h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.32967, 0.0, 0, 0]
+point_count = 2
 
 [resource]
 script = ExtResource("1_7rk43")
@@ -10,6 +14,7 @@ max_health = 150.0
 friendly = false
 ignore_player = false
 acceleration_time = 2.5
+knockback_recovery_time = 0.75
 friction = 1.0
 chase_speed_mean = 20.0
 chase_speed_variation = 10.0
@@ -20,3 +25,7 @@ max_wander_time = 10.0
 detection_radius = 100.0
 chase_radius = 200.0
 follow_radius = 25.0
+stunnable = false
+stun_time = 1.0
+distance_curve = SubResource("Curve_2q65h")
+distance_range = 75.0

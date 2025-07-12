@@ -24,6 +24,13 @@ func _physics_process(_delta: float) -> void:
 	if !enemy.alive:
 		return
 	
+	# Change enemy z-index based on where the player is.
+	# TODO how to do this for enemy-enemy pairs? they have the same issue of weirdly overlapping animations
+	if enemy.global_position.y < player.global_position.y:
+		enemy.z_index = player.z_index - 1
+	else:
+		enemy.z_index = player.z_index + 1
+	
 	if enemy.stunned:
 		animation_player.play("stunned")
 		return
@@ -35,8 +42,9 @@ func _physics_process(_delta: float) -> void:
 	# Face toward player
 	#var direction = player.global_position - enemy.global_position
 	#sprite.flip_h = direction.x < 0
-	# Face toward current motion
-	sprite.flip_h = enemy.velocity.x < 0
+	# Face toward current motion, UNLESS currently being knocked back
+	if enemy.current_speed >= 0:
+		sprite.flip_h = enemy.velocity.x < 0
 	
 	var animation_name = "walk"
 	

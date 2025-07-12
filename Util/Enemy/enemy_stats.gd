@@ -13,16 +13,21 @@ extends Resource
 @export var ignore_player := false
 
 @export_group("Movement")
+## Time in seconds to accelerate to full speed from 0
 @export var acceleration_time := 2.5
+## Time in seconds to decelerate from a negative speed back to 0
+@export var knockback_recovery_time := 0.75
 @export var friction := 1.0
 ## On spawn, enemy will be assigned a random chase speed in range U(mean += variation)
 @export var chase_speed_mean := 70.0
 @export var chase_speed_variation := 10.0
+var chase_speed : float
 ## On spawn, enemy will be assigned a random wander speed in range U(mean += variation)
 @export var wander_speed_mean := 5.0
 @export var wander_speed_variation := 3.0
 @export var min_wander_time := 2.5
 @export var max_wander_time := 10.0
+var wander_speed : float
 
 @export_group("Vision Ranges")
 ## Distance to see the player and enter chase/follow state
@@ -32,3 +37,13 @@ extends Resource
 @export var chase_radius := 200.0
 ## If friendly, try to get this close to the player (instead of attacking)
 @export var follow_radius := 25.0
+
+@export_group("On-Hit Effects")
+## Whether the enemy will be stunned on hit; otherwise will be knocked back but continue chasing
+@export var stunnable := true
+## Seconds to remain stunned
+@export var stun_time := 1.0
+## Curve that represents how much the unit should be affected by knockback when hit
+@export var distance_curve : Curve
+## Scale of distance curve, 1 in distance curve is equal to this many units
+@export var distance_range := 50.0

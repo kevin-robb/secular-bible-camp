@@ -9,3 +9,4 @@ speed = 200.0
 damage = 5.0
 max_pierce = 1
 knockback_force = 1.0
+inaccuracy = 10.0

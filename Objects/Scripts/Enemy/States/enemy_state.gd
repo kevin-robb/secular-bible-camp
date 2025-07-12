@@ -66,23 +66,25 @@ func get_distance_to_player() -> float:
 # 3. Override the _ready() function
 # This is the order I would recommend personally
 func on_damaged(attack: Attack):
-	enemy.velocity = Vector2.ZERO
-	#enemy.current_speed = 0.0 #-attack.knockback
-	# TODO add knockback direction vector to Attack struct. then can apply directly as 
-	#  enemy.velocity = attack.knockback_vector
-	# where the vector is in the direction of player -> enemy,
-	# with magnitude attack.knockback.
-	# then can change the physics process in enemy_stun.gd with simply a deceleration and move_and_slide()
-	transitioned.emit(self, "stun")
+	if enemy.stats.stunnable:
+		enemy.velocity = Vector2.ZERO
+		enemy.current_speed = 0.0
+		transitioned.emit(self, "stun")
+	else:
+		enemy.current_speed -= attack.knockback
+		# TODO add knockback direction vector to Attack struct. then can apply directly as 
+		#  enemy.velocity = attack.knockback_vector
+		# where the vector is in the direction of player -> enemy,
+		# with magnitude attack.knockback.
+		# then can change the physics process in enemy_stun.gd with simply a deceleration and move_and_slide()
 
 ## Function triggered in addition to on_damaged when the damage source is the player directly.
 ## e.g., this is not triggered by AOE damage.
 func on_player_damaged(attack: Attack):
-	#var distance = enemy.global_position.distance_to(player.global_position)
-	enemy.current_speed = -attack.knockback
-	#
-	#var impact_scale = distance_curve.sample(distance / distance_range)
-	#var scaled_knockback = -player_knockback_power*impact_scale
-	#
-	#if abs(scaled_knockback) > 0:
-		#enemy.current_speed = scaled_knockback
+	if enemy.stats.stunnable:
+		return
+	var distance = enemy.global_position.distance_to(player.global_position)
+	var impact_scale = enemy.stats.distance_curve.sample(distance / enemy.stats.distance_range)
+	var scaled_knockback = -attack.knockback * impact_scale
+	if abs(scaled_knockback) > 0:
+		enemy.current_speed = scaled_knockback

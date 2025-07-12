@@ -22,15 +22,19 @@ tile_set = ExtResource("1_g52gg")
 [node name="Upgrade" parent="Upgrades" instance=ExtResource("3_8gbba")]
 position = Vector2(74, 88)
 bullet_strategy = ExtResource("4_6bp64")
+needs_update = true
 
 [node name="Upgrade2" parent="Upgrades" instance=ExtResource("3_8gbba")]
 position = Vector2(21, 136)
 bullet_strategy = ExtResource("5_344ge")
+needs_update = true
 
 [node name="Upgrade3" parent="Upgrades" instance=ExtResource("3_8gbba")]
 position = Vector2(-114, 75)
 bullet_strategy = ExtResource("6_ynf5e")
+needs_update = true
 
 [node name="Upgrade4" parent="Upgrades" instance=ExtResource("3_8gbba")]
 position = Vector2(-77, -87)
 bullet_strategy = ExtResource("7_hptm8")
+needs_update = true

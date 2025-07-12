@@ -18,11 +18,6 @@ signal damaged(attack: Attack)
 
 @export var stats: EnemyStats
 
-var chase_speed : float
-var wander_speed : float
-var acceleration_time : float
-var friction : float
-
 @onready var sprite : Sprite2D = $Sprite2D
 @onready var health: Health = $Health
 
@@ -39,11 +34,9 @@ func _ready():
 	
 	# Distribute stats where they need to be
 	health.max_health = stats.max_health
-	
-	chase_speed = stats.chase_speed_mean + randf_range(-stats.chase_speed_variation, stats.chase_speed_variation)
-	wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
-	acceleration_time = stats.acceleration_time
-	friction = stats.friction
+	# Compute randomized stats for this entity
+	stats.chase_speed = stats.chase_speed_mean + randf_range(-stats.chase_speed_variation, stats.chase_speed_variation)
+	stats.wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
 	
 	sprite.texture = stats.texture
 	
