@@ -10,6 +10,7 @@ extends Node2D
 var enemy_scene : PackedScene = preload("res://Objects/Scenes/enemy.tscn")
 
 var enemy_stats: Array[EnemyStats] = [
+	preload("res://Resources/Enemy/cow.tres"),
 	preload("res://Resources/Enemy/yellow_dino.tres"),
 	preload("res://Resources/Enemy/red_dino.tres"),
 	preload("res://Resources/Enemy/blue_dino.tres"),

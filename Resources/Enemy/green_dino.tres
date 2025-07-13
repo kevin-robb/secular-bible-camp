@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://kj6u0tgjjfkx"]
 
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="1_7rk43"]
-[ext_resource type="Texture2D" uid="uid://eb28cx5toii3" path="res://Art/Arks/DinoSprites - vita.png" id="2_t7fky"]
+[ext_resource type="SpriteFrames" uid="uid://5bd2r27negpw" path="res://Objects/Animations/dino_sprite_frames.tres" id="2_qajhp"]
 
 [sub_resource type="Curve" id="Curve_2q65h"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.32967, 0.0, 0, 0]
@@ -9,7 +9,7 @@ point_count = 2
 
 [resource]
 script = ExtResource("1_7rk43")
-texture = ExtResource("2_t7fky")
+sprite_frames = ExtResource("2_qajhp")
 max_health = 150.0
 contact_damage = 1.0
 knockback = 10.0

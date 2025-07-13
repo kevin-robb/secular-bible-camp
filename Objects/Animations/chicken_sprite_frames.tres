@@ -1,0 +1,91 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://b0nmff3vi6ady"]
+
+[ext_resource type="Texture2D" uid="uid://b1khumedyplhi" path="res://Art/sprout_lands_sprites_basic_pack/characters/free_chicken_sprites.png" id="1_mm4ie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crr8x"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1igv5"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iucmy"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hs4t"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rot3"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjs78"]
+atlas = ExtResource("1_mm4ie")
+region = Rect2(80, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crr8x")
+}],
+"loop": false,
+"name": &"death",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_1igv5")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_crr8x")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iucmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hs4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rot3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjs78")
+}],
+"loop": true,
+"name": &"run_right",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crr8x")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iucmy")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_4hs4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rot3")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_pjs78")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 3.0
+}]

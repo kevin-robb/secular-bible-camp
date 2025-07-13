@@ -2,11 +2,11 @@
 
 [ext_resource type="Resource" uid="uid://bg1uoex8ncptr" path="res://Resources/LootTables/chicken_loot.tres" id="1_m8xrb"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="2_deq7v"]
-[ext_resource type="Texture2D" uid="uid://b26upcit0s6tc" path="res://Art/Arks/chicken24.png" id="3_1ry0c"]
+[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Objects/Animations/chicken_sprite_frames.tres" id="3_m8xrb"]
 
 [resource]
 script = ExtResource("2_deq7v")
-texture = ExtResource("3_1ry0c")
+sprite_frames = ExtResource("3_m8xrb")
 loot_table = ExtResource("1_m8xrb")
 max_health = 5.0
 contact_damage = 1.0

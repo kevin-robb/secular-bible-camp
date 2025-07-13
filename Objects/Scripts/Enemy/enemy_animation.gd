@@ -8,46 +8,67 @@ extends Node
 # it through code.
 ###################################################
 
-
-@export var animation_player : AnimationPlayer
-@export var sprite : Sprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $"../AnimatedSprite2D"
 @onready var enemy : Enemy = get_owner()
 
 var player : Player
 
+var default_facing_left: bool
+var last_anim: String
+var buffer_iters: int = 0
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
-
+	# Check all required animations are present.
+	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
+	#assert(animated_sprite_2d.sprite_frames.has_animation("idle"))
+	assert("idle" in anims, "Missing 'idle' animation")
+	assert("death" in anims, "Missing 'death' animation")
+	assert(!enemy.stats.stunnable or "stunned" in anims, "Missing 'stunned' animation")
+	assert("walk_right" in anims, "Missing 'walk_right' animation")
+	assert("run_right" in anims, "Missing 'run_right' animation")
+	default_facing_left = animated_sprite_2d.flip_h
 
 func _physics_process(_delta: float) -> void:
 	if !enemy.alive:
 		return
 
 	if enemy.stunned:
-		animation_player.play("stunned")
+		animated_sprite_2d.play("stunned")
 		return
 	
 	if !enemy.velocity:
-		animation_player.play("idle")
+		animated_sprite_2d.play("idle")
 		return
 	
-	# Face toward player
-	#var direction = player.global_position - enemy.global_position
-	#sprite.flip_h = direction.x < 0
-	# Face toward current motion, UNLESS currently being knocked back
+	# Face toward current motion, UNLESS currently being knocked back (negative current speed), in that case keep current direction
 	if enemy.current_speed >= 0:
-		sprite.flip_h = enemy.velocity.x < 0
+		if enemy.velocity.x < 0:  # moving left, flip if default is NOT left
+			animated_sprite_2d.flip_h = not default_facing_left
+		elif enemy.velocity.x > 0:  # moving right, flip if default is left
+			animated_sprite_2d.flip_h = default_facing_left
 	
 	var animation_name = "walk"
-	
 	if enemy.velocity.length() > 50:
 		animation_name = "run"
+		#
+	## Use some slight easing to prevent rapidly going between walk & run states
+	#if last_anim and last_anim == "walk" and enemy.velocity.length() > 50:
+		#buffer_iters += 1
+		#if buffer_iters > 10:
+			#animation_name = "run"
+	#elif last_anim and last_anim == "run" and enemy.velocity.length() < 30:
+			#buffer_iters += 1
+			#if buffer_iters > 10:
+				#animation_name = "walk"
+	#else:
+		#buffer_iters = 0
+	#last_anim = animation_name
 	
+	#if animated_sprite_2d.flip_h:
+		#animation_name += "_left"
+	#else:
+		#animation_name += "_right"
+	animation_name += "_right"
 	
-	if sprite.flip_h:
-		animation_name += "_left"
-	else:
-		animation_name += "_right"
-	
-	animation_player.play(animation_name)
+	animated_sprite_2d.play(animation_name)

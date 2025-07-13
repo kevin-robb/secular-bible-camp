@@ -5,7 +5,7 @@ signal damaged(attack: Attack)
 
 @export var stats: EnemyStats
 
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
 
 var alive := true
@@ -16,7 +16,6 @@ var current_speed := 0.0
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
-
 func _ready():
 	randomize()
 	stats = stats.duplicate()  # <-- makes any changes to stats at runtime affect only one individual enemy
@@ -26,11 +25,12 @@ func _ready():
 	stats.chase_speed = stats.chase_speed_mean + randf_range(-stats.chase_speed_variation, stats.chase_speed_variation)
 	stats.wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
 	
-	sprite.texture = stats.texture
-	sprite.modulate = Color("ffffff")
-	sprite.rotation = 0.0
-	sprite.position = Vector2.ZERO
-	sprite.frame = 0
+	animated_sprite_2d.sprite_frames = stats.sprite_frames
+	#sprite.texture = stats.texture
+	animated_sprite_2d.modulate = Color("ffffff")
+	animated_sprite_2d.rotation = 0.0
+	animated_sprite_2d.position = Vector2.ZERO
+	#animated_sprite_2d.frame = 0
 	
 	# Setup aggro group
 	if stats.aggro_group:
@@ -84,6 +84,7 @@ func on_death() -> void:
 	# TODO replace some parts of the animation player with tweens to make it more generalizable
 
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "death":
-		queue_free()
+func _on_animated_sprite_2d_animation_finished() -> void:
+	print("finished animation ", animated_sprite_2d.get_animation())
+	if animated_sprite_2d.get_animation() == "death":
+		self.call_deferred("queue_free")

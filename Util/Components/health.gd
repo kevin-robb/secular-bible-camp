@@ -10,6 +10,8 @@ signal max_health_changed(max_health: float)
 signal died()
 
 @export var hitbox : Hitbox
+## Set ONLY ONE of animated sprite or animation player
+@export var animated_sprite_2d: AnimatedSprite2D
 @export var animation_player : AnimationPlayer
 @export var hurt_sound : AudioStream
 
@@ -61,6 +63,8 @@ func on_damaged(attack: Attack):
 			hitbox.set_deferred("disabled", true)
 		if animation_player:
 			animation_player.play("death")
+		if animated_sprite_2d:
+			animated_sprite_2d.play("death")
 	else:
 		if inv_timer:
 			inv_timer.start()

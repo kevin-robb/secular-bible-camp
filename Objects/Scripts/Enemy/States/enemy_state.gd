@@ -85,8 +85,9 @@ func on_damaged(attack: Attack):
 func on_player_damaged(attack: Attack):
 	if enemy.stats.stunnable:
 		return
-	var distance = enemy.global_position.distance_to(player.global_position)
-	var impact_scale = enemy.stats.distance_curve.sample(distance / enemy.stats.distance_range)
-	var scaled_knockback = -attack.knockback * impact_scale
-	if abs(scaled_knockback) > 0:
-		enemy.current_speed = scaled_knockback
+	if enemy.stats.distance_curve:
+		var distance = enemy.global_position.distance_to(player.global_position)
+		var impact_scale = enemy.stats.distance_curve.sample(distance / enemy.stats.distance_range)
+		var scaled_knockback = -attack.knockback * impact_scale
+		if abs(scaled_knockback) > 0:
+			enemy.current_speed = scaled_knockback
