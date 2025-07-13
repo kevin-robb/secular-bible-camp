@@ -1,8 +1,6 @@
 extends GPUParticles2D
 
-
 var target : Node2D
-
 
 func _ready():
 	# Here, we reparent the node to the root but store the parent as our follow target

@@ -5,13 +5,14 @@
 [resource]
 script = ExtResource("1_yhiu8")
 display_name = "Machine Gun"
+type = 0
 firing_cooldown = 0.05
-speed = 200.0
 damage = 5.0
-max_pierce = 1
-knockback_force = 1.0
-inaccuracy = 10.0
+knockback = 1.0
 camera_shake_amount = 1.0
-dampening = 10.0
-dampening_ratio = 0.02
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
 lifetime = 1.0
+dampening_ratio = 0.02
+dampening = 10.0

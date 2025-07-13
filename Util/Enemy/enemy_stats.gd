@@ -10,7 +10,7 @@ extends Resource
 @export var loot_table : LootTable
 @export var max_health := 10.0
 ## Damage dealt on contact with the player
-@export var contact_damage := 1.0
+@export var damage := 1.0
 ## Knockback dealt to the player on dealing contact damage
 @export var knockback := 10.0
 

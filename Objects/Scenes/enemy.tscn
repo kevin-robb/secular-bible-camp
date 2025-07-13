@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
-[ext_resource type="SpriteFrames" uid="uid://5bd2r27negpw" path="res://Objects/Animations/dino_sprite_frames.tres" id="5_viqy0"]
+[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Objects/Animations/chicken_sprite_frames.tres" id="5_viqy0"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
 [ext_resource type="Script" uid="uid://clemw2v53wh5f" path="res://Objects/Scripts/Enemy/enemy_animation.gd" id="7_136f6"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_tapsp"]
@@ -62,7 +62,7 @@ shape = SubResource("CapsuleShape2D_llgnc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("5_viqy0")
-animation = &"stunned"
+animation = &"death"
 
 [node name="EnemyAnimation" type="Node" parent="."]
 script = ExtResource("7_136f6")
@@ -70,11 +70,10 @@ script = ExtResource("7_136f6")
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_7xgv2")]
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d", "animation_player")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("7_tapsp")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
-animation_player = NodePath("")
 hurt_sound = ExtResource("8_7xgv2")
 invincibility_time = 0.1
 

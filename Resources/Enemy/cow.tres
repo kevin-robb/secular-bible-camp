@@ -1,15 +1,13 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://d0huronhodn5k"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=3 format=3 uid="uid://d0huronhodn5k"]
 
-[ext_resource type="Resource" uid="uid://tpxkaa0ercoj" path="res://Resources/LootTables/blue_dino_loot.tres" id="1_lvrnb"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="2_lvrnb"]
 [ext_resource type="SpriteFrames" uid="uid://by1oo2i1umwyb" path="res://Objects/Animations/cow_sprite_frames.tres" id="3_lvrnb"]
 
 [resource]
 script = ExtResource("2_lvrnb")
 sprite_frames = ExtResource("3_lvrnb")
-loot_table = ExtResource("1_lvrnb")
-max_health = 5.0
-contact_damage = 1.0
+max_health = 50.0
+damage = 1.0
 knockback = 10.0
 friendly = true
 ignore_player = true

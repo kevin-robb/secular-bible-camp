@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://dh5d7qp354vxq"]
+[gd_resource type="Resource" script_class="Item" load_steps=5 format=3 uid="uid://dh5d7qp354vxq"]
 
+[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="1_0ushc"]
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_ykl4h"]
 [ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="2_u1om3"]
 
@@ -11,3 +12,5 @@ region = Rect2(528, 272, 16, 16)
 script = ExtResource("1_ykl4h")
 item_name = "Fish"
 sprite = SubResource("AtlasTexture_jf174")
+pickup_sound = ExtResource("1_0ushc")
+pickup_volume = 1.0

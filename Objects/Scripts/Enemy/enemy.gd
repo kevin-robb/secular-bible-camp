@@ -85,6 +85,6 @@ func on_death() -> void:
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	print("finished animation ", animated_sprite_2d.get_animation())
+	#print("finished animation ", animated_sprite_2d.get_animation())
 	if animated_sprite_2d.get_animation() == "death":
 		self.call_deferred("queue_free")

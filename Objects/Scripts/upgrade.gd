@@ -8,8 +8,8 @@
 @tool
 extends Area2D
 
-@export var upgrade_label : Label
-@export var sprite : Sprite2D
+var upgrade_label : Label
+var sprite : Sprite2D
 @export var bullet_strategy : BaseBulletStrategy:
 	set(val):
 		bullet_strategy = val
@@ -26,7 +26,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	
 	# This is run only when we're editing the scene
 	# It updates the texture of the sprite when we replace the upgrade strategy
 	if Engine.is_editor_hint():

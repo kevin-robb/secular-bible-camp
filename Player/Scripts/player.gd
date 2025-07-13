@@ -1,24 +1,14 @@
 class_name Player
 extends CharacterBody2D
 
-
 signal damaged
 
-
 @export var inventory_ui : Control
-
-############################################
-# Strategy Relevant Code:
-# This is where the upgrades are stored
-############################################
+## All player-level upgrade Strategies obtained so far
 var upgrades : Array[BaseBulletStrategy] = []
-
 var aim_position : Vector2 = Vector2(1, 0)
-
 var alive := true
-
 var inventory : Inventory = Inventory.new()
-
 @onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var crafting_menu: Control = $CanvasLayer/CraftingMenu
 
@@ -32,7 +22,6 @@ func _ready():
 
 
 func _process(_delta: float) -> void:
-	
 	if Input.is_action_just_pressed("ui_focus_next"):
 		if crafting_menu.crafting:
 			crafting_menu.hide_crafting()

@@ -15,14 +15,14 @@ class_name WeaponManager
 @onready var label : Label = $"../CanvasLayer/FullScreenWidth/Control/CurrentWeaponLabel"
 
 var current_weapon_index: int = 0
-var current_weapon: WeaponGun
-var weapons: Array[WeaponGun]
+var current_weapon: Weapon
+var weapons: Array[Weapon]
 
 func _ready() -> void:
 	assert(weapon_stats_list.size() > 0)
 	# init all weapons, and disable them by default
 	for ws in weapon_stats_list:
-		var wp = WeaponGun.new(ws)
+		var wp = Weapon.new(ws)
 		wp.process_mode = Node.PROCESS_MODE_DISABLED
 		wp.visible = false
 		add_child(wp)

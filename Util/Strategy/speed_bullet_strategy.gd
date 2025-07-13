@@ -6,4 +6,4 @@ extends BaseBulletStrategy
 
 
 func apply_upgrade(bullet: Bullet):
-	bullet.speed += speed_increase
+	bullet.stats.speed += speed_increase
