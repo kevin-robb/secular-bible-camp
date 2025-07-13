@@ -54,3 +54,7 @@ func on_hitbox_damaged(attack: Attack) -> void:
 
 #func on_health_changed(health: float):
 	#print("Health changed to " + str(health) + "!")
+
+
+func on_death() -> void:
+	alive = false

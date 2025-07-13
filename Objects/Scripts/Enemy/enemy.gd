@@ -27,6 +27,10 @@ func _ready():
 	stats.wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
 	
 	sprite.texture = stats.texture
+	sprite.modulate = Color("ffffff")
+	sprite.rotation = 0.0
+	sprite.position = Vector2.ZERO
+	sprite.frame = 0
 	
 	# Setup aggro group
 	if stats.aggro_group:
@@ -35,11 +39,17 @@ func _ready():
 	
 	aggro = not stats.friendly and not stats.ignore_player
 	
+	# for some reason the hitboxes started being disabled by default, so this fixes them
+	$Hitbox/CollisionShape2D.disabled = false
+	$"Hurtbox/Hurt Collision".disabled = false
+	
 	if stats.friendly:
 		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
 		$Hurtbox.disabled = true  # can't hurt the player, don't need a hurtbox
 	else:
 		stats.follow_radius = 0.0
+		$Hurtbox.disabled = false
+		$Hitbox.disabled = false
 
 ## Make this enemy aggressive to the player, unless it is too far away from the originally damaged enemy "aggressor"
 func enable_aggro(aggressor_position: Vector2) -> void:
@@ -63,9 +73,17 @@ func on_damaged(attack: Attack) -> void:
 
 
 func on_death() -> void:
+	alive = false
+	$"Hurtbox/Hurt Collision".set_deferred("disabled", true)  # don't damage the player any more
 	if stats.loot_table:
 		for stack: ItemStack in stats.loot_table.roll_loot():
 			var spawned_item : ItemDrop = item_drop.instantiate()
 			spawned_item.stack = stack
 			spawned_item.global_position = global_position
 			get_tree().current_scene.add_child.call_deferred(spawned_item)
+	# TODO replace some parts of the animation player with tweens to make it more generalizable
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "death":
+		queue_free()

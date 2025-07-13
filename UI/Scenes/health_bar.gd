@@ -30,3 +30,10 @@ func on_health_changed(new_health):
 
 func on_max_health_changed(new_max_health: float):
 	self.max_health = new_max_health
+
+
+func on_death() -> void:
+	# fade out the health bar and then free it
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.05).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
+	tween.play()

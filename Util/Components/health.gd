@@ -52,12 +52,13 @@ func on_damaged(attack: Attack):
 	health -= attack.damage
 	health = max(0, health)
 
-	if hurt_sound:	
+	if hurt_sound:
 		SoundManager.play_sound(hurt_sound)
 
 	if health <= 0:
 		died.emit()
-		player_or_enemy.alive = false
+		if hitbox:  # don't need to detect collisions anymore
+			hitbox.set_deferred("disabled", true)
 		if animation_player:
 			animation_player.play("death")
 	else:

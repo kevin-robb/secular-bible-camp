@@ -27,6 +27,7 @@ texture = SubResource("AtlasTexture_jdmqt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionHitbox"]
 shape = SubResource("CircleShape2D_f3es1")
+debug_color = Color(0.643166, 0.758049, 0.224196, 0.42)
 
 [node name="CollectionHitbox" type="Area2D" parent="."]
 

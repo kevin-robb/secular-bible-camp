@@ -227,5 +227,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CraftingMenu" parent="CanvasLayer" instance=ExtResource("15_u7xu4")]
 
+[connection signal="died" from="Health" to="." method="on_death"]
 [connection signal="health_changed" from="Health" to="." method="on_health_changed"]
 [connection signal="damaged" from="Hitbox" to="." method="on_hitbox_damaged"]
