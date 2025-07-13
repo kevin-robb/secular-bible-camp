@@ -28,10 +28,7 @@ func _ready():
 
 	detection_hitbox.body_entered.connect(on_body_entered_detection_range)
 	collection_hitbox.body_entered.connect(on_body_entered_collection_range)
-	item_sprite.texture = stack.item.sprite
-	if randomize_color:
-		item_sprite.modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1))
-	count_label.text = str(stack.count)
+	update_display()
 	
 	var speed = randf_range(75, 100)
 	velocity = Vector2.RIGHT.rotated(deg_to_rad(randf_range(0.0, 360.0))) * speed
@@ -45,7 +42,9 @@ func _ready():
 
 func update_display():
 	item_sprite.texture = stack.item.sprite
-	count_label.text = str(stack.count)
+	if randomize_color:
+		item_sprite.modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1))
+	count_label.text = str(stack.count) if stack.count != 1 else ""
 
 
 func on_body_entered_detection_range(body: Node2D) -> void:

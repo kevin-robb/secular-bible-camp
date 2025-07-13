@@ -3,4 +3,4 @@ extends Resource
 
 @export var item : Item
 @export var count : int
-@export var weight : float
+@export_range(0, 1) var weight : float
