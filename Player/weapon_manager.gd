@@ -11,6 +11,7 @@ class_name WeaponManager
 @export var weapon_stats_list: Array[WeaponStats]
 
 @onready var player : Player = get_owner()
+@onready var label : Label = $"../CanvasLayer/FullScreenWidth/Control/CurrentWeaponLabel"
 
 var current_weapon_index: int = 0
 var current_weapon: WeaponGun
@@ -42,3 +43,5 @@ func set_current_weapon() -> void:
 	current_weapon = weapons[current_weapon_index]
 	current_weapon.process_mode = Node.PROCESS_MODE_INHERIT
 	current_weapon.visible = true
+	if label:
+		label.text = current_weapon.stats.display_name

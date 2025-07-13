@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_yhiu8")
+display_name = "Machine Gun"
 firing_cooldown = 0.05
 speed = 200.0
 damage = 5.0

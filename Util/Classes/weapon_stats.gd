@@ -1,6 +1,8 @@
 class_name WeaponStats
 extends Resource
 
+@export var display_name: String
+
 @export_group("Attack")
 @export_range(0, 5) var firing_cooldown := 0.5
 @export var speed := 200.0

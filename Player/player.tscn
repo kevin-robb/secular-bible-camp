@@ -214,6 +214,16 @@ size_flags_horizontal = 0
 layout_mode = 2
 size_flags_horizontal = 0
 
+[node name="CurrentWeaponLabel" type="Label" parent="CanvasLayer/FullScreenWidth/Control"]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 43.0
+offset_right = 635.0
+offset_bottom = 126.0
+text = "Current Weapon Label"
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="CraftingMenu" parent="CanvasLayer" instance=ExtResource("15_u7xu4")]
 
 [connection signal="health_changed" from="Health" to="." method="on_health_changed"]

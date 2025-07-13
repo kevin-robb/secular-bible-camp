@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_qwq6q")
+display_name = "Big Shot"
 firing_cooldown = 1.5
 speed = 1350.0
 damage = 25.0

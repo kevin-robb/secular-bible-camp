@@ -163,7 +163,7 @@ script = ExtResource("2_nrqbd")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_b4vsw")
+&"": SubResource("AnimationLibrary_b4vsw")
 }
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
