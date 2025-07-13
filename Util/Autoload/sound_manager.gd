@@ -1,5 +1,5 @@
 extends Node
-
+## Singleton class to globally manage all audio
 
 var channel_count : int = 10
 
@@ -18,6 +18,13 @@ func _ready():
 		spatial_audio_players.append(new_spatial_player)
 		add_child(new_spatial_player)
 
+## Play a sound, and call the given callback function when done
+func play_sound_with_callback(stream: AudioStream, callback: Callable, vol: float = 1.0) -> void:
+	var player : AudioStreamPlayer = get_audio_player(audio_players)
+	player.volume_db = linear_to_db(vol)
+	player.stream = stream
+	player.finished.connect(callback)
+	player.play()
 
 func play_sound(stream: AudioStream, vol: float = 1.0) -> void:
 	var player : AudioStreamPlayer = get_audio_player(audio_players)

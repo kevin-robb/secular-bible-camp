@@ -10,17 +10,7 @@ extends Node
 @export var max_speed := 100.0
 @export var acceleration_time := 0.1
 
-@export var function : Callable
-
 @onready var player : Player = get_owner()
-
-
-func _ready():
-	player.test_signal.connect(on_test_signal)
-
-
-func on_test_signal():
-	print("Guy listening to signal says hi!")
 
 
 func _physics_process(delta):

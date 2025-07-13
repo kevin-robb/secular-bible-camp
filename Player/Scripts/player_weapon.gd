@@ -17,6 +17,7 @@ func _init(stats: WeaponStats, fire_button:String = "primary_fire") -> void:
 	self.stats = stats
 	self.fire_button = fire_button
 
+
 func _ready():
 	cooldown_timer = Timer.new()
 	cooldown_timer.name = "Cooldown Timer"
