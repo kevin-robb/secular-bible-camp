@@ -9,6 +9,8 @@
 [ext_resource type="Resource" uid="uid://dedt6x6r4b7h7" path="res://Resources/Strategies/damage.tres" id="7_hptm8"]
 
 [node name="Main" type="Node2D"]
+z_as_relative = false
+y_sort_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 use_parent_material = true

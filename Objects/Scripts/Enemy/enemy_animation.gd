@@ -23,14 +23,7 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	if !enemy.alive:
 		return
-	
-	# Change enemy z-index based on where the player is.
-	# TODO how to do this for enemy-enemy pairs? they have the same issue of weirdly overlapping animations
-	if enemy.global_position.y < player.global_position.y:
-		enemy.z_index = player.z_index - 1
-	else:
-		enemy.z_index = player.z_index + 1
-	
+
 	if enemy.stunned:
 		animation_player.play("stunned")
 		return

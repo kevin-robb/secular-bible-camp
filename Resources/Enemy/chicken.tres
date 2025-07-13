@@ -7,7 +7,8 @@
 script = ExtResource("2_deq7v")
 texture = ExtResource("3_1ry0c")
 max_health = 5.0
-damage = 10.0
+contact_damage = 1.0
+knockback = 10.0
 friendly = true
 ignore_player = false
 can_aggro = true
