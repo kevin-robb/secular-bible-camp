@@ -2,8 +2,9 @@ extends Node
 class_name WeaponManager
 ##########################################################
 # This is the player's weapon manager.
-# It will maintain a list of WeaponStats for all weapons,
-# and control which is the current weapon.
+# It will own the list of WeaponStats for all weapons,
+# init all weapons, and switch which is active based
+# on key inputs from player.
 ##########################################################
 
 ## List of all weapons. Each should be saved as a WeaponStats resource,

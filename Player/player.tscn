@@ -223,6 +223,7 @@ offset_bottom = 126.0
 text = "Current Weapon Label"
 horizontal_alignment = 2
 vertical_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="CraftingMenu" parent="CanvasLayer" instance=ExtResource("15_u7xu4")]
 

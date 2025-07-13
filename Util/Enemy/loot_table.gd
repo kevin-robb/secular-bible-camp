@@ -21,5 +21,4 @@ func roll_loot() -> Array[ItemStack]:
 		var roll : ItemRoll = item_rolls[index]
 		if roll.item:
 			items.append(ItemStack.new(roll.item, roll.count))
-	
 	return items
