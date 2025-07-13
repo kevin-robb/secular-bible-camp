@@ -10,3 +10,7 @@ damage = 5.0
 max_pierce = 1
 knockback_force = 1.0
 inaccuracy = 10.0
+camera_shake_amount = 1.0
+dampening = 10.0
+dampening_ratio = 0.02
+lifetime = 1.0

@@ -8,10 +8,10 @@ var damage := 5.0
 var max_pierce := 1
 var knockback_force := 1.0
 
-@export var dampening : float = 50.0
-@export var dampening_ratio : float = 0.05
+var dampening : float = 50.0
+var dampening_ratio : float = 0.05
 
-@export var lifetime : float = 1.0
+var lifetime : float = 1.0
 var current_lifetime := 0.0
 
 var current_pierce_count := 0
