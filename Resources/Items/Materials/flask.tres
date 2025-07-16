@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://oe0rjdkho8ce"]
+
+[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="1_4blqb"]
+[ext_resource type="Resource" uid="uid://cf72l28pf7mom" path="res://Resources/Strategies/pierce.tres" id="1_14d56"]
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="2_14d56"]
+
+[resource]
+script = ExtResource("2_14d56")
+type = 1
+item_name = "Flask"
+max_stack_size = 100
+bullet_strategy = ExtResource("1_14d56")
+pickup_sound = ExtResource("1_4blqb")
+pickup_volume = 1.0
+metadata/_custom_type_script = "uid://sujqkhedxmth"

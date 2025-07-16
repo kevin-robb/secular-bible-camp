@@ -1,18 +1,15 @@
+## Wrapper for an Item and its count
 class_name ItemStack
-
-# Yeah I'm using ItemStacks
-# My experience modding minecraft is showing
-
 signal item_changed(item: Item)
-
-static var max_count := 100
+var max_count := 100
+var count : int
 
 var item : Item:
 	set(val):
 		item = val
+		max_count = item.max_stack_size
 		item_changed.emit(val)
 
-var count : int
 
 @warning_ignore("shadowed_variable")
 func _init(item: Item, count: int = 0):

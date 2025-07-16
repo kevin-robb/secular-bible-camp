@@ -1,12 +1,7 @@
-[gd_scene load_steps=8 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=3 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
-[ext_resource type="PackedScene" uid="uid://bn0dikk2fojqv" path="res://Objects/Scenes/upgrade.tscn" id="3_8gbba"]
-[ext_resource type="Resource" uid="uid://bfwoyu25j5me" path="res://Resources/Strategies/speed.tres" id="4_6bp64"]
-[ext_resource type="Resource" uid="uid://cf72l28pf7mom" path="res://Resources/Strategies/pierce.tres" id="5_344ge"]
-[ext_resource type="Resource" uid="uid://biohhit4wb04x" path="res://Resources/Strategies/particles.tres" id="6_ynf5e"]
-[ext_resource type="Resource" uid="uid://dedt6x6r4b7h7" path="res://Resources/Strategies/damage.tres" id="7_hptm8"]
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
@@ -19,25 +14,3 @@ tile_map_data = PackedByteArray("AAAoABgAAAABAAQAAAAoABcAAAACAAIAAAAoABYAAAABAAE
 tile_set = ExtResource("1_g52gg")
 
 [node name="Player" parent="." instance=ExtResource("1_g1d0g")]
-
-[node name="Upgrades" type="Node" parent="."]
-
-[node name="Upgrade" parent="Upgrades" instance=ExtResource("3_8gbba")]
-position = Vector2(74, 88)
-bullet_strategy = ExtResource("4_6bp64")
-needs_update = false
-
-[node name="Upgrade2" parent="Upgrades" instance=ExtResource("3_8gbba")]
-position = Vector2(21, 136)
-bullet_strategy = ExtResource("5_344ge")
-needs_update = false
-
-[node name="Upgrade3" parent="Upgrades" instance=ExtResource("3_8gbba")]
-position = Vector2(-114, 75)
-bullet_strategy = ExtResource("6_ynf5e")
-needs_update = false
-
-[node name="Upgrade4" parent="Upgrades" instance=ExtResource("3_8gbba")]
-position = Vector2(-77, -87)
-bullet_strategy = ExtResource("7_hptm8")
-needs_update = false

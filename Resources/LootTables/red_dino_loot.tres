@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_vvps4"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_ikg4l"]
-[ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="3_idw1w"]
+[ext_resource type="Resource" uid="uid://cmvlcetyofgvy" path="res://Resources/Items/Materials/firework.tres" id="3_bvjuc"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="4_ly4uj"]
 
 [sub_resource type="Resource" id="Resource_fko8t"]
@@ -11,13 +11,14 @@ item = ExtResource("2_ikg4l")
 count = 25
 weight = 0.5
 
-[sub_resource type="Resource" id="Resource_d43gw"]
+[sub_resource type="Resource" id="Resource_ud84s"]
 script = ExtResource("1_vvps4")
-item = ExtResource("3_idw1w")
-count = 25
+item = ExtResource("3_bvjuc")
+count = 1
 weight = 0.5
+metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [resource]
 script = ExtResource("4_ly4uj")
-item_rolls = Array[ExtResource("1_vvps4")]([SubResource("Resource_fko8t"), SubResource("Resource_d43gw")])
-roll_times = 3
+item_rolls = Array[ExtResource("1_vvps4")]([SubResource("Resource_fko8t"), SubResource("Resource_ud84s")])
+roll_times = 1

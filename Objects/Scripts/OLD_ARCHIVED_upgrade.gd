@@ -8,8 +8,9 @@
 @tool
 extends Area2D
 
-var upgrade_label : Label
-var sprite : Sprite2D
+@onready var upgrade_label: Label = $UpgradeLabel
+@onready var sprite: Sprite2D = $Sprite2D
+
 @export var bullet_strategy : BaseBulletStrategy:
 	set(val):
 		bullet_strategy = val

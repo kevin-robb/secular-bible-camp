@@ -6,7 +6,9 @@
 
 [resource]
 script = ExtResource("1_t7rbg")
+type = 0
 item_name = "Egg"
 sprite = ExtResource("2_t7rbg")
+max_stack_size = 10
 pickup_sound = ExtResource("1_uxnqe")
 pickup_volume = 0.2

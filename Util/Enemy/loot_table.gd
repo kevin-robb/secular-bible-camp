@@ -2,23 +2,32 @@ class_name LootTable
 extends Resource
 
 
-## Mapped by item, weight
+## All possible Item/Upgrade drops with their relative weights
 @export var item_rolls : Array[ItemRoll]
-
+## Number of rolls on the table
 @export var roll_times := 1
 
 var rng := RandomNumberGenerator.new()
 
 
 func roll_loot() -> Array[ItemStack]:
-	var items : Array[ItemStack]
+	var items: Array[ItemStack]
 	if item_rolls.size() < 1:
 		return items
-	var weights : Array = item_rolls.map(func(roll: ItemRoll): return roll.weight)
+	var weights: Array = item_rolls.map(func(roll: ItemRoll): return roll.weight)
+	var total_weight: float = 0.0
+	for w in weights:
+		total_weight += w
+	# remaining weight is chance for NO drop
+	assert(total_weight <= 1.0, "Loot table cumulative weights cannot sum to more than 1.0")
+	var weight_no_drop: float = 1.0 - total_weight
+	weights.append(weight_no_drop)  # final entry will correspond to NO DROP
 	
 	for i in roll_times:
 		var index := rng.rand_weighted(weights)
-		var roll : ItemRoll = item_rolls[index]
+		if index == item_rolls.size():
+			continue  # this roll => no drop
+		var roll: ItemRoll = item_rolls[index]
 		if roll.item:
 			items.append(ItemStack.new(roll.item, roll.count))
 	return items

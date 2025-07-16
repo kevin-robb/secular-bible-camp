@@ -13,4 +13,4 @@ weight = 0.5
 [resource]
 script = ExtResource("2_f4ek6")
 item_rolls = Array[ExtResource("1_xpip0")]([SubResource("Resource_3ur43")])
-roll_times = 2
+roll_times = 1
