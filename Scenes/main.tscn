@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=8 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://d1kfxjswtisx8" path="res://Resources/Tileset/grass_tileset.tres" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/daynight_cycle_gradient.tres" id="2_21xkr"]
 [ext_resource type="Script" uid="uid://u4ymtlhqqcmy" path="res://Objects/Scripts/world_generation.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dvycgqjw4nawe" path="res://Objects/Scenes/breakable_object.tscn" id="7_6bp64"]
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
@@ -34,3 +35,9 @@ tile_set = ExtResource("2_8gbba")
 
 [node name="WorldGeneration" type="Node" parent="."]
 script = ExtResource("4_jjvhh")
+
+[node name="BreakableObject" parent="." instance=ExtResource("7_6bp64")]
+position = Vector2(48, -25)
+
+[node name="BreakableObject2" parent="." instance=ExtResource("7_6bp64")]
+position = Vector2(-81, -26)

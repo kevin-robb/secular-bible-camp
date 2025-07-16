@@ -10,14 +10,14 @@ extends Node2D
 func _process(_delta: float) -> void:
 	var items = [player]
 	for node in get_tree().root.get_children():
-		if node is Enemy:
+		if node is Enemy or node is BreakableObject:
 			items.append(node)
 	fix_ordering(items, 2)
 
 func fix_ordering(items, minimum):
 	for item in items:
 		item.z_index = minimum
-
+	
 	var current_index = minimum
 	var repeat = true
 	while repeat:

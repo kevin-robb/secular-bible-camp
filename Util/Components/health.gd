@@ -18,7 +18,6 @@ signal died()
 @export var invincibility_time: float = 0.0 #1.5
 var invincible := false
 var inv_timer : Timer
-#@export var collision_shape : CollisionShape2D  # old method once used only for player
 
 @export var max_health := 10.0 :
 	set(val):
@@ -30,7 +29,7 @@ var inv_timer : Timer
 		health = val
 		health_changed.emit(health)
 
-@onready var player_or_enemy : CharacterBody2D = get_owner()
+@onready var player_or_enemy_or_object : PhysicsBody2D = get_owner()
 
 func _ready():
 	health = max_health
@@ -48,8 +47,10 @@ func _ready():
 
 
 func on_damaged(attack: Attack):
-	if !player_or_enemy.alive or invincible:
+	if !player_or_enemy_or_object.alive or invincible:
 		return
+	if player_or_enemy_or_object is BreakableObject:
+		player_or_enemy_or_object.on_damaged(attack)
 	
 	health -= attack.damage
 	health = max(0, health)
@@ -65,6 +66,8 @@ func on_damaged(attack: Attack):
 			animation_player.play("death")
 		if animated_sprite_2d:
 			animated_sprite_2d.play("death")
+		if player_or_enemy_or_object is BreakableObject:
+			player_or_enemy_or_object.on_death()
 	else:
 		if inv_timer:
 			inv_timer.start()
