@@ -1,0 +1,31 @@
+extends Node
+
+@onready var tile_map_layer_blue_dungeon: TileMapLayer = $"../TileMapLayer_BlueDungeon"
+@onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
+@onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
+
+func _ready() -> void:
+	# clear anything done manually in the editor
+	tile_map_layer_blue_dungeon.clear()
+	tile_map_layer_grass.clear()
+	tile_map_layer_fences.clear()
+	# get size of camera window in tiles
+	#var screen_size_px: Vector2i = get_viewport().get_visible_rect().size
+	var camera_center_px: Vector2i = get_viewport().get_visible_rect().get_center()
+	var tilesize_px: Vector2i = tile_map_layer_grass.tile_set.tile_size
+	var camera_center_tiles: Vector2i = camera_center_px / tilesize_px
+	# fill camera size with grass tiles. note 0,0 = center (player spawn location)
+	var grass_cells: Array[Vector2i] = []
+	for r in range(-camera_center_tiles.x, camera_center_tiles.x):
+		for c in range(-camera_center_tiles.y, camera_center_tiles.y):
+			grass_cells.append(Vector2i(r, c))
+	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
+	# fence on border cells
+	var fence_cells: Array[Vector2i] = []
+	for r in range(-camera_center_tiles.x, camera_center_tiles.x):
+		fence_cells.append(Vector2i(r, -camera_center_tiles.y))
+		fence_cells.append(Vector2i(r, camera_center_tiles.y - 1))
+	for c in range(-camera_center_tiles.y, camera_center_tiles.y):
+		fence_cells.append(Vector2i(-camera_center_tiles.x, c))
+		fence_cells.append(Vector2i(camera_center_tiles.x - 1, c))
+	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 1, 0)
