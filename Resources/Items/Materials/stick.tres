@@ -10,7 +10,9 @@ region = Rect2(528, 320, 16, 16)
 
 [resource]
 script = ExtResource("1_x31qh")
+type = 0
 item_name = "Stick"
 sprite = SubResource("AtlasTexture_4j0xk")
+max_stack_size = 100
 pickup_sound = ExtResource("1_dxxx6")
 pickup_volume = 1.0
