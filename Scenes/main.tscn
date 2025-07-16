@@ -1,13 +1,20 @@
-[gd_scene load_steps=5 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=7 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
+[ext_resource type="Script" uid="uid://dbtiwvsn4d2e6" path="res://Objects/Scripts/day_night_cycle.gd" id="1_kry3j"]
 [ext_resource type="TileSet" uid="uid://d1kfxjswtisx8" path="res://Resources/Tileset/grass_tileset.tres" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/daynight_cycle_gradient.tres" id="2_21xkr"]
 [ext_resource type="Script" uid="uid://u4ymtlhqqcmy" path="res://Objects/Scripts/world_generation.gd" id="4_jjvhh"]
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
 y_sort_enabled = true
+
+[node name="CanvasModulate_DayNightCycle" type="CanvasModulate" parent="."]
+color = Color(0.0953729, 0.131926, 0.343293, 1)
+script = ExtResource("1_kry3j")
+gradient_texture = ExtResource("2_21xkr")
 
 [node name="TileMapLayer_BlueDungeon" type="TileMapLayer" parent="."]
 z_index = -2

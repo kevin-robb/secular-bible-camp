@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=30 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
 [ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
+[ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://Objects/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
@@ -140,6 +141,13 @@ offset_bottom = -360.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="DayNightCycleUI" parent="CanvasLayer/FullScreenWidth" instance=ExtResource("20_7emwf")]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 16.0
+offset_bottom = 15.0
 
 [node name="Control" type="Control" parent="CanvasLayer/FullScreenWidth"]
 layout_mode = 1

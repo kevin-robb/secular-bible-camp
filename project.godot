@@ -24,6 +24,7 @@ SoundManager="*res://Util/Autoload/sound_manager.gd"
 HitPause="*res://Util/Autoload/hit_pause.gd"
 DisplayManager="*res://Util/Autoload/display_manager.gd"
 SortVisibility="*res://Util/Autoload/sort_visibility.gd"
+TimeManager="*res://Util/Autoload/time_manager.gd"
 
 [display]
 
