@@ -10,6 +10,7 @@ extends Node
 @export var sprite : Sprite2D
 
 @onready var player : Player = get_owner()
+@onready var player_camera: Camera2D = $"../PlayerCamera"
 
 
 func _ready():
@@ -32,12 +33,12 @@ func _physics_process(_delta: float) -> void:
 	
 	if velocity:
 		var time_scale = 1
-		
-		if sign(player.aim_position.x) != sign(player.velocity.x):
+		# play animation in reverse if player is moving opposite to direction they're facing
+		if sign(player_camera.aim_position.x) != sign(player.velocity.x):
 			time_scale = -1
 		
 		animation_tree.set("parameters/TimeScale/scale", time_scale)
-		animation_tree.set("parameters/WalkDirection/blend_position", sign(player.aim_position.x))
+		animation_tree.set("parameters/WalkDirection/blend_position", sign(player_camera.aim_position.x))
 	else:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 		animation_tree.set("parameters/WalkDirection/blend_position", 0)

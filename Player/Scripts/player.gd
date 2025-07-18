@@ -6,11 +6,11 @@ signal damaged
 @export var inventory_ui : Control
 ## All player-level upgrade Strategies obtained so far
 var upgrades : Array[BaseBulletStrategy] = []
-var aim_position : Vector2 = Vector2(1, 0)
 var alive := true
 var inventory : Inventory = Inventory.new()
 @onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var crafting_menu: Control = $CanvasLayer/CraftingMenu
+@onready var label_fps: Label = $CanvasLayer/FullScreenWidth/Label_FPS
 
 var crafting :
 	get():
@@ -22,17 +22,12 @@ func _ready():
 
 
 func _process(_delta: float) -> void:
+	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
 	if Input.is_action_just_pressed("ui_focus_next"):
 		if crafting_menu.crafting:
 			crafting_menu.hide_crafting()
 		else:
 			crafting_menu.show_crafting()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		var half_viewport = get_viewport_rect().size / 2.0
-		aim_position = (event.position - half_viewport)
 
 
 func on_hitbox_damaged(attack: Attack) -> void:
