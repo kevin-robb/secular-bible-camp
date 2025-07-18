@@ -46,9 +46,8 @@ region_rect = Rect2(0, 0, 15.9192, 30.6979)
 visible = false
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox")]
 script = ExtResource("4_wq4af")
 hitbox = NodePath("../Hitbox")
-animated_sprite_2d = NodePath("")
 hurt_sound = ExtResource("5_rciku")
 invincibility_time = 0.1

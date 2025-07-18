@@ -4,6 +4,8 @@ extends Node
 @onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 
+const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
+
 func _ready() -> void:
 	# clear anything done manually in the editor
 	tile_map_layer_blue_dungeon.clear()
@@ -18,6 +20,11 @@ func _ready() -> void:
 	var grass_cells: Array[Vector2i] = []
 	for r in range(-camera_center_tiles.x, camera_center_tiles.x):
 		for c in range(-camera_center_tiles.y, camera_center_tiles.y):
+			# random chance to spawn a tree here
+			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
+				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+				obj.global_position = Vector2i(r, c) * tilesize_px
+				add_child(obj)
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells
@@ -29,3 +36,4 @@ func _ready() -> void:
 		fence_cells.append(Vector2i(-camera_center_tiles.x, c))
 		fence_cells.append(Vector2i(camera_center_tiles.x - 1, c))
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 1, 0)
+	

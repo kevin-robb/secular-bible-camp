@@ -3,7 +3,7 @@ extends Node
 
 ## Time intervals to send signals & update things
 enum TIME_PRECISION {MINUTE, TEN_MINUTE, HOUR}
-@export var precision: TIME_PRECISION = TIME_PRECISION.TEN_MINUTE
+@export var precision: TIME_PRECISION = TIME_PRECISION.MINUTE
 
 const MINUTES_PER_DAY: int = 1440
 const MINUTES_PER_HOUR: int = 60
