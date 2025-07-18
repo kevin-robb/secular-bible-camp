@@ -24,7 +24,7 @@ func _ready() -> void:
 			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
 				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 				obj.global_position = Vector2i(r, c) * tilesize_px
-				add_child(obj)
+				get_tree().root.add_child.call_deferred(obj)
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells

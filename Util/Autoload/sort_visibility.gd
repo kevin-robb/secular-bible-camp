@@ -1,6 +1,7 @@
 extends Node2D
 ## Autoloaded singleton that runs all the time, sorting z-index
 ## for player and all enemies to enforce proper visibility.
+## TODO this technically works but is horrible on performance, especially when all the trees are included
 
 # https://www.reddit.com/r/godot/comments/11s237b/comment/m3gae2x/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
 # Global.fix_ordering($Interactives.get_children()+[$Player]+$NPCs.get_children(),0)

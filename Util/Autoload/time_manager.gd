@@ -11,8 +11,19 @@ const INGAME_TO_REAL_MINUTE_DURATION: float = (2 * PI) / MINUTES_PER_DAY
 
 ## Signal that will be emitted when there is a new time
 signal time_tick(sec_since_start:float, day:int, hour:int, minute:int)
+## Signal emitted when it becomes daytime
+signal day_start()
+## Signal emitted when it becomes nighttime
+signal night_start()
 
-@export var INGAME_SPEED = 20.0
+## Hour that "night time" begins (24hr format)
+@export var NIGHT_HOUR: int = 18
+## Hour that "day time" begins (24hr format)
+@export var DAY_HOUR: int = 5
+
+## Every real-life second equals this many in-game minutes
+@export var INGAME_SPEED = 2.0
+## Hour the game starts at (24hr format)
 @export var INITIAL_HOUR = 12:
 	set(h):
 		INITIAL_HOUR = h
@@ -24,11 +35,8 @@ var last_time_interval: int = -1
 
 func _ready() -> void:
 	time = INGAME_TO_REAL_MINUTE_DURATION * MINUTES_PER_HOUR * INITIAL_HOUR
-	## Connect/init other nodes related to day/night cycle
-	#canvas_layer.visible = true
-	#canvas_modulate.time_tick.connect(ui.set_daytime)
-	#canvas_modulate.time_tick.connect(sound_machine.set_daytime)
-	time_tick.connect(set_time_of_day_audio)
+	day_start.connect(on_daytime_start)
+	night_start.connect(on_nighttime_start)
 
 func _process(delta: float) -> void:
 	time += delta * INGAME_TO_REAL_MINUTE_DURATION * INGAME_SPEED
@@ -58,13 +66,11 @@ func _recalculate_time() -> void:
 			last_time_interval = hour
 
 	time_tick.emit(time, day, hour, minute)
+	if hour == DAY_HOUR and minute == 0:
+		day_start.emit()
+	elif hour == NIGHT_HOUR and minute == 0:
+		night_start.emit()
 
-## Audio stuff
-
-## Hour that "night time" begins
-@export var NIGHT_HOUR = 18
-## Hour that "day time" begins
-@export var DAY_HOUR = 5
 
 ## Short jingle to play when it becomes day
 @export var day_start_jingle: AudioStream
@@ -75,16 +81,22 @@ func _recalculate_time() -> void:
 ## Soundscape to play in the background at all times while it is night
 @export var night_soundscape: AudioStream
 
-func set_time_of_day_audio(_sec_since_start:float, _day: int, hour: int, minute: int) -> void:
-	if night_soundscape and hour <= DAY_HOUR or hour >= NIGHT_HOUR:
-		# TODO stop day soundscape
-		# TODO only play sound when it's not already playing
-		SoundManager.play_sound(night_soundscape)
-	elif day_soundscape:
-		# TODO stop night soundscape
-		# TODO only play sound when it's not already playing
-		SoundManager.play_sound(day_soundscape)
-	if day_start_jingle and hour == DAY_HOUR and minute == 0:
+## Get whether a particular hour is considered nighttime (true) or daytime (false)
+func is_nighttime(hour: int) -> bool:
+	return hour <= DAY_HOUR or hour >= NIGHT_HOUR
+
+## Do stuff when it becomes daytime
+func on_daytime_start():
+	if day_start_jingle:
 		SoundManager.play_sound(day_start_jingle)
-	elif night_start_jingle and hour == NIGHT_HOUR and minute == 0:
+	# TODO start looping day soundscape, stopping night soundscape
+	if day_soundscape:
+		SoundManager.play_sound(day_soundscape)
+
+## Do stuff when it becomes nighttime
+func on_nighttime_start():
+	if night_start_jingle:
 		SoundManager.play_sound(night_start_jingle)
+	# TODO start looping night soundscape, stopping day soundscape
+	if night_soundscape:
+		SoundManager.play_sound(night_soundscape)
