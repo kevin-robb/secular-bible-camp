@@ -8,14 +8,16 @@
 [sub_resource type="Resource" id="Resource_jq6rg"]
 script = ExtResource("1_y2ygo")
 item = ExtResource("2_y2ygo")
-count = 5
+count_min = 1
+count_max = 10
 weight = 0.3
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_ehh6d"]
 script = ExtResource("1_y2ygo")
 item = ExtResource("3_ciksp")
-count = 1
+count_min = 1
+count_max = 1
 weight = 0.1
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 

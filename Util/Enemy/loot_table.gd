@@ -29,5 +29,5 @@ func roll_loot() -> Array[ItemStack]:
 			continue  # this roll => no drop
 		var roll: ItemRoll = item_rolls[index]
 		if roll.item:
-			items.append(ItemStack.new(roll.item, roll.count))
+			items.append(ItemStack.new(roll.item, randi_range(roll.count_min, roll.count_max)))
 	return items
