@@ -34,13 +34,14 @@ func play_sound(stream: AudioStream, vol: float = 1.0) -> void:
 	player.play()
 
 
-func play_sound_pitched(stream: AudioStream, pitch_range: float = 0.1, vol: float = 1.0) -> void:
+func play_sound_pitched(stream: AudioStream, pitch_range: float = 0.1, vol: float = 1.0) -> AudioStreamPlayer:
 	var player : AudioStreamPlayer = get_audio_player(audio_players)
 	
 	player.volume_db = linear_to_db(vol)
 	player.stream = stream
 	player.pitch_scale = 1 + randf_range(-pitch_range, pitch_range)
 	player.play()
+	return player  # TODO make sure this is fine, if so then probably should make all functions do this
 
 
 func play_spatial_sound(stream: AudioStream, pos: Vector2, vol: float = 1.0) -> void:

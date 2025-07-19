@@ -3,6 +3,9 @@ extends MarginContainer
 @onready var label: Label = $MarginContainer/Label
 @onready var timer: Timer = $LetterDisplayTimer
 
+## Sound to play when a letter is typed
+var sfx: AudioStream
+
 ## Maximum number of characters wide to show in a text box
 const MAX_WIDTH: int = 256
 
@@ -20,9 +23,10 @@ var punctuation_time: float = 0.06
 
 signal finished_displaying()
 
-func display_text(text_to_display: String) -> void:
+func display_text(text_to_display: String, speech_sfx: AudioStream) -> void:
 	text = text_to_display
 	label.text = text_to_display
+	sfx = speech_sfx
 	
 	await resized
 	custom_minimum_size.x = min(size.x, MAX_WIDTH)
@@ -52,6 +56,10 @@ func _display_letter() -> void:
 			timer.start(space_time)
 		_:
 			timer.start(letter_time)
+			# play sound when letter is shown
+			var pitch_scale = 0.3 if text[letter_index] in [ "a", "e", "i", "o", "u" ] else 0.1
+			await SoundManager.play_sound_pitched(sfx, pitch_scale).finished
+			
 
 
 func _on_letter_display_timer_timeout() -> void:
