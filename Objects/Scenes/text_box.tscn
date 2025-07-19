@@ -1,13 +1,51 @@
-[gd_scene load_steps=4 format=3 uid="uid://cccmcnak5hnqt"]
+[gd_scene load_steps=11 format=3 uid="uid://cccmcnak5hnqt"]
 
 [ext_resource type="Script" uid="uid://rvou688hysgb" path="res://Objects/Scripts/text_box.gd" id="1_hhnfw"]
 [ext_resource type="Texture2D" uid="uid://brnhdfvk5vews" path="res://Art/TextBox/text_box.png" id="1_qapqt"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="2_usfrj"]
+[ext_resource type="Texture2D" uid="uid://l712spdl74k2" path="res://Art/TextBox/text_box_tail.png" id="3_uygwy"]
+[ext_resource type="Texture2D" uid="uid://b1khumedyplhi" path="res://Art/sprout_lands_sprites_basic_pack/characters/free_chicken_sprites.png" id="4_2colb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oovka"]
+atlas = ExtResource("4_2colb")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcjdt"]
+atlas = ExtResource("4_2colb")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3e33"]
+atlas = ExtResource("4_2colb")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r13i5"]
+atlas = ExtResource("4_2colb")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r13i5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oovka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcjdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3e33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r13i5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="TextBox" type="MarginContainer"]
 z_index = 20
-offset_right = 73.0
-offset_bottom = 32.0
+offset_right = 32.0
+offset_bottom = 37.0
 script = ExtResource("1_hhnfw")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
@@ -18,6 +56,40 @@ patch_margin_left = 16
 patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
+
+[node name="ControlBottomCenter" type="Control" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TailSprite" type="Sprite2D" parent="NinePatchRect/ControlBottomCenter"]
+position = Vector2(20, 42)
+texture = ExtResource("3_uygwy")
+
+[node name="ControlBottomRight" type="Control" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="NextIndicator" type="AnimatedSprite2D" parent="NinePatchRect/ControlBottomRight"]
+position = Vector2(-5, -9)
+sprite_frames = SubResource("SpriteFrames_r13i5")
+autoplay = "default"
+frame = 3
+frame_progress = 0.261367
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2

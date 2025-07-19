@@ -6,6 +6,8 @@ extends Node
 # of the player, we move the code to a separate component
 ##########################################################
 
+@export var can_move_during_dialog := true
+
 @export_group("Speed Values")
 @export var max_speed := 100.0
 @export var acceleration_time := 0.1
@@ -15,6 +17,8 @@ extends Node
 
 func _physics_process(delta):
 	if !player.alive:
+		return
+	if not can_move_during_dialog and DialogManager.is_dialog_active:
 		return
 	
 	# Read the player's current velocity

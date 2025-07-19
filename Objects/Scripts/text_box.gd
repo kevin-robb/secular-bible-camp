@@ -2,6 +2,7 @@ extends MarginContainer
 
 @onready var label: Label = $MarginContainer/Label
 @onready var timer: Timer = $LetterDisplayTimer
+@onready var next_indicator: AnimatedSprite2D = $NinePatchRect/ControlBottomRight/NextIndicator
 
 ## Sound to play when a letter is typed
 var sfx: AudioStream
@@ -23,6 +24,10 @@ var punctuation_time: float = 0.06
 
 signal finished_displaying()
 
+func _ready() -> void:
+	next_indicator.visible = false
+	scale = Vector2.ZERO
+
 func display_text(text_to_display: String, speech_sfx: AudioStream) -> void:
 	text = text_to_display
 	label.text = text_to_display
@@ -36,10 +41,15 @@ func display_text(text_to_display: String, speech_sfx: AudioStream) -> void:
 		await resized # wait for y resize
 		custom_minimum_size.y = size.y
 	
-	global_position.x -= size.x / 2 * scale.x
-	global_position.y -= (size.y + 24) * scale.y
+	global_position.x -= size.x / 2 #* scale.x
+	global_position.y -= (size.y + 24) #* scale.y
 	
 	label.text = ""
+	# popup animation from bottom center
+	pivot_offset = Vector2(size.x / 2, size.y)
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(self, "scale", Vector2(1,1), 0.15).set_trans(Tween.TRANS_BACK)
+	
 	_display_letter()
 	
 func _display_letter() -> void:
@@ -47,6 +57,7 @@ func _display_letter() -> void:
 	letter_index += 1
 	if letter_index >= text.length():
 		finished_displaying.emit()
+		next_indicator.visible = true
 		return
 
 	match text[letter_index]:

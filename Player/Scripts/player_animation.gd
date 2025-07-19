@@ -23,6 +23,10 @@ func _physics_process(_delta: float) -> void:
 	if !player.alive:
 		animation_tree.active = false
 		return
+		
+	# TODO during dialog (if player cannot move during dialog),
+	# play talking animation if present, otherwise idle animation,
+	# and face toward the dialog target
 	
 	var velocity = player.velocity
 	
