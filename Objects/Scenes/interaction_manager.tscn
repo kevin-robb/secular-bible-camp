@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckveixdfggdek"]
+
+[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_65gto"]
+[ext_resource type="Script" uid="uid://odbfgcuof7f0" path="res://Objects/Scripts/interaction_manager.gd" id="1_kmp3m"]
+
+[node name="InteractionManager" type="Node2D"]
+script = ExtResource("1_kmp3m")
+
+[node name="Label" type="Label" parent="."]
+z_index = 20
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_right = 62.5
+offset_bottom = 23.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("1_65gto")
+theme_type_variation = &"TooltipLabel"
+text = "[E] TO INTERACT"
+horizontal_alignment = 1
+vertical_alignment = 1

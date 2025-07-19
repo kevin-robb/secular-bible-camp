@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene load_steps=13 format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="5_rciku"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Objects/Scenes/interaction_area.tscn" id="9_rciku"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
 radius = 8.0
@@ -16,6 +17,9 @@ height = 28.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
 radius = 4.0
 height = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
+radius = 33.0151
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -58,3 +62,8 @@ invincibility_time = 0.1
 
 [node name="RenderDistance" type="Node" parent="."]
 script = ExtResource("7_dc7qi")
+
+[node name="InteractionArea" parent="." instance=ExtResource("9_rciku")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_05qsw")

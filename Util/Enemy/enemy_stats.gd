@@ -23,6 +23,8 @@ extends Resource
 @export var can_aggro := false
 ## If can_aggro, and a group is set, ALL enemies with this group will aggro!
 @export var aggro_group: String
+## Whether the enemy can be interacted with by the player
+@export var interactible: bool = false
 
 @export_group("Movement")
 ## Time in seconds to accelerate to full speed from 0

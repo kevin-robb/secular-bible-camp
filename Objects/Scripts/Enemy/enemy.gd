@@ -50,6 +50,12 @@ func _ready():
 		stats.follow_radius = 0.0
 		$Hurtbox.disabled = false
 		$Hitbox.disabled = false
+	
+	if stats.interactible:
+		$InteractionArea.interact = Callable(self, "_on_interact")
+	else:
+		$InteractionArea.queue_free()
+
 
 ## Make this enemy aggressive to the player, unless it is too far away from the originally damaged enemy "aggressor"
 func enable_aggro(aggressor_position: Vector2) -> void:
@@ -88,3 +94,10 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	#print("finished animation ", animated_sprite_2d.get_animation())
 	if animated_sprite_2d.get_animation() == "death":
 		self.call_deferred("queue_free")
+
+
+func _on_interact() -> void:
+	print("Moo!!!")
+	#DialogManager.start_dialog(global_position, lines, speech_sound)
+	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
+	#await DialogManager.dialog_finished  # wait here for dialog to finish before re-enabling InteractionManager
