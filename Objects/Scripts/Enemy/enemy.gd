@@ -7,14 +7,23 @@ signal damaged(attack: Attack)
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
+@onready var interaction_area: InteractionArea = $InteractionArea
 
 var alive := true
 var stunned := false
 var aggro := false  # whether currently aggressive towards player
+var talking := false  # whether currently has a dialog box
 
 var current_speed := 0.0
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
+
+const LINES: Array[String] = [
+	"Mooooo",
+	"Wait...",
+	"Hey, knock it off!",
+	"Well, see you later"
+]
 
 func _ready():
 	randomize()
@@ -51,10 +60,11 @@ func _ready():
 		$Hurtbox.disabled = false
 		$Hitbox.disabled = false
 	
-	if stats.interactible:
-		$InteractionArea.interact = Callable(self, "_on_interact")
-	else:
+	if not stats.interactible:
 		$InteractionArea.queue_free()
+	else:
+		# now that we're ready, setup callback for initial state's interact
+		$InteractionArea.interact = Callable($EnemyStateMachine.current_state, "on_interact")
 
 
 ## Make this enemy aggressive to the player, unless it is too far away from the originally damaged enemy "aggressor"
@@ -94,10 +104,3 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	#print("finished animation ", animated_sprite_2d.get_animation())
 	if animated_sprite_2d.get_animation() == "death":
 		self.call_deferred("queue_free")
-
-
-func _on_interact() -> void:
-	print("Moo!!!")
-	#DialogManager.start_dialog(global_position, lines, speech_sound)
-	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
-	#await DialogManager.dialog_finished  # wait here for dialog to finish before re-enabling InteractionManager

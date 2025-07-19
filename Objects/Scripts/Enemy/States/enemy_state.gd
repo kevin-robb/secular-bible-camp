@@ -1,7 +1,5 @@
 class_name EnemyState
 extends Node
-
-
 #####################################
 # This is the base enemy state
 # Each state will inherit from this
@@ -17,6 +15,8 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	enemy.damaged.connect(on_damaged)
 	player.damaged.connect(on_player_damaged)
+	if enemy.stats.interactible and enemy.interaction_area:
+		enemy.interaction_area.interact = Callable(self, "on_interact")
 
 
 # This is called directly when transitioning to this state
@@ -69,8 +69,6 @@ func get_distance_to_player() -> float:
 # This is the order I would recommend personally
 func on_damaged(attack: Attack):
 	if enemy.stats.stunnable:
-		enemy.velocity = Vector2.ZERO
-		enemy.current_speed = 0.0
 		transitioned.emit(self, "stun")
 	else:
 		enemy.current_speed -= attack.knockback
@@ -91,3 +89,9 @@ func on_player_damaged(attack: Attack):
 		var scaled_knockback = -attack.knockback * impact_scale
 		if abs(scaled_knockback) > 0:
 			enemy.current_speed = scaled_knockback
+
+## Function triggered when enemy is interacted with
+func on_interact() -> void:
+	if enemy.stats.interactible:
+		transitioned.emit(self, "talking")
+	

@@ -36,6 +36,10 @@ func _physics_process(_delta: float) -> void:
 	if enemy.stunned:
 		animated_sprite_2d.play("stunned")
 		return
+		
+	if enemy.talking:
+		animated_sprite_2d.play("talking")
+		return
 	
 	if !enemy.velocity:
 		animated_sprite_2d.play("idle")

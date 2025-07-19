@@ -2,9 +2,12 @@ extends EnemyState
 
 var timer : Timer
 
-# Upon moving to this state, initialize timer
-# and stun enemy
+# Upon moving to this state, initialize timer and stun enemy
 func enter():
+	# no moving while stunned
+	enemy.velocity = Vector2.ZERO
+	enemy.current_speed = 0.0
+	# init stun timer
 	timer = Timer.new()
 	timer.wait_time = enemy.stats.stun_time
 	timer.autostart = true
