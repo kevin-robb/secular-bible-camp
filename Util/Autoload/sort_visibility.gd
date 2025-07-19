@@ -9,10 +9,15 @@ extends Node2D
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
 func _process(_delta: float) -> void:
+	return  # DISABLED FOR TESTING
 	var items = [player]
 	for node in get_tree().root.get_children():
 		if node is Enemy or node is BreakableObject:
+			node.z_index = 2
+			node.z_as_relative = false
+			node.y_sort_enabled = true
 			items.append(node)
+	return  # DISABLED FOR TESTING
 	fix_ordering(items, 2)
 
 func fix_ordering(items, minimum):

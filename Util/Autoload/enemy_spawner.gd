@@ -16,6 +16,12 @@ var enemy_stats: Array[EnemyStats] = [
 	preload("res://Resources/Enemy/cow.tres"),
 ]
 
+## Enemies will be added to Main so y sort works
+var main_node: Node2D
+
+func _ready() -> void:
+	main_node = get_tree().root.get_child(-1)
+
 func _physics_process(_delta: float) -> void:
 	for i in enemy_stats.size():
 		if Input.is_action_just_pressed("spawn_" + str(i+1)):
@@ -28,5 +34,5 @@ func _physics_process(_delta: float) -> void:
 func spawn_enemy(stats: EnemyStats):
 	var spawned_enemy : Enemy = enemy_scene.instantiate()
 	spawned_enemy.stats = stats
-	get_tree().root.add_child(spawned_enemy)
+	main_node.add_child(spawned_enemy)  
 	spawned_enemy.global_position = get_global_mouse_position()

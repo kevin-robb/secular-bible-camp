@@ -58,7 +58,6 @@ node_connections = [&"TimeScale", 0, &"WalkDirection", &"output", 0, &"TimeScale
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("inventory_ui") groups=["player"]]
 z_index = 2
-z_as_relative = false
 y_sort_enabled = true
 collision_layer = 5
 collision_mask = 128
@@ -90,8 +89,9 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_2ix7w")
 
 [node name="PlayerSprite" type="Sprite2D" parent="."]
-position = Vector2(0, -12)
+position = Vector2(0, 2)
 texture = ExtResource("2_5ht7k")
+offset = Vector2(0, -14)
 hframes = 8
 vframes = 3
 frame = 16

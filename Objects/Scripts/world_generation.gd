@@ -6,7 +6,11 @@ extends Node
 
 const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 
+## Objects will be added to Main so y sort works
+var main_node: Node2D
+
 func _ready() -> void:
+	main_node = get_tree().root.get_child(-1)
 	# clear anything done manually in the editor
 	tile_map_layer_blue_dungeon.clear()
 	tile_map_layer_grass.clear()
@@ -24,7 +28,7 @@ func _ready() -> void:
 			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
 				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 				obj.global_position = Vector2i(r, c) * tilesize_px
-				get_tree().root.add_child.call_deferred(obj)
+				main_node.add_child.call_deferred(obj)
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells
