@@ -13,6 +13,7 @@ var alive := true
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
+
 func _ready():
 	randomize()
 	health.max_health = max_health

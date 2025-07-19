@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://gxenn5due63o"]
+[gd_scene load_steps=8 format=3 uid="uid://gxenn5due63o"]
 
 [ext_resource type="Script" uid="uid://c5l3ejnktvl82" path="res://Objects/Scripts/item_drop.gd" id="1_o1eft"]
 [ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="2_s8vul"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="3_n20rt"]
+[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="4_kimni"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jdmqt"]
 atlas = ExtResource("2_s8vul")
@@ -61,3 +62,6 @@ scale = Vector2(0.5, 0.5)
 theme_override_font_sizes/font_size = 16
 text = "ItemNameText"
 horizontal_alignment = 1
+
+[node name="RenderDistance" type="Node" parent="."]
+script = ExtResource("4_kimni")

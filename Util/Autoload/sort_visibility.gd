@@ -8,8 +8,12 @@ extends Node2D
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
+func _ready() -> void:
+	self.call_deferred("queue_free")   # ENTIRE NODE IS DISABLED
+
 func _process(_delta: float) -> void:
-	return  # DISABLED FOR TESTING
+	return  # DISABLED
+	@warning_ignore("unreachable_code")
 	var items = [player]
 	for node in get_tree().root.get_children():
 		if node is Enemy or node is BreakableObject:
@@ -17,7 +21,6 @@ func _process(_delta: float) -> void:
 			node.z_as_relative = false
 			node.y_sort_enabled = true
 			items.append(node)
-	return  # DISABLED FOR TESTING
 	fix_ordering(items, 2)
 
 func fix_ordering(items, minimum):
