@@ -17,6 +17,8 @@ var default_facing_left: bool
 var last_anim: String
 var buffer_iters: int = 0
 
+var has_talking_anim := false
+
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	# Check all required animations are present.
@@ -28,6 +30,7 @@ func _ready():
 	assert("walk_right" in anims, "Missing 'walk_right' animation")
 	assert("run_right" in anims, "Missing 'run_right' animation")
 	default_facing_left = animated_sprite_2d.flip_h
+	has_talking_anim = "talking" in anims
 
 func _physics_process(_delta: float) -> void:
 	if !enemy.alive:
@@ -37,7 +40,7 @@ func _physics_process(_delta: float) -> void:
 		animated_sprite_2d.play("stunned")
 		return
 		
-	if enemy.talking:
+	if enemy.talking and has_talking_anim:
 		animated_sprite_2d.play("talking")
 		return
 	

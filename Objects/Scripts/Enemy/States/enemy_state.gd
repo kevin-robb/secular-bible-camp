@@ -15,9 +15,11 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	enemy.damaged.connect(on_damaged)
 	player.damaged.connect(on_player_damaged)
+
+## Setup that must be done always on entering a new state
+func setup_connections_on_enter() -> void:
 	if enemy.stats.interactible and enemy.interaction_area:
 		enemy.interaction_area.interact = Callable(self, "on_interact")
-
 
 # This is called directly when transitioning to this state
 # Useful for setting up the state to be used
@@ -92,6 +94,6 @@ func on_player_damaged(attack: Attack):
 
 ## Function triggered when enemy is interacted with
 func on_interact() -> void:
-	if enemy.stats.interactible:
+	if enemy.stats.interactible and not enemy.talking:
 		transitioned.emit(self, "talking")
 	

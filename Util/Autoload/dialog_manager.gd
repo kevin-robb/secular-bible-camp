@@ -42,6 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		text_box.queue_free()
 		current_line_index += 1
 		if current_line_index >= dialog_lines.size():
+			print("finishing dialog")
 			is_dialog_active = false
 			current_line_index = 0
 			dialog_finished.emit()

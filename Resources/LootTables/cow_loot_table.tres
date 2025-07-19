@@ -7,7 +7,8 @@
 [sub_resource type="Resource" id="Resource_m7hf0"]
 script = ExtResource("1_ffm27")
 item = ExtResource("2_7seyc")
-count = 1
+count_min = 1
+count_max = 1
 weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 

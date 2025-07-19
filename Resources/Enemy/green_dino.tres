@@ -19,6 +19,7 @@ friendly = false
 ignore_player = false
 can_aggro = false
 aggro_group = ""
+interactible = false
 acceleration_time = 2.5
 knockback_recovery_time = 0.75
 friction = 1.0
