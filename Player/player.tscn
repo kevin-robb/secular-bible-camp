@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=41 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bhv2p7ly6o0oj" path="res://Player/Scripts/player_animation.gd" id="4_of2ax"]
 [ext_resource type="Script" uid="uid://cda7xqpw7w5bn" path="res://Player/Scripts/player_camera.gd" id="5_dq44d"]
 [ext_resource type="Script" uid="uid://bo2ki1bbm7ea2" path="res://Player/player_sprite.gd" id="5_jr47p"]
+[ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="6_hshwv"]
 [ext_resource type="AnimationLibrary" uid="uid://c8n45di3aj1ys" path="res://Player/Animations/player.res" id="7_qwi34"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="8_pcl1g"]
 [ext_resource type="Resource" uid="uid://cve0rukfuwve0" path="res://Resources/WeaponStats/machine_gun.tres" id="9_dj0eo"]
@@ -117,10 +118,11 @@ health = NodePath("../Health")
 color = Color(0, 0.490196, 0, 1)
 y_offset = -25.0
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player", "sprite")]
 script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
 animation_player = NodePath("../AnimationPlayer")
+sprite = NodePath("../PlayerSprite")
 hurt_sound = ExtResource("3_pisgm")
 invincibility_time = 1.5
 
@@ -137,6 +139,7 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_2ix7w")
 
 [node name="PlayerSprite" type="Sprite2D" parent="."]
+material = ExtResource("6_hshwv")
 position = Vector2(0, 2)
 texture = ExtResource("2_5ht7k")
 offset = Vector2(0, -14)

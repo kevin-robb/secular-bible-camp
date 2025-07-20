@@ -12,7 +12,13 @@ signal died()
 @export var hitbox : Hitbox
 ## Set ONLY ONE of animated sprite or animation player
 @export var animated_sprite_2d: AnimatedSprite2D
-@export var animation_player : AnimationPlayer
+@export var animation_player: AnimationPlayer
+
+## Normal sprite2d which only needs to be set if no animated_sprite_2d,
+## used for the flash effect shader.
+@export var sprite: Sprite2D
+var flash_shader_material: ShaderMaterial
+
 @export var hurt_sound : AudioStream
 
 @export var invincibility_time: float = 0.0 #1.5
@@ -32,6 +38,11 @@ var inv_timer : Timer
 @onready var player_or_enemy_or_object : PhysicsBody2D = get_owner()
 
 func _ready():
+	if animated_sprite_2d and "material" in animated_sprite_2d and animated_sprite_2d.material:
+		flash_shader_material = animated_sprite_2d.material
+	elif sprite and "material" in sprite and sprite.material:
+		flash_shader_material = sprite.material
+	
 	health = max_health
 	if hitbox:
 		hitbox.damaged.connect(on_damaged)
@@ -57,15 +68,23 @@ func on_damaged(attack: Attack):
 
 	if hurt_sound:
 		SoundManager.play_sound(hurt_sound)
+	
+	# Flash the sprite white using shader
+	if flash_shader_material:
+		var tween: Tween = get_tree().create_tween()
+		# should start out at 0 (no white overlay)
+		tween.tween_property(flash_shader_material, "shader_parameter/flashState", 1.0, 0.2).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(flash_shader_material, "shader_parameter/flashState", 0.0, 0.2).set_trans(Tween.TRANS_BACK)
+		tween.play()
 
 	if health <= 0:
 		died.emit()
 		if hitbox:  # don't need to detect collisions anymore
 			hitbox.set_deferred("disabled", true)
-		if animation_player:
-			animation_player.play("death")
 		if animated_sprite_2d:
 			animated_sprite_2d.play("death")
+		if animation_player:
+			animation_player.play("death")
 		if player_or_enemy_or_object is BreakableObject:
 			player_or_enemy_or_object.on_death()
 	else:

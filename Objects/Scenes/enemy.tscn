@@ -1,8 +1,9 @@
-[gd_scene load_steps=22 format=3 uid="uid://ckfohqhp1io7i"]
+[gd_scene load_steps=23 format=3 uid="uid://ckfohqhp1io7i"]
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Scripts/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
 [ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Objects/Animations/chicken_sprite_frames.tres" id="5_viqy0"]
+[ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="5_w063g"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
 [ext_resource type="Script" uid="uid://clemw2v53wh5f" path="res://Objects/Scripts/Enemy/enemy_animation.gd" id="7_136f6"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_tapsp"]
@@ -66,6 +67,7 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_llgnc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("5_w063g")
 sprite_frames = ExtResource("5_viqy0")
 animation = &"death"
 

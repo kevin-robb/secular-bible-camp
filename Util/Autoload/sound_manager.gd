@@ -1,6 +1,10 @@
 extends Node
 ## Singleton class to globally manage all audio
 
+## TODO find the wizards and the wastes sound files and add them here.
+## TODO make a way to play one background music track at a time, looping it, 
+## and able to switch at any time. should fade out/in to the next track
+
 var channel_count : int = 10
 
 var audio_players : Array[AudioStreamPlayer] = []
