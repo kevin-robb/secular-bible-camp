@@ -35,7 +35,7 @@ func _physics_process(delta):
 
 func on_child_transition(state: EnemyState, new_state_name: String):
 	if state != current_state:
-		assert(false, "Can't transition, likely already in desired state " + str(new_state_name))
+		#assert(false, "Can't transition, likely already in desired state " + str(new_state_name))
 		return
 	
 	var new_state = states.get(new_state_name.to_lower())

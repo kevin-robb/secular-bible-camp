@@ -3,6 +3,7 @@ extends Node
 @onready var tile_map_layer_blue_dungeon: TileMapLayer = $"../TileMapLayer_BlueDungeon"
 @onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
+@onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
 
 const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 
@@ -10,6 +11,7 @@ const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 var main_node: Node2D
 
 func _ready() -> void:
+	canvas_modulate_day_night_cycle.visible = true
 	main_node = get_tree().root.get_child(-1)
 	# clear anything done manually in the editor
 	tile_map_layer_blue_dungeon.clear()

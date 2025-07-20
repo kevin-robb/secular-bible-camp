@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=40 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -28,6 +28,54 @@ radius = 6.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ix7w"]
 radius = 4.0
 height = 14.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7emwf"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_hshwv"]
+_limits = [0.0, 0.3, 0.0, 1.0]
+_data = [Vector2(0.00319489, 0.00424165), 0.0, 1.8959, 0, 0, Vector2(0.495208, 0.3), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.76213, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hptm8"]
+curve = SubResource("Curve_hshwv")
+
+[sub_resource type="Gradient" id="Gradient_gpjlu"]
+colors = PackedColorArray(1, 1, 1, 0.0784314, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6iyac"]
+gradient = SubResource("Gradient_gpjlu")
+
+[sub_resource type="Curve" id="Curve_8mwp6"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_qemgg"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0.00319489, 15.2121), 0.0, 166.709, 0, 0, Vector2(0.249201, 30), 0.0, 0.0, 0, 0, Vector2(1, 30), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_8viyr"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_k12tt"]
+curve_x = SubResource("Curve_8mwp6")
+curve_y = SubResource("Curve_qemgg")
+curve_z = SubResource("Curve_8viyr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sm0op"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -200, 0)
+emission_shape = 3
+emission_box_extents = Vector3(350, 1, 1)
+gravity = Vector3(0, 3000, 0)
+scale_min = 0.2
+scale_over_velocity_curve = SubResource("CurveXYZTexture_k12tt")
+color_initial_ramp = SubResource("GradientTexture1D_6iyac")
+alpha_curve = SubResource("CurveTexture_hptm8")
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p4448"]
 
@@ -115,6 +163,15 @@ weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtR
 zoom = Vector2(2, 2)
 process_callback = 0
 script = ExtResource("5_dq44d")
+
+[node name="Rain" type="GPUParticles2D" parent="PlayerCamera"]
+z_index = 20
+material = SubResource("CanvasItemMaterial_7emwf")
+amount = 1000
+lifetime = 0.5
+preprocess = 0.5
+visibility_rect = Rect2(-350, -200, 700, 400)
+process_material = SubResource("ParticleProcessMaterial_sm0op")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
