@@ -170,6 +170,7 @@ script = ExtResource("5_dq44d")
 [node name="Rain" type="GPUParticles2D" parent="PlayerCamera"]
 z_index = 20
 material = SubResource("CanvasItemMaterial_7emwf")
+emitting = false
 amount = 1000
 lifetime = 0.5
 preprocess = 0.5

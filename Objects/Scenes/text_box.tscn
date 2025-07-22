@@ -85,11 +85,11 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="NextIndicator" type="AnimatedSprite2D" parent="NinePatchRect/ControlBottomRight"]
-position = Vector2(-5, -9)
+position = Vector2(-7, -6)
+scale = Vector2(0.5625, 0.5625)
 sprite_frames = SubResource("SpriteFrames_r13i5")
 autoplay = "default"
-frame = 3
-frame_progress = 0.261367
+frame_progress = 0.265062
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2

@@ -40,10 +40,6 @@ tile_set = ExtResource("2_8gbba")
 [node name="WorldGeneration" type="Node" parent="Background"]
 script = ExtResource("4_jjvhh")
 
-[node name="YSorted" type="Node2D" parent="."]
-z_index = 2
-y_sort_enabled = true
-
 [node name="Player" parent="." instance=ExtResource("1_g1d0g")]
 
 [node name="BreakableObject" parent="." instance=ExtResource("7_6bp64")]
