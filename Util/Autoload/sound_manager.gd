@@ -73,7 +73,7 @@ func play_sound_pitched(stream: AudioStream, pitch_range: float = 0.1, vol: floa
 	var player : AudioStreamPlayer = get_audio_player(audio_players)
 	player.volume_db = linear_to_db(vol)
 	player.stream = stream
-	player.pitch_scale = 1 + randf_range(-pitch_range, pitch_range)
+	player.pitch_scale = maxf(1 + randf_range(-pitch_range, pitch_range), 0.01)
 	player.play()
 	return player
 

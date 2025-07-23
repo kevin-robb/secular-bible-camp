@@ -24,6 +24,9 @@ var punctuation_time: float = 0.06
 
 signal finished_displaying()
 
+## Flag to allow interrupting display, like when the speaker dies
+var need_to_interrupt := false
+
 func _ready() -> void:
 	next_indicator.visible = false
 	scale = Vector2.ZERO
@@ -53,6 +56,15 @@ func display_text(text_to_display: String, speech_sfx: AudioStream) -> void:
 	_display_letter()
 	
 func _display_letter() -> void:
+	# Check for interruption
+	if need_to_interrupt:
+		label.text += "-"
+		var pitch_scale = 10.0  # TODO something crazy to make the sound stand out
+		await SoundManager.play_sound_pitched(sfx, pitch_scale).finished
+		finished_displaying.emit()
+		next_indicator.visible = false
+		return
+	
 	label.text += text[letter_index]
 	letter_index += 1
 	if letter_index >= text.length():

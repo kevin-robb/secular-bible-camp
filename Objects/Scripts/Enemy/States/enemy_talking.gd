@@ -1,5 +1,7 @@
 extends EnemyState
 
+@onready var health: Health = $"../../Health"
+
 # Upon moving to this state
 func enter():
 	# no moving while talking
@@ -11,6 +13,9 @@ func enter():
 	# Face toward player
 	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
 	
+	# Setup interrupt on death
+	health.died.connect(DialogManager.interrupt_dialog)
+	# Setup transition out of the "talking" state when dialog is done
 	DialogManager.dialog_finished.connect(check_done_talking)
 	
 #func _process(_delta: float) -> void:
@@ -19,7 +24,6 @@ func enter():
 	#transitioned.emit(self, "idle")
 
 func check_done_talking() -> void:
-	print("done talking triggered")
 	transitioned.emit(self, "idle")
 
 
@@ -27,4 +31,5 @@ func check_done_talking() -> void:
 func exit():
 	enemy.talking = false
 	DialogManager.dialog_finished.disconnect(check_done_talking)
+	health.died.disconnect(DialogManager.interrupt_dialog)
 	#self.queue_free()

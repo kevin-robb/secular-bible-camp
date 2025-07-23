@@ -13,6 +13,10 @@ var sfx: AudioStream
 
 var is_dialog_active := false
 var can_advance_line := false
+## Flag to allow interrupting display, like when the speaker dies
+var need_to_interrupt := false
+
+var auto_hide_timer: Timer
 
 ## Signal emitted when current dialog has finished being displayed
 signal dialog_finished()
@@ -38,18 +42,42 @@ func _on_text_box_finished_displaying() -> void:
 	can_advance_line = true
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if (
-		event.is_action_pressed("advance_dialog") and
-		is_dialog_active and
-		can_advance_line
-	):
-		text_box.queue_free()
-		current_line_index += 1
-		if current_line_index >= dialog_lines.size():
-			print("finishing dialog")
-			is_dialog_active = false
-			current_line_index = 0
-			dialog_finished.emit()
-			return
+	if event.is_action_pressed("advance_dialog"):
+		_advance_dialog_or_finish()
 
-		_show_text_box()
+func _advance_dialog_or_finish() -> void:
+	if not is_dialog_active or not can_advance_line:
+		return
+	current_line_index += 1
+	if auto_hide_timer:
+		auto_hide_timer.stop()
+		auto_hide_timer.queue_free()
+		# fade it out, since the text was interrupted, and this is likely not caused by user pressing button
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(text_box, "modulate:a", 0.0, 1.0).set_ease(Tween.EASE_OUT)
+		tween.play()
+		tween.finished.connect(text_box.queue_free)
+	else:
+		text_box.queue_free()
+	if need_to_interrupt or current_line_index >= dialog_lines.size():
+		need_to_interrupt = false
+		is_dialog_active = false
+		current_line_index = 0
+		dialog_finished.emit()
+		return
+	# New text box for next line
+	_show_text_box()
+
+## Interrupt the dialog immediately; e.g., when the speaker is shot or killed
+func interrupt_dialog() -> void:
+	if text_box:
+		text_box.need_to_interrupt = true
+	# skip all remaining pages/lines
+	need_to_interrupt = true
+	# set it up so text box will automatically close after a few seconds, if the player doesn't advance the dialog.
+	if not auto_hide_timer:
+		auto_hide_timer = Timer.new()
+		auto_hide_timer.autostart = true
+		auto_hide_timer.wait_time = 3.0
+		auto_hide_timer.timeout.connect(_advance_dialog_or_finish)
+		add_child(auto_hide_timer)
