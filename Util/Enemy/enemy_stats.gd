@@ -13,6 +13,10 @@ extends Resource
 @export var damage := 1.0
 ## Knockback dealt to the player on dealing contact damage
 @export var knockback := 10.0
+## Chance to critical hit
+@export_range(0.0, 1.0, 0.1) var crit_chance := 0.1
+## Multiplier applied to damage if it crits
+@export var crit_damage_mult := 2.0
 
 @export_group("Behavior")
 ## Whether the enemy will hurt the player

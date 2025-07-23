@@ -27,6 +27,7 @@ SortVisibility="res://Util/Autoload/sort_visibility.gd"
 TimeManager="*res://Util/Autoload/time_manager.gd"
 InteractionManager="*res://Objects/Scenes/interaction_manager.tscn"
 DialogManager="*res://Util/Autoload/dialog_manager.gd"
+DamageNumbers="*res://Util/Autoload/damage_numbers.gd"
 
 [display]
 

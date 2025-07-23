@@ -139,3 +139,13 @@ func on_nighttime_start():
 		SoundManager.play_sound(night_start_jingle)
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
+
+
+####### Bullet time stuff that doesn't seem to actually work #######
+#var bullet_time_active := false
+#var bullet_time_scale := 0.01
+#func _process(_delta) -> void:
+	#if Input.is_action_just_pressed("bullet_time"):
+		#bullet_time_active = not bullet_time_active
+		#Engine.time_scale = bullet_time_scale if bullet_time_active else 1.0
+		#AudioServer.playback_speed_scale = 2.0 - Engine.time_scale

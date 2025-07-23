@@ -19,6 +19,9 @@ signal died()
 @export var sprite: Sprite2D
 var flash_shader_material: ShaderMaterial
 
+## Relative position for center of damage numbers to entity global position.
+var damage_numbers_position: Vector2
+
 @export var hurt_sound : AudioStream
 
 @export var invincibility_time: float = 0.0 #1.5
@@ -40,8 +43,10 @@ var inv_timer : Timer
 func _ready():
 	if animated_sprite_2d and "material" in animated_sprite_2d and animated_sprite_2d.material:
 		flash_shader_material = animated_sprite_2d.material
+		damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
 	elif sprite and "material" in sprite and sprite.material:
 		flash_shader_material = sprite.material
+		damage_numbers_position = Vector2(0, -sprite.texture.get_height() * 0.4)
 	
 	health = max_health
 	if hitbox:
@@ -65,6 +70,10 @@ func on_damaged(attack: Attack):
 	
 	health -= attack.damage
 	health = max(0, health)
+	
+	if damage_numbers_position:
+		@warning_ignore("narrowing_conversion")
+		DamageNumbers.display_number(attack.damage, owner.global_position + damage_numbers_position, attack.is_critical)
 
 	if hurt_sound:
 		SoundManager.play_sound(hurt_sound)

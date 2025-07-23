@@ -11,4 +11,4 @@ extends Resource
 ## Inclusive max for number of items dropped in a stack. Set equal to count_min to guarantee single outcome.
 @export var count_max : int = 1
 ## Chance for this item to be chosen vs other ItemRolls in the LootTable
-@export_range(0, 1) var weight : float = 0.5
+@export_range(0, 1, 0.1) var weight : float = 0.5

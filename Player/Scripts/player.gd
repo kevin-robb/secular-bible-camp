@@ -18,6 +18,7 @@ var crafting :
 
 
 func _ready():
+	Engine.time_scale = 0.1
 	inventory_ui.display_inventory(inventory)
 
 

@@ -29,7 +29,7 @@ enum TYPE {
 ## Optional sound to play when picked up by the player
 @export var pickup_sound : AudioStream = preload("res://Sound/hover.wav")
 ## Volume of pickup sound (normalized)
-@export_range(0.0, 1.0) var pickup_volume := 1.0
+@export_range(0.0, 1.0, 0.1) var pickup_volume := 1.0
 
 
 func _to_string() -> String:

@@ -8,10 +8,14 @@ enum WEAPON_TYPE {GUN, MELEE}
 @export var type := WEAPON_TYPE.GUN
 
 @export_group("General Stats")
-@export_range(0, 5) var firing_cooldown := 0.5
+@export_range(0, 5, 0.5) var firing_cooldown := 0.5
 @export var damage := 5.0
 @export var knockback := 1.0
 @export var camera_shake_amount : float = 15.0
+## Chance to critical hit
+@export_range(0.0, 1.0, 0.1) var crit_chance := 0.1
+## Multiplier applied to damage if it crits
+@export var crit_damage_mult := 2.0
 
 @export_group("Gun-Only Stats")
 ## How fast the bullet will travel
