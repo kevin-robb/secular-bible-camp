@@ -19,6 +19,12 @@ var alive := true
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
+# TODO change sprite2d to animatedsprite2d.
+# see enemy_animation.gd.
+# should require 'idle' animation (which may be just 1 frame if there's not actually an animation)
+# then optional 'death' animation, if interactable then other special animations.
+# this is leading up to supporting chest-opening animation
+
 
 func _ready():
 	randomize()
@@ -26,7 +32,6 @@ func _ready():
 		health.max_health = max_health
 		# for some reason the hitboxes started being disabled by default, so this fixes them
 		$Hitbox/CollisionShape2D.disabled = false
-		$Hitbox.disabled = false
 		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
 	else:
 		## Not breakable, don't need some components

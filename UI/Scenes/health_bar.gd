@@ -13,6 +13,7 @@ func _ready() -> void:
 	if health:
 		health.health_changed.connect(on_health_changed)
 		health.max_health_changed.connect(on_max_health_changed)
+		health.died.connect(on_death)
 	if color:
 		self_modulate = color
 	if y_offset:

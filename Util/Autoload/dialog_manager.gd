@@ -78,6 +78,6 @@ func interrupt_dialog() -> void:
 	if not auto_hide_timer:
 		auto_hide_timer = Timer.new()
 		auto_hide_timer.autostart = true
-		auto_hide_timer.wait_time = 3.0
+		auto_hide_timer.wait_time = 1.0
 		auto_hide_timer.timeout.connect(_advance_dialog_or_finish)
 		add_child(auto_hide_timer)

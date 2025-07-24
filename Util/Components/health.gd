@@ -38,8 +38,6 @@ var inv_timer : Timer
 		health = val
 		health_changed.emit(health)
 
-@onready var player_or_enemy_or_object : PhysicsBody2D = get_owner()
-
 func _ready():
 	if animated_sprite_2d and "material" in animated_sprite_2d and animated_sprite_2d.material:
 		flash_shader_material = animated_sprite_2d.material
@@ -52,6 +50,8 @@ func _ready():
 	if hitbox:
 		hitbox.damaged.connect(on_damaged)
 	
+	died.connect(owner.on_death)
+	
 	max_health_changed.emit(max_health)
 	health_changed.emit(health)
 	
@@ -63,10 +63,10 @@ func _ready():
 
 
 func on_damaged(attack: Attack):
-	if !player_or_enemy_or_object.alive or invincible:
+	if !owner.alive or invincible:
 		return
-	if player_or_enemy_or_object is BreakableObject:
-		player_or_enemy_or_object.on_damaged(attack)
+	#if owner is BreakableObject:
+		#owner.on_damaged(attack)
 	
 	health -= attack.damage
 	health = max(0, health)
@@ -94,8 +94,8 @@ func on_damaged(attack: Attack):
 			animated_sprite_2d.play("death")
 		if animation_player:
 			animation_player.play("death")
-		if player_or_enemy_or_object is BreakableObject:
-			player_or_enemy_or_object.on_death()
+		if owner is BreakableObject:
+			owner.on_death()
 	else:
 		if inv_timer:
 			inv_timer.start()

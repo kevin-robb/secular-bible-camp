@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 			crafting_menu.show_crafting()
 
 
-func on_hitbox_damaged(attack: Attack) -> void:
+func on_damaged(attack: Attack) -> void:
 	damaged.emit(attack)
 
 

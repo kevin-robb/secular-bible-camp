@@ -3,7 +3,7 @@ extends Node
 ## Whether to allow dev keypresses such as showing collision shapes
 @export var allow_dev_actions: bool = true
 ## Whether the game will capture focus during gameplay
-@export var capture_focus : bool = true
+@export var capture_focus : bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # this node will run while game is paused or unpaused

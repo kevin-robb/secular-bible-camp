@@ -58,7 +58,6 @@ func _ready():
 	else:
 		stats.follow_radius = 0.0
 		$Hurtbox.disabled = false
-		$Hitbox.disabled = false
 	
 	if not stats.interactible:
 		$InteractionArea.queue_free()
