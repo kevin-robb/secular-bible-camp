@@ -3,6 +3,8 @@ class_name BreakableObject
 
 signal damaged(attack: Attack)
 
+## Whether the object will block the player from moving through it
+@export var has_collision: bool = true
 ## Whether the object can be broken by player's attacks
 @export var breakable: bool = true
 ## Whether the object can be interacted with by the player
@@ -12,23 +14,22 @@ signal damaged(attack: Attack)
 ## Health of object (if breakable)
 @export var max_health: float = 10.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
 
 var alive := true
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
-# TODO change sprite2d to animatedsprite2d.
-# see enemy_animation.gd.
-# should require 'idle' animation (which may be just 1 frame if there's not actually an animation)
-# then optional 'death' animation, if interactable then other special animations.
-# this is leading up to supporting chest-opening animation
-
 
 func _ready():
 	randomize()
+	# Check all required animations are present.
+	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
+	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
+	
 	if breakable:
+		#assert("death" in anims, "Missing 'death' animation")
 		health.max_health = max_health
 		# for some reason the hitboxes started being disabled by default, so this fixes them
 		$Hitbox/CollisionShape2D.disabled = false
@@ -40,9 +41,16 @@ func _ready():
 		$HealthBar.queue_free()
 
 	if interactible:
+		#assert("interact" in anims, "Missing 'interact' animation")
 		$InteractionArea.interact = Callable(self, "_on_interact")
 	else:
 		$InteractionArea.queue_free()
+		
+	if not has_collision:
+		$FloorCollision.queue_free()
+	
+	# start idle animation, always run
+	animated_sprite_2d.play("idle")
 
 func on_damaged(attack: Attack) -> void:
 	damaged.emit(attack)

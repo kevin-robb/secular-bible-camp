@@ -49,7 +49,7 @@ func _ready():
 	health = max_health
 	if hitbox:
 		hitbox.damaged.connect(on_damaged)
-	
+		#hitbox.damaged.connect(owner.on_damaged)  # done in hitbox._ready()
 	died.connect(owner.on_death)
 	
 	max_health_changed.emit(max_health)
@@ -90,12 +90,12 @@ func on_damaged(attack: Attack):
 		died.emit()
 		if hitbox:  # don't need to detect collisions anymore
 			hitbox.set_deferred("disabled", true)
-		if animated_sprite_2d:
+		if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 			animated_sprite_2d.play("death")
 		if animation_player:
 			animation_player.play("death")
-		if owner is BreakableObject:
-			owner.on_death()
+		#if owner is BreakableObject:
+			#owner.on_death()
 	else:
 		if inv_timer:
 			inv_timer.start()

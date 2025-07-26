@@ -1,11 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene load_steps=15 format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="2_wq4af"]
 [ext_resource type="Texture2D" uid="uid://cdfe2dvlpjoym" path="res://Art/sprout_lands_sprites_basic_pack/objects/basic_grass_biom_things.png" id="2_yeoof"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
-[ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="4_05qsw"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="5_rciku"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
@@ -18,6 +17,21 @@ height = 28.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
 radius = 4.0
 height = 8.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05qsw"]
+atlas = ExtResource("2_yeoof")
+region = Rect2(0, 0, 16, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3xetp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05qsw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
 radius = 33.0151
@@ -45,21 +59,21 @@ position = Vector2(0, -2)
 rotation = 1.57079
 shape = SubResource("CapsuleShape2D_3xetp")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = ExtResource("4_05qsw")
-texture = ExtResource("2_yeoof")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3xetp")
+animation = &"idle"
+autoplay = "idle"
 offset = Vector2(0, -10)
-region_enabled = true
-region_rect = Rect2(0, 0, 15.9192, 30.6979)
 
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
 visible = false
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "sprite")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d", "sprite")]
 script = ExtResource("4_wq4af")
 hitbox = NodePath("../Hitbox")
-sprite = NodePath("../Sprite2D")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+sprite = NodePath("")
 hurt_sound = ExtResource("5_rciku")
 invincibility_time = 0.1
 
