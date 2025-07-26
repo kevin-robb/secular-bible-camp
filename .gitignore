@@ -26,4 +26,5 @@ mono_crash.*.json
 
 # Art assets to not upload
 Art/sprout_lands_sprites_basic_pack/
+Art/sprout_lands_sprites_premium_pack/
 
