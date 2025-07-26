@@ -46,13 +46,12 @@ func _ready():
 
 
 func update_display():
+	item_sprite.texture = stack.item.sprite
 	match stack.item.type:
 		Item.TYPE.COLLECTIBLE:
-			item_sprite.texture = stack.item.sprite
 			count_label.text = str(stack.count) if stack.count != 1 else ""
 			overhead_label.text = ""
 		Item.TYPE.UPGRADE:
-			item_sprite.texture = stack.item.bullet_strategy.texture
 			count_label.text = ""
 			overhead_label.text = stack.item.bullet_strategy.upgrade_text
 

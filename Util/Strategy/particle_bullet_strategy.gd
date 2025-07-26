@@ -1,6 +1,8 @@
 class_name ParticleBulletStrategy
 extends BaseBulletStrategy
 
+const upgrade_text : String = "Particles"
+
 var particle_scene : PackedScene = preload("res://Objects/Scenes/bullet_particles.tscn")
 
 func apply_upgrade(bullet: Bullet):

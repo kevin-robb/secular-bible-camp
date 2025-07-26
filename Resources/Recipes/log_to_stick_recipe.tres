@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=7 format=3 uid="uid://b16iqhmpycm5v"]
+
+[ext_resource type="Script" uid="uid://dke7if7f0r0mt" path="res://Util/Items/crafting_ingredient.gd" id="1_3f6jv"]
+[ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="2_ac084"]
+[ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="3_4vxxa"]
+[ext_resource type="Script" uid="uid://xwsqr7ymrclu" path="res://Util/Items/crafting_recipe.gd" id="4_raswp"]
+
+[sub_resource type="Resource" id="Resource_04afl"]
+script = ExtResource("1_3f6jv")
+item = ExtResource("2_ac084")
+count = 1
+metadata/_custom_type_script = "uid://dke7if7f0r0mt"
+
+[sub_resource type="Resource" id="Resource_glyny"]
+script = ExtResource("1_3f6jv")
+item = ExtResource("3_4vxxa")
+count = 10
+metadata/_custom_type_script = "uid://dke7if7f0r0mt"
+
+[resource]
+script = ExtResource("4_raswp")
+ingredients = Array[ExtResource("1_3f6jv")]([SubResource("Resource_04afl")])
+output = SubResource("Resource_glyny")
+metadata/_custom_type_script = "uid://xwsqr7ymrclu"

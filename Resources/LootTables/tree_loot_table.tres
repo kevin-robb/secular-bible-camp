@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=5 format=3 uid="uid://dshdwxkni16xr"]
+[gd_resource type="Resource" script_class="LootTable" load_steps=7 format=3 uid="uid://dshdwxkni16xr"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_q4vt7"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="2_3fmds"]
 [ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="2_f0gdq"]
+[ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="3_f0gdq"]
 
 [sub_resource type="Resource" id="Resource_0iycv"]
 script = ExtResource("1_q4vt7")
@@ -12,8 +13,16 @@ count_max = 15
 weight = 0.4
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
+[sub_resource type="Resource" id="Resource_msuqn"]
+script = ExtResource("1_q4vt7")
+item = ExtResource("3_f0gdq")
+count_min = 1
+count_max = 1
+weight = 0.2
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
 [resource]
 script = ExtResource("2_3fmds")
-item_rolls = Array[ExtResource("1_q4vt7")]([SubResource("Resource_0iycv")])
+item_rolls = Array[ExtResource("1_q4vt7")]([SubResource("Resource_0iycv"), SubResource("Resource_msuqn")])
 roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"

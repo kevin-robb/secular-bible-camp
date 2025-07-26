@@ -41,7 +41,7 @@ func _ready():
 		$HealthBar.queue_free()
 
 	if interactible:
-		#assert("interact" in anims, "Missing 'interact' animation")
+		assert("interact" in anims, "Missing 'interact' animation")
 		$InteractionArea.interact = Callable(self, "_on_interact")
 	else:
 		$InteractionArea.queue_free()

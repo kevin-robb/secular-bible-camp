@@ -10,6 +10,7 @@ type = 1
 item_name = "Flask"
 max_stack_size = 100
 bullet_strategy = ExtResource("1_14d56")
+upgrade_text = ""
 pickup_sound = ExtResource("1_4blqb")
 pickup_volume = 1.0
 metadata/_custom_type_script = "uid://sujqkhedxmth"

@@ -14,5 +14,6 @@ type = 0
 item_name = "Bone"
 sprite = SubResource("AtlasTexture_ynq4w")
 max_stack_size = 100
+upgrade_text = ""
 pickup_sound = ExtResource("1_bbb6g")
 pickup_volume = 1.0

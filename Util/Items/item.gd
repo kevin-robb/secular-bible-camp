@@ -14,10 +14,10 @@ enum TYPE {
 @export var type : TYPE = TYPE.COLLECTIBLE
 ## In-game name for the item. Also used as dict key, so must be unique
 @export var item_name : String = ""
-
-@export_group("Collectible-Only")
 ## Displayed image for the ItemDrop for this Item
 @export var sprite : Texture2D = AtlasTexture.new()
+
+@export_group("Collectible-Only")
 ## Max number of this Item type that can fit in a stack
 @export var max_stack_size: int = 100
 

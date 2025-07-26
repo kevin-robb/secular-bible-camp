@@ -10,6 +10,7 @@ type = 1
 item_name = "Carrot"
 max_stack_size = 100
 bullet_strategy = ExtResource("1_7y8ra")
+upgrade_text = ""
 pickup_sound = ExtResource("1_w6w7v")
 pickup_volume = 1.0
 metadata/_custom_type_script = "uid://sujqkhedxmth"

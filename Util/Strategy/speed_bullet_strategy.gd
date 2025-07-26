@@ -1,6 +1,7 @@
 class_name SpeedBulletStrategy
 extends BaseBulletStrategy
 
+const upgrade_text : String = "Speed"
 
 @export var speed_increase := 50.0
 

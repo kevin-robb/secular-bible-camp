@@ -69,11 +69,10 @@ offset = Vector2(0, -10)
 visible = false
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d", "sprite")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("4_wq4af")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
-sprite = NodePath("")
 hurt_sound = ExtResource("5_rciku")
 invincibility_time = 0.1
 

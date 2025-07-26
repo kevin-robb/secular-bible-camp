@@ -5,11 +5,10 @@ extends Resource
 # Strategy Relevant Code:
 # This is the base strategy that all other
 # bullet strategies will inherit from.
+#
+# Child classes MUST define a const upgrade_text
+# and implement apply_upgrade()
 ###########################################
-
-
-@export var texture : Texture2D = preload("res://Art/Kenney/carrot.png")
-@export var upgrade_text : String = "Speed"
 
 
 # This is the function that we later call when firing our bullet.
