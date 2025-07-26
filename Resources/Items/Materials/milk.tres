@@ -21,7 +21,6 @@ item_name = "Milk"
 sprite = SubResource("AtlasTexture_d8gal")
 max_stack_size = 1
 bullet_strategy = SubResource("Resource_41twg")
-upgrade_text = ""
 pickup_sound = ExtResource("1_ps0e3")
 pickup_volume = 1.0
 metadata/_custom_type_script = "uid://sujqkhedxmth"

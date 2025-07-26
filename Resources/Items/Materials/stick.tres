@@ -14,6 +14,5 @@ type = 0
 item_name = "Stick"
 sprite = SubResource("AtlasTexture_4j0xk")
 max_stack_size = 100
-upgrade_text = ""
 pickup_sound = ExtResource("1_dxxx6")
 pickup_volume = 1.0

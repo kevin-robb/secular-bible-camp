@@ -16,6 +16,5 @@ item_name = "Fish"
 sprite = SubResource("AtlasTexture_jf174")
 max_stack_size = 100
 bullet_strategy = ExtResource("1_j2n41")
-upgrade_text = ""
 pickup_sound = ExtResource("1_0ushc")
 pickup_volume = 1.0

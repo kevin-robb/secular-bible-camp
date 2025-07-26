@@ -10,11 +10,13 @@ var channel_count : int = 10
 var audio_players : Array[AudioStreamPlayer] = []
 var spatial_audio_players : Array[AudioStreamPlayer2D] = []
 
-var background_channel_count : int = 3
-var background_audio_players : Array[AudioStreamPlayer] = []
-
 var current_channel : int = 0
 var current_spatial_channel : int = 0
+
+var background_channel_count : int = 3
+var background_audio_players : Array[AudioStreamPlayer] = []
+## Seconds to fade in/out background audio
+const BACKGROUND_AUDIO_FADE_DURATION: float = 5
 
 func _ready():
 	for i in channel_count:
@@ -35,19 +37,26 @@ func stop_background_channel(channel:int) -> void:
 	assert(channel < background_channel_count)
 	var player : AudioStreamPlayer = background_audio_players[channel]
 	if player.is_playing():
-		player.stop()  # TODO fade it out
-	
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(player, "volume_linear", 0.0, BACKGROUND_AUDIO_FADE_DURATION).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+		tween.tween_callback(player.stop)
+		tween.play()
+		await tween.finished
+
 
 ## Play a sound on the specified background channel.
 ## If something is already playing on this channel, fade it out and fade in the new track.
 func play_background_sound(channel:int, stream: AudioStream, vol: float = 1.0) -> AudioStreamPlayer:
 	assert(channel < background_channel_count)
+	await stop_background_channel(channel)
 	var player : AudioStreamPlayer = background_audio_players[channel]
-	if player.is_playing():
-		player.stop()  # TODO fade it out
-	player.volume_db = linear_to_db(vol)
 	player.stream = stream
-	player.play()  # TODO fade it in
+	player.volume_db = linear_to_db(0)  # start silenced and fade in
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(player, "volume_linear", vol, BACKGROUND_AUDIO_FADE_DURATION).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+	tween.tween_callback(player.play)
+	tween.play()
+	await tween.finished
 	return player
 
 

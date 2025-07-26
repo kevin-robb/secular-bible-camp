@@ -86,24 +86,6 @@ func _recalculate_time() -> void:
 	elif hour == NIGHT_HOUR and minute == 0:
 		night_start.emit()
 
-
-## Short jingle to play when it becomes day
-var day_start_jingle: AudioStream
-## Short jingle to play when it becomes night
-var night_start_jingle: AudioStream
-## Soundscape to play in the background at all times while it is day
-var day_soundscape: AudioStream
-## Soundscape to play in the background at all times while it is night
-var night_soundscape: AudioStream
-## When it's raining, a soundscape will be randomly chosen from this list.
-var rain_soundscapes: Array[AudioStream] = [
-	preload("res://Sound/Background/rain-01.mp3"),
-	preload("res://Sound/Background/rain-02.mp3"),
-	preload("res://Sound/Background/rain-03.mp3"),
-	preload("res://Sound/Background/rain-06.mp3"),
-	preload("res://Sound/Background/rain-07.mp3"),
-]
-
 ## Chance to rain on transition between day/night
 @export var chance_to_rain := 0.5
 
@@ -116,27 +98,25 @@ func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
 	SoundManager.stop_background_channel(0)
 	if randf() < chance_to_rain:
 		current_weather_state = WEATHER_STATE.RAIN
-		if rain_soundscapes and rain_soundscapes.size() > 0:
-			SoundManager.play_background_sound(0, rain_soundscapes.pick_random(), 0.1)
+		if SoundDB.WEATHER.SOUNDSCAPES_RAIN.size() > 0:
+			SoundManager.play_background_sound(0, SoundDB.WEATHER.SOUNDSCAPES_RAIN.pick_random()) #, 0.1)
 	else:
 		current_weather_state = WEATHER_STATE.CLEAR
-		if going_to_day and day_soundscape:
-			SoundManager.play_background_sound(0, day_soundscape)
-		elif not going_to_day and night_soundscape:
-			SoundManager.play_background_sound(0, night_soundscape)
+		if going_to_day and SoundDB.SOUNDSCAPES_DAY.size() > 0:
+			SoundManager.play_background_sound(0, SoundDB.SOUNDSCAPES_DAY.pick_random())
+		elif not going_to_day and SoundDB.SOUNDSCAPES_NIGHT.size() > 0:
+			SoundManager.play_background_sound(0, SoundDB.SOUNDSCAPES_NIGHT.pick_random())
 	return WEATHER_STATE.CLEAR
 
 ## Do stuff when it becomes daytime
 func on_daytime_start():
-	if day_start_jingle:
-		SoundManager.play_sound(day_start_jingle)
+	SoundManager.play_sound(SoundDB.JINGLE_DAY_START)
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start():
-	if night_start_jingle:
-		SoundManager.play_sound(night_start_jingle)
+	SoundManager.play_sound(SoundDB.JINGLE_NIGHT_START)
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 
