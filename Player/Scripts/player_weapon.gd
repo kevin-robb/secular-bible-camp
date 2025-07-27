@@ -7,7 +7,6 @@ var stats : WeaponStats
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
 var bullet_scene : PackedScene = preload("res://Objects/Scenes/bullet.tscn")
-var shoot_sound : AudioStream = preload("res://Sound/hitHurt.wav")
 
 var is_cooldown := false
 var cooldown_timer : Timer
@@ -60,7 +59,7 @@ func _physics_process(_delta: float) -> void:
 		cooldown_timer.wait_time = stats.firing_cooldown
 		cooldown_timer.start()
 		
-		SoundManager.play_sound_pitched(shoot_sound, 0.1, 0.1)
+		SoundManager.play_sound("PlayerShoot")
 		if stats.camera_shake_amount > 0.0:
 			CameraShake.add_trauma(stats.camera_shake_amount)
 

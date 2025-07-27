@@ -17,14 +17,13 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-EnemySpawner="*res://Util/Autoload/enemy_spawner.gd"
+SoundManager="*res://Util/Autoload/sound_manager.tscn"
+DisplayManager="*res://Util/Autoload/display_manager.gd"
+TimeManager="*res://Util/Autoload/time_manager.gd"
 CameraShake="*res://Util/Autoload/camera_shake.gd"
 Items="*res://Util/Items/items.gd"
-SoundManager="*res://Util/Autoload/sound_manager.gd"
+EnemySpawner="*res://Util/Autoload/enemy_spawner.gd"
 HitPause="*res://Util/Autoload/hit_pause.gd"
-DisplayManager="*res://Util/Autoload/display_manager.gd"
-SortVisibility="res://Util/Autoload/sort_visibility.gd"
-TimeManager="*res://Util/Autoload/time_manager.gd"
 InteractionManager="*res://Objects/Scenes/interaction_manager.tscn"
 DialogManager="*res://Util/Autoload/dialog_manager.gd"
 DamageNumbers="*res://Util/Autoload/damage_numbers.gd"

@@ -22,7 +22,8 @@ var flash_shader_material: ShaderMaterial
 ## Relative position for center of damage numbers to entity global position.
 var damage_numbers_position: Vector2
 
-@export var hurt_sound : AudioStream
+## Optional key for sound to play when hurt. See SoundManager.db for keys
+@export var hurt_sound_key : String
 
 @export var invincibility_time: float = 0.0 #1.5
 var invincible := false
@@ -75,8 +76,9 @@ func on_damaged(attack: Attack):
 		@warning_ignore("narrowing_conversion")
 		DamageNumbers.display_number(attack.damage, owner.global_position + damage_numbers_position, attack.is_critical)
 
-	if hurt_sound:
-		SoundManager.play_sound(hurt_sound)
+	if hurt_sound_key:
+		SoundManager.play_sound(hurt_sound_key)
+
 	
 	# Flash the sprite white using shader
 	if flash_shader_material:

@@ -1,10 +1,9 @@
-[gd_scene load_steps=41 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=40 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
 [ext_resource type="Script" uid="uid://nr1rkjupeso3" path="res://Player/Scripts/player_movement.gd" id="3_cjxe3"]
-[ext_resource type="AudioStream" uid="uid://qlniff6230et" path="res://Sound/click.wav" id="3_pisgm"]
 [ext_resource type="Script" uid="uid://bhv2p7ly6o0oj" path="res://Player/Scripts/player_animation.gd" id="4_of2ax"]
 [ext_resource type="Script" uid="uid://cda7xqpw7w5bn" path="res://Player/Scripts/player_camera.gd" id="5_dq44d"]
 [ext_resource type="Script" uid="uid://bo2ki1bbm7ea2" path="res://Player/player_sprite.gd" id="5_jr47p"]
@@ -123,7 +122,7 @@ script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
 animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../PlayerSprite")
-hurt_sound = ExtResource("3_pisgm")
+hurt_sound_key = "PlayerHurt"
 invincibility_time = 1.5
 
 [node name="Hitbox" type="Area2D" parent="."]

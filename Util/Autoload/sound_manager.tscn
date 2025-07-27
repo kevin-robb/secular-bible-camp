@@ -1,0 +1,138 @@
+[gd_scene load_steps=35 format=3 uid="uid://cbwk8xwl2hah1"]
+
+[ext_resource type="Script" uid="uid://dk3bohwly35w" path="res://Util/Autoload/sound_manager.gd" id="1_4ylvi"]
+[ext_resource type="Script" uid="uid://l08nnxcpq5v1" path="res://Util/Classes/sound_effect_settings.gd" id="2_e6aic"]
+[ext_resource type="AudioStream" uid="uid://c4dt4xa073t7d" path="res://Sound/TheWizardsAndTheWastesOST/Einberg Loop.wav" id="3_ghaat"]
+[ext_resource type="AudioStream" uid="uid://g7yaswwfc3up" path="res://Sound/TheWizardsAndTheWastesOST/Graduation.wav" id="4_fptfm"]
+[ext_resource type="AudioStream" uid="uid://dkpn2q6s36ctx" path="res://Sound/TheWizardsAndTheWastesOST/Insight.wav" id="5_il8ei"]
+[ext_resource type="AudioStream" uid="uid://dpb87k8rcg4n" path="res://Sound/TheWizardsAndTheWastesOST/Morning Bells.wav" id="6_4vtvp"]
+[ext_resource type="AudioStream" uid="uid://chilp27ij03th" path="res://Sound/TheWizardsAndTheWastesOST/Ocean Waves.wav" id="7_lyowp"]
+[ext_resource type="AudioStream" uid="uid://o4d55u2wjkqu" path="res://Sound/TheWizardsAndTheWastesOST/Requiem in a Secret Key.wav" id="8_5060a"]
+[ext_resource type="AudioStream" uid="uid://b1ton5w86xg4s" path="res://Sound/TheWizardsAndTheWastesOST/Song for the Stars.wav" id="9_f5xk6"]
+[ext_resource type="AudioStream" uid="uid://dkeqs2i3pabw0" path="res://Sound/TheWizardsAndTheWastesOST/Street Church Loop.wav" id="10_tbc56"]
+[ext_resource type="AudioStream" uid="uid://c3rl2dnboqxe6" path="res://Sound/TheWizardsAndTheWastesOST/The Monster Approaches.wav" id="11_5ejk7"]
+[ext_resource type="AudioStream" uid="uid://b3sqvxdxqht0q" path="res://Sound/TheWizardsAndTheWastesOST/You Mind is a Labyrinth.wav" id="12_lcw33"]
+[ext_resource type="AudioStream" uid="uid://b0je7i18c6bj0" path="res://Sound/TheWizardsAndTheWastesOST/Your One Day Off.wav" id="13_ti4ko"]
+[ext_resource type="AudioStream" uid="uid://i8lo08ef3qk2" path="res://Sound/Background/rain-01.mp3" id="14_d2cl1"]
+[ext_resource type="AudioStream" uid="uid://csllxwligltqq" path="res://Sound/Background/rain-02.mp3" id="15_sl2ba"]
+[ext_resource type="AudioStream" uid="uid://6le4kxq204xf" path="res://Sound/Background/rain-03.mp3" id="16_v6xro"]
+[ext_resource type="AudioStream" uid="uid://b5t3mhx7t1kac" path="res://Sound/Background/rain-06.mp3" id="17_8pjlb"]
+[ext_resource type="AudioStream" uid="uid://3q0rq6ghoamx" path="res://Sound/Background/rain-07.mp3" id="18_lg62o"]
+[ext_resource type="AudioStream" uid="uid://qlniff6230et" path="res://Sound/click.wav" id="19_vyqr4"]
+[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="20_83btk"]
+[ext_resource type="AudioStream" uid="uid://crxu782w01w5b" path="res://Sound/collectgem.mp3" id="21_b6hvy"]
+[ext_resource type="AudioStream" uid="uid://1vyhslc772x6" path="res://Sound/hitHurt.wav" id="22_ayh8c"]
+
+[sub_resource type="Resource" id="Resource_lklqo"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("21_b6hvy")])
+volume_linear = 0.5
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_e6aic"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("20_83btk")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_xiilo"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("22_ayh8c")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_2b4ok"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("20_83btk")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.1
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_hv3b2"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("20_83btk")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_wbw21"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("22_ayh8c")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_cv2sk"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("19_vyqr4")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_ghaat"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("22_ayh8c")])
+volume_linear = 0.1
+pitch_scale = 1.0
+pitch_range = 0.1
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_l1gct"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("6_4vtvp"), ExtResource("10_tbc56"), ExtResource("13_ti4ko")])
+volume_linear = 0.5
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_snpn4"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("11_5ejk7"), ExtResource("12_lcw33")])
+volume_linear = 0.5
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_seuwq"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("14_d2cl1"), ExtResource("15_sl2ba"), ExtResource("16_v6xro"), ExtResource("17_8pjlb"), ExtResource("18_lg62o")])
+volume_linear = 0.5
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[sub_resource type="Resource" id="Resource_slqad"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("4_fptfm"), ExtResource("5_il8ei"), ExtResource("6_4vtvp"), ExtResource("7_lyowp"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("10_tbc56"), ExtResource("11_5ejk7"), ExtResource("12_lcw33"), ExtResource("13_ti4ko")])
+volume_linear = 0.5
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
+[node name="SoundManager" type="Node2D"]
+script = ExtResource("1_4ylvi")
+db = Dictionary[String, ExtResource("2_e6aic")]({
+"CollectGem": SubResource("Resource_lklqo"),
+"CollectItem": SubResource("Resource_e6aic"),
+"DayStart": SubResource("Resource_xiilo"),
+"DialogText": SubResource("Resource_2b4ok"),
+"EnemyHurt": SubResource("Resource_hv3b2"),
+"NightStart": SubResource("Resource_wbw21"),
+"PlayerHurt": SubResource("Resource_cv2sk"),
+"PlayerShoot": SubResource("Resource_ghaat"),
+"SoundscapeDay": SubResource("Resource_l1gct"),
+"SoundscapeNight": SubResource("Resource_snpn4"),
+"WeatherRain": SubResource("Resource_seuwq"),
+"WizardsAndWastesOst": SubResource("Resource_slqad")
+})
+teststr = "here is a test"

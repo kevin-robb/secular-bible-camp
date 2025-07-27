@@ -48,6 +48,7 @@ func _ready() -> void:
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
 	# begin the background audio track for the initial day/night state
+	await SoundManager.ready
 	if is_nighttime(INITIAL_HOUR):
 		on_nighttime_start()
 	else:
@@ -98,25 +99,26 @@ func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
 	SoundManager.stop_background_channel(0)
 	if randf() < chance_to_rain:
 		current_weather_state = WEATHER_STATE.RAIN
-		if SoundDB.WEATHER.SOUNDSCAPES_RAIN.size() > 0:
-			SoundManager.play_background_sound(0, SoundDB.WEATHER.SOUNDSCAPES_RAIN.pick_random()) #, 0.1)
+		SoundManager.play_background_sound(0, "WeatherRain")
 	else:
 		current_weather_state = WEATHER_STATE.CLEAR
-		if going_to_day and SoundDB.SOUNDSCAPES_DAY.size() > 0:
-			SoundManager.play_background_sound(0, SoundDB.SOUNDSCAPES_DAY.pick_random())
-		elif not going_to_day and SoundDB.SOUNDSCAPES_NIGHT.size() > 0:
-			SoundManager.play_background_sound(0, SoundDB.SOUNDSCAPES_NIGHT.pick_random())
+		if going_to_day:
+			SoundManager.play_background_sound(0, "SoundscapeDay")
+		elif not going_to_day:
+			SoundManager.play_background_sound(0, "SoundscapeNight")
 	return WEATHER_STATE.CLEAR
 
 ## Do stuff when it becomes daytime
 func on_daytime_start():
-	SoundManager.play_sound(SoundDB.JINGLE_DAY_START)
+	await SoundManager.ready
+	SoundManager.play_sound("DayStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start():
-	SoundManager.play_sound(SoundDB.JINGLE_NIGHT_START)
+	await SoundManager.ready
+	SoundManager.play_sound("NightStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 

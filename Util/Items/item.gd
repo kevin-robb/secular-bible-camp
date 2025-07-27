@@ -16,6 +16,8 @@ enum TYPE {
 @export var item_name : String = ""
 ## Displayed image for the ItemDrop for this Item
 @export var sprite : Texture2D = AtlasTexture.new()
+## Optional sound to play when picked up by the player. See SoundManager.db for valid keys.
+@export var pickup_sound_key: String = "CollectItem"
 
 @export_group("Collectible-Only")
 ## Max number of this Item type that can fit in a stack
@@ -24,12 +26,6 @@ enum TYPE {
 @export_group("Upgrade-Only")
 ## Upgrade strategy to give player when collected
 @export var bullet_strategy : BaseBulletStrategy
-
-@export_group("Sound")
-## Optional sound to play when picked up by the player
-@export var pickup_sound : AudioStream = preload("res://Sound/hover.wav")
-## Volume of pickup sound (normalized)
-@export_range(0.0, 1.0, 0.1) var pickup_volume := 1.0
 
 
 func _to_string() -> String:

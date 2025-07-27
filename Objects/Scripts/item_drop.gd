@@ -21,15 +21,9 @@ var velocity : Vector2
 ## Tween to handle deceleration during drop
 var velocity_tween : Tween
 
-## Optional sound to play when collected by player.
-## Copied from stack.item, since it doesn't seem to work w/o a local copy...
-var pickup_sound: AudioStream
-var pickup_volume: float
 
 func _ready():
 	add_to_group("loot")
-	pickup_sound = stack.item.pickup_sound
-	pickup_volume = stack.item.pickup_volume
 	if stack.item.type == Item.TYPE.UPGRADE:
 		# must be much closer to attract upgrades
 		detection_hitbox.scale = Vector2(0.4, 0.4)
@@ -95,12 +89,7 @@ func collect() -> void:
 	detection_hitbox.get_child(0).set_deferred("disabled", true)
 	collection_hitbox.get_child(0).set_deferred("disabled", true)
 	# NOTE: cannot queue_free until the sound has finished playing, or it will stop
-	if pickup_sound:
-		SoundManager.play_sound_with_callback(pickup_sound, on_audio_collect_finished, pickup_volume)
-	else:
-		self.call_deferred("queue_free")
+	if stack.item.pickup_sound_key:
+		await SoundManager.play_sound(stack.item.pickup_sound_key).finished
 
-
-## When the collected sound finishes, delete this node
-func on_audio_collect_finished() -> void:
-	queue_free()
+	self.call_deferred("queue_free")

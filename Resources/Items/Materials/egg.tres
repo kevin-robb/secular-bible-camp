@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://b6cr11l5mbll6"]
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://b6cr11l5mbll6"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_t7rbg"]
-[ext_resource type="AudioStream" uid="uid://crxu782w01w5b" path="res://Sound/collectgem.mp3" id="1_uxnqe"]
 [ext_resource type="Texture2D" uid="uid://bcd0858j4xpoc" path="res://Art/sprout_lands_sprites_basic_pack/objects/egg_item.png" id="2_t7rbg"]
 
 [resource]
@@ -9,6 +8,5 @@ script = ExtResource("1_t7rbg")
 type = 0
 item_name = "Egg"
 sprite = ExtResource("2_t7rbg")
+pickup_sound_key = "CollectItem"
 max_stack_size = 10
-pickup_sound = ExtResource("1_uxnqe")
-pickup_volume = 0.2
