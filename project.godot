@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SoundManager="*res://Util/Autoload/sound_manager.tscn"
 DisplayManager="*res://Util/Autoload/display_manager.gd"
+ObjectDatabase="*res://Util/Autoload/object_database.tscn"
 TimeManager="*res://Util/Autoload/time_manager.gd"
 CameraShake="*res://Util/Autoload/camera_shake.gd"
 Items="*res://Util/Items/items.gd"

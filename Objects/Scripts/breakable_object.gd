@@ -3,16 +3,7 @@ class_name BreakableObject
 
 signal damaged(attack: Attack)
 
-## Whether the object will block the player from moving through it
-@export var has_collision: bool = true
-## Whether the object can be broken by player's attacks
-@export var breakable: bool = true
-## Whether the object can be interacted with by the player
-@export var interactible: bool = false
-## Loot to drop when broken / interacted with
-@export var loot_table: LootTable
-## Health of object (if breakable)
-@export var max_health: float = 10.0
+@export var stats: ObjectStats
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
@@ -23,14 +14,17 @@ var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
 
 func _ready():
+	assert(stats, "Must set ObjectStats")
 	randomize()
+
+	animated_sprite_2d.sprite_frames = stats.sprite_frames
 	# Check all required animations are present.
 	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
 	
-	if breakable:
+	if stats.breakable:
 		#assert("death" in anims, "Missing 'death' animation")
-		health.max_health = max_health
+		health.max_health = stats.max_health
 		# for some reason the hitboxes started being disabled by default, so this fixes them
 		$Hitbox/CollisionShape2D.disabled = false
 		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
@@ -40,13 +34,13 @@ func _ready():
 		$Health.queue_free()
 		$HealthBar.queue_free()
 
-	if interactible:
+	if stats.interactible:
 		assert("interact" in anims, "Missing 'interact' animation")
 		$InteractionArea.interact = Callable(self, "_on_interact")
 	else:
 		$InteractionArea.queue_free()
 		
-	if not has_collision:
+	if not stats.has_collision:
 		$FloorCollision.queue_free()
 	
 	# start idle animation, always run
@@ -58,8 +52,8 @@ func on_damaged(attack: Attack) -> void:
 
 func on_death() -> void:
 	alive = false
-	if loot_table:
-		for stack: ItemStack in loot_table.roll_loot():
+	if stats.loot_table:
+		for stack: ItemStack in stats.loot_table.roll_loot():
 			var spawned_item : ItemDrop = item_drop.instantiate()
 			spawned_item.stack = stack
 			spawned_item.global_position = global_position

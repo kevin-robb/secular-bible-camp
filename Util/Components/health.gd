@@ -66,8 +66,6 @@ func _ready():
 func on_damaged(attack: Attack):
 	if !owner.alive or invincible:
 		return
-	#if owner is BreakableObject:
-		#owner.on_damaged(attack)
 	
 	health -= attack.damage
 	health = max(0, health)
@@ -96,8 +94,6 @@ func on_damaged(attack: Attack):
 			animated_sprite_2d.play("death")
 		if animation_player:
 			animation_player.play("death")
-		#if owner is BreakableObject:
-			#owner.on_death()
 	else:
 		if inv_timer:
 			inv_timer.start()

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcppoqj7dpukm"]
+
+[ext_resource type="Script" uid="uid://c8fcqrpurfc3b" path="res://Util/Autoload/object_database.gd" id="1_p6bky"]
+
+[node name="ObjectDatabase" type="Node2D"]
+script = ExtResource("1_p6bky")

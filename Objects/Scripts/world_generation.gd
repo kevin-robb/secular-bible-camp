@@ -5,6 +5,7 @@ extends Node
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
 
+## TODO make object database, with resource saved for each type of object, like for sounds/enemies
 const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 
 ## Objects will be added to Main so y sort works
@@ -29,6 +30,7 @@ func _ready() -> void:
 			# random chance to spawn a tree here
 			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
 				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+				obj.stats = ObjectDatabase.db["Tree"]
 				obj.global_position = Vector2i(r, c) * tilesize_px
 				main_node.add_child.call_deferred(obj)
 			grass_cells.append(Vector2i(r, c))

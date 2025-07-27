@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://cg05tvrnnm3jh"]
+
+[ext_resource type="Texture2D" uid="uid://cdfe2dvlpjoym" path="res://Art/sprout_lands_sprites_basic_pack/objects/basic_grass_biom_things.png" id="1_06s0v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05qsw"]
+atlas = ExtResource("1_06s0v")
+region = Rect2(0, 0, 16, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05qsw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

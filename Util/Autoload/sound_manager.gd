@@ -2,7 +2,6 @@
 extends Node
 ## Database of all sound effects with their settings
 @export var db: Dictionary[String, SoundEffectSettings]
-@export var teststr: String
 
 ## Small wrapper class to manage channels for a single audio player type
 class AudioChannelMultiplexer:
