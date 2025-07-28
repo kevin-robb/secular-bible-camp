@@ -11,6 +11,11 @@ extends Node
 ## TODO make object database, with resource saved for each type of object, like for sounds/enemies
 const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 
+const OBJECT_SCENES: Dictionary = {
+	"Tree" : preload("res://Objects/Scenes/object_tree.tscn"),
+	"ChestFront" : preload("res://Objects/Scenes/breakable_object.tscn"),
+}
+
 ## Objects will be added to Main so y sort works
 var main_node: Node2D
 
@@ -31,11 +36,16 @@ func _ready() -> void:
 	for r in range(-camera_center_tiles.x, camera_center_tiles.x):
 		for c in range(-camera_center_tiles.y, camera_center_tiles.y):
 			# random chance to spawn a tree here
-			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
-				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
-				obj.stats = object_db["Tree"]
-				obj.global_position = Vector2i(r, c) * tilesize_px
-				main_node.add_child.call_deferred(obj)
+			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1:
+				if randf() < 0.1:
+					#var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+					var obj: BreakableObject = OBJECT_SCENES["Tree"].instantiate()
+					obj.global_position = Vector2i(r, c) * tilesize_px
+					main_node.add_child.call_deferred(obj)
+				elif randf() < 0.01:
+					var obj: BreakableObject = OBJECT_SCENES["ChestFront"].instantiate()
+					obj.global_position = Vector2i(r, c) * tilesize_px
+					main_node.add_child.call_deferred(obj)
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells

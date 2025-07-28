@@ -64,6 +64,9 @@ func on_damaged(attack: Attack) -> void:
 
 func on_death() -> void:
 	alive = false
+	# disable getting hit and physics collision
+	$Hitbox.set_deferred("disabled", true)
+	$FloorCollision.set_deferred("disabled", true)
 	if stats.loot_table:
 		for stack: ItemStack in stats.loot_table.roll_loot():
 			var spawned_item : ItemDrop = item_drop.instantiate()
@@ -71,6 +74,10 @@ func on_death() -> void:
 			spawned_item.global_position = global_position
 			get_tree().current_scene.add_child.call_deferred(spawned_item)
 	# death animation
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.play("death")
+		await animated_sprite_2d.animation_finished
+	# fade out then queue_free
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.5).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(queue_free)  # free when done
@@ -78,7 +85,11 @@ func on_death() -> void:
 	tween.play()
 
 func _on_interact() -> void:
-	print("Interacted!!!")
+	# interact to open chest is same as breaking it
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.play("death")
+	on_death()
+	
 	#DialogManager.start_dialog(global_position, lines, speech_sound)
 	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
 	#await DialogManager.dialog_finished  # wait here for dialog to finish before re-enabling InteractionManager

@@ -2,36 +2,35 @@
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
-[ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="2_rciku"]
+[ext_resource type="Resource" uid="uid://tpxkaa0ercoj" path="res://Resources/LootTables/blue_dino_loot.tres" id="2_rciku"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_05qsw"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
-[ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Objects/Animations/tree_sprite_frames.tres" id="3_wq4af"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
+[ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Objects/Animations/chest_front.tres" id="6_05qsw"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Objects/Scenes/interaction_area.tscn" id="9_rciku"]
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_05qsw")
-sprite_frames = ExtResource("3_wq4af")
+sprite_frames = ExtResource("6_05qsw")
 has_collision = true
 breakable = true
 max_health = 10.0
-interactible = false
+interactible = true
 loot_table = ExtResource("2_rciku")
 do_contact_damage = false
 damage = 1.0
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
-radius = 8.0
-height = 28.0
+height = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
-radius = 4.0
-height = 8.0
+radius = 5.00001
+height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
-radius = 33.0151
+radius = 23.0
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -47,7 +46,7 @@ collision_mask = 0
 script = ExtResource("1_yeoof")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, -10)
+position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_o3xvn")
 disabled = true
 
@@ -57,10 +56,10 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_3xetp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = ExtResource("3_wq4af")
+sprite_frames = ExtResource("6_05qsw")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -10)
+offset = Vector2(0, -5)
 
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
 visible = false
