@@ -1,12 +1,26 @@
-[gd_scene load_steps=11 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene load_steps=14 format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
+[ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="2_rciku"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_05qsw"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
 [ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Objects/Animations/tree_sprite_frames.tres" id="3_wq4af"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Objects/Scenes/interaction_area.tscn" id="9_rciku"]
+
+[sub_resource type="Resource" id="Resource_3xetp"]
+script = ExtResource("3_05qsw")
+sprite_frames = ExtResource("3_wq4af")
+has_collision = true
+breakable = true
+max_health = 10.0
+interactible = false
+loot_table = ExtResource("2_rciku")
+do_contact_damage = false
+damage = 1.0
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
 radius = 8.0
@@ -25,6 +39,7 @@ y_sort_enabled = true
 collision_layer = 132
 collision_mask = 196
 script = ExtResource("1_o3xvn")
+stats = SubResource("Resource_3xetp")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 4

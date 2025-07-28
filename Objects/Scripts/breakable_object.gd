@@ -22,6 +22,18 @@ func _ready():
 	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
 	
+	#$Hitbox/CollisionShape2D.shape.radius = 8.0
+	#$Hitbox/CollisionShape2D.shape.height = 28.0
+	#$Hitbox/CollisionShape2D.position = Vector2(0.0, -10.0)
+	#
+	#$FloorCollision.shape.radius = 4.0
+	#$FloorCollision.shape.height = 8.0
+	#$FloorCollision.position = Vector2(0.0, -2.0)
+	#$FloorCollision.rotation_degrees = 90.0
+	#
+	#$AnimatedSprite2D.offset = Vector2(0.0, -10.0)
+
+	
 	if stats.breakable:
 		#assert("death" in anims, "Missing 'death' animation")
 		health.max_health = stats.max_health

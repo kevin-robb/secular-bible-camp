@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=13 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
@@ -6,8 +6,23 @@
 [ext_resource type="TileSet" uid="uid://d1kfxjswtisx8" path="res://Resources/Tileset/grass_tileset.tres" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/daynight_cycle_gradient.tres" id="2_21xkr"]
 [ext_resource type="Script" uid="uid://u4ymtlhqqcmy" path="res://Objects/Scripts/world_generation.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="6_d1ilt"]
+[ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="7_6iyac"]
+[ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Objects/Animations/tree_sprite_frames.tres" id="8_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://ckfohqhp1io7i" path="res://Objects/Scenes/enemy.tscn" id="8_ynf5e"]
 [ext_resource type="Resource" uid="uid://d0huronhodn5k" path="res://Resources/Enemy/cow.tres" id="9_hptm8"]
+
+[sub_resource type="Resource" id="Resource_d1ilt"]
+script = ExtResource("6_d1ilt")
+sprite_frames = ExtResource("8_fdnlq")
+has_collision = true
+breakable = true
+max_health = 10.0
+interactible = false
+loot_table = ExtResource("7_6iyac")
+do_contact_damage = false
+damage = 1.0
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
@@ -38,6 +53,9 @@ tile_set = ExtResource("2_8gbba")
 
 [node name="WorldGeneration" type="Node" parent="Background"]
 script = ExtResource("4_jjvhh")
+object_db = Dictionary[String, ExtResource("6_d1ilt")]({
+"Tree": SubResource("Resource_d1ilt")
+})
 
 [node name="Player" parent="." instance=ExtResource("1_g1d0g")]
 

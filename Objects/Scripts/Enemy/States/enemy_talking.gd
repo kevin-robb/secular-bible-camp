@@ -9,7 +9,7 @@ func enter():
 	enemy.current_speed = 0.0
 	enemy.talking = true
 	# Start dialog
-	DialogManager.start_dialog(enemy.global_position, enemy.LINES) #, speech_sound)
+	DialogManager.start_dialog(enemy.global_position, enemy.stats.LINES) #, speech_sound)
 	# Face toward player
 	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
 	

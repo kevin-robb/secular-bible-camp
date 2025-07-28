@@ -27,8 +27,17 @@ extends Resource
 @export var can_aggro := false
 ## If can_aggro, and a group is set, ALL enemies with this group will aggro!
 @export var aggro_group: String
+
+@export_group("Interactivity")
 ## Whether the enemy can be interacted with by the player
 @export var interactible: bool = false
+## Dialog lines when interacted with
+@export var LINES: Array[String] = [
+	"Mooooo",
+	"Wait...",
+	"Hey, knock it off!",
+	"Well, see you later"
+]
 
 @export_group("Movement")
 ## Time in seconds to accelerate to full speed from 0
@@ -67,3 +76,9 @@ var wander_speed : float
 @export var distance_curve : Curve
 ## Scale of distance curve, 1 in distance curve is equal to this many units
 @export var distance_range := 50.0
+
+
+func setup() -> void:
+	# Compute randomized stats for this entity
+	chase_speed = chase_speed_mean + randf_range(-chase_speed_variation, chase_speed_variation)
+	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)

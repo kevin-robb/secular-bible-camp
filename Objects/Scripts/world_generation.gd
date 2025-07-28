@@ -1,5 +1,8 @@
 extends Node
 
+## Database of all objects with their settings
+@export var object_db: Dictionary[String, ObjectStats]
+
 @onready var tile_map_layer_blue_dungeon: TileMapLayer = $"../TileMapLayer_BlueDungeon"
 @onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
@@ -30,7 +33,7 @@ func _ready() -> void:
 			# random chance to spawn a tree here
 			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
 				var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
-				obj.stats = ObjectDatabase.db["Tree"]
+				obj.stats = object_db["Tree"]
 				obj.global_position = Vector2i(r, c) * tilesize_px
 				main_node.add_child.call_deferred(obj)
 			grass_cells.append(Vector2i(r, c))

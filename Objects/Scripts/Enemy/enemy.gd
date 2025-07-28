@@ -18,21 +18,12 @@ var current_speed := 0.0
 
 var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
 
-const LINES: Array[String] = [
-	"Mooooo",
-	"Wait...",
-	"Hey, knock it off!",
-	"Well, see you later"
-]
-
 func _ready():
 	randomize()
 	stats = stats.duplicate()  # <-- makes any changes to stats at runtime affect only one individual enemy
+	stats.setup()  # randomly set speeds from parameters
 	# Distribute stats where they need to be
 	health.max_health = stats.max_health
-	# Compute randomized stats for this entity
-	stats.chase_speed = stats.chase_speed_mean + randf_range(-stats.chase_speed_variation, stats.chase_speed_variation)
-	stats.wander_speed = stats.wander_speed_mean + randf_range(-stats.wander_speed_variation, stats.wander_speed_variation)
 	
 	animated_sprite_2d.sprite_frames = stats.sprite_frames
 	#sprite.texture = stats.texture
