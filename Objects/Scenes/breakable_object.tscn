@@ -6,13 +6,12 @@
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_05qsw"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
-[ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Objects/Animations/chest_front.tres" id="6_05qsw"]
+[ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Objects/SpriteFrames/chest_side.tres" id="6_3xetp"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
-[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Objects/Scenes/interaction_area.tscn" id="9_rciku"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_rciku"]
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_05qsw")
-sprite_frames = ExtResource("6_05qsw")
 has_collision = true
 breakable = true
 max_health = 10.0
@@ -23,14 +22,15 @@ damage = 1.0
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
-height = 20.0
+radius = 7.0
+height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
-radius = 5.00001
-height = 16.0
+radius = 5.0
+height = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
-radius = 23.0
+radius = 21.0
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -46,7 +46,7 @@ collision_mask = 0
 script = ExtResource("1_yeoof")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, -4)
+position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_o3xvn")
 disabled = true
 
@@ -56,10 +56,10 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_3xetp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = ExtResource("6_05qsw")
+sprite_frames = ExtResource("6_3xetp")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -5)
+offset = Vector2(2, -5)
 
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
 visible = false

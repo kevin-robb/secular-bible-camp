@@ -80,3 +80,5 @@ func interrupt_dialog() -> void:
 		auto_hide_timer.wait_time = 1.0
 		auto_hide_timer.timeout.connect(_advance_dialog_or_finish)
 		add_child(auto_hide_timer)
+
+## TODO auto-interrupt, less harshly, when player walks too far away

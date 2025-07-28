@@ -1,0 +1,80 @@
+[gd_scene load_steps=14 format=3 uid="uid://cobwmdkslx1yd"]
+
+[ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_nfod8"]
+[ext_resource type="Resource" uid="uid://tpxkaa0ercoj" path="res://Resources/LootTables/blue_dino_loot.tres" id="2_hwka0"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_hifyt"]
+[ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="4_e5i0s"]
+[ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Objects/SpriteFrames/chest_side.tres" id="5_21bf1"]
+[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="6_37wp8"]
+[ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_om8fm"]
+[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="8_kx3p4"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_svbaj"]
+
+[sub_resource type="Resource" id="Resource_3xetp"]
+script = ExtResource("3_hifyt")
+has_collision = true
+breakable = true
+max_health = 10.0
+interactible = true
+loot_table = ExtResource("2_hwka0")
+do_contact_damage = false
+damage = 1.0
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
+radius = 7.0
+height = 22.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
+radius = 21.0
+
+[node name="BreakableObject" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
+collision_layer = 132
+collision_mask = 196
+script = ExtResource("1_nfod8")
+stats = SubResource("Resource_3xetp")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_e5i0s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_o3xvn")
+disabled = true
+
+[node name="FloorCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+rotation = 1.57079
+shape = SubResource("CapsuleShape2D_3xetp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("5_21bf1")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(2, -5)
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("6_37wp8")]
+visible = false
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+script = ExtResource("7_om8fm")
+hitbox = NodePath("../Hitbox")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+invincibility_time = 0.1
+
+[node name="RenderDistance" type="Node" parent="."]
+script = ExtResource("8_kx3p4")
+
+[node name="InteractionArea" parent="." instance=ExtResource("9_svbaj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_05qsw")

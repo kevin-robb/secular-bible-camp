@@ -1,19 +1,19 @@
 extends Node
-
-## Database of all objects with their settings
-@export var object_db: Dictionary[String, ObjectStats]
+#
+### Database of all objects with their settings
+#@export var object_db: Dictionary[String, ObjectStats]
 
 @onready var tile_map_layer_blue_dungeon: TileMapLayer = $"../TileMapLayer_BlueDungeon"
 @onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
 
-## TODO make object database, with resource saved for each type of object, like for sounds/enemies
-const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
+#const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
 
 const OBJECT_SCENES: Dictionary = {
-	"Tree" : preload("res://Objects/Scenes/object_tree.tscn"),
-	"ChestFront" : preload("res://Objects/Scenes/breakable_object.tscn"),
+	"Tree" : preload("res://Objects/Scenes/Objects/tree.tscn"),
+	"ChestFront" : preload("res://Objects/Scenes/Objects/chest_front.tscn"),
+	"ChestSide" : preload("res://Objects/Scenes/Objects/chest_side.tscn"),
 }
 
 ## Objects will be added to Main so y sort works
@@ -35,17 +35,9 @@ func _ready() -> void:
 	var grass_cells: Array[Vector2i] = []
 	for r in range(-camera_center_tiles.x, camera_center_tiles.x):
 		for c in range(-camera_center_tiles.y, camera_center_tiles.y):
-			# random chance to spawn a tree here
-			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1:
-				if randf() < 0.1:
-					#var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
-					var obj: BreakableObject = OBJECT_SCENES["Tree"].instantiate()
-					obj.global_position = Vector2i(r, c) * tilesize_px
-					main_node.add_child.call_deferred(obj)
-				elif randf() < 0.01:
-					var obj: BreakableObject = OBJECT_SCENES["ChestFront"].instantiate()
-					obj.global_position = Vector2i(r, c) * tilesize_px
-					main_node.add_child.call_deferred(obj)
+			if abs(r) < camera_center_tiles.x - 1 and abs(c) < camera_center_tiles.y - 1 and randf() < 0.1:
+				# random chance to spawn a tree here
+				spawn_object(Vector2i(r, c) * tilesize_px)
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells
@@ -58,3 +50,12 @@ func _ready() -> void:
 		fence_cells.append(Vector2i(camera_center_tiles.x - 1, c))
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 1, 0)
 	
+
+## Spawn an object on the given location
+func spawn_object(pos: Vector2) -> void:
+	var obj_type: String = "Tree"
+	if randf() < 0.01:
+		obj_type = "Chest" + ("Front" if randf() < 0.5 else "Side")
+	var obj: BreakableObject = OBJECT_SCENES[obj_type].instantiate()
+	obj.global_position = pos
+	main_node.add_child.call_deferred(obj)

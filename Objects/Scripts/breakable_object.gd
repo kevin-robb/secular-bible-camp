@@ -17,7 +17,12 @@ func _ready():
 	assert(stats, "Must set ObjectStats")
 	randomize()
 
-	animated_sprite_2d.sprite_frames = stats.sprite_frames
+	if stats.sprite_frames:  # makes it easier to omit it here when copying the scene itself to make new objects
+		animated_sprite_2d.sprite_frames = stats.sprite_frames
+	
+	if randf() < 0.5:
+		animated_sprite_2d.flip_h = true
+		animated_sprite_2d.offset.x *= -1
 	# Check all required animations are present.
 	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame

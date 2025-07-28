@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ckveixdfggdek"]
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_65gto"]
-[ext_resource type="Script" uid="uid://odbfgcuof7f0" path="res://Objects/Scripts/interaction_manager.gd" id="1_kmp3m"]
+[ext_resource type="Script" uid="uid://odbfgcuof7f0" path="res://Util/Autoload/interaction_manager.gd" id="1_kmp3m"]
 
 [node name="InteractionManager" type="Node2D"]
 script = ExtResource("1_kmp3m")

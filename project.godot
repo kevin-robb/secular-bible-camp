@@ -24,7 +24,7 @@ CameraShake="*res://Util/Autoload/camera_shake.gd"
 Items="*res://Util/Items/items.gd"
 EnemySpawner="*res://Util/Autoload/enemy_spawner.gd"
 HitPause="*res://Util/Autoload/hit_pause.gd"
-InteractionManager="*res://Objects/Scenes/interaction_manager.tscn"
+InteractionManager="*res://Util/Autoload/interaction_manager.tscn"
 DialogManager="*res://Util/Autoload/dialog_manager.gd"
 DamageNumbers="*res://Util/Autoload/damage_numbers.gd"
 

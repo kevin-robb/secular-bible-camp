@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_of2t7"]
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="2_t3jb1"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_ou3hs"]
-[ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Objects/Animations/tree_sprite_frames.tres" id="4_qyb7w"]
+[ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Objects/SpriteFrames/tree.tres" id="4_qyb7w"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="5_wvljq"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="6_idcav"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_50c4d"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="8_qns72"]
-[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Objects/Scenes/interaction_area.tscn" id="9_g1ihy"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_g1ihy"]
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_ou3hs")

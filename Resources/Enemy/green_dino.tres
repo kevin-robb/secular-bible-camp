@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="1_7rk43"]
 [ext_resource type="Resource" uid="uid://cj0wtisldh0jo" path="res://Resources/LootTables/green_dino_loot.tres" id="1_fvcob"]
-[ext_resource type="SpriteFrames" uid="uid://c2i1odi3dnr71" path="res://Objects/Animations/dino_green_sprite_frames.tres" id="2_qajhp"]
+[ext_resource type="SpriteFrames" uid="uid://c2i1odi3dnr71" path="res://Objects/SpriteFrames/dino_green.tres" id="2_qajhp"]
 
 [sub_resource type="Curve" id="Curve_2q65h"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.32967, 0.0, 0, 0]

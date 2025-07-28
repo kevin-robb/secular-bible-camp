@@ -1,0 +1,68 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://dcfysww7yy648"]
+
+[ext_resource type="Texture2D" uid="uid://bo5gexswwhupk" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/chest.png" id="1_xh7sw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ms815"]
+atlas = ExtResource("1_xh7sw")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdoyr"]
+atlas = ExtResource("1_xh7sw")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j85df"]
+atlas = ExtResource("1_xh7sw")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kg6k"]
+atlas = ExtResource("1_xh7sw")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twpkx"]
+atlas = ExtResource("1_xh7sw")
+region = Rect2(96, 48, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ms815")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdoyr")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j85df")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kg6k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j85df")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kg6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twpkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ms815")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdoyr")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 5.0
+}]
