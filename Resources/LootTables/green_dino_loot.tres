@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="LootTable" load_steps=7 format=3 uid="uid://cj0wtisldh0jo"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_y2ygo"]
-[ext_resource type="Resource" uid="uid://bi74twc4r5grv" path="res://Resources/Items/Materials/bone.tres" id="2_y2ygo"]
-[ext_resource type="Resource" uid="uid://oe0rjdkho8ce" path="res://Resources/Items/Materials/flask.tres" id="3_ciksp"]
+[ext_resource type="Resource" uid="uid://bi74twc4r5grv" path="res://Resources/Items/Materials/small_rock.tres" id="2_y2ygo"]
+[ext_resource type="Resource" uid="uid://oe0rjdkho8ce" path="res://Resources/Items/Materials/carrot.tres" id="3_ciksp"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="3_ehh6d"]
 
 [sub_resource type="Resource" id="Resource_jq6rg"]

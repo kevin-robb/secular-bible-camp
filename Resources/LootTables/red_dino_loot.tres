@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_vvps4"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_ikg4l"]
-[ext_resource type="Resource" uid="uid://cmvlcetyofgvy" path="res://Resources/Items/Materials/firework.tres" id="3_bvjuc"]
+[ext_resource type="Resource" uid="uid://cmvlcetyofgvy" path="res://Resources/Items/Materials/twig.tres" id="3_bvjuc"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="4_ly4uj"]
 
 [sub_resource type="Resource" id="Resource_fko8t"]

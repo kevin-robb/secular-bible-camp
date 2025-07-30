@@ -1,16 +1,16 @@
 [gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://bi74twc4r5grv"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_22cej"]
-[ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="2_icgw5"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items/items_spritesheet.png" id="2_0sdo7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ynq4w"]
-atlas = ExtResource("2_icgw5")
-region = Rect2(512, 192, 16, 16)
+atlas = ExtResource("2_0sdo7")
+region = Rect2(32, 80, 16, 16)
 
 [resource]
 script = ExtResource("1_22cej")
 type = 0
-item_name = "Bone"
+item_name = "Small Rock"
 sprite = SubResource("AtlasTexture_ynq4w")
 pickup_sound_key = "CollectItem"
 max_stack_size = 100

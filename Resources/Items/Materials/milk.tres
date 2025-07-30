@@ -1,13 +1,8 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://21167svkb1q3"]
+[gd_resource type="Resource" script_class="Item" load_steps=5 format=3 uid="uid://21167svkb1q3"]
 
-[ext_resource type="Script" uid="uid://brtwi6ok42jua" path="res://Util/Strategy/speed_bullet_strategy.gd" id="1_sjes7"]
+[ext_resource type="Resource" uid="uid://biohhit4wb04x" path="res://Resources/Strategies/particles.tres" id="1_vaa3o"]
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="2_vaa3o"]
 [ext_resource type="Texture2D" uid="uid://ogcsg3v54vu4" path="res://Art/sprout_lands_sprites_basic_pack/objects/simple_milk_and_grass_item.png" id="5_4ihaa"]
-
-[sub_resource type="Resource" id="Resource_41twg"]
-script = ExtResource("1_sjes7")
-speed_increase = 50.0
-metadata/_custom_type_script = "uid://brtwi6ok42jua"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d8gal"]
 atlas = ExtResource("5_4ihaa")
@@ -20,5 +15,5 @@ item_name = "Milk"
 sprite = SubResource("AtlasTexture_d8gal")
 pickup_sound_key = "CollectItem"
 max_stack_size = 1
-bullet_strategy = SubResource("Resource_41twg")
+bullet_strategy = ExtResource("1_vaa3o")
 metadata/_custom_type_script = "uid://sujqkhedxmth"

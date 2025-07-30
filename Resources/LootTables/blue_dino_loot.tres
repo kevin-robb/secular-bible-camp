@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="1_hkqn0"]
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_n5mm6"]
-[ext_resource type="Resource" uid="uid://dh5d7qp354vxq" path="res://Resources/Items/Materials/fish.tres" id="2_plolb"]
+[ext_resource type="Resource" uid="uid://dh5d7qp354vxq" path="res://Resources/Items/Materials/death_shroom.tres" id="2_plolb"]
 
 [sub_resource type="Resource" id="Resource_jq6rg"]
 script = ExtResource("1_n5mm6")

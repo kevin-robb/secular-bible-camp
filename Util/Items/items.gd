@@ -17,23 +17,23 @@ extends Node
 var EMPTY : Item = Item.new()
 const STICK : Item = preload("res://Resources/Items/Materials/stick.tres")
 const ROCK : Item = preload("res://Resources/Items/Materials/rock.tres")
-const BONE : Item = preload("res://Resources/Items/Materials/bone.tres")
-const FISH : Item = preload("res://Resources/Items/Materials/fish.tres")
+const SMALL_ROCK : Item = preload("res://Resources/Items/Materials/small_rock.tres")
+const DEATH_SHROOM : Item = preload("res://Resources/Items/Materials/death_shroom.tres")
 const EGG : Item = preload("res://Resources/Items/Materials/egg.tres")
+const RED_MUSHROOM : Item = preload("res://Resources/Items/Materials/red_mushroom.tres")
 const CARROT : Item = preload("res://Resources/Items/Materials/carrot.tres")
-const FLASK : Item = preload("res://Resources/Items/Materials/flask.tres")
-const FIREWORK : Item = preload("res://Resources/Items/Materials/firework.tres")
+const TWIG : Item = preload("res://Resources/Items/Materials/twig.tres")
 
 var all_items = [
 	EMPTY,
 	STICK,
 	ROCK,
-	BONE,
-	FISH,
+	SMALL_ROCK,
+	DEATH_SHROOM,
 	EGG,
+	RED_MUSHROOM,
 	CARROT,
-	FLASK,
-	FIREWORK,
+	TWIG,
 ]
 
 var item_registry := {}
