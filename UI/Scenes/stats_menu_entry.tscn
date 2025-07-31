@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://d007k3qs1vutk"]
+
+[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_rbbua"]
+[ext_resource type="Script" uid="uid://b83mut6vbfiyv" path="res://UI/Scripts/stats_menu_entry.gd" id="3_rbbua"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="3_w6pkq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j0xk"]
+atlas = ExtResource("3_w6pkq")
+region = Rect2(96, 0, 16, 16)
+
+[node name="StatsMenuEntry" type="Control"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 60.0
+offset_bottom = 60.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_rbbua")
+script = ExtResource("3_rbbua")
+
+[node name="ItemSprite" type="Sprite2D" parent="."]
+position = Vector2(30, 30)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_4j0xk")
+region_rect = Rect2(208, 96, 16, 16)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 90.0
+offset_bottom = 19.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "10.0"

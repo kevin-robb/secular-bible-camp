@@ -33,7 +33,7 @@ var inv_timer : Timer
 	set(val):
 		max_health = val
 		max_health_changed.emit(max_health)
-		health = max_health
+		#health = max_health
 @onready var health := max_health:
 	set(val):
 		health = val
@@ -55,6 +55,9 @@ func _ready():
 	
 	max_health_changed.emit(max_health)
 	health_changed.emit(health)
+	
+	if "change_max_health" in owner:
+		owner.change_max_health.connect(on_max_health_change)
 	
 	if invincibility_time > 0.0:
 		inv_timer = Timer.new()
@@ -87,13 +90,7 @@ func on_damaged(attack: Attack):
 		tween.play()
 
 	if health <= 0:
-		died.emit()
-		if hitbox:  # don't need to detect collisions anymore
-			hitbox.set_deferred("disabled", true)
-		if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
-			animated_sprite_2d.play("death")
-		if animation_player:
-			animation_player.play("death")
+		death()
 	else:
 		if inv_timer:
 			inv_timer.start()
@@ -101,8 +98,26 @@ func on_damaged(attack: Attack):
 			if hitbox:
 				hitbox.set_deferred("disabled", true)
 
+func death():
+	died.emit()
+	if hitbox:  # don't need to detect collisions anymore
+		hitbox.set_deferred("disabled", true)
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.play("death")
+	if animation_player:
+		animation_player.play("death")
+
 
 func on_inv_timer_timeout():
 	invincible = false
 	if hitbox:
 		hitbox.set_deferred("disabled", false)
+
+
+## Use negative input to lower max health, positive input to increase it
+func on_max_health_change(max_health_increase: float):
+	max_health += max_health_increase
+	if max_health_increase > 0:
+		health += max_health_increase  # only ever increase current health
+	if max_health <= 0:
+		death()

@@ -12,7 +12,7 @@ class_name WeaponManager
 @export var weapon_stats_list: Array[WeaponStats]
 
 @onready var player : Player = get_owner()
-@onready var label : Label = $"../CanvasLayer/FullScreenWidth/Control/CurrentWeaponLabel"
+@onready var label: Label = $"../CanvasLayer/FullScreenWidth/InventoryControl/CurrentWeaponLabel"
 
 var current_weapon_index: int = 0
 var current_weapon: Weapon

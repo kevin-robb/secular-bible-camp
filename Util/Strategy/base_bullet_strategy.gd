@@ -1,5 +1,5 @@
 class_name BaseBulletStrategy
-extends Resource
+extends BaseUpgradeStrategy
 
 ###########################################
 # Strategy Relevant Code:
