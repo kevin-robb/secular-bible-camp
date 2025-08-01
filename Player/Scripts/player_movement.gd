@@ -14,6 +14,18 @@ extends Node
 
 @onready var player : Player = get_owner()
 
+func _ready() -> void:
+	if "change_max_speed" in player:
+		player.change_max_speed.connect(on_max_speed_change)
+
+
+## Use negative input to lower max speed, positive input to increase it, 0 to just update display
+func on_max_speed_change(max_speed_increase: float):
+	max_speed += max_speed_increase
+	if max_speed_increase < 0:
+		# don't let max speed become negative or zero (or so small it's basically zero) 
+		max_speed = max(max_speed, 0.1)
+
 
 func _physics_process(delta):
 	if !player.alive:

@@ -57,6 +57,7 @@ func _ready():
 	health_changed.emit(health)
 	
 	if "change_max_health" in owner:
+		# signal emitted from player.gd when max health is upgraded
 		owner.change_max_health.connect(on_max_health_change)
 	
 	if invincibility_time > 0.0:

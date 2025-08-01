@@ -18,10 +18,15 @@ func roll_loot() -> Array[ItemStack]:
 	var total_weight: float = 0.0
 	for w in weights:
 		total_weight += w
-	# remaining weight is chance for NO drop
-	assert(total_weight <= 1.0, "Loot table cumulative weights cannot sum to more than 1.0")
-	var weight_no_drop: float = 1.0 - total_weight
-	weights.append(weight_no_drop)  # final entry will correspond to NO DROP
+	if total_weight <= 1:
+		# remaining weight is chance for NO drop
+		var weight_no_drop: float = 1.0 - total_weight
+		weights.append(weight_no_drop)  # final entry will correspond to NO DROP
+	else:
+		# weights sum to more than 1, normalize and assume there is no chance for no drop
+		# TODO is this actually necessary?
+		for i in range(len(weights)):
+			weights[i] /= total_weight
 	
 	for i in roll_times:
 		var index := rng.rand_weighted(weights)

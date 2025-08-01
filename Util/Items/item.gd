@@ -25,7 +25,7 @@ enum TYPE {
 
 @export_group("Upgrade-Only")
 ## Upgrade strategy to give player when collected
-@export var bullet_strategy : BaseBulletStrategy
+@export var upgrade_strategy : BaseUpgradeStrategy
 
 
 func _to_string() -> String:

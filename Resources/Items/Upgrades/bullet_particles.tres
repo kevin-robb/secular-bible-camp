@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://21167svkb1q3"]
+
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_5sxyw"]
+[ext_resource type="Texture2D" uid="uid://ogcsg3v54vu4" path="res://Art/sprout_lands_sprites_basic_pack/objects/simple_milk_and_grass_item.png" id="2_rnpt7"]
+[ext_resource type="Script" uid="uid://cfj30vxxwb311" path="res://Util/Strategy/particle_bullet_strategy.gd" id="3_7k8fx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8gal"]
+atlas = ExtResource("2_rnpt7")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pliu7"]
+script = ExtResource("3_7k8fx")
+metadata/_custom_type_script = "uid://cfj30vxxwb311"
+
+[resource]
+script = ExtResource("1_5sxyw")
+type = 1
+item_name = "Milk"
+sprite = SubResource("AtlasTexture_d8gal")
+pickup_sound_key = "CollectItem"
+max_stack_size = 1
+upgrade_strategy = SubResource("Resource_pliu7")
+metadata/_custom_type_script = "uid://sujqkhedxmth"

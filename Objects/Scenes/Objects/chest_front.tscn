@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://t7sloehrjh2e"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_jrvno"]
-[ext_resource type="Resource" uid="uid://tpxkaa0ercoj" path="res://Resources/LootTables/blue_dino_loot.tres" id="2_1am2q"]
+[ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="2_cejgx"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_bb1hu"]
 [ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Objects/SpriteFrames/chest_front.tres" id="4_mhe10"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="5_34hep"]
@@ -17,7 +17,7 @@ has_collision = true
 breakable = true
 max_health = 10.0
 interactible = true
-loot_table = ExtResource("2_1am2q")
+loot_table = ExtResource("2_cejgx")
 do_contact_damage = false
 damage = 1.0
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

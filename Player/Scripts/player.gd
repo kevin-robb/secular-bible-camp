@@ -42,26 +42,23 @@ func on_death() -> void:
 
 ## Signal emitted from Player to Health to indicate a max health upgrade (or downgrade)
 signal change_max_health(max_health_increase: float)
-
-# TODO kind of need to have all the main stats controlled in one 
-# place to make handling upgrades and updating the stats display less annoying
-var total_piercing: int = 1
-var total_extra_damage: float = 0.0
+## Signal emitted from Player to player_movement.gd to indicate a max speed upgrade (or downgrade)
+signal change_max_speed(max_speed_increase: float)
 
 func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 	if upgrade_strategy is BaseBulletStrategy:
+		# add to list of upgrades applied to each bullet when fired
 		upgrades.append(upgrade_strategy)
 		# update stats display
 		if upgrade_strategy is DamageBulletStrategy:
-			total_extra_damage += upgrade_strategy.extra_damage
-			stats_menu.update_stat("Damage", total_extra_damage)
+			stats_menu.update_stat("Damage", upgrade_strategy.extra_damage)
 		elif upgrade_strategy is PierceBulletStrategy:
-			total_piercing += 1
-			stats_menu.update_stat("Piercing", total_piercing)
+			stats_menu.update_stat("Piercing", upgrade_strategy.extra_pierce)
 			
 	else:  # player upgrade
 		if upgrade_strategy is PlayerHealthStrategy:
 			change_max_health.emit(upgrade_strategy.max_health_increase)
-			#stats_menu.update_stat("Health", max_health)
+			stats_menu.update_stat("Health", upgrade_strategy.max_health_increase)
 		elif upgrade_strategy is PlayerSpeedStrategy:
-			pass
+			change_max_speed.emit(upgrade_strategy.speed_increase)
+			stats_menu.update_stat("PlayerSpeed", upgrade_strategy.speed_increase)

@@ -47,7 +47,7 @@ func update_display():
 			overhead_label.text = ""
 		Item.TYPE.UPGRADE:
 			count_label.text = ""
-			overhead_label.text = stack.item.bullet_strategy.upgrade_text
+			overhead_label.text = stack.item.upgrade_strategy.upgrade_text
 
 	if randomize_color:
 		item_sprite.modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1))
@@ -71,8 +71,8 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 				target = null
 		Item.TYPE.UPGRADE:
 			# Add upgrade to player, and run collect() to play sound and free this instance
-			#body.upgrades.append(stack.item.bullet_strategy)
-			body.obtain_upgrade(stack.item.bullet_strategy)
+			#body.upgrades.append(stack.item.upgrade_strategy)
+			body.obtain_upgrade(stack.item.upgrade_strategy)
 			collect()
 
 

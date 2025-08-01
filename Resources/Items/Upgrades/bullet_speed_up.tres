@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://dbpswexhjjrry"]
+
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_wgibp"]
+[ext_resource type="Script" uid="uid://brtwi6ok42jua" path="res://Util/Strategy/speed_bullet_strategy.gd" id="2_ddhab"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items/items_spritesheet.png" id="2_em5ht"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34x3u"]
+atlas = ExtResource("2_em5ht")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="Resource" id="Resource_em5ht"]
+script = ExtResource("2_ddhab")
+speed_increase = 50.0
+metadata/_custom_type_script = "uid://brtwi6ok42jua"
+
+[resource]
+script = ExtResource("1_wgibp")
+type = 1
+item_name = "Corn"
+sprite = SubResource("AtlasTexture_34x3u")
+pickup_sound_key = "CollectItem"
+max_stack_size = 100
+upgrade_strategy = SubResource("Resource_em5ht")
+metadata/_custom_type_script = "uid://sujqkhedxmth"

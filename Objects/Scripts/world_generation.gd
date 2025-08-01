@@ -54,7 +54,7 @@ func _ready() -> void:
 ## Spawn an object on the given location
 func spawn_object(pos: Vector2) -> void:
 	var obj_type: String = "Tree"
-	if randf() < 0.01:
+	if randf() < 0.1:
 		obj_type = "Chest" + ("Front" if randf() < 0.5 else "Side")
 	var obj: BreakableObject = OBJECT_SCENES[obj_type].instantiate()
 	obj.global_position = pos

@@ -324,13 +324,15 @@ offset_right = 58.0
 offset_bottom = 87.0
 text = "FPS"
 
-[node name="StatsMenuDisplay" type="Control" parent="CanvasLayer/FullScreenWidth"]
+[node name="StatsMenuDisplay" type="Control" parent="CanvasLayer/FullScreenWidth" node_paths=PackedStringArray("health_node", "player_movement")]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
 script = ExtResource("21_gpjlu")
+health_node = NodePath("../../../Health")
+player_movement = NodePath("../../../PlayerMovement")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay"]
 layout_mode = 1

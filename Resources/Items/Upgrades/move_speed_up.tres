@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://l11ltiun6ojj"]
+
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_lpwy5"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="2_l7iu0"]
+[ext_resource type="Script" uid="uid://dkv84v1pocdpv" path="res://Util/Strategy/player_speed_strategy.gd" id="3_fe4xf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra1qa"]
+atlas = ExtResource("2_l7iu0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tmr23"]
+script = ExtResource("3_fe4xf")
+speed_increase = 50.0
+metadata/_custom_type_script = "uid://dkv84v1pocdpv"
+
+[resource]
+script = ExtResource("1_lpwy5")
+type = 1
+item_name = "Red Mushroom"
+sprite = SubResource("AtlasTexture_ra1qa")
+pickup_sound_key = "CollectItem"
+max_stack_size = 100
+upgrade_strategy = SubResource("Resource_tmr23")
+metadata/_custom_type_script = "uid://sujqkhedxmth"
