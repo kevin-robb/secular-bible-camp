@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://cbwk8xwl2hah1"]
+[gd_scene load_steps=50 format=3 uid="uid://cbwk8xwl2hah1"]
 
 [ext_resource type="Script" uid="uid://dk3bohwly35w" path="res://Util/Autoload/sound_manager.gd" id="1_4ylvi"]
 [ext_resource type="Script" uid="uid://l08nnxcpq5v1" path="res://Util/Classes/sound_effect_settings.gd" id="2_e6aic"]
@@ -22,6 +22,20 @@
 [ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="20_83btk"]
 [ext_resource type="AudioStream" uid="uid://crxu782w01w5b" path="res://Sound/collectgem.mp3" id="21_b6hvy"]
 [ext_resource type="AudioStream" uid="uid://1vyhslc772x6" path="res://Sound/hitHurt.wav" id="22_ayh8c"]
+[ext_resource type="AudioStream" uid="uid://cshi0y2fowutb" path="res://Sound/DotDungeonEP/01_main_menu.wav" id="23_v6xro"]
+[ext_resource type="AudioStream" uid="uid://bve63i52vxapj" path="res://Sound/DotDungeonEP/02_player_+_character.wav" id="24_8pjlb"]
+[ext_resource type="AudioStream" uid="uid://ca5d8g7cl1n1f" path="res://Sound/DotDungeonEP/03_hometown.wav" id="25_lg62o"]
+[ext_resource type="AudioStream" uid="uid://usbmkx8ta5qr" path="res://Sound/DotDungeonEP/04_adventurers.wav" id="26_vyqr4"]
+[ext_resource type="AudioStream" uid="uid://y77eper652m0" path="res://Sound/DotDungeonEP/05_lost_city.wav" id="27_83btk"]
+[ext_resource type="AudioStream" uid="uid://b63yo5f41y2i5" path="res://Sound/DotDungeonEP/06_dungeon_entrance.wav" id="28_b6hvy"]
+[ext_resource type="AudioStream" uid="uid://dsjyyuih5kv2p" path="res://Sound/DotDungeonEP/07_the_long_climb_down.wav" id="29_ayh8c"]
+[ext_resource type="AudioStream" uid="uid://pkmdwdhcd3sa" path="res://Sound/DotDungeonEP/08_perfect_blue.wav" id="30_wcluh"]
+[ext_resource type="AudioStream" uid="uid://i8hjigjict0v" path="res://Sound/DotDungeonEP/09_encounter.wav" id="31_b0vim"]
+[ext_resource type="AudioStream" uid="uid://hul8fvqlg0yb" path="res://Sound/DotDungeonEP/10_survivors_guilt.wav" id="32_r3do4"]
+[ext_resource type="AudioStream" uid="uid://cdks026w1537j" path="res://Sound/DotDungeonEP/11_the_long_climb_out.wav" id="33_pomyb"]
+[ext_resource type="AudioStream" uid="uid://jddvxs7jc1kb" path="res://Sound/DotDungeonEP/12_in_memory.wav" id="34_y8n37"]
+[ext_resource type="AudioStream" uid="uid://dj2tftt2nak47" path="res://Sound/DotDungeonEP/13_encounter_2.wav" id="35_eu80y"]
+[ext_resource type="AudioStream" uid="uid://caeda8dyusvmm" path="res://Sound/DotDungeonEP/14_boss_music.wav" id="36_18aqh"]
 
 [sub_resource type="Resource" id="Resource_lklqo"]
 script = ExtResource("2_e6aic")
@@ -90,7 +104,7 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 [sub_resource type="Resource" id="Resource_l1gct"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("6_4vtvp"), ExtResource("10_tbc56"), ExtResource("13_ti4ko")])
-volume_linear = 0.5
+volume_linear = 0.3
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
@@ -98,7 +112,7 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 [sub_resource type="Resource" id="Resource_snpn4"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("11_5ejk7"), ExtResource("12_lcw33")])
-volume_linear = 0.5
+volume_linear = 0.3
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
@@ -106,7 +120,7 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 [sub_resource type="Resource" id="Resource_seuwq"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("14_d2cl1"), ExtResource("15_sl2ba"), ExtResource("16_v6xro"), ExtResource("17_8pjlb"), ExtResource("18_lg62o")])
-volume_linear = 0.5
+volume_linear = 0.2
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
@@ -119,6 +133,14 @@ pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
+[sub_resource type="Resource" id="Resource_xq64o"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("23_v6xro"), ExtResource("24_8pjlb"), ExtResource("25_lg62o"), ExtResource("26_vyqr4"), ExtResource("27_83btk"), ExtResource("28_b6hvy"), ExtResource("29_ayh8c"), ExtResource("30_wcluh"), ExtResource("31_b0vim"), ExtResource("32_r3do4"), ExtResource("33_pomyb"), ExtResource("34_y8n37"), ExtResource("35_eu80y"), ExtResource("36_18aqh")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
 [node name="SoundManager" type="Node2D"]
 script = ExtResource("1_4ylvi")
 db = Dictionary[String, ExtResource("2_e6aic")]({
@@ -126,6 +148,7 @@ db = Dictionary[String, ExtResource("2_e6aic")]({
 "CollectItem": SubResource("Resource_e6aic"),
 "DayStart": SubResource("Resource_xiilo"),
 "DialogText": SubResource("Resource_2b4ok"),
+"DotDungeonEp": SubResource("Resource_xq64o"),
 "EnemyHurt": SubResource("Resource_hv3b2"),
 "NightStart": SubResource("Resource_wbw21"),
 "PlayerHurt": SubResource("Resource_cv2sk"),
@@ -135,4 +158,3 @@ db = Dictionary[String, ExtResource("2_e6aic")]({
 "WeatherRain": SubResource("Resource_seuwq"),
 "WizardsAndWastesOst": SubResource("Resource_slqad")
 })
-teststr = "here is a test"

@@ -16,6 +16,10 @@ signal day_start()
 ## Signal emitted when it becomes nighttime
 signal night_start()
 
+
+## Chance to rain on transition between day/night
+@export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE := 0.1
+
 ## Types of weather states
 enum WEATHER_STATE {CLEAR, RAIN}
 ## Signal emitted when the weather changes
@@ -48,7 +52,6 @@ func _ready() -> void:
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
 	# begin the background audio track for the initial day/night state
-	await SoundManager.ready
 	if is_nighttime(INITIAL_HOUR):
 		on_nighttime_start()
 	else:
@@ -87,17 +90,13 @@ func _recalculate_time() -> void:
 	elif hour == NIGHT_HOUR and minute == 0:
 		night_start.emit()
 
-## Chance to rain on transition between day/night
-@export var chance_to_rain := 0.5
-
 ## Get whether a particular hour is considered nighttime (true) or daytime (false)
 func is_nighttime(hour: int) -> bool:
 	return hour <= DAY_HOUR or hour >= NIGHT_HOUR
 
 ## Check whether the weather should change. Called on transitions between night/day.
 func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
-	SoundManager.stop_background_channel(0)
-	if randf() < chance_to_rain:
+	if randf() < DAILY_RAIN_CHANCE:
 		current_weather_state = WEATHER_STATE.RAIN
 		SoundManager.play_background_sound(0, "WeatherRain")
 	else:
@@ -110,14 +109,12 @@ func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
 
 ## Do stuff when it becomes daytime
 func on_daytime_start():
-	await SoundManager.ready
 	SoundManager.play_sound("DayStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start():
-	await SoundManager.ready
 	SoundManager.play_sound("NightStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
