@@ -26,7 +26,8 @@ func _process(delta: float) -> void:
 	sprite.modulate.a = 1 - lifetime_ratio**3
 
 func _physics_process(delta: float) -> void:
-	var direction = Vector2.RIGHT.rotated(rotation)
+	var direction = Vector2.RIGHT.rotated(rotation + stats.rotation_speed * current_lifetime)
+	sprite.rotation = stats.rotation_speed * current_lifetime + PI/2
 	# apply deceleration via damping
 	var flat_dampen = stats.dampening*delta
 	var scaled_dampen = stats.dampening_ratio * current_speed

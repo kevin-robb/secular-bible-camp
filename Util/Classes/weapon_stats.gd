@@ -18,6 +18,8 @@ enum WEAPON_TYPE {GUN, MELEE}
 @export var crit_damage_mult := 2.0
 
 @export_group("Gun-Only Stats")
+## Whether the bullet will be destroyed on hitting something or just phase through
+@export var has_physics_collision := false
 ## How fast the bullet will travel
 @export var speed := 200.0
 ## Number of enemies a bullet can pass through before being destroyed
@@ -30,6 +32,5 @@ enum WEAPON_TYPE {GUN, MELEE}
 @export var dampening_ratio : float = 0.05
 ## Flat dampening coefficient. Only takes effect when speed is very low
 @export var dampening : float = 50.0
-
-## Whether the bullet will be destroyed on hitting something or just phase through
-@export var has_physics_collision := false
+## If nonzero, bullet will spiral at this speed instead of going in a straight line
+@export var rotation_speed := 0.0
