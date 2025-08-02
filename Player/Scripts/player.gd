@@ -5,7 +5,7 @@ signal damaged
 
 @export var inventory_ui : Control
 ## All player-level upgrade Strategies obtained so far
-var upgrades : Array[BaseBulletStrategy] = []
+@export var upgrades : Array[BaseBulletStrategy] = []
 var alive := true
 var inventory : Inventory = Inventory.new()
 @onready var player_sprite: Sprite2D = $PlayerSprite
