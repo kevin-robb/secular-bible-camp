@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AoEStats" load_steps=7 format=3 uid="uid://c3f0xmnwimh7m"]
+
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="1_66lvl"]
+[ext_resource type="Script" uid="uid://bxuluid71svi1" path="res://Util/Classes/aoe_stats.gd" id="2_5ueeh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o61fv"]
+atlas = ExtResource("1_66lvl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u7eb"]
+atlas = ExtResource("1_66lvl")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6k4l"]
+atlas = ExtResource("1_66lvl")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vketu"]
+atlas = ExtResource("1_66lvl")
+region = Rect2(80, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_5ueeh")
+area_radius = 50.0
+attack_damage = 1.0
+cooldown_time = 1.0
+knockback_value = 30.0
+lifetime = 5.0
+random_small_textures = Array[Texture2D]([SubResource("AtlasTexture_o61fv"), SubResource("AtlasTexture_2u7eb"), SubResource("AtlasTexture_l6k4l"), SubResource("AtlasTexture_vketu")])
+num_random_textures_to_add = 10
+metadata/_custom_type_script = "uid://bxuluid71svi1"

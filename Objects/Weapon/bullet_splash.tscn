@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://csgcnn6ggvsri"]
+
+[ext_resource type="Script" uid="uid://ce3mux1axcpr6" path="res://Objects/Weapon/bullet_splash.gd" id="1_15hng"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="1_g661x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q8vl"]
+atlas = ExtResource("1_g661x")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="Curve" id="Curve_g661x"]
+_data = [Vector2(0.00170648, 0.98779), 0.0, 0.0, 0, 0, Vector2(1, 0.00688803), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="BulletSplash" type="CPUParticles2D"]
+emitting = false
+amount = 2
+texture = SubResource("AtlasTexture_0q8vl")
+one_shot = true
+explosiveness = 0.75
+emission_shape = 1
+emission_sphere_radius = 2.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 25.0
+scale_amount_min = 0.25
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_g661x")
+script = ExtResource("1_15hng")

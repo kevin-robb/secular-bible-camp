@@ -1,0 +1,38 @@
+extends CPUParticles2D
+
+var target : Node2D
+
+var aoe_stats: AoEStats
+
+const AOE_DAMAGE = preload("res://Objects/Weapon/aoe_damage.tscn")
+
+func _ready():
+	top_level = true
+	# Here, we reparent the node to the root but store the parent as our follow target
+	# We do this because if the parent gets freed, all of the particles disappear immediately.
+	target = get_parent()
+	call_deferred("reparent", get_tree().root)
+	
+	# this behavior doesn't do anything until the bullet dies, so wait until then
+	one_shot = true
+	emitting = false
+	if "expired" in target:
+		target.expired.connect(on_bullet_expired)
+
+func spawn_aoe_damage() -> void:
+	if not aoe_stats: return
+	var aoe: AoEDamage = AOE_DAMAGE.instantiate()
+	aoe.stats = aoe_stats
+	aoe.global_position = global_position
+	get_tree().root.call_deferred("add_child", aoe)
+
+## Called when bullet expires, so we can run one shot splash effect
+func on_bullet_expired() -> void:
+	global_position = target.global_position
+	spawn_aoe_damage()
+	emitting = true
+	finished.connect(on_finished)
+
+# Finished is called when all particles have disappeared
+func on_finished():
+	queue_free()

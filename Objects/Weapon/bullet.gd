@@ -10,6 +10,7 @@ var current_pierce_count := 0
 var current_speed := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
+var overlay_color: Color  # may be set by upgrades
 
 func _ready():
 	current_speed = stats.speed
@@ -17,11 +18,13 @@ func _ready():
 		hurtbox.hit_enemy.connect(on_enemy_hit)
 	if not stats.has_physics_collision:
 		$"Floor Collision".call_deferred("queue_free")
+	if overlay_color:
+		sprite.self_modulate = overlay_color
 
 func _process(delta: float) -> void:
 	current_lifetime += delta
 	if current_lifetime >= stats.lifetime:
-		queue_free()
+		remove()
 	var lifetime_ratio = (current_lifetime / stats.lifetime)
 	sprite.modulate.a = 1 - lifetime_ratio**3
 
@@ -39,10 +42,10 @@ func _physics_process(delta: float) -> void:
 	# die on physics collision
 	var collision := move_and_collide(velocity)
 	if stats.has_physics_collision and collision:
-		queue_free()
+		remove()
 	# die on stopping
-	if stats.speed <= 0 or current_speed <= 0:
-		queue_free()
+	if stats.speed <= 0 or current_speed <= 10:
+		remove()
 
 ## Callback from bullet's hurtbox when hitting an enemy
 func on_enemy_hit():
@@ -50,4 +53,12 @@ func on_enemy_hit():
 	HitPause.slow_down_timer(0.75, 0.05)
 	# die on reaching max targets pierced
 	if current_pierce_count >= stats.max_pierce:
-		queue_free()
+		remove()
+
+## Signal emitted when the bullet has reached end of life and is about to be deleted
+signal expired()
+
+## Called when bullet should be freed, e.g., after collision, hit, lifespan timeout, etc
+func remove() -> void:
+	expired.emit()
+	queue_free()
