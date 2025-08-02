@@ -1,17 +1,17 @@
 [gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://cmvlcetyofgvy"]
 
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_88ncq"]
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="2_667qw"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items/items_spritesheet.png" id="2_gptnr"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l8g1i"]
-atlas = ExtResource("2_gptnr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_83f5q"]
+atlas = ExtResource("2_88ncq")
 region = Rect2(32, 32, 16, 16)
 
 [resource]
 script = ExtResource("2_667qw")
 type = 0
 item_name = "Twig"
-sprite = SubResource("AtlasTexture_l8g1i")
+sprite = SubResource("AtlasTexture_83f5q")
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 metadata/_custom_type_script = "uid://sujqkhedxmth"

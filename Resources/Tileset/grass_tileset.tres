@@ -1,16 +1,16 @@
 [gd_resource type="TileSet" load_steps=17 format=3 uid="uid://d1kfxjswtisx8"]
 
-[ext_resource type="Texture2D" uid="uid://b7t56nw35xavx" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/grass.png" id="1_mamir"]
-[ext_resource type="Texture2D" uid="uid://bk0svf68j4rns" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/hills.png" id="2_jhnha"]
-[ext_resource type="Texture2D" uid="uid://bhvaoqy3n8d5v" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/fences.png" id="3_6jx3d"]
-[ext_resource type="Texture2D" uid="uid://dey86tbj4gall" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/tilled_dirt_v2.png" id="4_yq4qo"]
-[ext_resource type="Texture2D" uid="uid://dvsb37b5eon5t" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/doors.png" id="5_0hx8w"]
-[ext_resource type="Texture2D" uid="uid://buachoonq87d" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/water.png" id="6_cmwxo"]
-[ext_resource type="Texture2D" uid="uid://c34lnymh6ac14" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/wooden_house_roof_tilset.png" id="7_o4k25"]
-[ext_resource type="Texture2D" uid="uid://gcunvvuk65i7" path="res://Art/sprout_lands_sprites_basic_pack/tilesets/wooden_house_walls_tilset.png" id="8_7w3rw"]
+[ext_resource type="Texture2D" uid="uid://b7t56nw35xavx" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/grass.png" id="1_6jx3d"]
+[ext_resource type="Texture2D" uid="uid://bk0svf68j4rns" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/hills.png" id="2_yq4qo"]
+[ext_resource type="Texture2D" uid="uid://bhvaoqy3n8d5v" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/fences.png" id="3_0hx8w"]
+[ext_resource type="Texture2D" uid="uid://dey86tbj4gall" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/tilled_dirt_v2.png" id="4_cmwxo"]
+[ext_resource type="Texture2D" uid="uid://dvsb37b5eon5t" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/doors.png" id="5_o4k25"]
+[ext_resource type="Texture2D" uid="uid://buachoonq87d" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/water.png" id="6_7w3rw"]
+[ext_resource type="Texture2D" uid="uid://c34lnymh6ac14" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/wooden_house_roof_tilset.png" id="7_06bje"]
+[ext_resource type="Texture2D" uid="uid://gcunvvuk65i7" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/wooden_house_walls_tilset.png" id="8_03b4f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p2iis"]
-texture = ExtResource("1_mamir")
+texture = ExtResource("1_6jx3d")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -518,7 +518,7 @@ texture = ExtResource("1_mamir")
 8:6/0/terrain = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnfo0"]
-texture = ExtResource("2_jhnha")
+texture = ExtResource("2_yq4qo")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -604,7 +604,7 @@ texture = ExtResource("2_jhnha")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_06bje"]
 resource_name = "Fence"
-texture = ExtResource("3_6jx3d")
+texture = ExtResource("3_0hx8w")
 0:0/0 = 0
 0:0/0/terrain_set = 1
 0:0/0/terrain = 0
@@ -714,7 +714,7 @@ texture = ExtResource("3_6jx3d")
 3:3/0/terrains_peering_bit/left_side = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_03b4f"]
-texture = ExtResource("4_yq4qo")
+texture = ExtResource("4_cmwxo")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -787,7 +787,7 @@ texture = ExtResource("4_yq4qo")
 9:6/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ntyfx"]
-texture = ExtResource("5_0hx8w")
+texture = ExtResource("5_o4k25")
 0:0/0 = 0
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -796,7 +796,7 @@ texture = ExtResource("5_0hx8w")
 0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nf613"]
-texture = ExtResource("6_cmwxo")
+texture = ExtResource("6_7w3rw")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -807,7 +807,7 @@ texture = ExtResource("6_cmwxo")
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7xgsa"]
-texture = ExtResource("7_o4k25")
+texture = ExtResource("7_06bje")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -859,7 +859,7 @@ texture = ExtResource("7_o4k25")
 6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u3svv"]
-texture = ExtResource("8_7w3rw")
+texture = ExtResource("8_03b4f")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.32738, -8, 8, -8, 8, 8, 3.32738, 8)
 1:0/0 = 0

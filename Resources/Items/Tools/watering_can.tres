@@ -1,18 +1,16 @@
-[gd_resource type="Resource" script_class="Item" load_steps=5 format=3 uid="uid://df7xgc2v4p61p"]
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://df7xgc2v4p61p"]
 
-[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="1_5heuv"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_x7fuq"]
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="2_xitj1"]
-[ext_resource type="Texture2D" uid="uid://cio1v8qgyw8cb" path="res://Art/sprout_lands_sprites_basic_pack/objects/basic_tools_and_meterials.png" id="3_jjbl3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hbtjg"]
-atlas = ExtResource("3_jjbl3")
-region = Rect2(0, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvlvd"]
+atlas = ExtResource("2_x7fuq")
+region = Rect2(32, 16, 16, 16)
 
 [resource]
 script = ExtResource("2_xitj1")
 type = 0
 item_name = "Watering Can"
-sprite = SubResource("AtlasTexture_hbtjg")
+sprite = SubResource("AtlasTexture_jvlvd")
+pickup_sound_key = "CollectItem"
 max_stack_size = 100
-pickup_sound = ExtResource("1_5heuv")
-pickup_volume = 1.0

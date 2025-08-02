@@ -26,8 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://UI/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
 [ext_resource type="Script" uid="uid://b7aji0bsexqbo" path="res://UI/Scripts/stats_menu_display.gd" id="21_gpjlu"]
 [ext_resource type="PackedScene" uid="uid://d007k3qs1vutk" path="res://UI/Scenes/stats_menu_entry.tscn" id="21_hshwv"]
-[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="22_qemgg"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items/items_spritesheet.png" id="23_8viyr"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="22_qemgg"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="23_8viyr"]
 
 [sub_resource type="Resource" id="Resource_755ss"]
 script = ExtResource("3_76lrf")

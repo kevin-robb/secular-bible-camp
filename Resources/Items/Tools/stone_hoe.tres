@@ -1,18 +1,16 @@
-[gd_resource type="Resource" script_class="Item" load_steps=5 format=3 uid="uid://d2msg3gyi40qb"]
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://d2msg3gyi40qb"]
 
-[ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="1_dcshy"]
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_tuo68"]
-[ext_resource type="Texture2D" uid="uid://cio1v8qgyw8cb" path="res://Art/sprout_lands_sprites_basic_pack/objects/basic_tools_and_meterials.png" id="3_dcshy"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_xqtnj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ib7ax"]
-atlas = ExtResource("3_dcshy")
-region = Rect2(32, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdt62"]
+atlas = ExtResource("2_xqtnj")
+region = Rect2(48, 0, 16, 16)
 
 [resource]
 script = ExtResource("1_tuo68")
 type = 0
 item_name = "Hoe"
-sprite = SubResource("AtlasTexture_ib7ax")
+sprite = SubResource("AtlasTexture_fdt62")
+pickup_sound_key = "CollectItem"
 max_stack_size = 100
-pickup_sound = ExtResource("1_dcshy")
-pickup_volume = 1.0
