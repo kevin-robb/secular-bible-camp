@@ -30,6 +30,7 @@ func spawn_aoe_damage() -> void:
 func on_bullet_expired() -> void:
 	global_position = target.global_position
 	spawn_aoe_damage()
+	rotation = target.rotation
 	emitting = true
 	finished.connect(on_finished)
 
