@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://chyy6jfnlg1th"]
+
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_ogfid"]
+[ext_resource type="Script" uid="uid://fo3y5lnd4qoh" path="res://Util/Strategy/trail_bullet_strategy.gd" id="2_ffdr6"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items/items_spritesheet.png" id="2_pyrwj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uogm0"]
+atlas = ExtResource("2_pyrwj")
+region = Rect2(32, 176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pyrwj"]
+script = ExtResource("2_ffdr6")
+metadata/_custom_type_script = "uid://fo3y5lnd4qoh"
+
+[resource]
+script = ExtResource("1_ogfid")
+type = 1
+item_name = "Grapes"
+sprite = SubResource("AtlasTexture_uogm0")
+pickup_sound_key = "CollectItem"
+max_stack_size = 100
+upgrade_strategy = SubResource("Resource_pyrwj")
+metadata/_custom_type_script = "uid://sujqkhedxmth"

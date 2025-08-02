@@ -15,6 +15,8 @@ func _ready():
 	current_speed = stats.speed
 	if hurtbox:
 		hurtbox.hit_enemy.connect(on_enemy_hit)
+	if not stats.has_physics_collision:
+		$"Floor Collision".call_deferred("queue_free")
 
 func _process(delta: float) -> void:
 	current_lifetime += delta
@@ -35,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * current_speed * delta
 	# die on physics collision
 	var collision := move_and_collide(velocity)
-	if collision:
+	if stats.has_physics_collision and collision:
 		queue_free()
 	# die on stopping
 	if stats.speed <= 0 or current_speed <= 0:
