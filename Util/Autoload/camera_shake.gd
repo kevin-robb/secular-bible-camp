@@ -1,7 +1,7 @@
 extends Node
 
 
-var noise : FastNoiseLite = preload("res://Resources/camera_noise.tres")
+var noise : FastNoiseLite = preload("res://Resources/UI/camera_noise.tres")
 
 
 var shake_strength := 0.0

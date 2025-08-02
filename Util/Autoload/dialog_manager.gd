@@ -1,6 +1,6 @@
 extends Node
 
-const TEXT_BOX = preload("res://Objects/Scenes/text_box.tscn")
+const TEXT_BOX = preload("res://UI/Scenes/text_box.tscn")
 
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0

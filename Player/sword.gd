@@ -1,7 +1,6 @@
 extends Node2D
 
-
-@export var projectile_scene : PackedScene = preload("res://Objects/Scenes/bullet.tscn")
+const BULLET_SCENE : PackedScene = preload("res://Objects/Weapon/bullet.tscn")
 
 @onready var weapon_animation: AnimationPlayer = $WeaponAnimation
 @onready var fire_position: Marker2D = $FirePosition
@@ -19,7 +18,7 @@ func _physics_process(delta: float) -> void:
 
 
 func fire_projectile():
-	var spawned_bullet : Bullet = projectile_scene.instantiate()
+	var spawned_bullet : Bullet = BULLET_SCENE.instantiate()
 	add_child(spawned_bullet)
 	spawned_bullet.rotation = (get_global_mouse_position() - global_position).angle()
 	spawned_bullet.global_position = fire_position.global_position

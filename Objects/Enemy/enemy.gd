@@ -16,8 +16,6 @@ var talking := false  # whether currently has a dialog box
 
 var current_speed := 0.0
 
-var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
-
 func _ready():
 	randomize()
 	stats = stats.duplicate()  # <-- makes any changes to stats at runtime affect only one individual enemy
@@ -82,11 +80,7 @@ func on_death() -> void:
 	alive = false
 	$"Hurtbox/Hurt Collision".set_deferred("disabled", true)  # don't damage the player any more
 	if stats.loot_table:
-		for stack: ItemStack in stats.loot_table.roll_loot():
-			var spawned_item : ItemDrop = item_drop.instantiate()
-			spawned_item.stack = stack
-			spawned_item.global_position = global_position
-			get_tree().current_scene.add_child.call_deferred(spawned_item)
+		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	# TODO replace some parts of the animation player with tweens to make it more generalizable
 
 

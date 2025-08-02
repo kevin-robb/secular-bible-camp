@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://dvnhfujng2ybw"]
 
-[ext_resource type="Script" uid="uid://jepa3fnwb7wg" path="res://Objects/Scripts/bullet.gd" id="1_7775e"]
+[ext_resource type="Script" uid="uid://jepa3fnwb7wg" path="res://Objects/Weapon/bullet.gd" id="1_7775e"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="1_gclts"]
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="3_2ig4x"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="4_6wumr"]

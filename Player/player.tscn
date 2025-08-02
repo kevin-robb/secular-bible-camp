@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
 [ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
-[ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://Objects/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
+[ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://UI/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
 [ext_resource type="Script" uid="uid://b7aji0bsexqbo" path="res://UI/Scripts/stats_menu_display.gd" id="21_gpjlu"]
 [ext_resource type="PackedScene" uid="uid://d007k3qs1vutk" path="res://UI/Scenes/stats_menu_entry.tscn" id="21_hshwv"]
 [ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="22_qemgg"]

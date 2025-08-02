@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://d007k3qs1vutk"]
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_rbbua"]
-[ext_resource type="Script" uid="uid://b83mut6vbfiyv" path="res://UI/Scripts/stats_menu_entry.gd" id="3_rbbua"]
+[ext_resource type="Script" uid="uid://b83mut6vbfiyv" path="res://UI/Scenes/stats_menu_entry.gd" id="3_rbbua"]
 [ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms,_flowers,_stones.png" id="3_w6pkq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4j0xk"]

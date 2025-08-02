@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://d0huronhodn5k"]
 
 [ext_resource type="Resource" uid="uid://husneprg38an" path="res://Resources/LootTables/cow_loot_table.tres" id="1_lvrnb"]
-[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="2_lvrnb"]
+[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_lvrnb"]
 [ext_resource type="SpriteFrames" uid="uid://by1oo2i1umwyb" path="res://Objects/SpriteFrames/cow.tres" id="3_lvrnb"]
 
 [resource]

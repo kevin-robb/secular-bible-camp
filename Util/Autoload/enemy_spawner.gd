@@ -5,7 +5,7 @@ extends Node2D
 # to spawn an enemy when pressing "E" by default
 # or num keys for specific entries in list
 ################################################
-var enemy_scene : PackedScene = preload("res://Objects/Scenes/enemy.tscn")
+const ENEMY_SCENE : PackedScene = preload("res://Objects/Enemy/enemy.tscn")
 
 var enemy_stats: Array[EnemyStats] = [
 	preload("res://Resources/Enemy/yellow_dino.tres"),
@@ -32,7 +32,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func spawn_enemy(stats: EnemyStats):
-	var spawned_enemy : Enemy = enemy_scene.instantiate()
+	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats
 	main_node.add_child(spawned_enemy)  
 	spawned_enemy.global_position = get_global_mouse_position()

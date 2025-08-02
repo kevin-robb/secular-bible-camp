@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
-[ext_resource type="Script" uid="uid://dbtiwvsn4d2e6" path="res://Objects/Scripts/day_night_cycle.gd" id="1_kry3j"]
+[ext_resource type="Script" uid="uid://dbtiwvsn4d2e6" path="res://UI/Scenes/day_night_cycle.gd" id="1_kry3j"]
 [ext_resource type="TileSet" uid="uid://d1kfxjswtisx8" path="res://Resources/Tileset/grass_tileset.tres" id="2_8gbba"]
-[ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/daynight_cycle_gradient.tres" id="2_21xkr"]
-[ext_resource type="Script" uid="uid://u4ymtlhqqcmy" path="res://Objects/Scripts/world_generation.gd" id="4_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://ckfohqhp1io7i" path="res://Objects/Scenes/enemy.tscn" id="8_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/UI/daynight_cycle_gradient.tres" id="2_21xkr"]
+[ext_resource type="Script" uid="uid://u4ymtlhqqcmy" path="res://Objects/World/world_generation.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ckfohqhp1io7i" path="res://Objects/Enemy/enemy.tscn" id="8_ynf5e"]
 [ext_resource type="Resource" uid="uid://d0huronhodn5k" path="res://Resources/Enemy/cow.tres" id="9_hptm8"]
 
 [node name="Main" type="Node2D"]

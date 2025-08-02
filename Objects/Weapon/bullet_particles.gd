@@ -2,7 +2,7 @@ extends GPUParticles2D
 
 var target : Node2D
 
-const AOE_DAMAGE = preload("res://Objects/Scenes/aoe_damage.tscn")
+const AOE_DAMAGE = preload("res://Objects/Weapon/aoe_damage.tscn")
 
 func _ready():
 	# Here, we reparent the node to the root but store the parent as our follow target

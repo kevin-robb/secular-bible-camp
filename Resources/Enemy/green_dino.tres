@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://kj6u0tgjjfkx"]
 
-[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Enemy/enemy_stats.gd" id="1_7rk43"]
+[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="1_7rk43"]
 [ext_resource type="Resource" uid="uid://cj0wtisldh0jo" path="res://Resources/LootTables/green_dino_loot.tres" id="1_fvcob"]
 [ext_resource type="SpriteFrames" uid="uid://c2i1odi3dnr71" path="res://Objects/SpriteFrames/dino_green.tres" id="2_qajhp"]
 

@@ -8,12 +8,10 @@ extends Node
 @onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
 
-#const BREAKABLE_OBJECT = preload("res://Objects/Scenes/breakable_object.tscn")
-
 const OBJECT_SCENES: Dictionary = {
-	"Tree" : preload("res://Objects/Scenes/Objects/tree.tscn"),
-	"ChestFront" : preload("res://Objects/Scenes/Objects/chest_front.tscn"),
-	"ChestSide" : preload("res://Objects/Scenes/Objects/chest_side.tscn"),
+	"Tree" : preload("res://Objects/Objects/Specific/tree.tscn"),
+	"ChestFront" : preload("res://Objects/Objects/Specific/chest_front.tscn"),
+	"ChestSide" : preload("res://Objects/Objects/Specific/chest_side.tscn"),
 }
 
 ## Objects will be added to Main so y sort works

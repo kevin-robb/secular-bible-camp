@@ -6,7 +6,7 @@ var stats : WeaponStats
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
-var bullet_scene : PackedScene = preload("res://Objects/Scenes/bullet.tscn")
+const BULLET_SCENE : PackedScene = preload("res://Objects/Weapon/bullet.tscn")
 
 var is_cooldown := false
 var cooldown_timer : Timer
@@ -42,7 +42,7 @@ func _physics_process(_delta: float) -> void:
 		# Spawn a bullet and give it a rotation based on the angle between
 		# the firing position and the cursor's position.
 		# The bullet will use this rotation to decide its direction.
-		var spawned_bullet : Bullet = bullet_scene.instantiate()
+		var spawned_bullet : Bullet = BULLET_SCENE.instantiate()
 		var mouse_angle := (get_global_mouse_position() - player.global_position).angle() + deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 		# Assign attack information to bullet
 		spawned_bullet.stats = stats.duplicate()

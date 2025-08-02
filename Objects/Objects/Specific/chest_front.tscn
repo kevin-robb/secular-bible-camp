@@ -1,6 +1,6 @@
 [gd_scene load_steps=14 format=3 uid="uid://t7sloehrjh2e"]
 
-[ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Scripts/breakable_object.gd" id="1_jrvno"]
+[ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_jrvno"]
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="2_cejgx"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_bb1hu"]
 [ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Objects/SpriteFrames/chest_front.tres" id="4_mhe10"]

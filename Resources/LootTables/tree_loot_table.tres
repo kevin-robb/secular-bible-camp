@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3 uid="uid://dshdwxkni16xr"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_q4vt7"]
-[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Enemy/loot_table.gd" id="2_3fmds"]
+[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="2_3fmds"]
 [ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="2_f0gdq"]
 [ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="3_f0gdq"]
 [ext_resource type="Resource" uid="uid://cmvlcetyofgvy" path="res://Resources/Items/Materials/twig.tres" id="4_0iycv"]

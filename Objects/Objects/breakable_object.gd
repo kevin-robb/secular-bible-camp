@@ -10,9 +10,6 @@ signal damaged(attack: Attack)
 
 var alive := true
 
-var item_drop : PackedScene = preload("res://Objects/Scenes/item_drop.tscn")
-
-
 func _ready():
 	assert(stats, "Must set ObjectStats")
 	randomize()
@@ -73,11 +70,7 @@ func on_death() -> void:
 	$Hitbox.set_deferred("disabled", true)
 	$FloorCollision.set_deferred("disabled", true)
 	if stats.loot_table:
-		for stack: ItemStack in stats.loot_table.roll_loot():
-			var spawned_item : ItemDrop = item_drop.instantiate()
-			spawned_item.stack = stack
-			spawned_item.global_position = global_position
-			get_tree().current_scene.add_child.call_deferred(spawned_item)
+		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	# death animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 		animated_sprite_2d.play("death")
