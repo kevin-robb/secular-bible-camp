@@ -10,6 +10,7 @@ region = Rect2(32, 176, 16, 16)
 
 [sub_resource type="Resource" id="Resource_pyrwj"]
 script = ExtResource("2_ffdr6")
+upgrade_text = "Trail"
 metadata/_custom_type_script = "uid://fo3y5lnd4qoh"
 
 [resource]

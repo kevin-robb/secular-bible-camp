@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://21167svkb1q3"]
+[gd_resource type="Resource" script_class="Item" load_steps=7 format=3 uid="uid://21167svkb1q3"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_5sxyw"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_gi6bc"]
 [ext_resource type="Script" uid="uid://cfj30vxxwb311" path="res://Util/Strategy/particle_bullet_strategy.gd" id="3_7k8fx"]
+[ext_resource type="Resource" uid="uid://c3f0xmnwimh7m" path="res://Resources/AreaEffects/mushroom_spread.tres" id="3_saj1q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d8gal"]
 atlas = ExtResource("2_gi6bc")
@@ -10,6 +11,8 @@ region = Rect2(0, 192, 16, 16)
 
 [sub_resource type="Resource" id="Resource_pliu7"]
 script = ExtResource("3_7k8fx")
+upgrade_text = "AoE Particles"
+aoe_stats = ExtResource("3_saj1q")
 metadata/_custom_type_script = "uid://cfj30vxxwb311"
 
 [resource]

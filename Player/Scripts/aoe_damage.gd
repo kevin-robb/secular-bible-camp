@@ -27,9 +27,7 @@ func _process(delta: float) -> void:
 func on_proc_timer():
 	var areas := effect_area.get_overlapping_areas()
 	
-	var attack := Attack.new()
-	attack.damage = stats.attack_damage
-	attack.knockback = stats.knockback_value
+	var attack := Attack.new(stats)
 	
 	for area in areas:
 		if area is Hitbox:

@@ -24,16 +24,5 @@ class_name ObjectStats extends Resource
 @export var do_contact_damage: bool = false
 ## Contact damage dealt to player if do_contact_damage
 @export var damage: float = 1.0
-
-@export_group("Geometry")
-
-#@export var hitbox_collision_shape_radius = 8.0
-#@export var hitbox_collision_shape_height = 28.0
-#@export var hitbox_collision_position = Vector2(0.0, -10.0)
-#
-#@export var floor_collision_shape_radius = 4.0
-#@export var floor_collision_shape_height = 8.0
-#@export var floor_collision_position = Vector2(0.0, -2.0)
-#@export var floor_collision_rotation_degrees = 90.0
-#
-#@export var sprite_offset = Vector2(0.0, -10.0)
+## Knockback dealt to the player on dealing contact damage
+@export var knockback := 10.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ge7nx4h7tjrc"]
+[gd_scene load_steps=16 format=3 uid="uid://ge7nx4h7tjrc"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_of2t7"]
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="2_t3jb1"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_50c4d"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="8_qns72"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_g1ihy"]
+[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="10_3ngcu"]
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_ou3hs")
@@ -20,6 +21,7 @@ interactible = false
 loot_table = ExtResource("2_t3jb1")
 do_contact_damage = false
 damage = 1.0
+knockback = 10.0
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
@@ -32,6 +34,9 @@ height = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
 radius = 33.0151
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ie3kw"]
+radius = 8.0
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -79,3 +84,13 @@ script = ExtResource("8_qns72")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("CircleShape2D_05qsw")
+debug_color = Color(0.447059, 0.572549, 0.478431, 0.419608)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("10_3ngcu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_ie3kw")
+debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)

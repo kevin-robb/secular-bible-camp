@@ -1,14 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene load_steps=15 format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
-[ext_resource type="Resource" uid="uid://tpxkaa0ercoj" path="res://Resources/LootTables/blue_dino_loot.tres" id="2_rciku"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_05qsw"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Objects/SpriteFrames/chest_side.tres" id="6_3xetp"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_rciku"]
+[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="10_ypagi"]
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_05qsw")
@@ -16,9 +16,9 @@ has_collision = true
 breakable = true
 max_health = 10.0
 interactible = true
-loot_table = ExtResource("2_rciku")
 do_contact_damage = false
 damage = 1.0
+knockback = 10.0
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
@@ -31,6 +31,9 @@ height = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
 radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tbxr"]
+radius = 8.0
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -78,3 +81,13 @@ script = ExtResource("7_dc7qi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("CircleShape2D_05qsw")
+debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("10_ypagi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_6tbxr")
+debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)

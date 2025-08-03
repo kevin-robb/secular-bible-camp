@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://c0yg6btmkmkqx"]
+[gd_resource type="Resource" script_class="Item" load_steps=7 format=3 uid="uid://c0yg6btmkmkqx"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_3cgnl"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_snmct"]
+[ext_resource type="Resource" uid="uid://b023ykndrejj" path="res://Resources/AreaEffects/rock_splash.tres" id="3_mngyv"]
 [ext_resource type="Script" uid="uid://coff4kxmuql7m" path="res://Util/Strategy/bullet_splash_strategy.gd" id="3_yf0ev"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mngyv"]
@@ -10,6 +11,8 @@ region = Rect2(96, 16, 16, 16)
 
 [sub_resource type="Resource" id="Resource_wd52y"]
 script = ExtResource("3_yf0ev")
+upgrade_text = "Splash"
+aoe_stats = ExtResource("3_mngyv")
 metadata/_custom_type_script = "uid://coff4kxmuql7m"
 
 [resource]
