@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="2_8b33a"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="3_hifyt"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="4_e5i0s"]
-[ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Objects/SpriteFrames/chest_side.tres" id="5_21bf1"]
+[ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Resources/SpriteFrames/chest_side.tres" id="5_21bf1"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="6_37wp8"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_om8fm"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="8_kx3p4"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="1_aj1hj"]
 [ext_resource type="Resource" uid="uid://c0dfkrne28b5n" path="res://Resources/LootTables/red_dino_loot.tres" id="1_u7fct"]
-[ext_resource type="SpriteFrames" uid="uid://uf04cu2fco1u" path="res://Objects/SpriteFrames/dino_red.tres" id="3_l3g3k"]
+[ext_resource type="SpriteFrames" uid="uid://uf04cu2fco1u" path="res://Resources/SpriteFrames/dino_red.tres" id="3_l3g3k"]
 
 [resource]
 script = ExtResource("1_aj1hj")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://bg1uoex8ncptr" path="res://Resources/LootTables/chicken_loot.tres" id="1_m8xrb"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_deq7v"]
-[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Objects/SpriteFrames/chicken.tres" id="3_m8xrb"]
+[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Resources/SpriteFrames/chicken.tres" id="3_m8xrb"]
 
 [resource]
 script = ExtResource("2_deq7v")
