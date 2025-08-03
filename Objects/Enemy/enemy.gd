@@ -18,7 +18,7 @@ var current_speed := 0.0
 
 func _ready():
 	randomize()
-	stats = stats.duplicate()  # <-- makes any changes to stats at runtime affect only one individual enemy
+	stats = stats.duplicate(true)  # <-- makes any changes to stats at runtime affect only one individual enemy
 	stats.setup()  # randomly set speeds from parameters
 	# Distribute stats where they need to be
 	health.max_health = stats.max_health

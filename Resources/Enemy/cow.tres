@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("2_lvrnb")
 sprite_frames = ExtResource("3_lvrnb")
+atlas_texture_variants = Array[Texture2D]([])
 loot_table = ExtResource("1_lvrnb")
 max_health = 50.0
 damage = 1.0

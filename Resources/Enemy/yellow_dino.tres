@@ -1,13 +1,14 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://d0vpr4kgckjx6"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://d0vpr4kgckjx6"]
 
+[ext_resource type="Texture2D" uid="uid://cqcr6ctruxfn5" path="res://Art/Arks/DinoSprites - tard.png" id="1_jcqci"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="1_k8twp"]
 [ext_resource type="Resource" uid="uid://b26obx3gbym7r" path="res://Resources/LootTables/yellow_dino_loot.tres" id="1_rgl1g"]
-[ext_resource type="SpriteFrames" uid="uid://5bd2r27negpw" path="res://Resources/SpriteFrames/dino_yellow.tres" id="3_jnr2k"]
+[ext_resource type="SpriteFrames" uid="uid://0wb8asj7hv0f" path="res://Resources/SpriteFrames/arks_dino.tres" id="3_jnr2k"]
 
 [resource]
-resource_local_to_scene = true
 script = ExtResource("1_k8twp")
 sprite_frames = ExtResource("3_jnr2k")
+atlas_texture_variants = Array[Texture2D]([ExtResource("1_jcqci")])
 loot_table = ExtResource("1_rgl1g")
 max_health = 50.0
 damage = 1.0

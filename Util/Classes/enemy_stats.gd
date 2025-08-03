@@ -6,6 +6,9 @@ extends Resource
 ## walk    OR walk_left AND/OR walk_right
 ## run     OR run_left  AND/OR run_right
 @export var sprite_frames: SpriteFrames
+## If set, the atlas used for Sprite Frames will be swapped to one of these chosen at random.
+## Layout must exactly match original sprite sheet used to create SpriteFrames.
+@export var atlas_texture_variants: Array[Texture2D]
 
 @export var loot_table : LootTable
 @export var max_health := 10.0
@@ -82,3 +85,22 @@ func setup() -> void:
 	# Compute randomized stats for this entity
 	chase_speed = chase_speed_mean + randf_range(-chase_speed_variation, chase_speed_variation)
 	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)
+	# Set alternate texture
+	if atlas_texture_variants and not atlas_texture_variants.is_empty():
+		swap_textures(atlas_texture_variants.pick_random())
+
+
+## Reuse single sprite frames with different main atlas textures.
+## Textures are expected to be identical sprite sheet layouts.
+func swap_textures(p_texture : Texture2D) -> void:
+	# duplicate frames to make this change unique to each instantiated scene
+	var unique_frames = sprite_frames.duplicate(true)
+	sprite_frames = unique_frames
+	# loop over all animation frames to swap the underlying atlas texture
+	for anim_name in sprite_frames.get_animation_names():
+		for i in sprite_frames.get_frame_count(anim_name):
+			# duplicate texture to make this change unique to each instantiated scene
+			var texture : AtlasTexture = sprite_frames.get_frame_texture(anim_name, i).duplicate(true)
+			sprite_frames.set_frame(anim_name, i, texture)
+			assert(texture.atlas.get_size() == p_texture.get_size())
+			texture.atlas = p_texture
