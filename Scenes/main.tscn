@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=13 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
@@ -9,6 +9,42 @@
 [ext_resource type="PackedScene" uid="uid://ckfohqhp1io7i" path="res://Objects/Enemy/enemy.tscn" id="8_ynf5e"]
 [ext_resource type="Resource" uid="uid://d0huronhodn5k" path="res://Resources/Enemy/cow.tres" id="9_hptm8"]
 [ext_resource type="PackedScene" uid="uid://dvycgqjw4nawe" path="res://Objects/Objects/breakable_object.tscn" id="9_ynf5e"]
+
+[sub_resource type="Animation" id="Animation_oynsq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ax8oh"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rl3xk"]
+_data = {
+&"RESET": SubResource("Animation_oynsq"),
+&"fade_out": SubResource("Animation_ax8oh")
+}
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
@@ -33,6 +69,25 @@ tile_set = ExtResource("2_8gbba")
 
 [node name="WorldGeneration" type="Node" parent="Background"]
 script = ExtResource("4_jjvhh")
+
+[node name="LevelTransitionFade" type="Node" parent="Background"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Background/LevelTransitionFade"]
+
+[node name="ColorRect" type="ColorRect" parent="Background/LevelTransitionFade/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/LevelTransitionFade"]
+libraries = {
+&"": SubResource("AnimationLibrary_rl3xk")
+}
 
 [node name="Player" parent="." instance=ExtResource("1_g1d0g")]
 

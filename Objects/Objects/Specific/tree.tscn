@@ -18,10 +18,12 @@ has_collision = true
 breakable = true
 max_health = 10.0
 interactible = false
+interact_text = ""
 loot_table = ExtResource("2_t3jb1")
 do_contact_damage = false
 damage = 1.0
 knockback = 10.0
+trigger_level_transition = false
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]

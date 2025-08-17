@@ -69,6 +69,14 @@ pitch_scale = 1.0
 pitch_range = 0.1
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
+[sub_resource type="Resource" id="Resource_xq64o"]
+script = ExtResource("2_e6aic")
+streams = Array[AudioStream]([ExtResource("23_v6xro"), ExtResource("24_8pjlb"), ExtResource("25_lg62o"), ExtResource("26_vyqr4"), ExtResource("27_83btk"), ExtResource("28_b6hvy"), ExtResource("29_ayh8c"), ExtResource("30_wcluh"), ExtResource("31_b0vim"), ExtResource("32_r3do4"), ExtResource("33_pomyb"), ExtResource("34_y8n37"), ExtResource("35_eu80y"), ExtResource("36_18aqh")])
+volume_linear = 1.0
+pitch_scale = 1.0
+pitch_range = 0.0
+metadata/_custom_type_script = "uid://l08nnxcpq5v1"
+
 [sub_resource type="Resource" id="Resource_hv3b2"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("20_83btk")])
@@ -129,14 +137,6 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("4_fptfm"), ExtResource("5_il8ei"), ExtResource("6_4vtvp"), ExtResource("7_lyowp"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("10_tbc56"), ExtResource("11_5ejk7"), ExtResource("12_lcw33"), ExtResource("13_ti4ko")])
 volume_linear = 0.5
-pitch_scale = 1.0
-pitch_range = 0.0
-metadata/_custom_type_script = "uid://l08nnxcpq5v1"
-
-[sub_resource type="Resource" id="Resource_xq64o"]
-script = ExtResource("2_e6aic")
-streams = Array[AudioStream]([ExtResource("23_v6xro"), ExtResource("24_8pjlb"), ExtResource("25_lg62o"), ExtResource("26_vyqr4"), ExtResource("27_83btk"), ExtResource("28_b6hvy"), ExtResource("29_ayh8c"), ExtResource("30_wcluh"), ExtResource("31_b0vim"), ExtResource("32_r3do4"), ExtResource("33_pomyb"), ExtResource("34_y8n37"), ExtResource("35_eu80y"), ExtResource("36_18aqh")])
-volume_linear = 1.0
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"

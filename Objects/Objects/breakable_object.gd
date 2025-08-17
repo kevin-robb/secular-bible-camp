@@ -2,11 +2,14 @@ extends StaticBody2D
 class_name BreakableObject
 
 signal damaged(attack: Attack)
+signal interaction_triggered()
 
 @export var stats: ObjectStats
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
+@onready var hitbox: Hitbox = $Hitbox
+@onready var floor_collision: CollisionShape2D = $FloorCollision
 
 var alive := true
 
@@ -36,18 +39,24 @@ func _ready():
 			$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)
 	else:
 		## Not breakable, don't need some components
-		$Hitbox.queue_free()
+		hitbox.queue_free()
 		$Health.queue_free()
 		$HealthBar.queue_free()
 
 	if stats.interactible:
-		assert("interact" in anims, "Missing 'interact' animation")
+		if not stats.trigger_level_transition:
+			assert("interact" in anims, "Missing 'interact' animation")
 		$InteractionArea.interact = Callable(self, "_on_interact")
+		if stats.interact_text:
+			$InteractionArea.action_name = stats.interact_text
+	elif stats.trigger_level_transition:
+		pass # use interact area to automatically send interact signal
+		assert(false, "non-interactive object that triggers level transition is not yet implemented")
 	else:
 		$InteractionArea.queue_free()
 		
 	if not stats.has_collision:
-		$FloorCollision.queue_free()
+		floor_collision.queue_free()
 	
 	if not stats.do_contact_damage:
 		# can't deal damage, don't need hurtbox
@@ -64,9 +73,14 @@ func on_damaged(attack: Attack) -> void:
 
 func on_death() -> void:
 	alive = false
+	if stats.trigger_level_transition:
+		interaction_triggered.emit()
+		return  # will be culled along with everything else
 	# disable getting hit and physics collision
-	$Hitbox.set_deferred("disabled", true)
-	$FloorCollision.set_deferred("disabled", true)
+	if hitbox:
+		hitbox.set_deferred("disabled", true)
+	if floor_collision:
+		floor_collision.set_deferred("disabled", true)
 	if stats.loot_table:
 		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	# death animation

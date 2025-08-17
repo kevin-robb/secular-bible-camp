@@ -16,6 +16,8 @@ class_name ObjectStats extends Resource
 
 ## Whether the object can be interacted with by the player
 @export var interactible: bool = false
+## (optional) Interaction prompt override
+@export var interact_text: String
 ## Loot to drop when broken / interacted with
 @export var loot_table: LootTable
 
@@ -26,3 +28,8 @@ class_name ObjectStats extends Resource
 @export var damage: float = 1.0
 ## Knockback dealt to the player on dealing contact damage
 @export var knockback := 10.0
+
+## Whether this object represents a level transition.
+## If interactible, will trigger transition on interact.
+## Otherwise, will trigger automatically on player entering InteractionArea. (TODO)
+@export var trigger_level_transition: bool = false
