@@ -2,7 +2,7 @@ extends Node2D
 
 ################################################
 # This is an autoloaded node that allows you
-# to spawn an enemy when pressing "E" by default
+# to spawn an enemy at mouse pos on pressing "T"
 # or num keys for specific entries in list
 ################################################
 const ENEMY_SCENE : PackedScene = preload("res://Objects/Enemy/enemy.tscn")
