@@ -4,14 +4,11 @@
 - fix export for release missing tons of assets
 
 ## Audio
-- get real sound for day/night jingles
 - fix audio balance of soundtracks
 - pick more fitting day/night soundscapes, not just whole OSTs
 
 ## Bullets
-- axe upgrade to make bullets pierce through trees and do way more damage. w/o it, bullets die on impact w/ trees and do only 1 damage
-- make collision layer that bullets cannot go through (e.g., for well)
-- ^ for level tiles as well, e.g., hill set, so bullets will stop when hitting a wall
+- for level tiles, e.g., hill set, so bullets will stop when hitting a wall
 - make AOE not spread beyond walls either
 - reduce spread of mushrooms
 
