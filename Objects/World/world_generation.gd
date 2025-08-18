@@ -30,15 +30,23 @@ var VISIBLE_AREA_TLS: Vector2i
 class Map:
 	## Map is 2D, but is stretched to 1d for easier storage
 	var map_1d: Array[bool]
-	var rows: int
-	var cols: int
+	var rows: int; var cols: int; var half_rows: int; var half_cols: int
+	var possible_spawn_cells: Array[Vector2i]  # precomputed list of all possible cells an object can spawn on
 	## Init map with all false. Cells will be set true to denote occupied.
 	func _init(size: Vector2i) -> void:
 		map_1d = []
-		rows = size.x
-		cols = size.y
+		rows = size.x; cols = size.y
+		@warning_ignore("integer_division")
+		half_rows = rows / 2; half_cols = cols / 2
 		map_1d.resize(rows * cols)
 		map_1d.fill(false)
+		# populate possible spawn cells
+		possible_spawn_cells = []
+		@warning_ignore("integer_division")
+		for r in range(-rows / 2 + 2, rows / 2 - 1):
+			@warning_ignore("integer_division")
+			for c in range(-cols / 2 + 2, cols / 2 - 1):
+				possible_spawn_cells.append(Vector2i(r, c))
 	## Reset map by setting all cells back to false.
 	func reset() -> void:
 		map_1d.fill(false)
@@ -46,14 +54,15 @@ class Map:
 	## r in [-rows/2, rows/2], and c in [-cols/2, cols/2]
 	## When checking if occupied, also return true if out of bounds
 	func occ_at(r: int, c: int) -> bool:
-		var r_trans: int = r + rows/2
-		var c_trans: int = c + cols/2
+		var r_trans: int = r + half_rows
+		var c_trans: int = c + half_cols
 		if r_trans < 0 or r_trans >= rows or c_trans < 0 or c_trans >= cols:
+			print("out of bounds: ", r, ", ", c)
 			return true
 		return map_1d[r_trans * cols + c_trans]
 	func set_val(r: int, c: int, val: bool) -> void:
-		var r_trans: int = r + rows/2
-		var c_trans: int = c + cols/2
+		var r_trans: int = r + half_rows
+		var c_trans: int = c + half_cols
 		if r_trans < 0 or r_trans >= rows or c_trans < 0 or c_trans >= cols:
 			return
 		map_1d[r_trans * cols + c_trans] = val
@@ -63,7 +72,9 @@ class Map:
 	func occ_in_area(pos: Vector2i, size: Vector2i) -> bool:
 		var r = pos.x
 		var c = pos.y
+		@warning_ignore("integer_division")
 		var rr = floor(size.x / 2)
+		@warning_ignore("integer_division")
 		var rc = floor(size.y / 2)
 		## TODO handle neg to pos for dr, handle position in middle, incl for even sizes
 		for dr in range(-rr, rr):
@@ -74,7 +85,9 @@ class Map:
 	func set_occ_in_area(pos: Vector2i, size: Vector2i) -> void:
 		var r = pos.x
 		var c = pos.y
+		@warning_ignore("integer_division")
 		var rr = floor(size.x / 2)
+		@warning_ignore("integer_division")
 		var rc = floor(size.y / 2)
 		## TODO handle neg to pos for dr, handle position in middle, incl for even sizes
 		for dr in range(-rr, rr):
@@ -85,7 +98,29 @@ class Map:
 ## This allows disconnected spawners to still avoid overlap.
 var MAP: Map
 
+## Possible object keys and their chances to spawn at a random tile
+var OBJ_WEIGHTS: Dictionary[String, float] = {
+	"None" : 0.0,  # will be set to 1.0 - sum of other weights
+	"Tree" : 0.1,
+	"ChestFront" : 0.001,
+	"ChestSide" : 0.001,
+}
+var obj_keys: Array[String]
+var obj_weights: PackedFloat32Array
+var rng := RandomNumberGenerator.new()
+
+
 func _ready() -> void:
+	var total_weight: float = 0.0
+	for w in OBJ_WEIGHTS.values():
+		total_weight += w
+	assert(total_weight <= 1.0, "Object spawn rates must sum to <= 1")
+	# assign remaining weight to None
+	OBJ_WEIGHTS["None"] = 1.0 - total_weight
+	# save final arrays to use for sampling
+	obj_keys = OBJ_WEIGHTS.keys()
+	obj_weights = (OBJ_WEIGHTS.values())
+	
 	player = get_tree().get_first_node_in_group("player")
 	canvas_modulate_day_night_cycle.visible = true
 	main_node = get_tree().root.get_child(-1)
@@ -95,7 +130,7 @@ func _ready() -> void:
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
 	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
 	# init the world map
-	MAP = Map.new(VISIBLE_AREA_TLS)
+	MAP = Map.new(CAMERA_CENTER_TLS)
 	# clear anything done manually in the editor
 	clear_world()
 	# generate the initial world
@@ -126,15 +161,14 @@ func clear_world() -> void:
 
 ## Generate tiles for the world, and randomly place objects and level transition
 func generate_world() -> void:
+	###### TILES ######
 	# fill camera size with grass tiles. note 0,0 = center (player spawn location)
 	var grass_fill_x: int = VISIBLE_AREA_TLS.x
 	var grass_fill_y: int = VISIBLE_AREA_TLS.y
 	var grass_cells: Array[Vector2i] = []
 	for r in range(-grass_fill_x, grass_fill_x):
 		for c in range(-grass_fill_y, grass_fill_y):
-			if abs(r) < grass_fill_x - 1 and abs(c) < grass_fill_y - 1 and randf() < 0.1:
-				# random chance to spawn a tree here
-				spawn_object(Vector2i(r, c) * TILESIZE_PX)
+			#if abs(r) < grass_fill_x - 1 and abs(c) < grass_fill_y - 1:
 			grass_cells.append(Vector2i(r, c))
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	# fence on border cells
@@ -146,21 +180,28 @@ func generate_world() -> void:
 		fence_cells.append(Vector2i(-grass_fill_x, c))
 		fence_cells.append(Vector2i(grass_fill_x - 1, c))
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 1, 0)
+	###### OBJECTS ######
 	# spawn the level transition
-	spawn_rand("Well", Vector2i(2,3), Vector2i(3,3))
+	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
+	# randomly spawn trees, chests, etc
+	for cell in MAP.possible_spawn_cells:
+			spawn_rand_obj_at_pos(cell)
+	###### ENEMIES ######
+	# TODO better logic for this
+	for _i in range(20):
+		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), MAP.possible_spawn_cells.pick_random() * TILESIZE_PX)
 
 ## Spawn an object of the given type randomly on the map.
-## edge_buf gives (dr, dc) for min distance from map edges.
-## size_tls gives radii (rr, rc) to mark tiles occupied, to avoid overlap with other objs.
-func spawn_rand(obj_key:String, edge_buf:Vector2i, size_tls:Vector2i) -> void:
+## size_tls gives area to mark tiles occupied, to avoid overlap with other objs and map edges.
+func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
 	var pos_valid: bool = false
 	var attempts: int = 5
-	var pos_tls: Vector2i 
+	var pos_tls: Vector2i
 	# Try to generate a random valid position
 	while not pos_valid and attempts > 0:
-		pos_tls = Vector2i(randi_range(-MAP.rows + edge_buf.x, MAP.rows - edge_buf.x - 1), 
-						   randi_range(-MAP.cols + edge_buf.y, MAP.cols - edge_buf.y - 1))
-		pos_valid = MAP.occ_in_area(pos_tls, size_tls)
+		pos_tls = MAP.possible_spawn_cells.pick_random()
+		# occupancy check will automatically handle necessary edge buffer
+		pos_valid = not MAP.occ_in_area(pos_tls, size_tls)
 		attempts -= 1
 	if not pos_valid:
 		print("Reached max attempts trying to spawn " + obj_key + ", giving up")
@@ -174,11 +215,14 @@ func spawn_rand(obj_key:String, edge_buf:Vector2i, size_tls:Vector2i) -> void:
 	obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
-## Spawn an object on the given location
-func spawn_object(pos: Vector2) -> void:
-	var obj_type: String = "Tree"
-	if randf() < 0.1:
-		obj_type = "Chest" + ("Front" if randf() < 0.5 else "Side")
+
+## Randomly sample an object (or more likely, nothing) on the given location
+func spawn_rand_obj_at_pos(pos: Vector2i) -> void:
+	if MAP.occ_at(pos.x, pos.y): return
+	# Randomly sample an object
+	var obj_type: String = obj_keys[rng.rand_weighted(obj_weights)]
+	if obj_type == "None": return  # spawn nothing
 	var obj: BreakableObject = OBJECT_SCENES[obj_type].instantiate()
-	obj.global_position = pos
+	obj.global_position = pos * TILESIZE_PX
 	main_node.add_child.call_deferred(obj)
+	MAP.set_occ(pos.x, pos.y)

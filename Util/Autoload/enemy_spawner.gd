@@ -31,8 +31,11 @@ func _physics_process(_delta: float) -> void:
 		spawn_enemy(enemy_stats.pick_random())
 
 
-func spawn_enemy(stats: EnemyStats):
+func spawn_enemy(stats: EnemyStats, pos = null):
 	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats
-	main_node.add_child(spawned_enemy)  
-	spawned_enemy.global_position = get_global_mouse_position()
+	if pos == null:
+		spawned_enemy.global_position = get_global_mouse_position()
+	else:
+		spawned_enemy.global_position = pos
+	main_node.add_child.call_deferred(spawned_enemy)  
