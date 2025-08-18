@@ -1,11 +1,5 @@
 extends Node
 
-# TODO game concept: 
-# - player is a scarecrow
-# - should add hopping animation for movement, and spin animation
-# - protecting crop fields
-# - enemies: crows, aphids, other pests that damage crops
-
 ##################################################
 # Similar to the movement component. The actual 
 # animations are handled through an AnimationTree 

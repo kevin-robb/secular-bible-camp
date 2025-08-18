@@ -22,13 +22,5 @@ func on_area_entered(area: Area2D):
 	
 	if area is Hitbox && valid:
 		var attack := Attack.new(owner.stats if "stats" in owner else null)
-		#
-		#if "stats" in owner:  # e.g., owner is Enemy, Bullet, etc
-			#attack.damage = owner.stats.damage
-			#attack.knockback = owner.stats.knockback
-			#attack.roll_crit(owner.stats.crit_chance, owner.stats.crit_damage_mult)
-		#else:
-			#attack.damage = 1
-		
 		area.damage(attack)
 		hit_enemy.emit()
