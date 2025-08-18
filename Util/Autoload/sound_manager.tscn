@@ -1,11 +1,13 @@
-[gd_scene load_steps=50 format=3 uid="uid://cbwk8xwl2hah1"]
+[gd_scene load_steps=54 format=3 uid="uid://cbwk8xwl2hah1"]
 
 [ext_resource type="Script" uid="uid://dk3bohwly35w" path="res://Util/Autoload/sound_manager.gd" id="1_4ylvi"]
 [ext_resource type="Script" uid="uid://l08nnxcpq5v1" path="res://Util/Classes/sound_effect_settings.gd" id="2_e6aic"]
 [ext_resource type="AudioStream" uid="uid://c4dt4xa073t7d" path="res://Sound/TheWizardsAndTheWastesOST/Einberg Loop.wav" id="3_ghaat"]
 [ext_resource type="AudioStream" uid="uid://g7yaswwfc3up" path="res://Sound/TheWizardsAndTheWastesOST/Graduation.wav" id="4_fptfm"]
 [ext_resource type="AudioStream" uid="uid://dkpn2q6s36ctx" path="res://Sound/TheWizardsAndTheWastesOST/Insight.wav" id="5_il8ei"]
+[ext_resource type="AudioStream" uid="uid://8cxih486hq38" path="res://Sound/Ambient/birds-in-the-garden-1-28845.mp3" id="5_lg62o"]
 [ext_resource type="AudioStream" uid="uid://dpb87k8rcg4n" path="res://Sound/TheWizardsAndTheWastesOST/Morning Bells.wav" id="6_4vtvp"]
+[ext_resource type="AudioStream" uid="uid://c3on3wjkbdi6k" path="res://Sound/Ambient/morning-birdsong-246402.mp3" id="6_83btk"]
 [ext_resource type="AudioStream" uid="uid://chilp27ij03th" path="res://Sound/TheWizardsAndTheWastesOST/Ocean Waves.wav" id="7_lyowp"]
 [ext_resource type="AudioStream" uid="uid://o4d55u2wjkqu" path="res://Sound/TheWizardsAndTheWastesOST/Requiem in a Secret Key.wav" id="8_5060a"]
 [ext_resource type="AudioStream" uid="uid://b1ton5w86xg4s" path="res://Sound/TheWizardsAndTheWastesOST/Song for the Stars.wav" id="9_f5xk6"]
@@ -13,13 +15,14 @@
 [ext_resource type="AudioStream" uid="uid://c3rl2dnboqxe6" path="res://Sound/TheWizardsAndTheWastesOST/The Monster Approaches.wav" id="11_5ejk7"]
 [ext_resource type="AudioStream" uid="uid://b3sqvxdxqht0q" path="res://Sound/TheWizardsAndTheWastesOST/You Mind is a Labyrinth.wav" id="12_lcw33"]
 [ext_resource type="AudioStream" uid="uid://b0je7i18c6bj0" path="res://Sound/TheWizardsAndTheWastesOST/Your One Day Off.wav" id="13_ti4ko"]
-[ext_resource type="AudioStream" uid="uid://i8lo08ef3qk2" path="res://Sound/Background/rain-01.mp3" id="14_d2cl1"]
-[ext_resource type="AudioStream" uid="uid://csllxwligltqq" path="res://Sound/Background/rain-02.mp3" id="15_sl2ba"]
-[ext_resource type="AudioStream" uid="uid://6le4kxq204xf" path="res://Sound/Background/rain-03.mp3" id="16_v6xro"]
-[ext_resource type="AudioStream" uid="uid://b5t3mhx7t1kac" path="res://Sound/Background/rain-06.mp3" id="17_8pjlb"]
-[ext_resource type="AudioStream" uid="uid://3q0rq6ghoamx" path="res://Sound/Background/rain-07.mp3" id="18_lg62o"]
+[ext_resource type="AudioStream" uid="uid://i8lo08ef3qk2" path="res://Sound/Weather/Rain/rain-01.mp3" id="14_d2cl1"]
+[ext_resource type="AudioStream" uid="uid://csllxwligltqq" path="res://Sound/Weather/Rain/rain-02.mp3" id="15_sl2ba"]
+[ext_resource type="AudioStream" uid="uid://6le4kxq204xf" path="res://Sound/Weather/Rain/rain-03.mp3" id="16_v6xro"]
+[ext_resource type="AudioStream" uid="uid://b5t3mhx7t1kac" path="res://Sound/Weather/Rain/rain-06.mp3" id="17_8pjlb"]
+[ext_resource type="AudioStream" uid="uid://3q0rq6ghoamx" path="res://Sound/Weather/Rain/rain-07.mp3" id="18_lg62o"]
 [ext_resource type="AudioStream" uid="uid://qlniff6230et" path="res://Sound/click.wav" id="19_vyqr4"]
 [ext_resource type="AudioStream" uid="uid://dpxb4ib0l0web" path="res://Sound/hover.wav" id="20_83btk"]
+[ext_resource type="AudioStream" uid="uid://cyal2u0mgmfju" path="res://Sound/Ambient/cricket-sound-113945.mp3" id="21_ayh8c"]
 [ext_resource type="AudioStream" uid="uid://crxu782w01w5b" path="res://Sound/collectgem.mp3" id="21_b6hvy"]
 [ext_resource type="AudioStream" uid="uid://1vyhslc772x6" path="res://Sound/hitHurt.wav" id="22_ayh8c"]
 [ext_resource type="AudioStream" uid="uid://cshi0y2fowutb" path="res://Sound/DotDungeonEP/01_main_menu.wav" id="23_v6xro"]
@@ -29,6 +32,7 @@
 [ext_resource type="AudioStream" uid="uid://y77eper652m0" path="res://Sound/DotDungeonEP/05_lost_city.wav" id="27_83btk"]
 [ext_resource type="AudioStream" uid="uid://b63yo5f41y2i5" path="res://Sound/DotDungeonEP/06_dungeon_entrance.wav" id="28_b6hvy"]
 [ext_resource type="AudioStream" uid="uid://dsjyyuih5kv2p" path="res://Sound/DotDungeonEP/07_the_long_climb_down.wav" id="29_ayh8c"]
+[ext_resource type="AudioStream" uid="uid://b47rfxqbsyb3w" path="res://Sound/Ambient/cricket-on-a-summer-night-_-cricket-sound-341501.mp3" id="30_b0vim"]
 [ext_resource type="AudioStream" uid="uid://pkmdwdhcd3sa" path="res://Sound/DotDungeonEP/08_perfect_blue.wav" id="30_wcluh"]
 [ext_resource type="AudioStream" uid="uid://i8hjigjict0v" path="res://Sound/DotDungeonEP/09_encounter.wav" id="31_b0vim"]
 [ext_resource type="AudioStream" uid="uid://hul8fvqlg0yb" path="res://Sound/DotDungeonEP/10_survivors_guilt.wav" id="32_r3do4"]
@@ -55,8 +59,8 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_xiilo"]
 script = ExtResource("2_e6aic")
-streams = Array[AudioStream]([ExtResource("22_ayh8c")])
-volume_linear = 1.0
+streams = Array[AudioStream]([ExtResource("5_lg62o"), ExtResource("6_83btk")])
+volume_linear = 0.5
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
@@ -87,8 +91,8 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_wbw21"]
 script = ExtResource("2_e6aic")
-streams = Array[AudioStream]([ExtResource("22_ayh8c")])
-volume_linear = 1.0
+streams = Array[AudioStream]([ExtResource("21_ayh8c")])
+volume_linear = 0.4
 pitch_scale = 1.0
 pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
@@ -119,7 +123,7 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_snpn4"]
 script = ExtResource("2_e6aic")
-streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("11_5ejk7"), ExtResource("12_lcw33")])
+streams = Array[AudioStream]([ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("12_lcw33"), ExtResource("30_b0vim")])
 volume_linear = 0.3
 pitch_scale = 1.0
 pitch_range = 0.0

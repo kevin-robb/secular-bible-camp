@@ -13,15 +13,18 @@
 
 [sub_resource type="Resource" id="Resource_3xetp"]
 script = ExtResource("3_hifyt")
+category = 3
 sprite_frames = ExtResource("5_21bf1")
 has_collision = true
 breakable = true
 max_health = 10.0
 interactible = true
+interact_text = ""
 loot_table = ExtResource("2_8b33a")
 do_contact_damage = false
 damage = 1.0
 knockback = 10.0
+trigger_level_transition = false
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]

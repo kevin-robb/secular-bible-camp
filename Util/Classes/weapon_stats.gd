@@ -7,6 +7,10 @@ extends Resource
 enum WEAPON_TYPE {GUN, MELEE}
 @export var type := WEAPON_TYPE.GUN
 
+enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
+## Special attributes can be applied by appending to this list
+@export var attributes: Array[BULLET_ATTRIBUTE] = []
+
 @export_group("General Stats")
 @export_range(0, 5, 0.5) var firing_cooldown := 0.5
 @export var damage := 5.0

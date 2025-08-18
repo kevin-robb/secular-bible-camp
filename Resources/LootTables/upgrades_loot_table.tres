@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=14 format=3 uid="uid://y64yuufautik"]
+[gd_resource type="Resource" script_class="LootTable" load_steps=16 format=3 uid="uid://y64yuufautik"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_gwfws"]
 [ext_resource type="Resource" uid="uid://l11ltiun6ojj" path="res://Resources/Items/Upgrades/move_speed_up.tres" id="2_ch23y"]
@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://bkljb81eqonm4" path="res://Resources/Items/Upgrades/health_up.tres" id="5_1uynk"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="5_8egkp"]
 [ext_resource type="Resource" uid="uid://chyy6jfnlg1th" path="res://Resources/Items/Upgrades/bullet_trail.tres" id="6_e230y"]
+[ext_resource type="Resource" uid="uid://lndyvwcekt5m" path="res://Resources/Items/Upgrades/axe.tres" id="7_owdho"]
 
 [sub_resource type="Resource" id="Resource_gsaxs"]
 script = ExtResource("1_gwfws")
@@ -56,8 +57,16 @@ count_max = 1
 weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
+[sub_resource type="Resource" id="Resource_8egkp"]
+script = ExtResource("1_gwfws")
+item = ExtResource("7_owdho")
+count_min = 1
+count_max = 1
+weight = 0.5
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
 [resource]
 script = ExtResource("5_8egkp")
-item_rolls = Array[ExtResource("1_gwfws")]([SubResource("Resource_gsaxs"), SubResource("Resource_1ch8u"), SubResource("Resource_qiiij"), SubResource("Resource_37ho6"), SubResource("Resource_rnlbv"), SubResource("Resource_owdho")])
+item_rolls = Array[ExtResource("1_gwfws")]([SubResource("Resource_gsaxs"), SubResource("Resource_1ch8u"), SubResource("Resource_qiiij"), SubResource("Resource_37ho6"), SubResource("Resource_rnlbv"), SubResource("Resource_owdho"), SubResource("Resource_8egkp")])
 roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"

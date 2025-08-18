@@ -1,5 +1,8 @@
 class_name ObjectStats extends Resource
 
+enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
+@export var category: OBJECT_CATEGORY = OBJECT_CATEGORY.NONE
+
 ## Sprite sheet including animations, at minimum must have:
 ## idle  (fine if only one frame)
 ## death (if destructable)

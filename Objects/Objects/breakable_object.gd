@@ -8,6 +8,7 @@ signal interaction_triggered()
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = $Health
+@onready var health_bar: HealthBar = $HealthBar
 @onready var hitbox: Hitbox = $Hitbox
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 
@@ -27,21 +28,22 @@ func _ready():
 	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
 	
+	# for some reason the hitboxes started being disabled by default, so this fixes them
+	$Hitbox/CollisionShape2D.disabled = false
+
 	if stats.breakable:
 		#assert("death" in anims, "Missing 'death' animation")
 		health.max_health = stats.max_health
-		# for some reason the hitboxes started being disabled by default, so this fixes them
-		$Hitbox/CollisionShape2D.disabled = false
 		# make the health bar green if friendly, red if not
 		if stats.do_contact_damage:
-			$HealthBar.self_modulate = Color(1.0, 0.0, 0.0)
+			health_bar.self_modulate = Color(1.0, 0.0, 0.0)
 		else:
-			$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)
+			health_bar.self_modulate = Color(0.0, 1.0, 0.0)
 	else:
 		## Not breakable, don't need some components
-		hitbox.queue_free()
+		#hitbox.queue_free()  # still need it for bullets to break on contact
 		$Health.queue_free()
-		$HealthBar.queue_free()
+		health_bar.queue_free()
 
 	if stats.interactible:
 		if not stats.trigger_level_transition:
@@ -67,8 +69,10 @@ func _ready():
 
 func on_damaged(attack: Attack) -> void:
 	# show health bar on taking any damage
-	$HealthBar.visible = true
-	damaged.emit(attack)
+	if health_bar:
+		health_bar.visible = true
+	if stats.breakable:
+		damaged.emit(attack)
 
 
 func on_death() -> void:

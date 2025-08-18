@@ -8,6 +8,9 @@ var knockback := 0.0
 ## Whether this is a critical hit
 var is_critical := false
 
+## Whether this weapon (e.g., bullet) should break on applying the attack
+var weapon_breaks := false
+
 func roll_crit(crit_chance: float, crit_damage_mult: float) -> void:
 	is_critical = randf() < crit_chance
 	if is_critical:

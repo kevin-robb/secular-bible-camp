@@ -48,11 +48,11 @@ func _physics_process(delta: float) -> void:
 		remove()
 
 ## Callback from bullet's hurtbox when hitting an enemy
-func on_enemy_hit():
+func on_enemy_hit(attack: Attack):
 	current_pierce_count += 1
 	HitPause.slow_down_timer(0.75, 0.05)
 	# die on reaching max targets pierced
-	if current_pierce_count >= stats.max_pierce:
+	if current_pierce_count >= stats.max_pierce or attack.weapon_breaks:
 		remove()
 
 ## Signal emitted when the bullet has reached end of life and is about to be deleted

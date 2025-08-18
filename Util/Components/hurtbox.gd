@@ -21,6 +21,13 @@ func on_area_entered(area: Area2D):
 		valid = false
 	
 	if area is Hitbox && valid:
+		# check if this is a bullet hitting something and it doesn't have the right attribute
 		var attack := Attack.new(owner.stats if "stats" in owner else null)
+		if area.owner is BreakableObject and owner is Bullet:
+			if area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.INDESTRUCTABLE:
+				attack.weapon_breaks = true
+			elif area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.TREE and WeaponStats.BULLET_ATTRIBUTE.CAN_BREAK_TREES not in owner.stats.attributes:
+				attack.weapon_breaks = true
+				attack.damage = 1
 		area.damage(attack)
-		hit_enemy.emit()
+		hit_enemy.emit(attack)

@@ -157,6 +157,9 @@ func clear_world() -> void:
 	for c in main_node.get_children():
 		if c is BreakableObject or c is Enemy or c is ItemDrop:
 			c.call_deferred("queue_free")
+	for c in get_tree().root.get_children():
+		if c is AoEDamage:
+			c.call_deferred("queue_free")
 	MAP.reset()
 
 ## Generate tiles for the world, and randomly place objects and level transition
@@ -188,6 +191,7 @@ func generate_world() -> void:
 			spawn_rand_obj_at_pos(cell)
 	###### ENEMIES ######
 	# TODO better logic for this
+	# TODO don't spawn 2 enemies on top of each other, the collision freaks out
 	for _i in range(20):
 		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), MAP.possible_spawn_cells.pick_random() * TILESIZE_PX)
 
