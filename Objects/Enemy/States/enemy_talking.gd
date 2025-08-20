@@ -2,8 +2,13 @@ extends EnemyState
 
 @onready var health: Health = $"../../Health"
 
-# Upon moving to this state
+## When player gets this far away from the speaker, they will stop talking
+@export var distance_to_stop_talking: float = 100
+var sq_dist_to_stop_talking: float
+
+## Upon moving to this state
 func enter():
+	sq_dist_to_stop_talking = distance_to_stop_talking * distance_to_stop_talking
 	# no moving while talking
 	enemy.velocity = Vector2.ZERO
 	enemy.current_speed = 0.0
@@ -14,22 +19,31 @@ func enter():
 	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
 	
 	# Setup interrupt on death
-	health.died.connect(DialogManager.interrupt_dialog)
+	health.died.connect(speaker_died)
+	enemy.damaged.connect(speaker_hit)
 	# Setup transition out of the "talking" state when dialog is done
-	DialogManager.dialog_finished.connect(check_done_talking)
-	
-#func _process(_delta: float) -> void:
-	#await DialogManager.dialog_finished  # wait here for dialog to finish before re-enabling InteractionManager
-	# after done, go to idle
-	#transitioned.emit(self, "idle")
+	DialogManager.dialog_finished.connect(stop_talking)
 
-func check_done_talking() -> void:
+func speaker_died():
+	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_DEATH)
+func speaker_hit(_attack: Attack):
+	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_HIT)
+
+## Called continuously while in this state
+func process_state(_delta: float):
+	# check if player has moved too far away
+	if enemy.global_position.distance_squared_to(player.global_position) > sq_dist_to_stop_talking:
+		DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.PLAYER_WALKED_AWAY)
+		stop_talking()
+
+## Trigger the talking state to exit
+func stop_talking() -> void:
 	transitioned.emit(self, "idle")
 
-
-# When leaving this state (for any reason)
+## When leaving this state (for any reason)
 func exit():
 	enemy.talking = false
-	DialogManager.dialog_finished.disconnect(check_done_talking)
-	health.died.disconnect(DialogManager.interrupt_dialog)
+	DialogManager.dialog_finished.disconnect(stop_talking)
+	health.died.disconnect(speaker_died)
+	enemy.damaged.disconnect(speaker_hit)
 	#self.queue_free()

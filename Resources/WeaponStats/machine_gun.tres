@@ -6,6 +6,7 @@
 script = ExtResource("1_yhiu8")
 display_name = "Machine Gun"
 type = 0
+attributes = Array[int]([])
 firing_cooldown = 0.05
 damage = 5.0
 knockback = 10.0

@@ -6,6 +6,7 @@
 script = ExtResource("1_qwq6q")
 display_name = "Big Shot"
 type = 0
+attributes = Array[int]([])
 firing_cooldown = 1.5
 damage = 25.0
 knockback = 50.0

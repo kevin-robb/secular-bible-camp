@@ -28,8 +28,6 @@
 - crows, aphids, other farmland pests
 
 ## Dialog
-- auto-interrupt (less harshly) when player walks too far away
-- ^ special message for this
 - make dialog lines a map for specific states, and move into EnemyStats
 
 ## New features

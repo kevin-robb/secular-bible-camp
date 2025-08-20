@@ -20,7 +20,7 @@ func unregister_area(area: InteractionArea) -> void:
 		active_areas.remove_at(index)
 
 func _process(_delta: float) -> void:
-	if active_areas.size() > 0 and can_interact:
+	if active_areas.size() > 0 and can_interact and not DialogManager.is_dialog_active:
 		active_areas.sort_custom(_sort_by_distance_to_player)
 		label.text = BASE_TEXT + active_areas[0].action_name
 		label.global_position = active_areas[0].global_position

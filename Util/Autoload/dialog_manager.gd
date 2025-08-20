@@ -12,6 +12,9 @@ var sfx_key: String
 
 var is_dialog_active := false
 var can_advance_line := false
+
+## Reason for dialog to be interrupted
+enum INTERRUPT_CAUSE {NONE, SPEAKER_DEATH, SPEAKER_HIT, PLAYER_WALKED_AWAY}
 ## Flag to allow interrupting display, like when the speaker dies
 var need_to_interrupt := false
 
@@ -68,17 +71,30 @@ func _advance_dialog_or_finish() -> void:
 	_show_text_box()
 
 ## Interrupt the dialog immediately; e.g., when the speaker is shot or killed
-func interrupt_dialog() -> void:
+func interrupt_dialog(cause: INTERRUPT_CAUSE = INTERRUPT_CAUSE.NONE) -> void:
+	assert(cause != INTERRUPT_CAUSE.NONE, "Cannot interrupt w/o cause")
 	if text_box:
 		text_box.need_to_interrupt = true
-	# skip all remaining pages/lines
-	need_to_interrupt = true
+	var fade_time: float = 1.0  # duration of text box fadeout in seconds
+	match cause:
+		INTERRUPT_CAUSE.PLAYER_WALKED_AWAY:
+			# softer response for walking away
+			fade_time = 3.0
+			dialog_lines = ["", "oh... bye?"]
+			current_line_index = 0
+			_advance_dialog_or_finish()
+		INTERRUPT_CAUSE.SPEAKER_HIT:
+			fade_time = 2.0
+			dialog_lines = ["", "bruh"]
+			current_line_index = 0
+			_advance_dialog_or_finish()
+		INTERRUPT_CAUSE.SPEAKER_DEATH:
+			# skip all remaining pages/lines
+			need_to_interrupt = true
 	# set it up so text box will automatically close after a few seconds, if the player doesn't advance the dialog.
 	if not auto_hide_timer:
 		auto_hide_timer = Timer.new()
 		auto_hide_timer.autostart = true
-		auto_hide_timer.wait_time = 1.0
+		auto_hide_timer.wait_time = fade_time
 		auto_hide_timer.timeout.connect(_advance_dialog_or_finish)
 		add_child(auto_hide_timer)
-
-## TODO auto-interrupt, less harshly, when player walks too far away
