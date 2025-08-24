@@ -56,11 +56,13 @@ func start_dash(duration: float) -> void:
 	duration_timer.wait_time = duration
 	duration_timer.start()
 	ghost_timer.start()
-	#spawn_ghost()
+	# TODO can't change player material/shader to make them white during dash, since they already have flash_effect_shader
+	#player.player_sprite.material.set_shader_params("mix_weight", 0.7)
+	#player.player_sprite.material.set_shader_params("whiten", true)
 
 func end_dash() -> void:
-	#ghost_timer.stop()
 	state = DASH_STATE.RECOVERY
+	#player.player_sprite.material.set_shader_params("whiten", false)
 	recovery_timer.start()
 	# re-enable collision if we disabled it
 	if physics_collision and incorporeal_during_dash:
