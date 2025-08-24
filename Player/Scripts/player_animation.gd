@@ -47,3 +47,15 @@ func _physics_process(_delta: float) -> void:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 		animation_tree.set("parameters/WalkDirection/blend_position", 0)
 	
+
+### Get current sprite texture from the player's animated sprite
+### TODO convert player animation to use just AnimatedSprite2D like everything else
+### https://www.reddit.com/r/godot/comments/18vw3br/comment/kftvp8e
+#func get_current_sprite_texture() -> Texture2D:
+	#var animated_sprite_2d: AnimatedSprite2D  # TODO should use player's
+	#var frameIndex: int = animated_sprite_2d.get_frame()
+	#var animationName: String = animated_sprite_2d.animation
+	#var spriteFrames: SpriteFrames = animated_sprite_2d.get_sprite_frames()
+	#var currentTexture: Texture2D = spriteFrames.get_frame_texture(animationName, frameIndex)
+	##$Sprite2D.texture = currentTexture
+	#return currentTexture

@@ -18,9 +18,9 @@ extends Node
 ## Whether dashing is allowed
 @export var can_dash := true
 ## Player speed is multiplied by this during dash
-@export var dash_speed_mult := 8.0
+@export var dash_speed_mult := 3.0
 ## How long the dash lasts (seconds)
-@export var dash_duration := 0.05
+@export var dash_duration := 0.2
 ## Seconds from start of dash that player is invincible (0 to disable)
 @export var dash_invincibility_duration := 0.5
 

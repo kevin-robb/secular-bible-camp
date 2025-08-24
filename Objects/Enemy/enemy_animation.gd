@@ -79,3 +79,13 @@ func _physics_process(_delta: float) -> void:
 	animation_name += "_right"
 	
 	animated_sprite_2d.play(animation_name)
+
+### Get current sprite texture from the animated sprite
+### https://www.reddit.com/r/godot/comments/18vw3br/comment/kftvp8e
+#func get_current_sprite_texture(animated_sprite_2d: AnimatedSprite2D) -> Texture2D:
+	#var frameIndex: int = animated_sprite_2d.get_frame()
+	#var animationName: String = animated_sprite_2d.animation
+	#var spriteFrames: SpriteFrames = animated_sprite_2d.get_sprite_frames()
+	#var currentTexture: Texture2D = spriteFrames.get_frame_texture(animationName, frameIndex)
+	##$Sprite2D.texture = currentTexture
+	#return currentTexture
