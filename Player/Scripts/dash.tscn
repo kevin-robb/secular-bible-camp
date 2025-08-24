@@ -6,3 +6,5 @@
 script = ExtResource("1_v7hpl")
 
 [node name="DurationTimer" type="Timer" parent="."]
+
+[node name="CooldownTimer" type="Timer" parent="."]

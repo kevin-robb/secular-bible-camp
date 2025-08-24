@@ -33,7 +33,8 @@ extends Node
 func _ready() -> void:
 	if "change_max_speed" in player:
 		player.change_max_speed.connect(on_max_speed_change)
-
+	if not can_dash:
+		dash.state = Dash.DASH_STATE.DISABLED
 
 ## Use negative input to lower max speed, positive input to increase it, 0 to just update display
 func on_max_speed_change(max_speed_increase: float):
@@ -52,12 +53,12 @@ func _physics_process(delta):
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var target_speed := max_speed
 	# Check for dash start, and set direction
-	if can_dash and not dash.is_dashing and Input.is_action_just_pressed("dash"):
+	if can_dash and dash.state == Dash.DASH_STATE.READY and Input.is_action_just_pressed("dash"):
 		dash.start_dash(dash_duration)
 		if dash_invincibility_duration > 0 and health:
 			health.set_invincible.emit(dash_invincibility_duration)
 	# Move faster while dashing.
-	if dash.is_dashing:
+	if dash.state == Dash.DASH_STATE.DASHING:
 		# TODO Do not apply accel/decel (or just raise it?)
 		# TODO Do not allow changing direction during dash
 		target_speed *= dash_speed_mult

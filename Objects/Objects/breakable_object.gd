@@ -93,7 +93,7 @@ func on_death() -> void:
 		await animated_sprite_2d.animation_finished
 	# fade out then queue_free
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.5).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(queue_free)  # free when done
 	#tween.tween_callback(queue_free).set_delay(2)  # free after 2 seconds
 	tween.play()
