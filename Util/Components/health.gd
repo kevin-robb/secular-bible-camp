@@ -9,6 +9,9 @@ signal health_changed(health: float)
 signal max_health_changed(max_health: float)
 signal died()
 
+## Signal that anyone can emit to start invincibility for given time (seconds)
+signal set_invincible(inv_time: float)
+
 @export var hitbox : Hitbox
 ## Set ONLY ONE of animated sprite or animation player
 @export var animated_sprite_2d: AnimatedSprite2D
@@ -25,7 +28,8 @@ var damage_numbers_position: Vector2
 ## Optional key for sound to play when hurt. See SoundManager.db for keys
 @export var hurt_sound_key : String
 
-@export var invincibility_time: float = 0.0 #1.5
+## Invincibility time (sec) after taking any damage
+@export var invincibility_time: float = 0.0
 var invincible := false
 var inv_timer : Timer
 
@@ -60,12 +64,14 @@ func _ready():
 		# signal emitted from player.gd when max health is upgraded
 		owner.change_max_health.connect(on_max_health_change)
 	
-	if invincibility_time > 0.0:
-		inv_timer = Timer.new()
-		inv_timer.wait_time = invincibility_time
-		inv_timer.timeout.connect(on_inv_timer_timeout)
-		add_child(inv_timer)
-
+	# other nodes can emit a signal to start i-frames too
+	set_invincible.connect(on_start_invincibility)
+	#if invincibility_time > 0.0:
+	inv_timer = Timer.new()
+	inv_timer.one_shot = true
+	inv_timer.wait_time = invincibility_time
+	inv_timer.timeout.connect(on_inv_timer_timeout)
+	add_child(inv_timer)
 
 func on_damaged(attack: Attack):
 	if !owner.alive or invincible:
@@ -93,11 +99,9 @@ func on_damaged(attack: Attack):
 	if health <= 0:
 		death()
 	else:
-		if inv_timer:
-			inv_timer.start()
-			invincible = true
-			if hitbox:
-				hitbox.set_deferred("disabled", true)
+		if invincibility_time > 0:
+			#set_invincible.emit(invincibility_time)
+			on_start_invincibility(invincibility_time)
 
 func death():
 	died.emit()
@@ -108,12 +112,28 @@ func death():
 	if animation_player:
 		animation_player.play("death")
 
+## Enter invincible state
+func on_start_invincibility(inv_time: float) -> void:
+	if invincible:  # i-frames are already active
+		if inv_timer.time_left >= inv_time:
+			# i-frames already in-progress are longer than the newly requested, so ignoring
+			return
+		# replace the current timer with the new (longer) time, without triggering end of i-frames
+		inv_timer.timeout.disconnect(on_inv_timer_timeout)
+		inv_timer.stop()
+		inv_timer.timeout.connect(on_inv_timer_timeout)
+	# setup the new i-frame duration and start it
+	inv_timer.wait_time = inv_time
+	inv_timer.start()
+	invincible = true
+	if hitbox:
+		hitbox.set_deferred("disabled", true)
 
+## Exit invincible state
 func on_inv_timer_timeout():
 	invincible = false
 	if hitbox:
 		hitbox.set_deferred("disabled", false)
-
 
 ## Use negative input to lower max health, positive input to increase it
 func on_max_health_change(max_health_increase: float):

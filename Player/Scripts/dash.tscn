@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://pumwa38gl7me"]
+
+[ext_resource type="Script" uid="uid://c4kkaix8ea6yf" path="res://Player/Scripts/dash.gd" id="1_v7hpl"]
+
+[node name="Dash" type="Node"]
+script = ExtResource("1_v7hpl")
+
+[node name="DurationTimer" type="Timer" parent="."]

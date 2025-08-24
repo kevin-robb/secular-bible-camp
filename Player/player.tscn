@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=50 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="6_hshwv"]
 [ext_resource type="AnimationLibrary" uid="uid://c8n45di3aj1ys" path="res://Player/Animations/player.res" id="7_qwi34"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="8_pcl1g"]
+[ext_resource type="PackedScene" uid="uid://pumwa38gl7me" path="res://Player/Scripts/dash.tscn" id="9_8viyr"]
 [ext_resource type="Resource" uid="uid://cve0rukfuwve0" path="res://Resources/WeaponStats/machine_gun.tres" id="9_dj0eo"]
 [ext_resource type="Script" uid="uid://i7kobwxyqksq" path="res://Player/weapon_manager.gd" id="10_n471f"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="11_7emwf"]
@@ -176,6 +177,9 @@ script = ExtResource("5_jr47p")
 
 [node name="PlayerMovement" type="Node" parent="."]
 script = ExtResource("3_cjxe3")
+
+[node name="Dash" parent="PlayerMovement" node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
+physics_collision = NodePath("../../FloorCollision")
 
 [node name="PlayerAnimation" type="Node" parent="." node_paths=PackedStringArray("animation_tree", "sprite")]
 script = ExtResource("4_of2ax")
