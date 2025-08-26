@@ -5,6 +5,8 @@ extends Resource
 ## idle,   stunned,   death,
 ## walk    OR walk_left AND/OR walk_right
 ## run     OR run_left  AND/OR run_right
+## Optional animations:
+## talking  (only if interactable)
 @export var sprite_frames: SpriteFrames
 ## If set, the atlas used for Sprite Frames will be swapped to one of these chosen at random.
 ## Layout must exactly match original sprite sheet used to create SpriteFrames.

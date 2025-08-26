@@ -14,7 +14,6 @@ const DASH_GHOST = preload("res://Player/Scripts/dash_ghost.tscn")
 func spawn_ghost() -> void:
 	var ghost: Sprite2D = DASH_GHOST.instantiate()
 	ghost.global_position = player.global_position
-	print("spawning ghost at ", ghost.global_position)
 	# TODO get current texture of player from PlayerAnimation node, use that for ghost texture. also get stuff like flip_h
 	get_tree().root.add_child(ghost)
 	# if we are still dashing (or just out of it), start the timer again
