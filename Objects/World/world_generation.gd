@@ -6,8 +6,12 @@ class_name WorldGeneration extends Node
 @onready var level_transition_anim_player: AnimationPlayer = $"../LevelTransitionFade/AnimationPlayer"
 
 ##### TILE MAP LAYERS #####
+@onready var sprout_lands_tile_map: Node2D = $"../SproutLandsTileMap"
 @onready var tile_map_layer_grass: TileMapLayer = $"../SproutLandsTileMap/Grass"
-@onready var tile_map_layer_fences: TileMapLayer = $"../SproutLandsTileMap/Bush"
+@onready var tile_map_layer_fences: TileMapLayer = $"../SproutLandsTileMap/Fence"
+@onready var tile_map_layer_stone: TileMapLayer = $"../SproutLandsTileMap/Stone"
+@onready var tile_map_layer_water: TileMapLayer = $"../SproutLandsTileMap/Water"
+@onready var tile_map_layer_soil: TileMapLayer = $"../SproutLandsTileMap/Soil"
 
 
 const OBJECT_SCENES: Dictionary = {
@@ -151,9 +155,12 @@ func _ready() -> void:
 	obj_keys = OBJ_WEIGHTS.keys()
 	obj_weights = (OBJ_WEIGHTS.values())
 	
-	tile_map_layer_fences.tile_set.set_physics_layer_collision_layer(0, 128)
-	tile_map_layer_fences.tile_set.set_physics_layer_collision_mask(0, 0)
-	
+	# set the physics collision for all layers
+	for c in sprout_lands_tile_map.get_children(true):
+		if c is TileMapLayer and c.tile_set.get_physics_layers_count() > 0:
+			c.tile_set.set_physics_layer_collision_layer(0, 128)
+			c.tile_set.set_physics_layer_collision_mask(0, 0)
+
 	player = get_tree().get_first_node_in_group("player")
 	canvas_modulate_day_night_cycle.visible = true
 	main_node = get_tree().root.get_child(-1)
@@ -187,6 +194,9 @@ func clear_world() -> void:
 	for c in $"..".get_children(true):
 		if c is TileMapLayer:
 			c.clear()
+	for c in sprout_lands_tile_map.get_children(true):
+		if c is TileMapLayer:
+			c.clear()
 	for c in main_node.get_children():
 		if c is BreakableObject or c is Enemy or c is ItemDrop:
 			c.call_deferred("queue_free")
@@ -216,6 +226,17 @@ func generate_world() -> void:
 		fence_cells.append(Vector2i(-grass_fill_x, c))
 		fence_cells.append(Vector2i(grass_fill_x - 1, c))
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
+	# water on cells beyond
+	var water_fill_x: int = CAMERA_CENTER_TLS.x
+	var water_fill_y: int = CAMERA_CENTER_TLS.y
+	var water_cells: Array[Vector2i] = []
+	for r in range(-water_fill_x, water_fill_x):
+		for c in range(-water_fill_y, water_fill_y):
+			if r-1 > -grass_fill_x and r+2 < grass_fill_x and c-1 > -grass_fill_y and c+2 < grass_fill_y: continue
+			#if abs(r) < water_fill_x - 1 and abs(c) < water_fill_y - 1:
+			water_cells.append(Vector2i(r, c))
+	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
+	
 	###### OBJECTS ######
 	# spawn the level transition
 	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
