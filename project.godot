@@ -44,6 +44,10 @@ mouse_cursor/custom_image_hotspot=Vector2(13, 13)
 movie_writer/mjpeg_quality=1.0
 movie_writer/movie_file="D:/Godot/Godot Survivors/Video/output.avi"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/sprout_lands_premium_tilesets/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
@@ -202,3 +206,8 @@ common/physics_ticks_per_second=240
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+
+[sprout_lands_premium_tilesets]
+
+disable_plugin_dialogues=true
+copy_path="res://addon-sproutlands-backups"
