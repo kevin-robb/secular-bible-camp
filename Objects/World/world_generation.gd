@@ -12,6 +12,9 @@ class_name WorldGeneration extends Node
 @onready var tile_map_layer_stone: TileMapLayer = $"../SproutLandsTileMap/Stone"
 @onready var tile_map_layer_water: TileMapLayer = $"../SproutLandsTileMap/Water"
 @onready var tile_map_layer_soil: TileMapLayer = $"../SproutLandsTileMap/Soil"
+@onready var tile_map_layer_path: TileMapLayer = $"../SproutLandsTileMap/Path"
+@onready var tile_map_layer_bush: TileMapLayer = $"../SproutLandsTileMap/Bush"
+@onready var tile_map_layer_objects: TileMapLayer = $"../SproutLandsTileMap/Objects"
 
 
 const OBJECT_SCENES: Dictionary = {
@@ -34,6 +37,8 @@ var TILESIZE_PX: Vector2i
 var CAMERA_CENTER_TLS: Vector2i
 ## Area visible at any one time, in tiles, which is smaller than CAMERA_CENTER_TLS
 var VISIBLE_AREA_TLS: Vector2i
+## Larger area full of water on the outskirts
+var WATER_AREA_TLS: Vector2i
 
 ## Wrapper class for more semantic Map access.
 class Map:
@@ -131,6 +136,7 @@ class Map:
 ## Map is defined as 2D bool array, where true = occupied.
 ## This allows disconnected spawners to still avoid overlap.
 var MAP: Map
+var MAP_WATER: Map
 
 ## Possible object keys and their chances to spawn at a random tile
 var OBJ_WEIGHTS: Dictionary[String, float] = {
@@ -169,8 +175,10 @@ func _ready() -> void:
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
 	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
+	WATER_AREA_TLS = CAMERA_CENTER_TLS * 2
 	# init the world map
 	MAP = Map.new(CAMERA_CENTER_TLS)
+	MAP_WATER = Map.new(WATER_AREA_TLS)
 	# clear anything done manually in the editor
 	clear_world()
 	# generate the initial world
@@ -204,6 +212,7 @@ func clear_world() -> void:
 		if c is AoEDamage:
 			c.call_deferred("queue_free")
 	MAP.reset()
+	MAP_WATER.reset()
 
 ## Generate tiles for the world, and randomly place objects and level transition
 func generate_world() -> void:
@@ -227,8 +236,8 @@ func generate_world() -> void:
 		fence_cells.append(Vector2i(grass_fill_x - 1, c))
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
 	# water on cells beyond
-	var water_fill_x: int = CAMERA_CENTER_TLS.x
-	var water_fill_y: int = CAMERA_CENTER_TLS.y
+	var water_fill_x: int = WATER_AREA_TLS.x
+	var water_fill_y: int = WATER_AREA_TLS.y
 	var water_cells: Array[Vector2i] = []
 	for r in range(-water_fill_x, water_fill_x):
 		for c in range(-water_fill_y, water_fill_y):
@@ -243,15 +252,26 @@ func generate_world() -> void:
 	# randomly spawn trees, chests, etc
 	for cell in MAP.possible_spawn_cells:
 			spawn_rand_obj_at_pos(cell)
+	
+	# decorations on land
+	for _i in range(500):
+		var atlas_coord = Vector2i(randi_range(0, 6), randi_range(0, 16))
+		tile_map_layer_objects.set_cell(MAP.get_random_free_cell(), 0, atlas_coord)
+
+	# decorations out on the water
+	MAP_WATER.set_occ_in_area(Vector2i.ZERO, CAMERA_CENTER_TLS)  # block out middle area where there is not water
+	for _i in range(500):
+		var atlas_coord = Vector2i(randi_range(0, 13), randi_range(0, 2))
+		tile_map_layer_objects.set_cell(MAP_WATER.get_random_free_cell(), 3, atlas_coord)
+
 	###### ENEMIES ######
-	# TODO better logic for this
 	const NUM_ENEMIES_TO_SPAWN: int = 20
 	for _i in range(NUM_ENEMIES_TO_SPAWN):
 		# check occupied so we don't spawn 2 enemies on top of each other, the collision freaks out
 		var pos_tls: Vector2i = MAP.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
-		print("Spawning an enemy at ", pos_tls)
 		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), pos_tls * TILESIZE_PX)
+
 
 ## Spawn an object of the given type randomly on the map.
 ## size_tls gives area to mark tiles occupied, to avoid overlap with other objs and map edges.

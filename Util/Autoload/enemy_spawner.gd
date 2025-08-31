@@ -30,7 +30,8 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_enemy"):
 		spawn_enemy(enemy_stats.pick_random())
 
-
+## Spawn an enemy of the given type at the given position.
+## If position is not specified, spawn at mouse cursor.
 func spawn_enemy(stats: EnemyStats, pos = null):
 	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats
@@ -39,3 +40,9 @@ func spawn_enemy(stats: EnemyStats, pos = null):
 	else:
 		spawned_enemy.global_position = pos
 	main_node.add_child.call_deferred(spawned_enemy)  
+
+## Test whether the given position is valid for spawning an enemy.
+## Ensures two enemies are not spawned on top of each other.
+func test_position(_pos: Vector2) -> bool:
+	# TODO spawn a small collision area at the position, on all collision layers/masks, and check if it intersects with anything
+	return false
