@@ -12,6 +12,7 @@ var inventory : Inventory = Inventory.new()
 @onready var crafting_menu: Control = $CanvasLayer/CraftingMenu
 @onready var label_fps: Label = $CanvasLayer/FullScreenWidth/Label_FPS
 @onready var stats_menu: Control = $CanvasLayer/FullScreenWidth/StatsMenuDisplay
+@onready var upgrades_display: Control = $CanvasLayer/FullScreenWidth/UpgradesDisplayControl
 
 var crafting :
 	get():
@@ -62,3 +63,4 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 		elif upgrade_strategy is PlayerSpeedStrategy:
 			change_max_speed.emit(upgrade_strategy.speed_increase)
 			stats_menu.update_stat("PlayerSpeed", upgrade_strategy.speed_increase)
+	# TODO add to updates display

@@ -73,6 +73,7 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 			# Add upgrade to player, and run collect() to play sound and free this instance
 			#body.upgrades.append(stack.item.upgrade_strategy)
 			body.obtain_upgrade(stack.item.upgrade_strategy)
+			body.upgrades_display.add_upgrade(stack.item)
 			collect()
 
 
