@@ -39,7 +39,7 @@ func spawn_enemy(stats: EnemyStats, pos = null):
 		spawned_enemy.global_position = get_global_mouse_position()
 	else:
 		spawned_enemy.global_position = pos
-	main_node.add_child.call_deferred(spawned_enemy)  
+	main_node.add_child.call_deferred(spawned_enemy)
 
 ## Test whether the given position is valid for spawning an enemy.
 ## Ensures two enemies are not spawned on top of each other.

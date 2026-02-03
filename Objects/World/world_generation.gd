@@ -107,8 +107,8 @@ class Map:
 		@warning_ignore("integer_division")
 		var rc = floor(size.y / 2)
 		## TODO handle neg to pos for dr, handle position in middle, incl for even sizes
-		for dr in range(-rr, rr):
-			for dc in range(-rc, rc):
+		for dr in range(-rr, rr+1):
+			for dc in range(-rc, rc+1):
 				set_occ(r+dr, c+dc)
 	## Find a random region of free cells of the given size.
 	## size_tls: size of free area needed (default 1x1), to avoid overlap with other objects and map edges.
@@ -126,7 +126,7 @@ class Map:
 			pos_valid = not occ_in_area(pos_tls, size_tls)
 			attempts -= 1
 		if not pos_valid:
-			print("Reached max attempts trying to find random free cell, giving up")
+			#print("Reached max attempts trying to find random free cell, giving up")
 			return Vector2i.ZERO
 		if mark_occ:
 			# Mark the region occupied
@@ -135,7 +135,7 @@ class Map:
 
 ## Map is defined as 2D bool array, where true = occupied.
 ## This allows disconnected spawners to still avoid overlap.
-var MAP: Map
+var MAP_GRASS: Map
 var MAP_WATER: Map
 
 ## Possible object keys and their chances to spawn at a random tile
@@ -148,6 +148,14 @@ var OBJ_WEIGHTS: Dictionary[String, float] = {
 var obj_keys: Array[String]
 var obj_weights: PackedFloat32Array
 var rng := RandomNumberGenerator.new()
+
+## Spawn densities of non-interactive decoration sprites.
+## We will attempt to spawn decor on this ratio of total free cells of specified type.
+const GRASS_DECORATION_DENSITY: float = 0.1
+const WATER_DECORATION_DENSITY: float = 0.1
+
+## Number of enemies to spawn on grass tiles
+const NUM_ENEMIES_TO_SPAWN: int = 20
 
 
 func _ready() -> void:
@@ -177,7 +185,7 @@ func _ready() -> void:
 	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
 	WATER_AREA_TLS = CAMERA_CENTER_TLS * 2
 	# init the world map
-	MAP = Map.new(CAMERA_CENTER_TLS)
+	MAP_GRASS = Map.new(CAMERA_CENTER_TLS)
 	MAP_WATER = Map.new(WATER_AREA_TLS)
 	# clear anything done manually in the editor
 	clear_world()
@@ -211,7 +219,7 @@ func clear_world() -> void:
 	for c in get_tree().root.get_children():
 		if c is AoEDamage:
 			c.call_deferred("queue_free")
-	MAP.reset()
+	MAP_GRASS.reset()
 	MAP_WATER.reset()
 
 ## Generate tiles for the world, and randomly place objects and level transition
@@ -250,33 +258,45 @@ func generate_world() -> void:
 	# spawn the level transition
 	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
 	# randomly spawn trees, chests, etc
-	for cell in MAP.possible_spawn_cells:
+	for cell in MAP_GRASS.possible_spawn_cells:
 			spawn_rand_obj_at_pos(cell)
 	
 	# decorations on land
-	for _i in range(500):
+	@warning_ignore("narrowing_conversion")
+	var NUM_GRASS_DECORATIONS_TO_SPAWN: int = GRASS_DECORATION_DENSITY * MAP_GRASS.possible_spawn_cells.size()
+	for _i in range(NUM_GRASS_DECORATIONS_TO_SPAWN):
+		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
+		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
 		var atlas_coord = Vector2i(randi_range(0, 6), randi_range(0, 16))
-		tile_map_layer_objects.set_cell(MAP.get_random_free_cell(), 0, atlas_coord)
+		tile_map_layer_objects.set_cell(pos_tls, 0, atlas_coord)
 
 	# decorations out on the water
 	MAP_WATER.set_occ_in_area(Vector2i.ZERO, CAMERA_CENTER_TLS)  # block out middle area where there is not water
-	for _i in range(500):
+	@warning_ignore("narrowing_conversion")
+	var NUM_WATER_DECORATIONS_TO_SPAWN: int = WATER_DECORATION_DENSITY * MAP_WATER.possible_spawn_cells.size()
+	for _i in range(NUM_WATER_DECORATIONS_TO_SPAWN):
+		var pos_tls: Vector2i = MAP_WATER.get_random_free_cell()
+		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
 		var atlas_coord = Vector2i(randi_range(0, 13), randi_range(0, 2))
-		tile_map_layer_objects.set_cell(MAP_WATER.get_random_free_cell(), 3, atlas_coord)
+		tile_map_layer_objects.set_cell(pos_tls, 3, atlas_coord)
 
 	###### ENEMIES ######
-	const NUM_ENEMIES_TO_SPAWN: int = 20
+	# keep track of actual spawn locations to catch bugs for spawning enemies on top of each other
+	var spawned_enemy_positions: Array[Vector2i] = []
 	for _i in range(NUM_ENEMIES_TO_SPAWN):
 		# check occupied so we don't spawn 2 enemies on top of each other, the collision freaks out
-		var pos_tls: Vector2i = MAP.get_random_free_cell()
+		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
-		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), pos_tls * TILESIZE_PX)
+		var pos_px: Vector2i = pos_tls * TILESIZE_PX
+		assert(pos_px not in spawned_enemy_positions, "Attempting to spawn on enemy on top of another")
+		spawned_enemy_positions.append(pos_px)
+		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), pos_px)
 
 
 ## Spawn an object of the given type randomly on the map.
 ## size_tls gives area to mark tiles occupied, to avoid overlap with other objs and map edges.
 func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
-	var pos_tls: Vector2i = MAP.get_random_free_cell(size_tls)
+	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
 	if pos_tls == Vector2i.ZERO: return  # failed to find a valid cell
 	# Setup the actual object
 	var obj: BreakableObject = OBJECT_SCENES[obj_key].instantiate()
@@ -288,11 +308,11 @@ func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
 
 ## Randomly sample an object (or more likely, nothing) on the given location
 func spawn_rand_obj_at_pos(pos: Vector2i) -> void:
-	if MAP.occ_at(pos.x, pos.y): return
+	if MAP_GRASS.occ_at(pos.x, pos.y): return
 	# Randomly sample an object
 	var obj_type: String = obj_keys[rng.rand_weighted(obj_weights)]
 	if obj_type == "None": return  # spawn nothing
 	var obj: BreakableObject = OBJECT_SCENES[obj_type].instantiate()
 	obj.global_position = pos * TILESIZE_PX
 	main_node.add_child.call_deferred(obj)
-	MAP.set_occ(pos.x, pos.y)
+	MAP_GRASS.set_occ(pos.x, pos.y)
