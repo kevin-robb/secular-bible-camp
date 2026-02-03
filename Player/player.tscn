@@ -178,6 +178,7 @@ script = ExtResource("5_jr47p")
 
 [node name="PlayerMovement" type="Node" parent="."]
 script = ExtResource("3_cjxe3")
+can_dash = false
 
 [node name="Dash" parent="PlayerMovement" node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
 physics_collision = NodePath("../../FloorCollision")

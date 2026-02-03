@@ -33,6 +33,8 @@ extends Node
 func _ready() -> void:
 	if "change_max_speed" in player:
 		player.change_max_speed.connect(on_max_speed_change)
+	if "change_dash_stats" in player:
+		player.change_dash_stats.connect(on_dash_stats_change)
 	if not can_dash:
 		dash.state = Dash.DASH_STATE.DISABLED
 
@@ -43,6 +45,15 @@ func on_max_speed_change(max_speed_increase: float):
 		# don't let max speed become negative or zero (or so small it's basically zero) 
 		max_speed = max(max_speed, 0.1)
 
+## Set dash enable (& possibly other stats; add more params to signal)
+func on_dash_stats_change(dash_enabled: bool):
+	if dash_enabled == can_dash:
+		return  # no change
+	can_dash = dash_enabled
+	if dash_enabled:
+		dash.state = Dash.DASH_STATE.READY
+	else:
+		dash.state = Dash.DASH_STATE.DISABLED
 
 func _physics_process(delta):
 	if !player.alive: return

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://djmb1m14ys7k5"]
+
+[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_ykc8e"]
+[ext_resource type="Texture2D" uid="uid://c5enffpok68uv" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/basic_furniture.png" id="2_ykc8e"]
+[ext_resource type="Script" uid="uid://bk8xkhlxxdbft" path="res://Util/Strategy/player_dash_strategy.gd" id="3_fjklq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra1qa"]
+atlas = ExtResource("2_ykc8e")
+region = Rect2(96, 48, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0txfn"]
+script = ExtResource("3_fjklq")
+metadata/_custom_type_script = "uid://bk8xkhlxxdbft"
+
+[resource]
+script = ExtResource("1_ykc8e")
+type = 1
+item_name = "Old Clock"
+sprite = SubResource("AtlasTexture_ra1qa")
+pickup_sound_key = "CollectItem"
+max_stack_size = 100
+upgrade_strategy = SubResource("Resource_0txfn")
+metadata/_custom_type_script = "uid://sujqkhedxmth"

@@ -45,6 +45,8 @@ func on_death() -> void:
 signal change_max_health(max_health_increase: float)
 ## Signal emitted from Player to player_movement.gd to indicate a max speed upgrade (or downgrade)
 signal change_max_speed(max_speed_increase: float)
+## Signal emitted from Player to player_movement.gd to indicate a dash-related upgrade (or downgrade)
+signal change_dash_stats(dash_enabled: bool)
 
 func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 	if upgrade_strategy is BaseBulletStrategy:
@@ -63,4 +65,5 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 		elif upgrade_strategy is PlayerSpeedStrategy:
 			change_max_speed.emit(upgrade_strategy.speed_increase)
 			stats_menu.update_stat("PlayerSpeed", upgrade_strategy.speed_increase)
-	# TODO add to updates display
+		elif upgrade_strategy is PlayerDashStrategy:
+			change_dash_stats.emit(true)

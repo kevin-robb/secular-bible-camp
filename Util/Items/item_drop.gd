@@ -47,7 +47,10 @@ func update_display():
 			overhead_label.text = ""
 		Item.TYPE.UPGRADE:
 			count_label.text = ""
-			overhead_label.text = stack.item.upgrade_strategy.upgrade_text
+			if stack.item.item_name != "":
+				overhead_label.text = stack.item.item_name
+			else:
+				overhead_label.text = stack.item.upgrade_strategy.upgrade_text
 
 	if randomize_color:
 		item_sprite.modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1))
