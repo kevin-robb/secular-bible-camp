@@ -1,13 +1,5 @@
-## Autoload class to manage game time, day-night cycle, UI, and sounds
+## Autoload class to manage game time, day-night cycle, weather, UI, and sounds
 extends Node
-
-## Time intervals to send signals & update things
-enum TIME_PRECISION {MINUTE, TEN_MINUTE, HOUR}
-@export var precision: TIME_PRECISION = TIME_PRECISION.MINUTE
-
-const MINUTES_PER_DAY: int = 1440
-const MINUTES_PER_HOUR: int = 60
-const INGAME_TO_REAL_MINUTE_DURATION: float = (2 * PI) / MINUTES_PER_DAY
 
 ## Signal that will be emitted when there is a new time
 signal time_tick(sec_since_start:float, day:int, hour:int, minute:int)
@@ -16,13 +8,32 @@ signal day_start()
 ## Signal emitted when it becomes nighttime
 signal night_start()
 
+## Possible time intervals to use for emission frequency
+enum TIME_PRECISION {MINUTE, TEN_MINUTE, HOUR}
+## New time will only be emitted when it is at least this different from the last emitted time
+@export var signal_precision: TIME_PRECISION = TIME_PRECISION.MINUTE
+
+## Constant time conversion values for convenience
+const SECONDS_PER_MINUTE: int = 60
+const MINUTES_PER_HOUR: int = 60
+const HOURS_PER_DAY: int = 24
+const MINUTES_PER_DAY: int = MINUTES_PER_HOUR * HOURS_PER_DAY
+const SECONDS_PER_HOUR: int = SECONDS_PER_MINUTE * MINUTES_PER_HOUR
+const SECONDS_PER_DAY: int = SECONDS_PER_MINUTE * MINUTES_PER_HOUR * HOURS_PER_DAY
+const DAY_PER_SECONDS: float = 1.0 / SECONDS_PER_DAY
+const MINUTES_PER_SECOND: float = 1.0 / SECONDS_PER_MINUTE
+
+## Configurable timescale to control ingame time advancement speed
+@export var REAL_SECONDS_PER_INGAME_DAY: int = 300
+## Ingame-real timescale, reconfigured to an easier-to-use form
+var INGAME_SECONDS_PER_REAL_SECOND: float = float(SECONDS_PER_DAY) / float(REAL_SECONDS_PER_INGAME_DAY)
 
 ## Chance to rain on transition between day/night
 @export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE := 0.1
 
 ## Types of weather states
 enum WEATHER_STATE {CLEAR, RAIN}
-## Signal emitted when the weather changes
+## Signal emitted when the weather changes 
 signal weather_change(state: WEATHER_STATE)
 ## Current weather state
 var current_weather_state: WEATHER_STATE = WEATHER_STATE.CLEAR:
@@ -34,21 +45,24 @@ var current_weather_state: WEATHER_STATE = WEATHER_STATE.CLEAR:
 @export var NIGHT_HOUR: int = 18
 ## Hour that "day time" begins (24hr format)
 @export var DAY_HOUR: int = 5
-
-## Every real-life second equals this many in-game minutes
-@export var INGAME_SPEED = 20 # 2.0
 ## Hour the game starts at (24hr format)
-@export var INITIAL_HOUR = 12:
-	set(h):
-		INITIAL_HOUR = h
-		time = INGAME_TO_REAL_MINUTE_DURATION * MINUTES_PER_HOUR * INITIAL_HOUR
+@export var INITIAL_HOUR: int = 12
 
-var time: float = 0.0
-## Tracks last minute/tens/hour (depending on precision) to control emission rate
+## Time since game start, in real seconds
+var real_seconds_since_game_start: float = 0.0
+## Current ingame time, expressed as ingame seconds since 00:00:00 on day 1
+var ingame_time_seconds: float
+## Tracks last minute/tens/hour (depending on signal_precision) to control emission rate
 var last_time_interval: int = -1
 
+## NOTE to get time since game start, can do this:
+#var start_time = Time.get_ticks_msec()
+## Later in your code:
+#var elapsed_seconds = (Time.get_ticks_msec() - start_time) / 1000.0
+
+## Set initial time and connect required signals
 func _ready() -> void:
-	time = INGAME_TO_REAL_MINUTE_DURATION * MINUTES_PER_HOUR * INITIAL_HOUR
+	ingame_time_seconds = INITIAL_HOUR * SECONDS_PER_HOUR
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
 	# begin the background audio track for the initial day/night state
@@ -57,21 +71,24 @@ func _ready() -> void:
 	else:
 		on_daytime_start()
 
+## Advance time, called regularly
+## @param delta - Time since last call, in real-life seconds
 func _process(delta: float) -> void:
-	time += delta * INGAME_TO_REAL_MINUTE_DURATION * INGAME_SPEED
-	#var value = (sin(time - PI / 2.0) + 1.0) / 2.0
+	real_seconds_since_game_start += delta
+	ingame_time_seconds += delta * INGAME_SECONDS_PER_REAL_SECOND
 	_recalculate_time()
 
+## Based on current in-game time, check for transitions and emit signals if needed
 func _recalculate_time() -> void:
-	var total_minutes = int(time / INGAME_TO_REAL_MINUTE_DURATION)
+	var total_minutes: int = int(ingame_time_seconds * MINUTES_PER_SECOND)
 	@warning_ignore("integer_division")
 	var day = int(total_minutes / MINUTES_PER_DAY)
 	var current_day_minutes = total_minutes % MINUTES_PER_DAY
 	@warning_ignore("integer_division")
 	var hour = int(current_day_minutes / MINUTES_PER_HOUR)
 	var minute = int(current_day_minutes % MINUTES_PER_HOUR)
-	# Only emit a signal if the new time is more than the specified precision
-	match precision:
+	# Only emit a signal if the new time is more than the specified signal_precision
+	match signal_precision:
 		TIME_PRECISION.MINUTE:
 			if last_time_interval == minute: return
 			last_time_interval = minute
@@ -84,14 +101,16 @@ func _recalculate_time() -> void:
 			if last_time_interval == hour: return
 			last_time_interval = hour
 
-	time_tick.emit(time, day, hour, minute)
+	time_tick.emit(ingame_time_seconds, day, hour, minute)
 	if hour == DAY_HOUR and minute == 0:
 		day_start.emit()
 	elif hour == NIGHT_HOUR and minute == 0:
 		night_start.emit()
 
 ## Get whether a particular hour is considered nighttime (true) or daytime (false)
+## @param hour - Hour to check, in 24hr format
 func is_nighttime(hour: int) -> bool:
+	assert(hour >= 0 and hour < HOURS_PER_DAY)
 	return hour <= DAY_HOUR or hour >= NIGHT_HOUR
 
 ## Check whether the weather should change. Called on transitions between night/day.
