@@ -5,8 +5,8 @@
 [ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Resources/SpriteFrames/chicken.tres" id="5_viqy0"]
 [ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="5_w063g"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="6_4fu81"]
-[ext_resource type="Script" uid="uid://clemw2v53wh5f" path="res://Objects/Enemy/enemy_animation.gd" id="7_136f6"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="7_tapsp"]
+[ext_resource type="Script" uid="uid://stwftou5up8f" path="res://Util/Components/entity_animation.gd" id="7_ujq11"]
 [ext_resource type="Script" uid="uid://b7kduqusy146h" path="res://Objects/Enemy/enemy_state_machine.gd" id="8_tapsp"]
 [ext_resource type="Script" uid="uid://c4dqfbyjgoi3g" path="res://Objects/Enemy/States/enemy_idle.gd" id="9_viqy0"]
 [ext_resource type="Script" uid="uid://drann0q6pov1h" path="res://Objects/Enemy/States/enemy_wander.gd" id="10_7xgv2"]
@@ -70,8 +70,9 @@ material = ExtResource("5_w063g")
 sprite_frames = ExtResource("5_viqy0")
 animation = &"death"
 
-[node name="EnemyAnimation" type="Node" parent="."]
-script = ExtResource("7_136f6")
+[node name="EntityAnimation" type="Node" parent="." node_paths=PackedStringArray("animated_sprite_2d")]
+script = ExtResource("7_ujq11")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
 
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_7xgv2")]
 health = NodePath("../Health")

@@ -1,14 +1,12 @@
-[gd_scene load_steps=51 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=43 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
-[ext_resource type="Texture2D" uid="uid://b8qo5sm247axm" path="res://Art/Bitlytic/B0-Z0.png" id="2_5ht7k"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
 [ext_resource type="Script" uid="uid://nr1rkjupeso3" path="res://Player/Scripts/player_movement.gd" id="3_cjxe3"]
-[ext_resource type="Script" uid="uid://bhv2p7ly6o0oj" path="res://Player/Scripts/player_animation.gd" id="4_of2ax"]
 [ext_resource type="Script" uid="uid://cda7xqpw7w5bn" path="res://Player/Scripts/player_camera.gd" id="5_dq44d"]
-[ext_resource type="Script" uid="uid://bo2ki1bbm7ea2" path="res://Player/player_sprite.gd" id="5_jr47p"]
+[ext_resource type="SpriteFrames" uid="uid://dlmbvmpir8dc3" path="res://Resources/SpriteFrames/player_sprout.tres" id="6_76lrf"]
 [ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="6_hshwv"]
-[ext_resource type="AnimationLibrary" uid="uid://c8n45di3aj1ys" path="res://Player/Animations/player.res" id="7_qwi34"]
+[ext_resource type="Script" uid="uid://stwftou5up8f" path="res://Util/Components/entity_animation.gd" id="7_efx54"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="8_pcl1g"]
 [ext_resource type="PackedScene" uid="uid://pumwa38gl7me" path="res://Player/Scripts/dash.tscn" id="9_8viyr"]
 [ext_resource type="Resource" uid="uid://cve0rukfuwve0" path="res://Resources/WeaponStats/machine_gun.tres" id="9_dj0eo"]
@@ -83,33 +81,6 @@ scale_over_velocity_curve = SubResource("CurveXYZTexture_k12tt")
 color_initial_ramp = SubResource("GradientTexture1D_6iyac")
 alpha_curve = SubResource("CurveTexture_hptm8")
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p4448"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xldp4"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fbrvf"]
-animation = &"run_left"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cvija"]
-animation = &"run_right"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_pvejd"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_xldp4")
-blend_point_0/pos = 0.0
-blend_point_1/node = SubResource("AnimationNodeAnimation_fbrvf")
-blend_point_1/pos = -0.1
-blend_point_2/node = SubResource("AnimationNodeAnimation_cvija")
-blend_point_2/pos = 0.1
-blend_mode = 1
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6djsc"]
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_p4448")
-nodes/TimeScale/position = Vector2(0, 80)
-nodes/WalkDirection/node = SubResource("AnimationNodeBlendSpace1D_pvejd")
-nodes/WalkDirection/position = Vector2(-540, 60)
-node_connections = [&"TimeScale", 0, &"WalkDirection", &"output", 0, &"TimeScale"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
 atlas = ExtResource("22_qemgg")
 region = Rect2(96, 0, 16, 16)
@@ -144,11 +115,9 @@ health = NodePath("../Health")
 color = Color(0, 0.490196, 0, 1)
 y_offset = -25.0
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animation_player", "sprite")]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox")]
 script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
-animation_player = NodePath("../AnimationPlayer")
-sprite = NodePath("../PlayerSprite")
 hurt_sound_key = "PlayerHurt"
 invincibility_time = 1.5
 
@@ -164,17 +133,15 @@ position = Vector2(0, 3)
 rotation = 1.57079
 shape = SubResource("CapsuleShape2D_2ix7w")
 
-[node name="PlayerSprite" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 material = ExtResource("6_hshwv")
-position = Vector2(0, 2)
-texture = ExtResource("2_5ht7k")
-offset = Vector2(0, -14)
-hframes = 8
-vframes = 3
-frame = 16
-region_enabled = true
-region_rect = Rect2(0.1, 0.1, 192, 96)
-script = ExtResource("5_jr47p")
+sprite_frames = ExtResource("6_76lrf")
+animation = &"idle"
+
+[node name="EntityAnimation" type="Node" parent="." node_paths=PackedStringArray("animated_sprite_2d", "player_camera")]
+script = ExtResource("7_efx54")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+player_camera = NodePath("../PlayerCamera")
 
 [node name="PlayerMovement" type="Node" parent="."]
 script = ExtResource("3_cjxe3")
@@ -182,11 +149,6 @@ can_dash = false
 
 [node name="Dash" parent="PlayerMovement" node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
 physics_collision = NodePath("../../FloorCollision")
-
-[node name="PlayerAnimation" type="Node" parent="." node_paths=PackedStringArray("animation_tree", "sprite")]
-script = ExtResource("4_of2ax")
-animation_tree = NodePath("../AnimationTree")
-sprite = NodePath("../PlayerSprite")
 
 [node name="WeaponManager" type="Node" parent="."]
 script = ExtResource("10_n471f")
@@ -206,18 +168,6 @@ lifetime = 0.5
 preprocess = 0.5
 visibility_rect = Rect2(-350, -200, 700, 400)
 process_material = SubResource("ParticleProcessMaterial_sm0op")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": ExtResource("7_qwi34")
-}
-
-[node name="AnimationTree" type="AnimationTree" parent="."]
-active = false
-tree_root = SubResource("AnimationNodeBlendTree_6djsc")
-anim_player = NodePath("../AnimationPlayer")
-parameters/TimeScale/scale = 1.0
-parameters/WalkDirection/blend_position = 0.00076282
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

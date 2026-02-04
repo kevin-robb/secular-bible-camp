@@ -85,4 +85,5 @@ func _physics_process(delta):
 		velocity.x *= 0.75
 	# Reassign velocity and move the player
 	player.velocity = velocity
+	player.current_speed = player.velocity.length()
 	player.move_and_slide()

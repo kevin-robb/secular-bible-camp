@@ -6,13 +6,21 @@ signal damaged
 @export var inventory_ui : Control
 ## All player-level upgrade Strategies obtained so far
 @export var upgrades : Array[BaseBulletStrategy] = []
-var alive := true
 var inventory : Inventory = Inventory.new()
-@onready var player_sprite: Sprite2D = $PlayerSprite
 @onready var crafting_menu: Control = $CanvasLayer/CraftingMenu
 @onready var label_fps: Label = $CanvasLayer/FullScreenWidth/Label_FPS
 @onready var stats_menu: Control = $CanvasLayer/FullScreenWidth/StatsMenuDisplay
 @onready var upgrades_display: Control = $CanvasLayer/FullScreenWidth/UpgradesDisplayControl
+
+## Stats needed for generic EntityAnimation
+var alive := true
+var stunned := false
+var aggro := false  # whether currently aggressive towards player
+var talking := false  # whether currently has a dialog box
+## Magnitude of velocity, saved by PlayerMovement and used to decide which animation to play
+var current_speed := 0.0
+
+
 
 var crafting :
 	get():

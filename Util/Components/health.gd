@@ -1,9 +1,6 @@
+## Health Component for enemies and player
 class_name Health
 extends Node
-
-##########################################
-# Health Component for enemies and player
-##########################################
 
 signal health_changed(health: float)
 signal max_health_changed(max_health: float)
