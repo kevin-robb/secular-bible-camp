@@ -1,12 +1,6 @@
+## This controls all animations for the enemy
+class_name EnemyAnimation
 extends Node
-
-
-###################################################
-# This controls all animations for the enemy.
-# You totally could use an AnimationTree for this,
-# but this is an example of how you could control
-# it through code.
-###################################################
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $"../AnimatedSprite2D"
 @onready var enemy : Enemy = get_owner()

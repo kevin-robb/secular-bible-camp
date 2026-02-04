@@ -1,13 +1,18 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://d0huronhodn5k"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=9 format=3 uid="uid://d0huronhodn5k"]
 
 [ext_resource type="Resource" uid="uid://husneprg38an" path="res://Resources/LootTables/cow_loot_table.tres" id="1_lvrnb"]
+[ext_resource type="Texture2D" uid="uid://bqjfo055nim20" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_uw7ja"]
+[ext_resource type="Texture2D" uid="uid://dx0ioyksqalgh" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/green_cow_animation_sprites.png" id="2_8v3d1"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_lvrnb"]
-[ext_resource type="SpriteFrames" uid="uid://by1oo2i1umwyb" path="res://Resources/SpriteFrames/cow.tres" id="3_lvrnb"]
+[ext_resource type="Texture2D" uid="uid://cmukxggxn5v0x" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/light_cow_animations.png" id="3_e0y8r"]
+[ext_resource type="SpriteFrames" uid="uid://dcociw4yjcued" path="res://Resources/SpriteFrames/cow.tres" id="3_lvrnb"]
+[ext_resource type="Texture2D" uid="uid://y11ijeugj2wr" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/pink_cow_animation_sprites.png" id="4_8qdp7"]
+[ext_resource type="Texture2D" uid="uid://beg2va7x6uss" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/purple_cow_animation_sprites.png" id="5_3k071"]
 
 [resource]
 script = ExtResource("2_lvrnb")
 sprite_frames = ExtResource("3_lvrnb")
-atlas_texture_variants = Array[Texture2D]([])
+atlas_texture_variants = Array[Texture2D]([ExtResource("1_uw7ja"), ExtResource("2_8v3d1"), ExtResource("3_e0y8r"), ExtResource("4_8qdp7"), ExtResource("5_3k071")])
 loot_table = ExtResource("1_lvrnb")
 max_health = 50.0
 damage = 1.0

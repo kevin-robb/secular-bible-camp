@@ -13,7 +13,9 @@ var enemy_stats: Array[EnemyStats] = [
 	preload("res://Resources/Enemy/blue_dino.tres"),
 	preload("res://Resources/Enemy/green_dino.tres"),
 	preload("res://Resources/Enemy/chicken.tres"),
+	preload("res://Resources/Enemy/chicken_baby.tres"),
 	preload("res://Resources/Enemy/cow.tres"),
+	preload("res://Resources/Enemy/cow_baby.tres"),
 ]
 
 ## Enemies will be added to Main so y sort works

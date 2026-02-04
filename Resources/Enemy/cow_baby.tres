@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=8 format=3 uid="uid://bj7jq435o5dp4"]
+
+[ext_resource type="Texture2D" uid="uid://dhjxejlf8k1s2" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_brown_cow_animations_sprites.png" id="1_wve4k"]
+[ext_resource type="Texture2D" uid="uid://40jwgldo6lot" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_green_cow_animations_sprites.png" id="2_gagd2"]
+[ext_resource type="Texture2D" uid="uid://djn4ng3s1ajka" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_light_cow_animations_sprites.png" id="3_dndq4"]
+[ext_resource type="Texture2D" uid="uid://cyj0ek8ey78jx" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_pink_cow_animations_sprites.png" id="4_d4sm0"]
+[ext_resource type="Texture2D" uid="uid://dipp22uiqit2l" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_purple_cow_animations_sprites.png" id="5_2qslk"]
+[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="7_1smx5"]
+[ext_resource type="SpriteFrames" uid="uid://7appu0ylf55n" path="res://Resources/SpriteFrames/cow_baby.tres" id="7_v6bwy"]
+
+[resource]
+script = ExtResource("7_1smx5")
+sprite_frames = ExtResource("7_v6bwy")
+atlas_texture_variants = Array[Texture2D]([ExtResource("1_wve4k"), ExtResource("2_gagd2"), ExtResource("3_dndq4"), ExtResource("4_d4sm0"), ExtResource("5_2qslk")])
+max_health = 10.0
+damage = 1.0
+knockback = 1.0
+crit_chance = 0.1
+crit_damage_mult = 2.0
+friendly = true
+ignore_player = true
+can_aggro = false
+aggro_group = ""
+interactible = false
+LINES = Array[String](["Mooooo", "Wait...", "Hey, knock it off!", "Well, see you later"])
+acceleration_time = 2.5
+knockback_recovery_time = 0.75
+friction = 1.0
+chase_speed_mean = 6.0
+chase_speed_variation = 2.0
+wander_speed_mean = 4.0
+wander_speed_variation = 2.0
+min_wander_time = 2.5
+max_wander_time = 10.0
+detection_radius = 30.0
+chase_radius = 80.0
+follow_radius = 25.0
+aggro_radius = 350.0
+stunnable = false
+stun_time = 1.0
+distance_range = 50.0

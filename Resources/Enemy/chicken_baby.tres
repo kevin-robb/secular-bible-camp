@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=9 format=3 uid="uid://dmb6op7t8pn0a"]
+
+[ext_resource type="Texture2D" uid="uid://bpf7ct562385b" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby.png" id="1_uwbkd"]
+[ext_resource type="Texture2D" uid="uid://67p8x1b6wmlk" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_blue.png" id="2_34nv6"]
+[ext_resource type="Texture2D" uid="uid://ctqryupohoip7" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_brown.png" id="3_8b2dj"]
+[ext_resource type="Texture2D" uid="uid://d0tl77c61u5gm" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_green.png" id="4_ms2d0"]
+[ext_resource type="Texture2D" uid="uid://bkn3o2joev8k2" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_red.png" id="5_gf0t6"]
+[ext_resource type="Resource" uid="uid://bg1uoex8ncptr" path="res://Resources/LootTables/chicken_loot.tres" id="6_hds8v"]
+[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="7_q8b0f"]
+[ext_resource type="SpriteFrames" uid="uid://dlfph1xn1m11o" path="res://Resources/SpriteFrames/chicken_baby.tres" id="8_hds8v"]
+
+[resource]
+script = ExtResource("7_q8b0f")
+sprite_frames = ExtResource("8_hds8v")
+atlas_texture_variants = Array[Texture2D]([ExtResource("1_uwbkd"), ExtResource("2_34nv6"), ExtResource("3_8b2dj"), ExtResource("4_ms2d0"), ExtResource("5_gf0t6")])
+loot_table = ExtResource("6_hds8v")
+max_health = 3.0
+damage = 1.0
+knockback = 1.0
+crit_chance = 0.1
+crit_damage_mult = 2.0
+friendly = true
+ignore_player = false
+can_aggro = true
+aggro_group = "chicken"
+interactible = false
+LINES = Array[String](["Mooooo", "Wait...", "Hey, knock it off!", "Well, see you later"])
+acceleration_time = 2.5
+knockback_recovery_time = 0.75
+friction = 1.0
+chase_speed_mean = 70.0
+chase_speed_variation = 10.0
+wander_speed_mean = 20.0
+wander_speed_variation = 10.0
+min_wander_time = 2.5
+max_wander_time = 10.0
+detection_radius = 45.0
+chase_radius = 80.0
+follow_radius = 40.0
+aggro_radius = 350.0
+stunnable = true
+stun_time = 1.0
+distance_range = 50.0
