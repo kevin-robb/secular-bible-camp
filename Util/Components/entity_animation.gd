@@ -20,8 +20,6 @@ var anims: PackedStringArray
 
 ## Whether the "walk_right" animation actually shows moving left, and thus needs to be mirrored
 var default_facing_left: bool
-## Whether this entity has a "run_right" animation. If not, the "walk_right" animation will be used at an increased speed
-var has_run_anim: bool
 ## Whether this entity is stunnable, and therefore must have a "stunned" animation
 var stunnable: bool = false
 
@@ -39,11 +37,10 @@ func _ready():
 	
 	# Check all required animations are present.
 	anims = animated_sprite_2d.sprite_frames.get_animation_names()
-	assert("idle" in anims, "Missing 'idle' animation")
+	assert("idle" in anims or "idle_down" in anims, "Missing 'idle' animation")
 	assert("death" in anims, "Missing 'death' animation")
 	assert(!stunnable or "stunned" in anims, "Missing 'stunned' animation")
 	assert("walk_right" in anims, "Missing 'walk_right' animation")
-	has_run_anim = "run_right" in anims
 	default_facing_left = animated_sprite_2d.flip_h
 
 func _physics_process(_delta: float) -> void:

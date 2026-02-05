@@ -31,17 +31,17 @@ func _ready():
 	#animated_sprite_2d.frame = 0
 	
 	# Setup aggro group
-	if stats.aggro_group:
-		stats.aggro_group = "enemy_" + stats.aggro_group
-		add_to_group(stats.aggro_group)
+	if stats.respond_aggro_group != EnemyStats.AGGRO_GROUP.NONE:
+		print("Adding enemy to aggro response group: ", stats.respond_aggro_group_str)
+		add_to_group(stats.respond_aggro_group_str)
 	
-	aggro = not stats.friendly and not stats.ignore_player
+	aggro = stats.do_contact_damage and stats.player_response == EnemyStats.PLAYER_RESPONSE.CHASE
 	
 	# for some reason the hitboxes started being disabled by default, so this fixes them
 	$Hitbox/CollisionShape2D.disabled = false
 	$"Hurtbox/Hurt Collision".disabled = false
 	
-	if stats.friendly:
+	if not stats.do_contact_damage:
 		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
 		$Hurtbox.disabled = true  # can't hurt the player, don't need a hurtbox
 	else:
@@ -59,8 +59,8 @@ func _ready():
 func enable_aggro(aggressor_position: Vector2) -> void:
 	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius: return
 	aggro = true
-	stats.friendly = false
-	stats.ignore_player = false
+	stats.do_contact_damage = true
+	stats.player_response = EnemyStats.PLAYER_RESPONSE.CHASE
 	$HealthBar.self_modulate = $HealthBar.color  # set back to red
 	$Hurtbox.disabled = false
 	stats.follow_radius = 0.0  # no following for baddies :/
@@ -69,9 +69,10 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 
 
 func on_damaged(attack: Attack) -> void:
-	if stats.aggro_group:
-		get_tree().call_group(stats.aggro_group, "enable_aggro", global_position)
-	elif (stats.friendly or stats.ignore_player) and stats.can_aggro:
+	if stats.trigger_aggro_group != EnemyStats.AGGRO_GROUP.NONE:
+		print("Triggering aggro group: ", stats.trigger_aggro_group_str)
+		get_tree().call_group(stats.trigger_aggro_group_str, "enable_aggro", global_position)
+	elif stats.aggro_on_hit and (not stats.do_contact_damage or stats.player_response == EnemyStats.PLAYER_RESPONSE.IGNORE):
 		enable_aggro(global_position)
 	damaged.emit(attack)
 
@@ -85,6 +86,5 @@ func on_death() -> void:
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	#print("finished animation ", animated_sprite_2d.get_animation())
 	if animated_sprite_2d.get_animation() == "death":
 		self.call_deferred("queue_free")
