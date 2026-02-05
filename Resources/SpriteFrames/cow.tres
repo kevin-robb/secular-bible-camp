@@ -191,35 +191,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_ecol1")
 }],
 "loop": true,
-"name": &"run_right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g2olk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tjw8x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hjiqj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dbell")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cxhe2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mle51")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wl5y3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ecol1")
-}],
-"loop": true,
 "name": &"walk_right",
 "speed": 5.0
 }]

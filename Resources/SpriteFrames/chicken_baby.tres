@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=46 format=3 uid="uid://dlfph1xn1m11o"]
+[gd_resource type="SpriteFrames" load_steps=38 format=3 uid="uid://dlfph1xn1m11o"]
 
 [ext_resource type="Texture2D" uid="uid://bpf7ct562385b" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby.png" id="1_7l0h0"]
 
@@ -81,38 +81,6 @@ region = Rect2(64, 176, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_tkx8k"]
 atlas = ExtResource("1_7l0h0")
 region = Rect2(80, 176, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1qwx3"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(0, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mgf6j"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(16, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qdkkb"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(32, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k5btm"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(48, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7cbvu"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(64, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k1mv5"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(80, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iije3"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(96, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c4uye"]
-atlas = ExtResource("1_7l0h0")
-region = Rect2(112, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1hvcm"]
 atlas = ExtResource("1_7l0h0")
@@ -249,35 +217,6 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1qwx3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mgf6j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qdkkb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k5btm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7cbvu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k1mv5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iije3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c4uye")
-}],
-"loop": true,
-"name": &"run_right",
-"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,

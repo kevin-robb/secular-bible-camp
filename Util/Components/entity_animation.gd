@@ -11,13 +11,17 @@ extends Node
 var entity: CharacterBody2D
 
 ## Misc internal vars
-var default_facing_left: bool
 var last_anim: String
 var buffer_iters: int = 0
-## Whether this entity has a "talking" animation
-var has_talking_anim: bool = false
+var last_dir_suffix: String = ""
+
+## List of all animation names
+var anims: PackedStringArray
+
+## Whether the "walk_right" animation actually shows moving left, and thus needs to be mirrored
+var default_facing_left: bool
 ## Whether this entity has a "run_right" animation. If not, the "walk_right" animation will be used at an increased speed
-var has_run_anim: bool = false
+var has_run_anim: bool
 ## Whether this entity is stunnable, and therefore must have a "stunned" animation
 var stunnable: bool = false
 
@@ -34,31 +38,33 @@ func _ready():
 		assert(false, "Unknown owner type for EntityAnimation")
 	
 	# Check all required animations are present.
-	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
+	anims = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims, "Missing 'idle' animation")
 	assert("death" in anims, "Missing 'death' animation")
 	assert(!stunnable or "stunned" in anims, "Missing 'stunned' animation")
 	assert("walk_right" in anims, "Missing 'walk_right' animation")
 	has_run_anim = "run_right" in anims
-	#assert("run_right" in anims, "Missing 'run_right' animation")
 	default_facing_left = animated_sprite_2d.flip_h
-	has_talking_anim = "talking" in anims
 
 func _physics_process(_delta: float) -> void:
 	if !entity.alive:
+		animated_sprite_2d.play("death")
 		return
 	if entity.stunned:
 		animated_sprite_2d.play("stunned")
 		return
-	if entity.talking and has_talking_anim:
+	if entity.talking and "talking" in anims:
 		# TODO support directional talking animations if present
 		animated_sprite_2d.play("talking")
 		return
 	if !entity.velocity:
-		# TODO support directional idle animations if present
-		animated_sprite_2d.play("idle")
+		# support directional idle animations if present
+		var idle_dir_anim = "idle" + last_dir_suffix
+		var anim_name = idle_dir_anim if idle_dir_anim in anims else "idle"
+		animated_sprite_2d.play(anim_name)
 		return
 	
+	var dir_suffix: String = "_right"
 	var anim_speed_scale: float = 1
 	if player_camera:
 		# play animation in reverse if player is moving opposite to direction they're facing
@@ -68,13 +74,23 @@ func _physics_process(_delta: float) -> void:
 	# Face toward current motion, UNLESS currently being knocked back (negative current speed), in that case keep current direction
 	if entity.current_speed >= 0:
 		if entity.velocity.x < 0:  # moving left, flip if default is NOT left
-			animated_sprite_2d.flip_h = not default_facing_left
+			if "walk_left" in anims:
+				dir_suffix = "_left"
+				animated_sprite_2d.flip_h = default_facing_left
+			else:
+				animated_sprite_2d.flip_h = not default_facing_left
 		elif entity.velocity.x > 0:  # moving right, flip if default is left
 			animated_sprite_2d.flip_h = default_facing_left
-	
+		elif entity.velocity.y > 0:  # zero horz vel, moving down
+			if "walk_down" in anims: dir_suffix = "_down"
+		elif entity.velocity.y < 0:  # zero horz vel, moving up
+			if "walk_up" in anims: dir_suffix = "_up"
+		else:
+			assert(false, "Arrived at direction calc with zero velocity, should have returned at 'idle' checks above")
+		
 	var animation_name = "walk" if entity.velocity.length() <= 50 else "run"
 	# If we want to run, but have no animation, use walk and speed up the animation
-	if animation_name == "run" and not has_run_anim:
+	if animation_name == "run" and animation_name + dir_suffix not in anims:
 		animation_name = "walk"
 		anim_speed_scale *= 2
 
@@ -91,14 +107,9 @@ func _physics_process(_delta: float) -> void:
 		#buffer_iters = 0
 	#last_anim = animation_name
 	
-	#if animated_sprite_2d.flip_h:
-		#animation_name += "_left"
-	#else:
-		#animation_name += "_right"
-	# TODO support _front and _back animations for idle and movement too, if present
-	animation_name += "_right"
+	last_dir_suffix = dir_suffix
 	animated_sprite_2d.speed_scale = anim_speed_scale
-	animated_sprite_2d.play(animation_name)
+	animated_sprite_2d.play(animation_name + dir_suffix)
 
 
 ### Get current sprite texture from the player's animated sprite

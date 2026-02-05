@@ -86,6 +86,14 @@ region = Rect2(64, 176, 16, 16)
 atlas = ExtResource("2_fwmvh")
 region = Rect2(80, 176, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f6wc"]
+atlas = ExtResource("2_fwmvh")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pytvx"]
+atlas = ExtResource("2_fwmvh")
+region = Rect2(16, 96, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_jmusa"]
 atlas = ExtResource("2_fwmvh")
 region = Rect2(0, 32, 16, 16)
@@ -117,14 +125,6 @@ region = Rect2(96, 32, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_t6oxh"]
 atlas = ExtResource("2_fwmvh")
 region = Rect2(112, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6f6wc"]
-atlas = ExtResource("2_fwmvh")
-region = Rect2(0, 96, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pytvx"]
-atlas = ExtResource("2_fwmvh")
-region = Rect2(16, 96, 16, 16)
 
 [resource]
 animations = [{
@@ -200,35 +200,6 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jmusa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_smrjg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_38ql6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mild1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3tuv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ptrnk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_454rw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t6oxh")
-}],
-"loop": true,
-"name": &"run_right",
-"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
