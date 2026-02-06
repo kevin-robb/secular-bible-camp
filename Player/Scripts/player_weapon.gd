@@ -37,6 +37,7 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	if !player.alive || player.crafting:
 		return
+	player.using_action = Input.is_action_pressed(fire_button)
 	
 	if Input.is_action_pressed(fire_button) && !is_cooldown:
 		# Spawn a bullet and give it a rotation based on the angle between
@@ -65,4 +66,5 @@ func _physics_process(_delta: float) -> void:
 
 
 func on_cooldown_timer_finished():
+	#player.using_action = false  # TODO instead of cooldown, make this based on animation?
 	is_cooldown = false

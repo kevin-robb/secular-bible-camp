@@ -17,6 +17,7 @@ var alive := true
 var stunned := false
 var aggro := false  # whether currently aggressive towards player
 var talking := false  # whether currently has a dialog box
+var using_action := false  # whether currently firing toward mouse cursor (used to flip animations to walk backwards)
 ## Magnitude of velocity, saved by PlayerMovement and used to decide which animation to play
 var current_speed := 0.0
 

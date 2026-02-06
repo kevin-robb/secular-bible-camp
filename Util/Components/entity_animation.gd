@@ -6,22 +6,49 @@ extends Node
 @export var animated_sprite_2d: AnimatedSprite2D
 ## Reference to PlayerCamera, if this is the player. Leave unset for non-player
 @export var player_camera: Camera2D
-
 ## Reference to our owner (enemy or player)
 var entity: CharacterBody2D
-
-## Misc internal vars
-var last_anim: String
-var buffer_iters: int = 0
-var last_dir_suffix: String = ""
-
 ## List of all animation names
 var anims: PackedStringArray
-
 ## Whether the "walk_right" animation actually shows moving left, and thus needs to be mirrored
 var default_facing_left: bool
 ## Whether this entity is stunnable, and therefore must have a "stunned" animation
 var stunnable: bool = false
+
+## Discrete directions, for convenience in animation logic
+enum DIRECTION { NONE, UP, DOWN, RIGHT, LEFT }
+## Get the string suffix representation
+func as_suffix(d1: DIRECTION) -> String:
+	if d1 == DIRECTION.UP: return "_up"
+	elif d1 == DIRECTION.DOWN: return "_down"
+	elif d1 == DIRECTION.LEFT: return "_left"
+	elif d1 == DIRECTION.RIGHT: return "_right"
+	else: return ""
+## Get the opposite direction, where NONE's opposite is itself
+func get_opposite(d1: DIRECTION) -> DIRECTION:
+	if d1 == DIRECTION.UP: return DIRECTION.DOWN
+	elif d1 == DIRECTION.DOWN: return DIRECTION.UP
+	elif d1 == DIRECTION.LEFT: return DIRECTION.RIGHT
+	elif d1 == DIRECTION.RIGHT: return DIRECTION.LEFT
+	else: return DIRECTION.NONE
+## Check if two directions are opposite, always giving false if either is NONE
+func is_opposite(d1: DIRECTION, d2: DIRECTION) -> bool:
+	return d1 != DIRECTION.NONE and d2 == get_opposite(d1)
+## Determine discrete direction a vector represents
+## @param vec Vector to discretize [e.g., entity.velocity for motion direction]
+## @return DIRECTION this discretely represents
+func get_discrete_direction(vec: Vector2) -> DIRECTION:
+	# TODO actually do math so there is more leeway for up/down instead of requiring 0 horz
+	# add a leeway parameter or make a separate function for things with no up/down, since for those we do want to know precisely left/right
+	if !vec: return DIRECTION.NONE
+	elif vec.x < 0:  return DIRECTION.LEFT
+	elif vec.x > 0:  return DIRECTION.RIGHT
+	elif vec.y > 0:  return DIRECTION.DOWN
+	elif vec.y < 0:  return DIRECTION.UP
+	else: return DIRECTION.NONE
+
+## The direction the entity is facing
+var last_anim_direction: DIRECTION = DIRECTION.NONE
 
 func _ready():
 	assert(animated_sprite_2d, "Must set AnimatedSprite2D reference")
@@ -51,62 +78,88 @@ func _physics_process(_delta: float) -> void:
 		animated_sprite_2d.play("stunned")
 		return
 	if entity.talking and "talking" in anims:
-		# TODO support directional talking animations if present
 		animated_sprite_2d.play("talking")
 		return
-	if !entity.velocity:
-		# support directional idle animations if present
-		var idle_dir_anim = "idle" + last_dir_suffix
-		var anim_name = idle_dir_anim if idle_dir_anim in anims else "idle"
-		animated_sprite_2d.play(anim_name)
-		return
-	
-	var dir_suffix: String = "_right"
+	## --------- Determine Facing Direction ----------
+	var facing_direction: DIRECTION = get_discrete_direction(player_camera.aim_position - entity.global_position) if player_camera else DIRECTION.NONE
+	var moving_direction: DIRECTION = get_discrete_direction(entity.velocity)
 	var anim_speed_scale: float = 1
-	if player_camera:
-		# play animation in reverse if player is moving opposite to direction they're facing
-		if sign(player_camera.aim_position.x) != sign(entity.velocity.x):
-			anim_speed_scale *= -1
+	var anim_direction: DIRECTION  # directional animation to use overall
+	## 1. [Player only] If clicking, face towards cursor
+	if player_camera and entity.using_action:
+		# if player is moving opposite to direction they're facing, play animation in reverse
+		if is_opposite(facing_direction, moving_direction):
+			anim_speed_scale *= -1  # play anim in reverse
+		anim_direction = facing_direction
+	elif moving_direction == DIRECTION.NONE:
+		## 2. [Player only] If not moving, face towards cursor
+		if facing_direction != DIRECTION.NONE: anim_direction = facing_direction
+		## 3. If not moving, keep last facing direction
+		else: anim_direction = last_anim_direction
+	## 4. If being knocked back (negative current speed), face opposite motion direction
+	elif entity.current_speed < 0:
+		anim_direction = get_opposite(moving_direction)
+		anim_speed_scale *= -1  # play anim in reverse
+	## 5. Face towards movement direction
+	else:
+		anim_direction = moving_direction
 	
-	# Face toward current motion, UNLESS currently being knocked back (negative current speed), in that case keep current direction
-	if entity.current_speed >= 0:
-		if entity.velocity.x < 0:  # moving left, flip if default is NOT left
+	# TODO make a debug/dev console that can display text live on the game window, editable anywhere in code
+	if entity is Player:
+		print("aim location: " + str(player_camera.aim_position)
+			+ ", pos: " + str(entity.global_position)
+			+ ", velocity: " + str(entity.velocity) 
+			+ ", current_speed: " + str(entity.current_speed) 
+			+ ", facing: " + as_suffix(facing_direction) 
+			+ ", moving: " + as_suffix(moving_direction) 
+			+ ", final: " + as_suffix(anim_direction))
+	
+	## --------- Convert Directions to Animation Name ----------
+	var suffix: String = ""  # directional suffix
+	var anim_name: String  # final animation name
+	if moving_direction == DIRECTION.NONE:
+		# support directional idle animations if present
+		anim_name = "idle"
+		suffix = as_suffix(anim_direction)
+		if anim_name + suffix in anims:
+			anim_name += suffix
+	else:  # moving
+		if anim_direction == DIRECTION.UP:
+			if "walk_up" in anims: anim_name = "walk_up"
+			else: anim_direction = DIRECTION.RIGHT  # default
+		if anim_direction == DIRECTION.DOWN:
+			if "walk_down" in anims: anim_name = "walk_down"
+			else: anim_direction = DIRECTION.RIGHT  # default
+		if anim_direction == DIRECTION.RIGHT:
+			anim_name = "walk_right"
+			animated_sprite_2d.flip_h = default_facing_left
+		if anim_direction == DIRECTION.LEFT:
 			if "walk_left" in anims:
-				dir_suffix = "_left"
+				anim_name = "walk_left"
 				animated_sprite_2d.flip_h = default_facing_left
 			else:
+				anim_name = "walk_right"  # use _right and mirror it
 				animated_sprite_2d.flip_h = not default_facing_left
-		elif entity.velocity.x > 0:  # moving right, flip if default is left
-			animated_sprite_2d.flip_h = default_facing_left
-		elif entity.velocity.y > 0:  # zero horz vel, moving down
-			if "walk_down" in anims: dir_suffix = "_down"
-		elif entity.velocity.y < 0:  # zero horz vel, moving up
-			if "walk_up" in anims: dir_suffix = "_up"
-		else:
-			assert(false, "Arrived at direction calc with zero velocity, should have returned at 'idle' checks above")
-		
-	var animation_name = "walk" if entity.velocity.length() <= 50 else "run"
-	# If we want to run, but have no animation, use walk and speed up the animation
-	if animation_name == "run" and animation_name + dir_suffix not in anims:
-		animation_name = "walk"
-		anim_speed_scale *= 2
-
-	## Use some slight easing to prevent rapidly going between walk & run states
-	#if last_anim and last_anim == "walk" and enemy.velocity.length() > 50:
-		#buffer_iters += 1
-		#if buffer_iters > 10:
-			#animation_name = "run"
-	#elif last_anim and last_anim == "run" and enemy.velocity.length() < 30:
-			#buffer_iters += 1
-			#if buffer_iters > 10:
-				#animation_name = "walk"
-	#else:
-		#buffer_iters = 0
-	#last_anim = animation_name
+				anim_direction = DIRECTION.RIGHT
 	
-	last_dir_suffix = dir_suffix
+		# Advance walk to run if moving fast
+		var anim_base: String = "walk" if entity.velocity.length() <= 50 else "run"
+		suffix = as_suffix(anim_direction)
+		# If we want to run, but have no animation, use walk and speed up the animation
+		if anim_base == "run" and anim_base + suffix not in anims:
+			anim_base = "walk"
+			anim_speed_scale *= 2
+		anim_name = anim_base + suffix
+	
+	assert(anim_name, "Failed to select an animation name")
+	assert(anim_name in anims, "Selected an invalid animation name: " 
+		+ anim_name + " with facing_direction: " + as_suffix(facing_direction) 
+		+ ", moving_direction: " + as_suffix(moving_direction) + ",www anim_direction: " + as_suffix(anim_direction))
+	# save direction for next frame
+	last_anim_direction = anim_direction
+	
 	animated_sprite_2d.speed_scale = anim_speed_scale
-	animated_sprite_2d.play(animation_name + dir_suffix)
+	animated_sprite_2d.play(anim_name)
 
 
 ### Get current sprite texture from the player's animated sprite
