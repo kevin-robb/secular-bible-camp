@@ -14,6 +14,8 @@ var anims: PackedStringArray
 var default_facing_left: bool
 ## Whether this entity is stunnable, and therefore must have a "stunned" animation
 var stunnable: bool = false
+## Whether to prefer up/down animations over left/right when discretizing a vector's direction
+var prefer_up_down: bool = false
 
 ## Discrete directions, for convenience in animation logic
 enum DIRECTION { NONE, UP, DOWN, RIGHT, LEFT }
@@ -36,16 +38,27 @@ func is_opposite(d1: DIRECTION, d2: DIRECTION) -> bool:
 	return d1 != DIRECTION.NONE and d2 == get_opposite(d1)
 ## Determine discrete direction a vector represents
 ## @param vec Vector to discretize [e.g., entity.velocity for motion direction]
-## @return DIRECTION this discretely represents
+## @return DIRECTION
 func get_discrete_direction(vec: Vector2) -> DIRECTION:
-	# TODO actually do math so there is more leeway for up/down instead of requiring 0 horz
-	# add a leeway parameter or make a separate function for things with no up/down, since for those we do want to know precisely left/right
 	if !vec: return DIRECTION.NONE
-	elif vec.x < 0:  return DIRECTION.LEFT
-	elif vec.x > 0:  return DIRECTION.RIGHT
-	elif vec.y > 0:  return DIRECTION.DOWN
-	elif vec.y < 0:  return DIRECTION.UP
-	else: return DIRECTION.NONE
+	# Convert vector to an angle [-pi,pi], transform to the range [0,1], multiply by 8, round to nearest int.
+	# This gives the direction as a discrete int, with 0 = left, increasing CW every 45 degrees.
+	# We do this in 8 parts so we can choose the priority for rounding diagonals.
+	var num: int = roundi(4 * (atan2(vec.y, vec.x) / PI + 1))
+	if prefer_up_down:
+		match num:
+			0, 8: return DIRECTION.LEFT
+			1, 2, 3: return DIRECTION.UP
+			4: return DIRECTION.RIGHT
+			5, 6, 7: return DIRECTION.DOWN
+			_: return DIRECTION.NONE
+	else:
+		match num:
+			1, 0, 8, 7: return DIRECTION.LEFT
+			2: return DIRECTION.UP
+			3, 4, 5: return DIRECTION.RIGHT
+			6: return DIRECTION.DOWN
+			_: return DIRECTION.NONE
 
 ## The direction the entity is facing
 var last_anim_direction: DIRECTION = DIRECTION.NONE
@@ -69,6 +82,7 @@ func _ready():
 	assert(!stunnable or "stunned" in anims, "Missing 'stunned' animation")
 	assert("walk_right" in anims, "Missing 'walk_right' animation")
 	default_facing_left = animated_sprite_2d.flip_h
+	prefer_up_down = "walk_up" in anims
 
 func _physics_process(_delta: float) -> void:
 	if !entity.alive:
@@ -105,7 +119,7 @@ func _physics_process(_delta: float) -> void:
 		anim_direction = moving_direction
 	
 	# TODO make a debug/dev console that can display text live on the game window, editable anywhere in code
-	if entity is Player:
+	if false and entity is Player:
 		print("aim location: " + str(player_camera.aim_position)
 			+ ", pos: " + str(entity.global_position)
 			+ ", velocity: " + str(entity.velocity) 
