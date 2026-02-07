@@ -118,6 +118,7 @@ func _physics_process(_delta: float) -> void:
 	else:
 		anim_direction = moving_direction
 	
+	"""
 	# TODO make a debug/dev console that can display text live on the game window, editable anywhere in code
 	if false and entity is Player:
 		print("aim location: " + str(player_camera.aim_position)
@@ -127,6 +128,7 @@ func _physics_process(_delta: float) -> void:
 			+ ", facing: " + as_suffix(facing_direction) 
 			+ ", moving: " + as_suffix(moving_direction) 
 			+ ", final: " + as_suffix(anim_direction))
+	"""
 	
 	## --------- Convert Directions to Animation Name ----------
 	var suffix: String = ""  # directional suffix

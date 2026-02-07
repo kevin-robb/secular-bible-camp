@@ -1,9 +1,29 @@
-[gd_scene load_steps=7 format=3 uid="uid://dvnhfujng2ybw"]
+[gd_scene load_steps=12 format=3 uid="uid://dvnhfujng2ybw"]
 
 [ext_resource type="Script" uid="uid://jepa3fnwb7wg" path="res://Objects/Weapon/bullet.gd" id="1_7775e"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="1_gclts"]
+[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="2_gxst6"]
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="3_2ig4x"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_3a1gj"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="4_6wumr"]
+
+[sub_resource type="Resource" id="Resource_3a1gj"]
+script = ExtResource("2_gxst6")
+key = "BitBullet"
+texture = ExtResource("1_gclts")
+rotation_offset = 90.0
+metadata/_custom_type_script = "uid://cd616ekacjrlw"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bifo7"]
+atlas = ExtResource("4_3a1gj")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gxst6"]
+script = ExtResource("2_gxst6")
+key = "Carrot"
+texture = SubResource("AtlasTexture_bifo7")
+rotation_offset = 225.0
+metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0cebq"]
 radius = 6.0
@@ -17,6 +37,7 @@ collision_layer = 0
 collision_mask = 128
 script = ExtResource("1_7775e")
 hurtbox = NodePath("BulletHurtbox")
+bullet_variants = Array[ExtResource("2_gxst6")]([SubResource("Resource_3a1gj"), SubResource("Resource_gxst6")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 1.5708
