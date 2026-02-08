@@ -1,4 +1,5 @@
 class_name Bullet
+# NOTE we use CharacterBody2D for Bullet's superclass to make use of inbuilt collision, velocity, and movement features
 extends CharacterBody2D
 
 @export var hurtbox : Hurtbox

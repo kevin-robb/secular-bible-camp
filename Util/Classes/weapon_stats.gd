@@ -15,6 +15,10 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 ## [Optional] Name of player animation to play when using/firing this weapon
 @export var player_use_animation: String
 
+## [Optional] Starting upgrades for this weapon.
+## Basically a way to give a weapon some unique feature, implemented as an upgrade strategy.
+@export var starting_upgrades: Array[BaseUpgradeStrategy]
+
 @export_group("General Stats")
 ## Delay between attacks, in seconds
 @export_range(0, 5, 0.5) var firing_cooldown := 0.5

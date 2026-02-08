@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="WeaponStats" load_steps=7 format=3 uid="uid://cau25n72bvef1"]
+
+[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_1ps65"]
+[ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="2_eh1rs"]
+[ext_resource type="Script" uid="uid://cqu3px3lruqdn" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_mrpea"]
+[ext_resource type="Resource" uid="uid://1rfxb2fl1km7" path="res://Resources/AreaEffects/dirt_splash.tres" id="4_tkmam"]
+[ext_resource type="Script" uid="uid://coff4kxmuql7m" path="res://Util/Strategy/bullet_splash_strategy.gd" id="5_gidlj"]
+
+[sub_resource type="Resource" id="Resource_a652a"]
+script = ExtResource("5_gidlj")
+upgrade_text = "Splash"
+aoe_stats = ExtResource("4_tkmam")
+metadata/_custom_type_script = "uid://coff4kxmuql7m"
+
+[resource]
+script = ExtResource("2_eh1rs")
+display_name = "Hoe"
+type = 1
+attributes = Array[int]([])
+player_use_animation = "hoe"
+starting_upgrades = Array[ExtResource("3_mrpea")]([SubResource("Resource_a652a")])
+firing_cooldown = 1.0
+damage = 5.0
+knockback = 10.0
+camera_shake_amount = 30.0
+crit_chance = 0.3
+crit_damage_mult = 2.0
+lifetime = 0.1
+bullet_variants = Array[ExtResource("1_1ps65")]([])
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+dampening_ratio = 0.05
+dampening = 50.0
+spiral_speed = 0.0
+metadata/_custom_type_script = "uid://byse7cskxv8bn"

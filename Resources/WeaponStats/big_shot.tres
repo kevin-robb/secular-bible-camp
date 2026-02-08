@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="WeaponStats" load_steps=8 format=3 uid="uid://di8qxum2o13ku"]
+[gd_resource type="Resource" script_class="WeaponStats" load_steps=9 format=3 uid="uid://di8qxum2o13ku"]
 
 [ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_anhq8"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="1_qwq6q"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="2_5xdmt"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="3_5xdmt"]
+[ext_resource type="Script" uid="uid://cqu3px3lruqdn" path="res://Util/Strategy/base_upgrade_strategy.gd" id="5_bx6hf"]
 
 [sub_resource type="Resource" id="Resource_bx6hf"]
 script = ExtResource("1_anhq8")
@@ -30,19 +31,20 @@ script = ExtResource("1_qwq6q")
 display_name = "Big Shot"
 type = 0
 attributes = Array[int]([])
-player_use_animation = "axe"
+player_use_animation = ""
+starting_upgrades = Array[ExtResource("5_bx6hf")]([])
 firing_cooldown = 1.5
 damage = 25.0
 knockback = 50.0
 camera_shake_amount = 15.0
 crit_chance = 0.1
 crit_damage_mult = 2.0
+lifetime = 3.0
 bullet_variants = Array[ExtResource("1_anhq8")]([SubResource("Resource_bx6hf"), SubResource("Resource_4g1qi")])
 has_physics_collision = false
 speed = 1350.0
 max_pierce = 5
 inaccuracy = 1.0
-lifetime = 3.0
 dampening_ratio = 0.01
 dampening = 50.0
 spiral_speed = 0.0

@@ -61,11 +61,15 @@ func _physics_process(_delta: float) -> void:
 		spawned_bullet.global_position = player.global_position + Vector2(bullet_spawn_dist_from_player_px, 0).rotated(mouse_angle)
 		spawned_bullet.rotation = mouse_angle
 		
+		# Apply all built-in weapon upgrades to the spawned bullet
+		for strategy in stats.starting_upgrades:
+			strategy.apply_upgrade(spawned_bullet)
+		
 		if spawned_bullet is Bullet:
 			# Apply all player-level upgrades to the spawned bullet
 			for strategy in player.upgrades:
 				strategy.apply_upgrade(spawned_bullet)
-		
+			
 		get_tree().root.add_child(spawned_bullet)
 		
 		is_cooldown = true
