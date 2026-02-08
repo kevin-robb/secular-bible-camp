@@ -18,3 +18,8 @@ extends Resource
 ## TODO make it possible to specify damage here, so ie the machine gun can shoot lots of plants with different damage, crit, knockback, other stats
 ## TODO make the spiral attack the one that spreads mushroom spores?
 ## TODO seed packet upgrades add more and more vegetables to the machine gun attack
+
+
+func _ready() -> void:
+	assert(key and !key.is_empty())
+	assert(texture)

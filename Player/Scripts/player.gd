@@ -21,6 +21,8 @@ var stunned := false
 var talking := false
 ## Whether currently firing toward mouse cursor (used to flip animations to walk backwards)
 var using_action := false
+## [Optional] Animation to play while using the currently-selected action
+var current_action_anim: String
 ## Magnitude of velocity, saved by PlayerMovement and used to decide which animation to play
 var current_speed := 0.0
 

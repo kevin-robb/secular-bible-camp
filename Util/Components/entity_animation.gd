@@ -165,6 +165,12 @@ func _physics_process(_delta: float) -> void:
 		if anim_base == "run" and anim_base + suffix not in anims:
 			anim_base = "walk"
 			anim_speed_scale *= 2
+		
+		# While player is firing/attacking, use that animation instead
+		# TODO need better tracking of when an animation is currently playing
+		if player_camera and entity.using_action and entity.current_action_anim:
+			anim_base = entity.current_action_anim
+		
 		anim_name = anim_base + suffix
 	
 	assert(anim_name, "Failed to select an animation name")

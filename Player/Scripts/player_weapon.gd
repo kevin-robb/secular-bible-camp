@@ -29,6 +29,7 @@ func _physics_process(_delta: float) -> void:
 	if !player.alive || player.crafting:
 		return
 	player.using_action = Input.is_action_pressed(fire_button)
+	player.current_action_anim = stats.player_use_animation
 	
 	if Input.is_action_pressed(fire_button) && !is_cooldown:
 		# Spawn a bullet and give it a rotation based on the angle between

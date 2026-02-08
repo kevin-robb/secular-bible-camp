@@ -12,6 +12,9 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 ## Special attributes can be applied by appending to this list
 @export var attributes: Array[BULLET_ATTRIBUTE] = []
 
+## [Optional] Name of player animation to play when using/firing this weapon
+@export var player_use_animation: String
+
 @export_group("General Stats")
 @export_range(0, 5, 0.5) var firing_cooldown := 0.5
 @export var damage := 5.0
@@ -46,6 +49,12 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 func _ready() -> void:
 	assert(display_name and !display_name.is_empty(), "Must set display_name")
 	assert(bullet_variants and !bullet_variants.is_empty(), "Must set at least one bullet variant")
+	# enforce unique bulley keys
+	var used_keys: Array[String] = []
+	# init all weapons, and disable them by default
+	for bs in bullet_variants:
+		assert(bs.key not in used_keys, "Bullet variants for " + display_name + " has repeated key " + bs.key)
+		used_keys.append(bs.key)
 	# Enforce stat restrictions based on type.
 	# NOTE: these changes may affect other weapons if any use the same WeaponStats instance.
 	match type:

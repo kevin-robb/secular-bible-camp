@@ -10,6 +10,7 @@ script = ExtResource("1_anhq8")
 key = "BitBullet"
 texture = ExtResource("2_5xdmt")
 sprite_rotation_offset = 90.0
+extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bifo7"]
@@ -21,6 +22,7 @@ script = ExtResource("1_anhq8")
 key = "Wheat"
 texture = SubResource("AtlasTexture_bifo7")
 sprite_rotation_offset = 225.0
+extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [resource]
@@ -28,6 +30,7 @@ script = ExtResource("1_qwq6q")
 display_name = "Big Shot"
 type = 0
 attributes = Array[int]([])
+player_use_animation = "axe"
 firing_cooldown = 1.5
 damage = 25.0
 knockback = 50.0
