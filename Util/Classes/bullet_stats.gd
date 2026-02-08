@@ -12,3 +12,6 @@ extends Resource
 ## TODO Choose bullet variant based on upgrades, not randomly.
 ## TODO add more vegetable bullet types, disable the default one
 ## TODO make an invisible bullet to fake melee attacks? or just actually implement melee weapons
+## TODO make it possible to specify damage here, so ie the machine gun can shoot lots of plants with different damage, crit, knockback, other stats
+## TODO make the spiral attack the one that spreads mushroom spores?
+## TODO seed packet upgrades add more and more vegetables to the machine gun attack

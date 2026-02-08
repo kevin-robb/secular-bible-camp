@@ -15,6 +15,7 @@ var overlay_color: Color  # may be set by upgrades
 var sprite_rotation_offset_rad: float = PI/2
 
 func _ready():
+	assert(stats)
 	current_speed = stats.speed
 	if hurtbox:
 		hurtbox.hit_enemy.connect(on_enemy_hit)
@@ -23,12 +24,11 @@ func _ready():
 	if overlay_color:
 		sprite.self_modulate = overlay_color
 	
-	# Choose bullet variant
-	if stats.bullet_variants and not stats.bullet_variants.is_empty():
-		var bs: BulletStats = stats.bullet_variants.pick_random()
-		sprite.texture = bs.texture
-		sprite_rotation_offset_rad = deg_to_rad(bs.sprite_rotation_offset)
-		sprite.rotation = sprite_rotation_offset_rad
+	# Init bullet variant
+	var bs: BulletStats = stats.bullet_variants.pick_random()
+	sprite.texture = bs.texture
+	sprite_rotation_offset_rad = deg_to_rad(bs.sprite_rotation_offset)
+	sprite.rotation = sprite_rotation_offset_rad
 
 func _process(delta: float) -> void:
 	current_lifetime += delta
@@ -38,8 +38,8 @@ func _process(delta: float) -> void:
 	sprite.modulate.a = 1 - lifetime_ratio**3
 
 func _physics_process(delta: float) -> void:
-	var direction = Vector2.RIGHT.rotated(rotation + stats.rotation_speed * current_lifetime)
-	sprite.rotation = stats.rotation_speed * current_lifetime + sprite_rotation_offset_rad
+	var direction = Vector2.RIGHT.rotated(rotation + stats.spiral_speed * current_lifetime)
+	sprite.rotation = stats.spiral_speed * current_lifetime + sprite_rotation_offset_rad
 	# apply deceleration via damping
 	var flat_dampen = stats.dampening*delta
 	var scaled_dampen = stats.dampening_ratio * current_speed

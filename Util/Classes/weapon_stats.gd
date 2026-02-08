@@ -23,27 +23,29 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export var crit_damage_mult := 2.0
 
 @export_group("Gun-Only Stats")
-## If set, the atlas used for Sprite will be swapped to one of these chosen at random.
+## At least one bullet variant must be specified. If more, one will be chosen at random when each bullet is spawned.
 ## TODO make various seed packet upgrades, when obtained will add that vegetable to the machine gun clusterfuck
 @export var bullet_variants: Array[BulletStats]
 ## Whether the bullet will be destroyed on hitting something or just phase through
 @export var has_physics_collision := false
 ## How fast the bullet will travel
-@export var speed := 200.0
+@export_range(0.0, 1600.0, 50.0) var speed := 200.0
 ## Number of enemies a bullet can pass through before being destroyed
-@export var max_pierce := 1
+@export_range(0, 9999, 1) var max_pierce := 1
 ## Random variation, in degrees
-@export var inaccuracy : float = 10.0
+@export_range(0.0, 30.0, 5.0) var inaccuracy : float = 10.0
 ## Max lifetime of a bullet, in seconds
-@export var lifetime : float = 1.0
+@export_range(0.0, 10.0, 1.0) var lifetime : float = 1.0
 ## Scaled dampening coefficient. Closer to 0 = bullet persists longer / goes farther before speed is damped to 0
-@export var dampening_ratio : float = 0.05
+@export_range(0.0, 0.1, 0.01) var dampening_ratio : float = 0.05
 ## Flat dampening coefficient. Only takes effect when speed is very low
-@export var dampening : float = 50.0
+@export_range(0.0, 100.0, 10.0) var dampening : float = 50.0
 ## If nonzero, bullet will spiral at this speed instead of going in a straight line
-@export var rotation_speed := 0.0
+@export_range(0.0, 10.0, 1.0) var spiral_speed := 0.0
 
-func _init() -> void:
+func _ready() -> void:
+	assert(display_name and !display_name.is_empty(), "Must set display_name")
+	assert(bullet_variants and !bullet_variants.is_empty(), "Must set at least one bullet variant")
 	# Enforce stat restrictions based on type.
 	# NOTE: these changes may affect other weapons if any use the same WeaponStats instance.
 	match type:

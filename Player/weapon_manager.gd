@@ -20,9 +20,12 @@ var current_weapon: Weapon
 var weapons: Array[Weapon]
 
 func _ready() -> void:
-	assert(weapon_stats_list.size() > 0)
+	assert(weapon_stats_list and !weapon_stats_list.is_empty())
+	var used_names: Array[String] = []
 	# init all weapons, and disable them by default
 	for ws in weapon_stats_list:
+		assert(ws.display_name not in used_names, "WeaponStats entries must have unique display_name")
+		used_names.append(ws.display_name)
 		var wp = Weapon.new(ws)
 		wp.process_mode = Node.PROCESS_MODE_DISABLED
 		wp.visible = false

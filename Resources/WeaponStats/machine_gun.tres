@@ -10,6 +10,14 @@ script = ExtResource("1_6qkyp")
 key = "BitBullet"
 texture = ExtResource("2_8kbmx")
 sprite_rotation_offset = 90.0
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+lifetime = 1.0
+dampening_ratio = 0.05
+dampening = 50.0
+rotation_speed = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bifo7"]
@@ -21,6 +29,14 @@ script = ExtResource("1_6qkyp")
 key = "Carrot"
 texture = SubResource("AtlasTexture_bifo7")
 sprite_rotation_offset = 225.0
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+lifetime = 1.0
+dampening_ratio = 0.05
+dampening = 50.0
+rotation_speed = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8kbmx"]
@@ -32,6 +48,14 @@ script = ExtResource("1_6qkyp")
 key = "Wheat"
 texture = SubResource("AtlasTexture_8kbmx")
 sprite_rotation_offset = 225.0
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+lifetime = 1.0
+dampening_ratio = 0.05
+dampening = 50.0
+rotation_speed = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiw0y"]
@@ -43,6 +67,14 @@ script = ExtResource("1_6qkyp")
 key = "Plum"
 texture = SubResource("AtlasTexture_wiw0y")
 sprite_rotation_offset = 225.0
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+lifetime = 1.0
+dampening_ratio = 0.05
+dampening = 50.0
+rotation_speed = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [resource]

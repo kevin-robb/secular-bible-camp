@@ -38,6 +38,7 @@ func _physics_process(_delta: float) -> void:
 		var mouse_angle := (get_global_mouse_position() - player.global_position).angle() + deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 		# Assign attack information to bullet
 		spawned_bullet.stats = stats.duplicate()
+		# start at player; angle sprite & travel direction towards mouse
 		spawned_bullet.global_position = player.global_position + Vector2(15, 0).rotated(mouse_angle)
 		spawned_bullet.rotation = mouse_angle
 		
