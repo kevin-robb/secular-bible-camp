@@ -9,15 +9,13 @@ signal died()
 ## Signal that anyone can emit to start invincibility for given time (seconds)
 signal set_invincible(inv_time: float)
 
+## Reference to owner's Hitbox
 @export var hitbox : Hitbox
-## Set ONLY ONE of animated sprite or animation player
+## Reference to owner's AnimatedSprite2D
 @export var animated_sprite_2d: AnimatedSprite2D
-@export var animation_player: AnimationPlayer
 
-## Normal sprite2d which only needs to be set if no animated_sprite_2d,
-## used for the flash effect shader.
-@export var sprite: Sprite2D
-var flash_shader_material: ShaderMaterial
+## Material used for flash effect shader (when taking damage). If AnimatedSprite2D.material is set, that takes priority
+const FLASH_EFFECT_SHADER_MATERIAL: ShaderMaterial = preload("res://Objects/Shaders/flash_effect_shader_material.tres")
 
 ## Relative position for center of damage numbers to entity global position.
 var damage_numbers_position: Vector2
@@ -41,12 +39,11 @@ var inv_timer : Timer
 		health_changed.emit(health)
 
 func _ready():
-	if animated_sprite_2d and "material" in animated_sprite_2d and animated_sprite_2d.material:
-		flash_shader_material = animated_sprite_2d.material
-		damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
-	elif sprite and "material" in sprite and sprite.material:
-		flash_shader_material = sprite.material
-		damage_numbers_position = Vector2(0, -sprite.texture.get_height() * 0.4)
+	assert(animated_sprite_2d, "Must set animated_sprite_2d")
+	if "material" in animated_sprite_2d and not animated_sprite_2d.material:
+		animated_sprite_2d.material = FLASH_EFFECT_SHADER_MATERIAL.duplicate()
+	damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
+	#damage_numbers_position = Vector2(0, -sprite.texture.get_height() * 0.4)  # normal Sprite2D syntax
 	
 	health = max_health
 	if hitbox:
@@ -86,11 +83,11 @@ func on_damaged(attack: Attack):
 
 	
 	# Flash the sprite white using shader
-	if flash_shader_material:
+	if "material" in animated_sprite_2d and animated_sprite_2d.material:
 		var tween: Tween = get_tree().create_tween()
 		# should start out at 0 (no white overlay)
-		tween.tween_property(flash_shader_material, "shader_parameter/flashState", 1.0, 0.2).set_trans(Tween.TRANS_BACK)
-		tween.tween_property(flash_shader_material, "shader_parameter/flashState", 0.0, 0.2).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(animated_sprite_2d.material, "shader_parameter/flashState", 1.0, 0.2).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(animated_sprite_2d.material, "shader_parameter/flashState", 0.0, 0.2).set_trans(Tween.TRANS_BACK)
 		tween.play()
 
 	if health <= 0:
@@ -106,8 +103,6 @@ func death():
 		hitbox.set_deferred("disabled", true)
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 		animated_sprite_2d.play("death")
-	if animation_player:
-		animation_player.play("death")
 
 ## Enter invincible state
 func on_start_invincibility(inv_time: float) -> void:

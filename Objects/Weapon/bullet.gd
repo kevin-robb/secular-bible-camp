@@ -3,7 +3,10 @@ extends CharacterBody2D
 
 @export var hurtbox : Hurtbox
 
+## Stats for the weapon that shot this bullet
 var stats : WeaponStats
+## Individual stats for this bullet (selected randomly from WeaponStats.bullet_variants at ready-time)
+var bullet_stats: BulletStats
 
 var current_lifetime := 0.0
 var current_pierce_count := 0
@@ -25,10 +28,13 @@ func _ready():
 		sprite.self_modulate = overlay_color
 	
 	# Init bullet variant
-	var bs: BulletStats = stats.bullet_variants.pick_random()
-	sprite.texture = bs.texture
-	sprite_rotation_offset_rad = deg_to_rad(bs.sprite_rotation_offset)
+	bullet_stats = stats.bullet_variants.pick_random()
+	sprite.texture = bullet_stats.texture
+	sprite_rotation_offset_rad = deg_to_rad(bullet_stats.sprite_rotation_offset)
 	sprite.rotation = sprite_rotation_offset_rad
+	# Apply extra damage from bullet variant to overall stats
+	stats.damage += bullet_stats.extra_damage
+	assert(stats.damage >= 0)
 
 func _process(delta: float) -> void:
 	current_lifetime += delta

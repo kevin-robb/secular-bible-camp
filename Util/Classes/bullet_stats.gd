@@ -8,6 +8,9 @@ extends Resource
 @export var texture: Texture2D
 ## CCW degrees to rotate the sprite so that "forwards" points to the right
 @export_range(0.0, 360.0, 15.0) var sprite_rotation_offset: float
+## Additional damage this bullet deals (added to WeaponStats.damage)
+@export_range(0.0, 10.0, 1.0) var extra_damage: float = 0.0
+
 
 ## TODO Choose bullet variant based on upgrades, not randomly.
 ## TODO add more vegetable bullet types, disable the default one
