@@ -1,6 +1,15 @@
-[gd_resource type="Resource" script_class="WeaponStats" load_steps=2 format=3 uid="uid://di8qxum2o13ku"]
+[gd_resource type="Resource" script_class="WeaponStats" load_steps=5 format=3 uid="uid://di8qxum2o13ku"]
 
+[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_anhq8"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="1_qwq6q"]
+[ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="2_5xdmt"]
+
+[sub_resource type="Resource" id="Resource_bx6hf"]
+script = ExtResource("1_anhq8")
+key = "BitBullet"
+texture = ExtResource("2_5xdmt")
+sprite_rotation_offset = 90.0
+metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [resource]
 script = ExtResource("1_qwq6q")
@@ -13,6 +22,7 @@ knockback = 50.0
 camera_shake_amount = 15.0
 crit_chance = 0.1
 crit_damage_mult = 2.0
+bullet_variants = Array[ExtResource("1_anhq8")]([SubResource("Resource_bx6hf")])
 has_physics_collision = false
 speed = 1350.0
 max_pierce = 5

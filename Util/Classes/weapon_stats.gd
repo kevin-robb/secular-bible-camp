@@ -1,3 +1,4 @@
+## Stats for a player weapon
 class_name WeaponStats
 extends Resource
 
@@ -22,6 +23,8 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export var crit_damage_mult := 2.0
 
 @export_group("Gun-Only Stats")
+## If set, the atlas used for Sprite will be swapped to one of these chosen at random.
+@export var bullet_variants: Array[BulletStats]
 ## Whether the bullet will be destroyed on hitting something or just phase through
 @export var has_physics_collision := false
 ## How fast the bullet will travel
@@ -38,3 +41,14 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export var dampening : float = 50.0
 ## If nonzero, bullet will spiral at this speed instead of going in a straight line
 @export var rotation_speed := 0.0
+
+func _init() -> void:
+	# Enforce stat restrictions based on type.
+	# NOTE: these changes may affect other weapons if any use the same WeaponStats instance.
+	match type:
+		WeaponStats.WEAPON_TYPE.GUN:
+			pass
+		WeaponStats.WEAPON_TYPE.MELEE:
+			camera_shake_amount = 0.0
+			max_pierce = 9999
+			inaccuracy = 0

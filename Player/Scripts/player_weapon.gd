@@ -13,15 +13,6 @@ var cooldown_timer : Timer
 
 @warning_ignore("shadowed_variable")
 func _init(stats: WeaponStats, fire_button:String = "primary_fire") -> void:
-	# Enforce stat restrictions based on type.
-	# NOTE: these changes may affect other weapons if any use the same WeaponStats instance.
-	match stats.type:
-		WeaponStats.WEAPON_TYPE.GUN:
-			pass
-		WeaponStats.WEAPON_TYPE.MELEE:
-			stats.camera_shake_amount = 0.0
-			stats.max_pierce = 9999
-			stats.inaccuracy = 0
 	self.stats = stats
 	self.fire_button = fire_button
 

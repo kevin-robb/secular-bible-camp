@@ -11,10 +11,8 @@ var current_speed := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 var overlay_color: Color  # may be set by upgrades
-var rotation_offset_rad: float = PI/2
-
-## If set, the atlas used for Sprite will be swapped to one of these chosen at random.
-@export var bullet_variants: Array[BulletStats]
+## CCW radians to rotate the sprite so that "forwards" points to the right
+var sprite_rotation_offset_rad: float = PI/2
 
 func _ready():
 	current_speed = stats.speed
@@ -26,11 +24,11 @@ func _ready():
 		sprite.self_modulate = overlay_color
 	
 	# Choose bullet variant
-	if bullet_variants and not bullet_variants.is_empty():
-		var bs: BulletStats = bullet_variants.pick_random()
+	if stats.bullet_variants and not stats.bullet_variants.is_empty():
+		var bs: BulletStats = stats.bullet_variants.pick_random()
 		sprite.texture = bs.texture
-		rotation_offset_rad = deg_to_rad(bs.rotation_offset)
-		sprite.rotation = rotation_offset_rad
+		sprite_rotation_offset_rad = deg_to_rad(bs.sprite_rotation_offset)
+		sprite.rotation = sprite_rotation_offset_rad
 
 func _process(delta: float) -> void:
 	current_lifetime += delta
@@ -41,7 +39,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.RIGHT.rotated(rotation + stats.rotation_speed * current_lifetime)
-	sprite.rotation = stats.rotation_speed * current_lifetime + rotation_offset_rad
+	sprite.rotation = stats.rotation_speed * current_lifetime + sprite_rotation_offset_rad
 	# apply deceleration via damping
 	var flat_dampen = stats.dampening*delta
 	var scaled_dampen = stats.dampening_ratio * current_speed
