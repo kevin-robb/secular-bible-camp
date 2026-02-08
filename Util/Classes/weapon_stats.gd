@@ -24,6 +24,7 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 
 @export_group("Gun-Only Stats")
 ## If set, the atlas used for Sprite will be swapped to one of these chosen at random.
+## TODO make various seed packet upgrades, when obtained will add that vegetable to the machine gun clusterfuck
 @export var bullet_variants: Array[BulletStats]
 ## Whether the bullet will be destroyed on hitting something or just phase through
 @export var has_physics_collision := false

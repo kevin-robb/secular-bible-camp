@@ -37,7 +37,7 @@ extends Resource
 enum PLAYER_RESPONSE {
 	IGNORE,
 	CHASE,  # may or may not be in a friendly way
-	FLEE,
+	FLEE,  # TODO implement flee
 }
 ## How the enemy will behave on seeing the player
 @export var player_response: PLAYER_RESPONSE = PLAYER_RESPONSE.IGNORE
