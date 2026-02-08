@@ -7,17 +7,23 @@ var stats : WeaponStats
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
 const BULLET_SCENE : PackedScene = preload("res://Objects/Weapon/bullet.tscn")
+const MELEE_WEAPON_AREA_SCENE : PackedScene = preload("res://Objects/Weapon/melee_weapon_area.tscn")
 
+## Whether the weapon has a (non-negligible) cooldown. Used to skip stopping/starting animation if there is no cooldown
+var has_cooldown: bool
+## Whether the weapon cooldown is currently active
 var is_cooldown := false
+## Timer for tracking the weapon's cooldown between uses
 var cooldown_timer : Timer
 
 @warning_ignore("shadowed_variable")
 func _init(stats: WeaponStats, fire_button:String = "primary_fire") -> void:
 	self.stats = stats
 	self.fire_button = fire_button
-
+	self.has_cooldown = stats.firing_cooldown > 0.01
 
 func _ready():
+	assert(stats)
 	cooldown_timer = Timer.new()
 	cooldown_timer.name = "Cooldown Timer"
 	cooldown_timer.wait_time = stats.firing_cooldown
@@ -28,14 +34,26 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	if !player.alive || player.crafting:
 		return
-	player.using_action = Input.is_action_pressed(fire_button)
+	# For a weapon with negligible cooldown time, constantly advertise when the action is pressed.
+	if !has_cooldown:
+		player.using_action = Input.is_action_pressed(fire_button)
 	
 	if Input.is_action_pressed(fire_button) && !is_cooldown:
-		# Spawn a bullet and give it a rotation based on the angle between
-		# the firing position and the cursor's position.
+		# For a weapon with non-negligible cooldown, prevent telling other classes we're
+		# using an action when we press the button before it's off cooldown.
+		if has_cooldown:
+			player.using_action = true
+
+		# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
 		# The bullet will use this rotation to decide its direction.
-		var spawned_bullet : Bullet = BULLET_SCENE.instantiate()
 		var mouse_angle := (get_global_mouse_position() - player.global_position).angle() + deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
+		
+		var spawned_bullet  # might not actually be a bullet
+		match stats.type:
+			WeaponStats.WEAPON_TYPE.GUN:  spawned_bullet = BULLET_SCENE.instantiate()
+			WeaponStats.WEAPON_TYPE.MELEE:  spawned_bullet = MELEE_WEAPON_AREA_SCENE.instantiate()
+			_: assert(false, "Unkown weapon type")
+		
 		# Assign attack information to bullet
 		spawned_bullet.stats = stats.duplicate()
 		# start at player; angle sprite & travel direction towards mouse
@@ -43,9 +61,10 @@ func _physics_process(_delta: float) -> void:
 		spawned_bullet.global_position = player.global_position + Vector2(bullet_spawn_dist_from_player_px, 0).rotated(mouse_angle)
 		spawned_bullet.rotation = mouse_angle
 		
-		# Apply all player-level upgrades to the spawned bullet
-		for strategy in player.upgrades:
-			strategy.apply_upgrade(spawned_bullet)
+		if spawned_bullet is Bullet:
+			# Apply all player-level upgrades to the spawned bullet
+			for strategy in player.upgrades:
+				strategy.apply_upgrade(spawned_bullet)
 		
 		get_tree().root.add_child(spawned_bullet)
 		
@@ -61,3 +80,7 @@ func _physics_process(_delta: float) -> void:
 func on_cooldown_timer_finished():
 	#player.using_action = false  # TODO instead of cooldown, make this based on animation?
 	is_cooldown = false
+	# For a weapon with non-negligible cooldown, prevent telling other classes we're
+	# using an action when we press the button before it's off cooldown.
+	if has_cooldown:
+		player.using_action = false

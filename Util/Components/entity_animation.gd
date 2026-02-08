@@ -18,7 +18,8 @@ var stunnable: bool = false
 var prefer_up_down: bool = false
 
 ## Status flags
-## Whether a non-interruptable animation (e.g., melee attack) is currently playing
+## Whether a non-interruptable animation (e.g., melee attack) is currently playing.
+## NOTE Animations of this type should be set to NON-LOOPING, or they will never end!
 var non_interruptable_anim_active: bool = false
 
 ## Discrete directions, for convenience in animation logic
@@ -148,7 +149,9 @@ func _physics_process(_delta: float) -> void:
 		if anim_name + suffix in anims:
 			anim_name += suffix
 		non_interruptable_anim_active = true
-		anim_speed_scale *= 5
+		# forget the action, requiring it to be activated again to keep doing this animation
+		entity.using_action = false
+		anim_speed_scale *= 3
 		anim_speed_scale = abs(anim_speed_scale)  # actually in this case, don't play anim in reverse
 	elif moving_direction == DIRECTION.NONE:
 		# support directional idle animations if present

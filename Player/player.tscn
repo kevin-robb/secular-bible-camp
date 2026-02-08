@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=46 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="13_3osdq"]
 [ext_resource type="Resource" uid="uid://dk0dgfac1g1om" path="res://Resources/WeaponStats/spinner.tres" id="14_8viyr"]
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
+[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="15_sm0op"]
 [ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
 [ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://UI/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
@@ -33,6 +34,29 @@ radius = 6.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ix7w"]
 radius = 4.0
 height = 14.0
+
+[sub_resource type="Resource" id="Resource_76lrf"]
+script = ExtResource("11_7emwf")
+display_name = "Axe"
+type = 1
+attributes = Array[int]([1])
+player_use_animation = "axe"
+firing_cooldown = 1.0
+damage = 5.0
+knockback = 1.0
+camera_shake_amount = 30.0
+crit_chance = 0.3
+crit_damage_mult = 2.0
+lifetime = 0.1
+bullet_variants = Array[ExtResource("15_sm0op")]([])
+has_physics_collision = false
+speed = 200.0
+max_pierce = 1
+inaccuracy = 10.0
+dampening_ratio = 0.05
+dampening = 50.0
+spiral_speed = 0.0
+metadata/_custom_type_script = "uid://byse7cskxv8bn"
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7emwf"]
 blend_mode = 1
@@ -154,7 +178,7 @@ physics_collision = NodePath("../../FloorCollision")
 
 [node name="WeaponManager" type="Node" parent="."]
 script = ExtResource("10_n471f")
-weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtResource("12_o28un"), ExtResource("14_8viyr")])
+weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtResource("12_o28un"), ExtResource("14_8viyr"), SubResource("Resource_76lrf")])
 
 [node name="PlayerCamera" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)

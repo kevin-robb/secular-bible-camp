@@ -16,14 +16,20 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export var player_use_animation: String
 
 @export_group("General Stats")
+## Delay between attacks, in seconds
 @export_range(0, 5, 0.5) var firing_cooldown := 0.5
+## Damage dealt per hit
 @export var damage := 5.0
+## Knockback applied to hit enemies, in px/sec
 @export var knockback := 1.0
-@export var camera_shake_amount : float = 15.0
+## Amount to shake the camera when attack triggers (amplitude, in px)
+@export_range(0.0, 50.0, 5.0) var camera_shake_amount : float = 15.0
 ## Chance to critical hit
 @export_range(0.0, 1.0, 0.1) var crit_chance := 0.1
 ## Multiplier applied to damage if it crits
 @export var crit_damage_mult := 2.0
+## Max lifetime of a bullet/collision area, in seconds
+@export_range(0.0, 10.0, 0.1) var lifetime : float = 1.0
 
 @export_group("Gun-Only Stats")
 ## At least one bullet variant must be specified. If more, one will be chosen at random when each bullet is spawned.
@@ -37,8 +43,6 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export_range(0, 9999, 1) var max_pierce := 1
 ## Random variation, in degrees
 @export_range(0.0, 30.0, 5.0) var inaccuracy : float = 10.0
-## Max lifetime of a bullet, in seconds
-@export_range(0.0, 10.0, 1.0) var lifetime : float = 1.0
 ## Scaled dampening coefficient. Closer to 0 = bullet persists longer / goes farther before speed is damped to 0
 @export_range(0.0, 0.1, 0.01) var dampening_ratio : float = 0.05
 ## Flat dampening coefficient. Only takes effect when speed is very low
@@ -55,12 +59,3 @@ func _ready() -> void:
 	for bs in bullet_variants:
 		assert(bs.key not in used_keys, "Bullet variants for " + display_name + " has repeated key " + bs.key)
 		used_keys.append(bs.key)
-	# Enforce stat restrictions based on type.
-	# NOTE: these changes may affect other weapons if any use the same WeaponStats instance.
-	match type:
-		WeaponStats.WEAPON_TYPE.GUN:
-			pass
-		WeaponStats.WEAPON_TYPE.MELEE:
-			camera_shake_amount = 0.0
-			max_pierce = 9999
-			inaccuracy = 0
