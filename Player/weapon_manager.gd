@@ -59,3 +59,5 @@ func set_current_weapon() -> void:
 		stats_menu.update_stat("Damage", current_weapon.stats.damage - (previous_stats.damage if previous_stats else 0.0))
 		stats_menu.update_stat("BulletSpeed", current_weapon.stats.speed - (previous_stats.speed if previous_stats else 0.0))
 		stats_menu.update_stat("Piercing", current_weapon.stats.max_pierce - (previous_stats.max_pierce if previous_stats else 0))
+	
+	player.current_action_anim = current_weapon.stats.player_use_animation

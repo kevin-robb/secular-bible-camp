@@ -17,6 +17,10 @@ var stunnable: bool = false
 ## Whether to prefer up/down animations over left/right when discretizing a vector's direction
 var prefer_up_down: bool = false
 
+## Status flags
+## Whether a non-interruptable animation (e.g., melee attack) is currently playing
+var non_interruptable_anim_active: bool = false
+
 ## Discrete directions, for convenience in animation logic
 enum DIRECTION { NONE, UP, DOWN, RIGHT, LEFT }
 ## Get the string suffix representation
@@ -94,6 +98,10 @@ func _physics_process(_delta: float) -> void:
 	if entity.talking and "talking" in anims:
 		animated_sprite_2d.play("talking")
 		return
+	# if a oneshot animation was played (e.g., melee attack), do not allow interrupting it
+	if non_interruptable_anim_active and animated_sprite_2d.is_playing():
+		return
+	non_interruptable_anim_active = false
 	## --------- Determine Facing Direction ----------
 	var facing_direction: DIRECTION = get_discrete_direction(player_camera.aim_position - entity.global_position) if player_camera else DIRECTION.NONE
 	var moving_direction: DIRECTION = get_discrete_direction(entity.velocity)
@@ -133,7 +141,16 @@ func _physics_process(_delta: float) -> void:
 	## --------- Convert Directions to Animation Name ----------
 	var suffix: String = ""  # directional suffix
 	var anim_name: String  # final animation name
-	if moving_direction == DIRECTION.NONE:
+	# While player is firing/attacking, use that animation
+	if player_camera and entity.using_action and entity.current_action_anim:
+		anim_name = entity.current_action_anim
+		suffix = as_suffix(anim_direction)
+		if anim_name + suffix in anims:
+			anim_name += suffix
+		non_interruptable_anim_active = true
+		anim_speed_scale *= 5
+		anim_speed_scale = abs(anim_speed_scale)  # actually in this case, don't play anim in reverse
+	elif moving_direction == DIRECTION.NONE:
 		# support directional idle animations if present
 		anim_name = "idle"
 		suffix = as_suffix(anim_direction)
@@ -161,15 +178,16 @@ func _physics_process(_delta: float) -> void:
 		# Advance walk to run if moving fast
 		var anim_base: String = "walk" if entity.velocity.length() <= 50 else "run"
 		suffix = as_suffix(anim_direction)
+		## While player is firing/attacking, use that animation instead
+		#if player_camera and entity.using_action and entity.current_action_anim:
+			#anim_base = entity.current_action_anim
+			#print("setting to ", anim_base)
+			#non_interruptable_anim_active = true
+			#anim_speed_scale *= 5
 		# If we want to run, but have no animation, use walk and speed up the animation
 		if anim_base == "run" and anim_base + suffix not in anims:
 			anim_base = "walk"
 			anim_speed_scale *= 2
-		
-		# While player is firing/attacking, use that animation instead
-		# TODO need better tracking of when an animation is currently playing
-		if player_camera and entity.using_action and entity.current_action_anim:
-			anim_base = entity.current_action_anim
 		
 		anim_name = anim_base + suffix
 	

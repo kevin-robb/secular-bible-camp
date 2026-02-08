@@ -18,6 +18,9 @@ extends Resource
 ## TODO make it possible to specify damage here, so ie the machine gun can shoot lots of plants with different damage, crit, knockback, other stats
 ## TODO make the spiral attack the one that spreads mushroom spores?
 ## TODO seed packet upgrades add more and more vegetables to the machine gun attack
+## TODO hoe attack tills the ground setting traps
+## TODO axe attack fells trees, sends them flying or just does big aoe damage when they fall?
+## TODO axe can break fences and allow leaving main map area?
 
 
 func _ready() -> void:

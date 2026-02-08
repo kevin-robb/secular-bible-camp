@@ -13,6 +13,7 @@ script = ExtResource("1_w874l")
 key = "Tomato"
 texture = SubResource("AtlasTexture_bifo7")
 sprite_rotation_offset = 0.0
+extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rdttv"]
@@ -24,6 +25,7 @@ script = ExtResource("1_w874l")
 key = "Orange"
 texture = SubResource("AtlasTexture_rdttv")
 sprite_rotation_offset = 0.0
+extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [resource]
@@ -31,6 +33,7 @@ script = ExtResource("4_c5un1")
 display_name = "Spinner"
 type = 0
 attributes = Array[int]([])
+player_use_animation = ""
 firing_cooldown = 0.5
 damage = 5.0
 knockback = 10.0

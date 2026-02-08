@@ -829,7 +829,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bnxtk")
 }],
-"loop": true,
+"loop": false,
 "name": &"axe_down",
 "speed": 5.0
 }, {
@@ -858,7 +858,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_555ir")
 }],
-"loop": true,
+"loop": false,
 "name": &"axe_left",
 "speed": 5.0
 }, {
@@ -887,7 +887,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mjaov")
 }],
-"loop": true,
+"loop": false,
 "name": &"axe_right",
 "speed": 5.0
 }, {
@@ -916,7 +916,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ycxtg")
 }],
-"loop": true,
+"loop": false,
 "name": &"axe_up",
 "speed": 5.0
 }, {
@@ -962,7 +962,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sqilb")
 }],
-"loop": true,
+"loop": false,
 "name": &"hoe_down",
 "speed": 5.0
 }, {
@@ -991,7 +991,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b7ktd")
 }],
-"loop": true,
+"loop": false,
 "name": &"hoe_left",
 "speed": 5.0
 }, {
@@ -1020,7 +1020,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qh7m2")
 }],
-"loop": true,
+"loop": false,
 "name": &"hoe_right",
 "speed": 5.0
 }, {
@@ -1049,7 +1049,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oy23n")
 }],
-"loop": true,
+"loop": false,
 "name": &"hoe_up",
 "speed": 5.0
 }, {
@@ -1443,7 +1443,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_el7ox")
 }],
-"loop": true,
+"loop": false,
 "name": &"water_down",
 "speed": 5.0
 }, {
@@ -1472,7 +1472,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_87vlq")
 }],
-"loop": true,
+"loop": false,
 "name": &"water_left",
 "speed": 5.0
 }, {
@@ -1501,7 +1501,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_66oqt")
 }],
-"loop": true,
+"loop": false,
 "name": &"water_right",
 "speed": 5.0
 }, {
@@ -1530,7 +1530,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0rn2b")
 }],
-"loop": true,
+"loop": false,
 "name": &"water_up",
 "speed": 5.0
 }]
