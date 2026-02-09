@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://bu678h6ermwno"]
+
+[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_qxxgy"]
+[ext_resource type="Script" uid="uid://bqh6qfupwt076" path="res://UI/Scenes/active_weapon_display.gd" id="2_qxxgy"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="3_2hg4w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2auns"]
+atlas = ExtResource("3_2hg4w")
+region = Rect2(96, 0, 16, 16)
+
+[node name="ActiveWeaponDisplay" type="Control"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1213.0
+offset_top = 653.0
+offset_right = 1273.0
+offset_bottom = 713.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme = ExtResource("1_qxxgy")
+script = ExtResource("2_qxxgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(30, 30)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_2auns")
+region_rect = Rect2(208, 96, 16, 16)
+
+[node name="SmallLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 31.0
+offset_top = 37.0
+offset_right = 103.0
+offset_bottom = 99.0
+scale = Vector2(0.28097, 0.28097)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 48
+text = "64"
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -20.0
+offset_right = -4.0
+offset_bottom = 19.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Axe"
+horizontal_alignment = 2
+vertical_alignment = 2

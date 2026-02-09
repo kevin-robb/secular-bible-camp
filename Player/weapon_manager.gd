@@ -12,8 +12,9 @@ class_name WeaponManager
 @export var weapon_stats_list: Array[WeaponStats]
 
 @onready var player : Player = get_owner()
-@onready var label: Label = $"../CanvasLayer/FullScreenWidth/InventoryControl/CurrentWeaponLabel"
+@onready var label: Label # = $"../CanvasLayer/FullScreenWidth/InventoryControl/CurrentWeaponLabel"
 @onready var stats_menu: Control = $"../CanvasLayer/FullScreenWidth/StatsMenuDisplay"
+@onready var active_weapon_display: ActiveWeaponDisplay = $"../CanvasLayer/FullScreenWidth/ActiveWeaponDisplay"
 
 var current_weapon_index: int = 0
 var current_weapon: Weapon
@@ -31,8 +32,8 @@ func _ready() -> void:
 		wp.visible = false
 		add_child(wp)
 		weapons.append(wp)
-	if stats_menu:
-		await stats_menu.ready
+	if stats_menu: await stats_menu.ready
+	if active_weapon_display: await active_weapon_display.ready
 	set_current_weapon()
 
 func _physics_process(_delta: float) -> void:
@@ -52,8 +53,10 @@ func set_current_weapon() -> void:
 	current_weapon = weapons[current_weapon_index]
 	current_weapon.process_mode = Node.PROCESS_MODE_INHERIT
 	current_weapon.visible = true
-	if label:
-		label.text = current_weapon.stats.display_name
+	#if label:
+		#label.text = current_weapon.stats.display_name
+	if active_weapon_display:
+		active_weapon_display.stats = current_weapon.stats
 	if stats_menu:
 		# compute change to stats given previous and current stats
 		stats_menu.update_stat("Damage", current_weapon.stats.damage - (previous_stats.damage if previous_stats else 0.0))

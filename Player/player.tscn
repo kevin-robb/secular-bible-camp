@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=47 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="22_qemgg"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="23_8viyr"]
 [ext_resource type="Script" uid="uid://2iybdgv2iwnv" path="res://UI/Scripts/upgrades_display.gd" id="26_sm0op"]
+[ext_resource type="PackedScene" uid="uid://bu678h6ermwno" path="res://UI/Scenes/active_weapon_display.tscn" id="28_efx54"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
@@ -267,6 +268,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 
 [node name="CurrentWeaponLabel" type="Label" parent="CanvasLayer/FullScreenWidth/InventoryControl"]
+visible = false
 layout_mode = 0
 offset_left = 495.0
 offset_top = 43.0
@@ -337,5 +339,7 @@ script = ExtResource("26_sm0op")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="ActiveWeaponDisplay" parent="CanvasLayer/FullScreenWidth" instance=ExtResource("28_efx54")]
 
 [node name="CraftingMenu" parent="CanvasLayer" instance=ExtResource("15_u7xu4")]

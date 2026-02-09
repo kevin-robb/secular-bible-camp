@@ -57,8 +57,7 @@ func _physics_process(_delta: float) -> void:
 		# Assign attack information to bullet
 		spawned_bullet.stats = stats.duplicate()
 		# start at player; angle sprite & travel direction towards mouse
-		const bullet_spawn_dist_from_player_px: float = 5
-		spawned_bullet.global_position = player.global_position + Vector2(bullet_spawn_dist_from_player_px, 0).rotated(mouse_angle)
+		spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(mouse_angle)
 		spawned_bullet.rotation = mouse_angle
 		
 		# Apply all built-in weapon upgrades to the spawned bullet

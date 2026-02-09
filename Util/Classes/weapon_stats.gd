@@ -4,6 +4,8 @@ extends Resource
 
 ## In-game name for this weapon
 @export var display_name: String
+## In-game display icon for this weapon
+@export var texture: Texture2D
 
 enum WEAPON_TYPE {GUN, MELEE}
 @export var type := WEAPON_TYPE.GUN
@@ -34,6 +36,8 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 @export var crit_damage_mult := 2.0
 ## Max lifetime of a bullet/collision area, in seconds
 @export_range(0.0, 10.0, 0.1) var lifetime : float = 1.0
+## Distance from player to spawn bullet/collision area, in pixels
+@export_range(0.0, 25.0, 5.0) var spawn_dist_from_player: float = 5.0
 
 @export_group("Gun-Only Stats")
 ## At least one bullet variant must be specified. If more, one will be chosen at random when each bullet is spawned.
