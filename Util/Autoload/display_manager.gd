@@ -34,11 +34,18 @@ func toggle_2d_collision_shape_visibility() -> void:
 	while not node_stack.is_empty():
 		var node: Node = node_stack.pop_back()
 		if is_instance_valid(node):
+			if node is TileMapLayer:
+				if tree.debug_collisions_hint:
+					node.collision_visibility_mode = TileMapLayer.DebugVisibilityMode.DEBUG_VISIBILITY_MODE_FORCE_SHOW
+				else:
+					node.collision_visibility_mode = TileMapLayer.DebugVisibilityMode.DEBUG_VISIBILITY_MODE_DEFAULT
 			if node is CollisionShape2D or node is CollisionPolygon2D:
 				node.queue_redraw()
 			node_stack.append_array(node.get_children())
 	#core.notify("2D Debug Draw: " + str(tree.debug_collisions_hint))
 	print("2D Debug Draw: " + str(tree.debug_collisions_hint))
+
+	
 
 
 ## Set pause state for a subtree

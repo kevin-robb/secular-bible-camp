@@ -1,0 +1,188 @@
+[gd_scene load_steps=27 format=3 uid="uid://bamy2cfi67km6"]
+
+[ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_fjn1j"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_rblme"]
+[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="2_wd63h"]
+[ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="3_3rxl1"]
+[ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="3_4vqei"]
+[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="4_3wtf3"]
+[ext_resource type="Texture2D" uid="uid://dor381820ymke" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="4_a4wk6"]
+[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="5_trctu"]
+[ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="6_gt3op"]
+[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_ypedf"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="8_w3gri"]
+[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="9_e7lhm"]
+
+[sub_resource type="Resource" id="Resource_6tvav"]
+script = ExtResource("2_wd63h")
+item = ExtResource("3_3rxl1")
+count_min = 2
+count_max = 7
+weight = 0.5
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_brima"]
+script = ExtResource("4_3wtf3")
+item_rolls = Array[ExtResource("2_wd63h")]([SubResource("Resource_6tvav")])
+roll_times = 1
+metadata/_custom_type_script = "uid://woegck7rl0l3"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alhcu"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(0, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6f4g"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(64, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wd63h"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(128, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rxl1"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(192, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wtf3"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(256, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tvav"]
+atlas = ExtResource("4_a4wk6")
+region = Rect2(320, 0, 64, 75)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_brima"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6f4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd63h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wtf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tvav")
+}],
+"loop": false,
+"name": &"death",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6f4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd63h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wtf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tvav")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_4w7sr"]
+script = ExtResource("2_rblme")
+category = 0
+sprite_frames = SubResource("SpriteFrames_brima")
+has_collision = true
+breakable = true
+max_health = 30.0
+interactible = false
+interact_text = ""
+loot_table = SubResource("Resource_brima")
+do_contact_damage = false
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rxl1"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wd63h"]
+size = Vector2(32.0003, 40.9998)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tbxr"]
+radius = 8.0
+
+[node name="BreakableObject" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
+collision_layer = 132
+collision_mask = 196
+script = ExtResource("1_fjn1j")
+stats = SubResource("Resource_4w7sr")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_4vqei")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-1, -15)
+shape = SubResource("RectangleShape2D_3rxl1")
+disabled = true
+
+[node name="FloorCollision" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -10.5)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_wd63h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-3, -16.5)
+sprite_frames = SubResource("SpriteFrames_brima")
+animation = &"death"
+offset = Vector2(2, -5)
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("5_trctu")]
+visible = false
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+script = ExtResource("6_gt3op")
+hitbox = NodePath("../Hitbox")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+invincibility_time = 0.1
+
+[node name="RenderDistance" type="Node" parent="."]
+script = ExtResource("7_ypedf")
+
+[node name="InteractionArea" parent="." instance=ExtResource("8_w3gri")]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_05qsw")
+debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+script = ExtResource("9_e7lhm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_6tbxr")
+debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)

@@ -22,6 +22,7 @@ const OBJECT_SCENES: Dictionary = {
 	"ChestFront" : preload("res://Objects/Objects/Specific/chest_front.tscn"),
 	"ChestSide" : preload("res://Objects/Objects/Specific/chest_side.tscn"),
 	"Well" : preload("res://Objects/Objects/Specific/well.tscn"),
+	"ChickenCoop" : preload("res://Objects/Objects/Specific/chicken_coop.tscn"),
 }
 
 ## Objects will be added to Main so y sort works
@@ -61,6 +62,8 @@ class Map:
 			@warning_ignore("integer_division")
 			for c in range(-cols / 2 + 2, cols / 2 - 1):
 				possible_spawn_cells.append(Vector2i(r, c))
+		# immediately mark area around the player's spawn as occupied so we don't end up spawning stuck in a tree
+		set_occ_in_area(Vector2i(0, 0), Vector2i(3, 3))
 	## Reset map by setting all cells back to false.
 	func reset() -> void:
 		map_1d.fill(false)
@@ -257,6 +260,9 @@ func generate_world() -> void:
 	###### OBJECTS ######
 	# spawn the level transition
 	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
+	# maybe spawn a chicken coop
+	spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
+	
 	# randomly spawn trees, chests, etc
 	for cell in MAP_GRASS.possible_spawn_cells:
 			spawn_rand_obj_at_pos(cell)
@@ -301,8 +307,8 @@ func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
 	# Setup the actual object
 	var obj: BreakableObject = OBJECT_SCENES[obj_key].instantiate()
 	obj.global_position = pos_tls * TILESIZE_PX
-	## TODO only need to do this for Well
-	obj.interaction_triggered.connect(clear_and_generate_world)
+	if obj_key == "Well":
+		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
 
