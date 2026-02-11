@@ -51,6 +51,7 @@ script = ExtResource("1_qwq6q")
 display_name = "Big Rock"
 texture = SubResource("AtlasTexture_bx6hf")
 type = 0
+unlocked = true
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("5_bx6hf")]([])

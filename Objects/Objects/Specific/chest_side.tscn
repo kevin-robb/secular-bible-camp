@@ -15,6 +15,7 @@
 script = ExtResource("3_hifyt")
 category = 3
 sprite_frames = ExtResource("5_21bf1")
+flip_sprite_randomly = true
 has_collision = true
 breakable = true
 max_health = 10.0
@@ -66,7 +67,7 @@ shape = SubResource("CapsuleShape2D_3xetp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("5_21bf1")
-animation = &"idle"
+animation = &"interact"
 autoplay = "idle"
 offset = Vector2(2, -5)
 

@@ -21,12 +21,17 @@ func _ready() -> void:
 	# don't need the label if verbose info is off
 	if not show_verbose_info:
 		$Label.queue_free()
+	# initially invisible until taking damage
+	visible = false
 
 func on_health_changed(new_health):
 	value = new_health / max_health
 	if show_verbose_info:
 		#var health_str = "%.2f" % new_health
 		$Label.text = "Health: " + str(int(new_health))
+	# make health bar only visible when not at full health
+	if new_health < max_health:
+		visible = true
 
 
 func on_max_health_changed(new_max_health: float):

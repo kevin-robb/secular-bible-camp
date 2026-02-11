@@ -21,7 +21,7 @@ func _ready():
 	if stats.sprite_frames:  # makes it easier to omit it here when copying the scene itself to make new objects
 		animated_sprite_2d.sprite_frames = stats.sprite_frames
 	
-	if randf() < 0.5:
+	if stats.flip_sprite_randomly and randf() < 0.5:
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.offset.x *= -1
 	# Check all required animations are present.
@@ -100,8 +100,8 @@ func on_death() -> void:
 
 func _on_interact() -> void:
 	# interact to open chest is same as breaking it
-	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
-		animated_sprite_2d.play("death")
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
+		animated_sprite_2d.play("interact")
 	on_death()
 	
 	#DialogManager.start_dialog(global_position, lines, speech_sound)

@@ -1,0 +1,112 @@
+[gd_scene load_steps=17 format=3 uid="uid://be56oi0yfe73j"]
+
+[ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_kd7ev"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_abq3w"]
+[ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="3_0hi8t"]
+[ext_resource type="Texture2D" uid="uid://bgde1t34cjo80" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_blanket.png" id="4_xl157"]
+[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="5_apqr4"]
+[ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="6_dmn26"]
+[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_abul6"]
+[ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="8_2vw25"]
+[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="9_qai6c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trpvi"]
+atlas = ExtResource("4_xl157")
+region = Rect2(3, 9, 41, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yrpfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trpvi")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_4w7sr"]
+script = ExtResource("2_abq3w")
+category = 0
+sprite_frames = SubResource("SpriteFrames_yrpfk")
+flip_sprite_randomly = true
+has_collision = false
+breakable = false
+max_health = 10.0
+interactible = false
+interact_text = ""
+do_contact_damage = false
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl157"]
+size = Vector2(38, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trpvi"]
+size = Vector2(28, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrpfk"]
+size = Vector2(42, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tbxr"]
+radius = 8.0
+
+[node name="BreakableObject" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
+collision_layer = 132
+collision_mask = 196
+script = ExtResource("1_kd7ev")
+stats = SubResource("Resource_4w7sr")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_0hi8t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_xl157")
+disabled = true
+
+[node name="FloorCollision" type="CollisionShape2D" parent="."]
+position = Vector2(-0.49993, -4.99987)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_trpvi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, 0)
+sprite_frames = SubResource("SpriteFrames_yrpfk")
+animation = &"idle"
+offset = Vector2(2, -5)
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("5_apqr4")]
+visible = false
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+script = ExtResource("6_dmn26")
+hitbox = NodePath("../Hitbox")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+invincibility_time = 0.1
+
+[node name="RenderDistance" type="Node" parent="."]
+script = ExtResource("7_abul6")
+
+[node name="InteractionArea" parent="." instance=ExtResource("8_2vw25")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_yrpfk")
+debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("9_qai6c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_6tbxr")
+debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)

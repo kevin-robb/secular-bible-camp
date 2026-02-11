@@ -13,6 +13,7 @@
 [sub_resource type="Resource" id="Resource_4w7sr"]
 script = ExtResource("3_05qsw")
 category = 0
+flip_sprite_randomly = true
 has_collision = true
 breakable = true
 max_health = 10.0

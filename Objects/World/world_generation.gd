@@ -23,6 +23,11 @@ const OBJECT_SCENES: Dictionary = {
 	"ChestSide" : preload("res://Objects/Objects/Specific/chest_side.tscn"),
 	"Well" : preload("res://Objects/Objects/Specific/well.tscn"),
 	"ChickenCoop" : preload("res://Objects/Objects/Specific/chicken_coop.tscn"),
+	"RockPile" : preload("res://Objects/Objects/Specific/rock_pile.tscn"),
+	"Boat" : preload("res://Objects/Objects/Specific/boat.tscn"),
+	"PicnicBlanket" : preload("res://Objects/Objects/Specific/picnic_blanket.tscn"),
+	"PicnicBasket" : preload("res://Objects/Objects/Specific/picnic_basket.tscn"),
+	"OrangeTree" : preload("res://Objects/Objects/Specific/orange_tree.tscn"),
 }
 
 ## Objects will be added to Main so y sort works
@@ -146,8 +151,11 @@ var MAP_WATER: Map
 var OBJ_WEIGHTS: Dictionary[String, float] = {
 	"None" : 0.0,  # will be set to 1.0 - sum of other weights
 	"Tree" : 0.1,
+	"OrangeTree" : 0.01,
+	"RockPile" : 0.01,
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
+	"PicnicBasket" : 0.001,
 }
 var obj_keys: Array[String]
 var obj_weights: PackedFloat32Array
@@ -259,6 +267,15 @@ func generate_world() -> void:
 	# maybe spawn a chicken coop. TODO make "level themes" that affect features like this, type of enemies that can spawn, etc
 	if randf() < 0.2:
 		spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
+	if randf() < 0.2:
+		spawn_obj_at_rand_pos("PicnicBlanket", Vector2i(2,3))
+	
+	# spawn docked boat on the south corner
+	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x+2, VISIBLE_AREA_TLS.y+1)
+	MAP_WATER.set_occ_in_area(boat_cell, Vector2i(2,3))  # block off this spot
+	var obj: BreakableObject = OBJECT_SCENES["Boat"].instantiate()
+	obj.global_position = boat_cell * TILESIZE_PX
+	main_node.add_child.call_deferred(obj)
 	
 	# randomly spawn trees, chests, etc
 	for cell in MAP_GRASS.possible_spawn_cells:

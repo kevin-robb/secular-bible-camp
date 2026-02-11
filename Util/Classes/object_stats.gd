@@ -8,6 +8,8 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 ## death (if destructable)
 ## interact (if interactable)
 @export var sprite_frames: SpriteFrames
+## Whether to randomly flip the sprite horizontally when spawned
+@export var flip_sprite_randomly := true
 
 ## Whether the object will block the player from moving through it
 @export var has_collision: bool = true
