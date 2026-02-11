@@ -7,8 +7,13 @@ extends Resource
 ## In-game display icon for this weapon
 @export var texture: Texture2D
 
+## Distinct types of weapons
 enum WEAPON_TYPE {GUN, MELEE}
+## Fundamental type of weapon this is
 @export var type := WEAPON_TYPE.GUN
+
+## Whether this weapon is (initially) unlocked for the player to use
+@export var unlocked := true
 
 enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 ## Special attributes can be applied by appending to this list

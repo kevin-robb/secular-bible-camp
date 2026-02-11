@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://cd616ekacjrlw"
 script = ExtResource("4_5trrf")
 display_name = "Gun"
 type = 0
+unlocked = false
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("5_fvvmb")]([])

@@ -63,6 +63,7 @@ class Map:
 			for c in range(-cols / 2 + 2, cols / 2 - 1):
 				possible_spawn_cells.append(Vector2i(r, c))
 		# immediately mark area around the player's spawn as occupied so we don't end up spawning stuck in a tree
+		# TODO this still doesn't seem to work...
 		set_occ_in_area(Vector2i(0, 0), Vector2i(3, 3))
 	## Reset map by setting all cells back to false.
 	func reset() -> void:
@@ -228,40 +229,36 @@ func clear_world() -> void:
 ## Generate tiles for the world, and randomly place objects and level transition
 func generate_world() -> void:
 	###### TILES ######
-	# fill camera size with grass tiles. note 0,0 = center (player spawn location)
-	var grass_fill_x: int = VISIBLE_AREA_TLS.x
-	var grass_fill_y: int = VISIBLE_AREA_TLS.y
 	var grass_cells: Array[Vector2i] = []
-	for r in range(-grass_fill_x, grass_fill_x):
-		for c in range(-grass_fill_y, grass_fill_y):
-			#if abs(r) < grass_fill_x - 1 and abs(c) < grass_fill_y - 1:
-			grass_cells.append(Vector2i(r, c))
-	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
-	# fence on border cells
 	var fence_cells: Array[Vector2i] = []
-	for r in range(-grass_fill_x, grass_fill_x):
-		fence_cells.append(Vector2i(r, -grass_fill_y))
-		fence_cells.append(Vector2i(r, grass_fill_y - 1))
-	for c in range(-grass_fill_y, grass_fill_y):
-		fence_cells.append(Vector2i(-grass_fill_x, c))
-		fence_cells.append(Vector2i(grass_fill_x - 1, c))
-	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
-	# water on cells beyond
-	var water_fill_x: int = WATER_AREA_TLS.x
-	var water_fill_y: int = WATER_AREA_TLS.y
 	var water_cells: Array[Vector2i] = []
-	for r in range(-water_fill_x, water_fill_x):
-		for c in range(-water_fill_y, water_fill_y):
-			if r-1 > -grass_fill_x and r+2 < grass_fill_x and c-1 > -grass_fill_y and c+2 < grass_fill_y: continue
-			#if abs(r) < water_fill_x - 1 and abs(c) < water_fill_y - 1:
-			water_cells.append(Vector2i(r, c))
+	
+	for r in range(-WATER_AREA_TLS.x, WATER_AREA_TLS.x+1):
+		for c in range(-WATER_AREA_TLS.y, WATER_AREA_TLS.y+1):
+			var cell := Vector2i(r, c)
+			water_cells.append(cell)  # Water behind all cells
+			# On or inside border gets grass, otherwise water
+			if abs(r) <= VISIBLE_AREA_TLS.x and abs(c) <= VISIBLE_AREA_TLS.y:
+				grass_cells.append(cell)
+				# Border rows/cols get fence (on top of grass)
+				if abs(r) == VISIBLE_AREA_TLS.x or abs(c) == VISIBLE_AREA_TLS.y:
+					fence_cells.append(cell)
+				elif randf() <= 0.01:  # random fence posts to look like tree stumps
+					# TODO also spawn one of these on a tree's location when it's chopped down?
+					fence_cells.append(cell)
+
+	# assign cells and generate tilemap, including collision
 	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
+	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
+	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
+	# TODO make the axe able to break & destroy fences
 	
 	###### OBJECTS ######
 	# spawn the level transition
 	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
-	# maybe spawn a chicken coop
-	spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
+	# maybe spawn a chicken coop. TODO make "level themes" that affect features like this, type of enemies that can spawn, etc
+	if randf() < 0.2:
+		spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
 	
 	# randomly spawn trees, chests, etc
 	for cell in MAP_GRASS.possible_spawn_cells:

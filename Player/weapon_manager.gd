@@ -16,7 +16,7 @@ class_name WeaponManager
 @onready var stats_menu: Control = $"../CanvasLayer/FullScreenWidth/StatsMenuDisplay"
 @onready var active_weapon_display: ActiveWeaponDisplay = $"../CanvasLayer/FullScreenWidth/ActiveWeaponDisplay"
 
-var current_weapon_index: int = 0
+var current_weapon_index: int = -1
 var current_weapon: Weapon
 var weapons: Array[Weapon]
 
@@ -27,23 +27,39 @@ func _ready() -> void:
 	for ws in weapon_stats_list:
 		assert(ws.display_name not in used_names, "Multiple WeaponStats entries with identical display_name: " + ws.display_name)
 		used_names.append(ws.display_name)
+		if ws.unlocked and current_weapon_index < 0:
+			current_weapon_index = weapons.size()
 		var wp = Weapon.new(ws)
 		wp.process_mode = Node.PROCESS_MODE_DISABLED
 		wp.visible = false
 		add_child(wp)
 		weapons.append(wp)
+	assert(current_weapon_index >= 0, "No initially unlocked weapon was found")
 	if stats_menu: await stats_menu.ready
 	if active_weapon_display: await active_weapon_display.ready
 	set_current_weapon()
 
+## Check for new keypresses to possibly change the active weapon
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("scroll_up"):
-		current_weapon_index = (current_weapon_index + 1) % weapons.size()
-		set_current_weapon()
+		change_current_weapon(+1)
 	elif Input.is_action_just_pressed("scroll_down"):
-		current_weapon_index = (current_weapon_index - 1) % weapons.size()
-		set_current_weapon()
+		change_current_weapon(-1)
 
+## In response to a scroll, change the active weapon
+## @param scroll_dir: 1 for next, -1 for previous
+func change_current_weapon(scroll_dir: int) -> void:
+	assert(scroll_dir == 1 or scroll_dir == -1)
+	var max_iters := weapons.size()  # prevents infinite loop
+	while max_iters > 0:
+		max_iters -= 1
+		current_weapon_index = (current_weapon_index + scroll_dir) % weapons.size()
+		if weapons[current_weapon_index].stats.unlocked:
+			set_current_weapon()
+			return
+	assert(false, "Failed to change_current_weapon(" + str(scroll_dir) + ") after looping over all weapons")
+
+## Change the active weapon to weapons[current_weapon_index]
 func set_current_weapon() -> void:
 	var previous_stats: WeaponStats
 	if current_weapon:
