@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_e7ej7"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_dr1iw"]
-[ext_resource type="Script" uid="uid://beaobqo4sdthm" path="res://Util/Strategy/bullet_attribute_strategy.gd" id="3_45a7x"]
+[ext_resource type="Script" uid="uid://byy4t1ehw0t30" path="res://Util/Strategy/weapon_unlock_strategy.gd" id="3_vk25o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45a7x"]
 atlas = ExtResource("2_dr1iw")
 region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_au137"]
-script = ExtResource("3_45a7x")
-attribute = 1
-metadata/_custom_type_script = "uid://beaobqo4sdthm"
+[sub_resource type="Resource" id="Resource_ixv1r"]
+script = ExtResource("3_vk25o")
+weapon_to_unlock = "Axe"
+metadata/_custom_type_script = "uid://byy4t1ehw0t30"
 
 [resource]
 script = ExtResource("1_e7ej7")
@@ -20,4 +20,4 @@ item_name = "Axe"
 sprite = SubResource("AtlasTexture_45a7x")
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
-upgrade_strategy = SubResource("Resource_au137")
+upgrade_strategy = SubResource("Resource_ixv1r")

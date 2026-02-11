@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="WeaponStats" load_steps=6 format=3 uid="uid://bamabai3lsn04"]
+[gd_resource type="Resource" script_class="WeaponStats" load_steps=7 format=3 uid="uid://bamabai3lsn04"]
 
 [ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_w885o"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="2_x2p1y"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="4_5trrf"]
 [ext_resource type="Script" uid="uid://cqu3px3lruqdn" path="res://Util/Strategy/base_upgrade_strategy.gd" id="5_fvvmb"]
+[ext_resource type="Texture2D" uid="uid://dnp54j8h1op73" path="res://Art/Bitlytic/crosshair.png" id="5_w885o"]
 
 [sub_resource type="Resource" id="Resource_3a1gj"]
 script = ExtResource("1_w885o")
@@ -16,13 +17,14 @@ metadata/_custom_type_script = "uid://cd616ekacjrlw"
 [resource]
 script = ExtResource("4_5trrf")
 display_name = "Gun"
+texture = ExtResource("5_w885o")
 type = 0
-unlocked = false
+unlocked = true
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("5_fvvmb")]([])
-firing_cooldown = 0.0
-damage = 5.0
+firing_cooldown = 0.01
+damage = 50.0
 knockback = 10.0
 camera_shake_amount = 1.0
 crit_chance = 0.1

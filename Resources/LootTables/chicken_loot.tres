@@ -1,18 +1,36 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=5 format=3 uid="uid://bg1uoex8ncptr"]
+[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3 uid="uid://bg1uoex8ncptr"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_3jynb"]
 [ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="2_ndgmi"]
 [ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="2_pnlwx"]
+[ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="3_pnlwx"]
+[ext_resource type="Resource" uid="uid://mxe3slsxjm58" path="res://Resources/Items/Materials/stick.tres" id="4_3g8ls"]
 
 [sub_resource type="Resource" id="Resource_3g8ls"]
 script = ExtResource("1_3jynb")
 item = ExtResource("2_pnlwx")
 count_min = 1
 count_max = 1
-weight = 0.5
+weight = 0.0
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_p0fwy"]
+script = ExtResource("1_3jynb")
+item = ExtResource("3_pnlwx")
+count_min = 33
+count_max = 311
+weight = 1.0
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_fp4wp"]
+script = ExtResource("1_3jynb")
+item = ExtResource("4_3g8ls")
+count_min = 521
+count_max = 746
+weight = 1.0
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [resource]
 script = ExtResource("2_ndgmi")
-item_rolls = Array[ExtResource("1_3jynb")]([SubResource("Resource_3g8ls")])
+item_rolls = Array[ExtResource("1_3jynb")]([SubResource("Resource_3g8ls"), SubResource("Resource_p0fwy"), SubResource("Resource_fp4wp")])
 roll_times = 1

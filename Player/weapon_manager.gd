@@ -39,6 +39,9 @@ func _ready() -> void:
 	if active_weapon_display: await active_weapon_display.ready
 	set_current_weapon()
 
+	assert(player)
+	player.unlock_weapon.connect(_unlock_weapon)
+
 ## Check for new keypresses to possibly change the active weapon
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("scroll_up"):
@@ -80,3 +83,10 @@ func set_current_weapon() -> void:
 		stats_menu.update_stat("Piercing", current_weapon.stats.max_pierce - (previous_stats.max_pierce if previous_stats else 0))
 	
 	player.current_action_anim = current_weapon.stats.player_use_animation
+
+func _unlock_weapon(wpn_name: String) -> void:
+	for wp in weapons:
+		if wp.stats.display_name == wpn_name:
+			wp.stats.unlocked = true
+			return
+	assert(false, "Failed to unlock weapon of name: " + wpn_name)

@@ -28,7 +28,7 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 
 @export_group("General Stats")
 ## Delay between attacks, in seconds
-@export_range(0, 5, 0.5) var firing_cooldown := 0.5
+@export_range(0.01, 5.0, 0.01) var firing_cooldown := 0.5
 ## Damage dealt per hit
 @export var damage := 5.0
 ## Knockback applied to hit enemies, in px/sec
@@ -66,6 +66,7 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 func _ready() -> void:
 	assert(display_name and !display_name.is_empty(), "Must set display_name")
 	assert(bullet_variants and !bullet_variants.is_empty(), "Must set at least one bullet variant")
+	assert(firing_cooldown > 0)
 	# enforce unique bulley keys
 	var used_keys: Array[String] = []
 	# init all weapons, and disable them by default
