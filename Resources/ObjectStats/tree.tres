@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=6 format=3 uid="uid://3vv38hynb46s"]
+
+[ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_f4b3o"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_qgpbl"]
+[ext_resource type="SpriteFrames" uid="uid://cg05tvrnnm3jh" path="res://Resources/SpriteFrames/tree.tres" id="3_hqoom"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4b3o"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qgpbl"]
+radius = 7.0
+height = 28.0
+
+[resource]
+script = ExtResource("2_qgpbl")
+category = 2
+sprite_frames = ExtResource("3_hqoom")
+sprite_frames_position = Vector2(0, -10)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+z_index = 2
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_f4b3o")
+floor_collision_area_position = Vector2(0, -1)
+breakable = true
+hitbox_area = SubResource("CapsuleShape2D_qgpbl")
+hitbox_area_position = Vector2(0, -12)
+max_health = 10.0
+interactible = false
+interaction_area_position = Vector2(0, 0)
+interact_text = ""
+loot_table = ExtResource("1_f4b3o")
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

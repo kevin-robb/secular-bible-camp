@@ -18,20 +18,19 @@ class_name WorldGeneration extends Node
 
 ## Main scene for an object
 const BREAKABLE_OBJECT = preload("res://Objects/Objects/breakable_object.tscn")
-## Example object resource to use when instantiating a BreakableObject
-const TEST_OBJECT = preload("res://Resources/Objects/test_object.tres")
-
-const OBJECT_SCENES: Dictionary = {
-	"Tree" : preload("res://Objects/Objects/Specific/tree.tscn"),
-	"ChestFront" : preload("res://Objects/Objects/Specific/chest_front.tscn"),
-	"ChestSide" : preload("res://Objects/Objects/Specific/chest_side.tscn"),
-	"Well" : preload("res://Objects/Objects/Specific/well.tscn"),
-	"ChickenCoop" : preload("res://Objects/Objects/Specific/chicken_coop.tscn"),
-	"RockPile" : preload("res://Objects/Objects/Specific/rock_pile.tscn"),
-	"Boat" : preload("res://Objects/Objects/Specific/boat.tscn"),
-	"PicnicBlanket" : preload("res://Objects/Objects/Specific/picnic_blanket.tscn"),
-	"PicnicBasket" : preload("res://Objects/Objects/Specific/picnic_basket.tscn"),
-	"OrangeTree" : preload("res://Objects/Objects/Specific/orange_tree.tscn"),
+## Object resources to use when instantiating a BreakableObject
+const OBJECT_STATS: Dictionary = {
+	"Tree" : preload("res://Resources/ObjectStats/tree.tres"),
+	"ChestFront" : preload("res://Resources/ObjectStats/chest_front.tres"),
+	"ChestSide" : preload("res://Resources/ObjectStats/chest_side.tres"),
+	"Well" : preload("res://Resources/ObjectStats/well.tres"),
+	"ChickenCoop" : preload("res://Resources/ObjectStats/chicken_coop.tres"),
+	"RockPile" : preload("res://Resources/ObjectStats/rock_pile.tres"),
+	"Boat" : preload("res://Resources/ObjectStats/boat.tres"),
+	"PicnicBlanket" : preload("res://Resources/ObjectStats/picnic_blanket.tres"),
+	"PicnicBasket" : preload("res://Resources/ObjectStats/picnic_basket.tres"),
+	"OrangeTree" : preload("res://Resources/ObjectStats/orange_tree.tres"),
+	"Workbench" : preload("res://Resources/ObjectStats/workbench.tres"),
 }
 
 ## Objects will be added to Main so y sort works
@@ -159,7 +158,7 @@ var OBJ_WEIGHTS: Dictionary[String, float] = {
 	#"RockPile" : 0.01,  # too big, TODO improve system overall and allow 2x2 things
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
-	"PicnicBasket" : 0.01,
+	#"PicnicBasket" : 0.001,  # only on blanket
 }
 var obj_keys: Array[String]
 var obj_weights: PackedFloat32Array
@@ -199,7 +198,7 @@ func _ready() -> void:
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
 	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
-	WATER_AREA_TLS = CAMERA_CENTER_TLS * 2
+	WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
 	# init the world map
 	MAP_GRASS = Map.new(CAMERA_CENTER_TLS)
 	MAP_WATER = Map.new(WATER_AREA_TLS)
@@ -245,8 +244,9 @@ func generate_world() -> void:
 	var fence_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	
-	for r in range(-WATER_AREA_TLS.x, WATER_AREA_TLS.x+1):
-		for c in range(-WATER_AREA_TLS.y, WATER_AREA_TLS.y+1):
+	var HALF_WATER_AREA_TLS = WATER_AREA_TLS / 2
+	for r in range(-HALF_WATER_AREA_TLS.x, HALF_WATER_AREA_TLS.x+1):
+		for c in range(-HALF_WATER_AREA_TLS.y, HALF_WATER_AREA_TLS.y+1):
 			var cell := Vector2i(r, c)
 			water_cells.append(cell)  # Water behind all cells
 			# On or inside border gets grass, otherwise water
@@ -271,13 +271,14 @@ func generate_world() -> void:
 	# maybe spawn a chicken coop. TODO make "level themes" that affect features like this, type of enemies that can spawn, etc
 	if randf() < 0.2:
 		spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
-	if randf() < 0.2:
+	if randf() < 0.5:
 		spawn_obj_at_rand_pos("PicnicBlanket", Vector2i(2,3))
 	
 	# spawn docked boat on the south corner
 	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x+2, VISIBLE_AREA_TLS.y+1)
 	MAP_WATER.set_occ_in_area(boat_cell, Vector2i(2,3))  # block off this spot
-	var obj: BreakableObject = OBJECT_SCENES["Boat"].instantiate()
+	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+	obj.stats = OBJECT_STATS["Boat"]
 	obj.global_position = boat_cell * TILESIZE_PX
 	main_node.add_child.call_deferred(obj)
 	
@@ -318,29 +319,25 @@ func generate_world() -> void:
 
 
 ## Spawn an object of the given type at the given location
-## @param obj_key: Key in OBJECT_SCENES
+## @param obj_key: Key in OBJECT_STATS
 ## @param pos_tls: Position as int coords on MAP_GRASS
 func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
-	assert(obj_key in OBJECT_SCENES.keys())
+	assert(obj_key in OBJECT_STATS.keys())
 	if obj_key == "None": return  # spawn nothing
 	# Setup the actual object
-	#var obj: BreakableObject = OBJECT_SCENES[obj_key].instantiate()
 	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
-	obj.stats = TEST_OBJECT
+	obj.stats = OBJECT_STATS[obj_key]
 	obj.global_position = pos_tls * TILESIZE_PX
-	#if obj_key == "PicnicBasket": # and randf() < 0.5:
-		## sometimes spawn a blanket under it. TODO really need a way to force this to lowest zorder and prevent it from like being under a tree...
-		#var shifted_pos_tls: Vector2i = pos_tls + Vector2i(randi_range(-1, 1), randi_range(0,1))
-		##blanket.global_position += TILESIZE_PX.x * Vector2(randf(), randf())
-		#print("Spawning " + obj_key + " at tile ", pos_tls, ", adding blanket at ", shifted_pos_tls)
-		#spawn_obj_at_pos("PicnicBlanket", shifted_pos_tls)
+	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5  # perturb position randomly
+	if obj_key == "PicnicBlanket": # and randf() < 0.5:
+		spawn_obj_at_pos("PicnicBasket", pos_tls)  # spawn a basket on it
 	if obj_key == "Well":
 		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
 
 ## Spawn an object of the given type randomly on the map.
-## @param obj_key: Key in OBJECT_SCENES
+## @param obj_key: Key in OBJECT_STATS
 ## @param size_tls: Size of area to mark occupied (in tiles), to avoid overlap with other objs and map edges
 func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
 	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
@@ -370,4 +367,8 @@ TODO make a save / reload system.
 - var save_game_res: SaveGame = SaveGame.new()
 - ResourceSaver.save("user://resource_example/save_game.tres", save_game_res)
 - load later with load("user://resource_example/save_game.tres") just like other stuff
+
+TODO make it so when you hover your mouse over the upgrade display, it gives a tooltip description
+
+TODO make a dev key for noclip, one for godmode, one to give all upgrades for testing
 """

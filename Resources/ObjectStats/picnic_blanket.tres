@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=5 format=3 uid="uid://c86nlgqm08raf"]
+
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_qfx3y"]
+[ext_resource type="Texture2D" uid="uid://bgde1t34cjo80" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_blanket.png" id="2_ixoe1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trpvi"]
+atlas = ExtResource("2_ixoe1")
+region = Rect2(3, 9, 41, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yrpfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trpvi")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_qfx3y")
+category = 0
+sprite_frames = SubResource("SpriteFrames_yrpfk")
+sprite_frames_position = Vector2(0, 0)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = false
+floor_collision_area_position = Vector2(0, 0)
+breakable = false
+hitbox_area_position = Vector2(0, 0)
+max_health = 10.0
+interactible = false
+interaction_area_position = Vector2(0, 0)
+interact_text = ""
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+z_index = -1
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

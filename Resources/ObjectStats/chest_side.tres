@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=7 format=3 uid="uid://c8mhfo5e4vjik"]
+
+[ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="1_cwwpb"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_dkphy"]
+[ext_resource type="SpriteFrames" uid="uid://dcfysww7yy648" path="res://Resources/SpriteFrames/chest_side.tres" id="3_g30m4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cwwpb"]
+radius = 4.0
+height = 10.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dkphy"]
+radius = 6.0
+height = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g30m4"]
+radius = 19.105
+
+[resource]
+script = ExtResource("2_dkphy")
+category = 3
+sprite_frames = ExtResource("3_g30m4")
+sprite_frames_position = Vector2(3, -3)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_cwwpb")
+floor_collision_area_position = Vector2(0, 0)
+breakable = true
+hitbox_area = SubResource("CapsuleShape2D_dkphy")
+hitbox_area_position = Vector2(0, -5)
+max_health = 10.0
+interactible = true
+interaction_area = SubResource("CircleShape2D_g30m4")
+interaction_area_position = Vector2(0, 0)
+interact_text = ""
+loot_table = ExtResource("1_cwwpb")
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

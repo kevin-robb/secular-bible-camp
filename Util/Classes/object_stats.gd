@@ -61,6 +61,11 @@ var size_in_tiles: Vector2i
 ## Otherwise, will trigger automatically on player entering InteractionArea. (TODO)
 @export var trigger_level_transition: bool = false
 
+## z-layer of the object. treated as relative, but objects default to 2, so they will
+## appear in front or behind the player based on vertical position offset. The background
+## is layer -2. So, to make an object behind everything except the bg, use -1
+@export var z_index: int = 2
+
 ## Runtime checks to make sure all required fields are set
 func _ready() -> void:
 	size_in_tiles = Vector2i(height_in_tiles, width_in_tiles)

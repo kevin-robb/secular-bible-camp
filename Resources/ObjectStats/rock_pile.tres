@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=15 format=3 uid="uid://bx67wqm045m5a"]
+
+[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_a5sgb"]
+[ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_c0iih"]
+[ext_resource type="Resource" uid="uid://bi74twc4r5grv" path="res://Resources/Items/Materials/small_rock.tres" id="3_hccox"]
+[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="4_yamfp"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="5_vr3ho"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="6_uac5q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a5sgb"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c0iih"]
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_nnlrr"]
+script = ExtResource("1_a5sgb")
+item = ExtResource("2_c0iih")
+count_min = 3
+count_max = 10
+weight = 1.0
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_7khe8"]
+script = ExtResource("1_a5sgb")
+item = ExtResource("3_hccox")
+count_min = 5
+count_max = 10
+weight = 0.5
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_q5a0i"]
+script = ExtResource("4_yamfp")
+item_rolls = Array[ExtResource("1_a5sgb")]([SubResource("Resource_nnlrr"), SubResource("Resource_7khe8")])
+roll_times = 1
+metadata/_custom_type_script = "uid://woegck7rl0l3"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5cuu"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(160, 13, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0yjj"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(128, 13, 32, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldfx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5cuu")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0yjj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("5_vr3ho")
+category = 0
+sprite_frames = SubResource("SpriteFrames_dldfx")
+sprite_frames_position = Vector2(0, -7)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_a5sgb")
+floor_collision_area_position = Vector2(0, -3)
+breakable = true
+hitbox_area = SubResource("CircleShape2D_c0iih")
+hitbox_area_position = Vector2(1, -5)
+max_health = 20.0
+interactible = false
+interaction_area_position = Vector2(0, 0)
+interact_text = ""
+loot_table = SubResource("Resource_q5a0i")
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, -6)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

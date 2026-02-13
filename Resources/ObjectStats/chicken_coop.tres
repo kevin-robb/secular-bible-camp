@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=17 format=3 uid="uid://bpr5t586vfy43"]
+
+[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_fyp06"]
+[ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="2_0y48s"]
+[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="3_dk3qy"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="4_8ulfc"]
+[ext_resource type="Texture2D" uid="uid://dor381820ymke" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="5_t5n3f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fyp06"]
+height = 44.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0y48s"]
+size = Vector2(46, 42)
+
+[sub_resource type="Resource" id="Resource_6tvav"]
+script = ExtResource("1_fyp06")
+item = ExtResource("2_0y48s")
+count_min = 2
+count_max = 7
+weight = 0.5
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_brima"]
+script = ExtResource("3_dk3qy")
+item_rolls = Array[ExtResource("1_fyp06")]([SubResource("Resource_6tvav")])
+roll_times = 1
+metadata/_custom_type_script = "uid://woegck7rl0l3"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alhcu"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(0, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6f4g"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(64, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wd63h"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(128, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rxl1"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(192, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wtf3"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(256, 0, 64, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tvav"]
+atlas = ExtResource("5_t5n3f")
+region = Rect2(320, 0, 64, 75)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_brima"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6f4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd63h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wtf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tvav")
+}],
+"loop": false,
+"name": &"death",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6f4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd63h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wtf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tvav")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("4_8ulfc")
+category = 0
+sprite_frames = SubResource("SpriteFrames_brima")
+sprite_frames_position = Vector2(0, -19)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_fyp06")
+floor_collision_area_position = Vector2(0, 0)
+breakable = true
+hitbox_area = SubResource("RectangleShape2D_0y48s")
+hitbox_area_position = Vector2(0, -13)
+max_health = 30.0
+interactible = false
+interaction_area_position = Vector2(0, 0)
+interact_text = ""
+loot_table = SubResource("Resource_brima")
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

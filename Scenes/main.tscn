@@ -81,26 +81,32 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_jkdf5"]
+[sub_resource type="Resource" id="Resource_6iyac"]
 resource_local_to_scene = true
 script = ExtResource("11_6iyac")
 category = 0
 sprite_frames = SubResource("SpriteFrames_pbd5k")
+sprite_frames_position = Vector2(0, -10)
 flip_sprite_randomly = true
 width_in_tiles = 1
 height_in_tiles = 1
 has_collision = true
 floor_collision_area = SubResource("RectangleShape2D_6tbxr")
+floor_collision_area_position = Vector2(0, -1)
 breakable = true
 hitbox_area = SubResource("RectangleShape2D_ypagi")
+hitbox_area_position = Vector2(0, -6)
 max_health = 10.0
 interactible = false
 interaction_area = SubResource("CircleShape2D_6ru30")
+interaction_area_position = Vector2(0, 0)
 interact_text = "do some work?"
 do_contact_damage = false
+hurtbox_area_position = Vector2(0, -6)
 damage = 1.0
 knockback = 10.0
 trigger_level_transition = false
+z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [node name="Main" type="Node2D"]
@@ -108,7 +114,7 @@ z_as_relative = false
 y_sort_enabled = true
 
 [node name="Background" type="Node2D" parent="."]
-z_index = -1
+z_index = -2
 
 [node name="TileMapLayer_BlueDungeon" type="TileMapLayer" parent="Background"]
 z_index = -2
@@ -162,6 +168,6 @@ gradient_texture = ExtResource("2_21xkr")
 
 [node name="BreakableObject" parent="." instance=ExtResource("9_ynf5e")]
 position = Vector2(42, -18)
-stats = SubResource("Resource_jkdf5")
+stats = SubResource("Resource_6iyac")
 
 [editable path="Background/SproutLandsTileMap"]

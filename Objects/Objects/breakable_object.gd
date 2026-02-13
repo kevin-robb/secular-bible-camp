@@ -80,10 +80,7 @@ func _ready():
 
 ## One-time setup after setting stats, skipped for editor-only
 func setup_from_stats():
-	# do the inverse of update_stats_from_editor
-	animated_sprite_2d.position = stats.sprite_position
-	floor_collision.position = stats.floor_collision_area_position
-	
+	z_index = stats.z_index
 	if stats.flip_sprite_randomly and randf() < 0.5:
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.offset.x *= -1

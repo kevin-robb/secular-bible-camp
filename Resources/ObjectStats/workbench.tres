@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ObjectStats" load_steps=8 format=3 uid="uid://cfvo8scj05qub"]
 
-[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_nmxko"]
-[ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_tsflo"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_xbw2s"]
+[ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
 size = Vector2(10.0002, 27.9999)
@@ -13,7 +13,7 @@ size = Vector2(30, 20)
 radius = 22.65
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tsflo"]
-atlas = ExtResource("2_tsflo")
+atlas = ExtResource("2_ooa6w")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pbd5k"]
@@ -37,7 +37,7 @@ animations = [{
 
 [resource]
 resource_local_to_scene = true
-script = ExtResource("1_nmxko")
+script = ExtResource("1_xbw2s")
 category = 0
 sprite_frames = SubResource("SpriteFrames_pbd5k")
 sprite_frames_position = Vector2(0, -10)

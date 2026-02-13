@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=15 format=3 uid="uid://cjc5w08cq8v4a"]
+
+[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_emb5i"]
+[ext_resource type="Resource" uid="uid://bkljb81eqonm4" path="res://Resources/Items/Upgrades/health_up.tres" id="2_yqc7v"]
+[ext_resource type="Resource" uid="uid://cmvlcetyofgvy" path="res://Resources/Items/Materials/twig.tres" id="3_hc1ct"]
+[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="4_35ox8"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="5_sfrb5"]
+[ext_resource type="Texture2D" uid="uid://snjsx5700cpj" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_basket.png" id="6_xbe0e"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_emb5i"]
+radius = 3.0
+height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yqc7v"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_emb5i"]
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_8l4pg"]
+script = ExtResource("1_emb5i")
+item = ExtResource("2_yqc7v")
+count_min = 1
+count_max = 1
+weight = 0.8
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_o6no4"]
+script = ExtResource("1_emb5i")
+item = ExtResource("3_hc1ct")
+count_min = 3
+count_max = 5
+weight = 0.2
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_qk0am"]
+script = ExtResource("4_35ox8")
+item_rolls = Array[ExtResource("1_emb5i")]([SubResource("Resource_8l4pg"), SubResource("Resource_o6no4")])
+roll_times = 1
+metadata/_custom_type_script = "uid://woegck7rl0l3"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8qtp"]
+atlas = ExtResource("6_xbe0e")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kxfji"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8qtp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("5_sfrb5")
+category = 0
+sprite_frames = SubResource("SpriteFrames_kxfji")
+sprite_frames_position = Vector2(0, -2)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_emb5i")
+floor_collision_area_position = Vector2(0, 0)
+breakable = true
+hitbox_area = SubResource("CircleShape2D_yqc7v")
+hitbox_area_position = Vector2(0, -2)
+max_health = 10.0
+interactible = true
+interaction_area = SubResource("CircleShape2D_emb5i")
+interaction_area_position = Vector2(0, -1)
+interact_text = ""
+loot_table = SubResource("Resource_qk0am")
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=7 format=3 uid="uid://dro4aqmymnrjf"]
+
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_1jsd1"]
+[ext_resource type="Texture2D" uid="uid://1bqvksykiimm" path="res://Art/sprout_lands_sprites_premium_pack/objects/water_well.png" id="2_bd6vy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jsd1"]
+radius = 6.0
+height = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bd6vy"]
+radius = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tbxr"]
+atlas = ExtResource("2_bd6vy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ru30"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_1jsd1")
+category = 1
+sprite_frames = SubResource("SpriteFrames_6ru30")
+sprite_frames_position = Vector2(0, -9)
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("CapsuleShape2D_1jsd1")
+floor_collision_area_position = Vector2(0, 0)
+breakable = false
+hitbox_area_position = Vector2(0, 0)
+max_health = 10.0
+interactible = true
+interaction_area = SubResource("CircleShape2D_bd6vy")
+interaction_area_position = Vector2(0, -3)
+interact_text = "reset world"
+do_contact_damage = false
+hurtbox_area_position = Vector2(0, 0)
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = true
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
