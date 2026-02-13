@@ -9,12 +9,12 @@ signal interaction_triggered()
 ## This setter allows editing object instances in the editor for this scene.
 @export var stats: ObjectStats:
 	set(value):
-		## NOTE the method of connecting/disconnecting the changed signal doesn't seem to recognize simple changes like sprite position...
+		## NOTE the method of connecting/disconnecting the changed signal doesn't seem to recognize simple changes like position...
 		# Disconnect from the old resource so we don't leak memory
-		#if stats and stats.changed.is_connected(update_from_stats):  stats.changed.disconnect(update_from_stats)
+		if stats and stats.changed.is_connected(update_from_stats):  stats.changed.disconnect(update_from_stats)
 		stats = value
 		# Connect to the new resource
-		#if stats:  stats.changed.connect(update_from_stats)
+		if stats:  stats.changed.connect(update_from_stats)
 		# Check if the node exists before trying to update it
 		if is_inside_tree(): 
 			update_from_stats()
@@ -40,21 +40,38 @@ func update_from_stats():
 	# Update the SpriteFrames
 	if animated_sprite_2d and stats.sprite_frames:
 		animated_sprite_2d.sprite_frames = stats.sprite_frames
-		animated_sprite_2d.position = stats.sprite_position
 	# Update collision areas
-	if floor_collision:  floor_collision.shape = stats.floor_collision_area
+	if floor_collision: floor_collision.shape = stats.floor_collision_area
 	if hitbox_collision: hitbox_collision.shape = stats.hitbox_area
 	if interaction_area_collision: interaction_area_collision.shape = stats.interaction_area
 	if hurtbox_collision: hurtbox_collision.shape = stats.hurtbox_area
+	
+	# do the inverse of update_stats_from_editor
+	if animated_sprite_2d: animated_sprite_2d.position = stats.sprite_frames_position
+	if floor_collision: floor_collision.position = stats.floor_collision_area_position
+	if hitbox_collision: hitbox_collision.position = stats.hitbox_area_position
+	if interaction_area_collision: interaction_area_collision.position = stats.interaction_area_position
+	if hurtbox_collision: hurtbox_collision.position = stats.hurtbox_area_position
+	
 	# Finish setup of other fields (skip for editor)
 	if animated_sprite_2d and not Engine.is_editor_hint():
 		setup_from_stats()
-#
+		
+## Set fields in current ObjectStats based on changes in this scene
+func update_stats_from_editor() -> void:
+	if not stats:  return
+	if animated_sprite_2d: stats.sprite_frames_position = animated_sprite_2d.position
+	if floor_collision: stats.floor_collision_area_position = floor_collision.position
+	if hitbox_collision: stats.hitbox_area_position = hitbox_collision.position
+	if interaction_area_collision: stats.interaction_area_position = interaction_area_collision.position
+	if hurtbox_collision: stats.hurtbox_area_position = hurtbox_collision.position
+
 ## This ensures that any edits in inside the resource cause the
 ## change to be reflected in the editor viewport instantly.
 func _process(_delta):
-	if Engine.is_editor_hint():
-		update_from_stats()
+	if stats and Engine.is_editor_hint():
+		#update_from_stats()  # handled with signals
+		update_stats_from_editor()
 
 func _ready():
 	assert(stats, "Must set ObjectStats")
@@ -63,17 +80,17 @@ func _ready():
 
 ## One-time setup after setting stats, skipped for editor-only
 func setup_from_stats():
+	# do the inverse of update_stats_from_editor
+	animated_sprite_2d.position = stats.sprite_position
+	floor_collision.position = stats.floor_collision_area_position
+	
 	if stats.flip_sprite_randomly and randf() < 0.5:
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.offset.x *= -1
-	# Check all required animations are present.
-	var anims: PackedStringArray = animated_sprite_2d.sprite_frames.get_animation_names()
-	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
 	# for some reason the hitboxes started being disabled by default, so this fixes them
 	hitbox_collision.disabled = false
 
 	if stats.breakable:
-		#assert("death" in anims, "Missing 'death' animation")
 		health.max_health = stats.max_health
 		# make the health bar green if friendly, red if not
 		if stats.do_contact_damage:  health_bar.self_modulate = Color(1.0, 0.0, 0.0)
@@ -85,14 +102,9 @@ func setup_from_stats():
 		health_bar.queue_free()
 
 	if stats.interactible:
-		if not stats.trigger_level_transition:
-			assert("interact" in anims, "Missing 'interact' animation")
 		interaction_area.interact = Callable(self, "_on_interact")
 		if stats.interact_text:
 			interaction_area.action_name = stats.interact_text
-	elif stats.trigger_level_transition:
-		pass # use interact area to automatically send interact signal
-		assert(false, "non-interactive object that triggers level transition is not yet implemented")
 	else:
 		interaction_area.queue_free()
 		

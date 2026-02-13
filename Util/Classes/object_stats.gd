@@ -10,22 +10,27 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 @export var sprite_frames: SpriteFrames
 ## Position offset of the AnimatedSprite2D to achieve the desired "center/origin" position;
 ## origin should be in lower middle of the object
-@export var sprite_position := Vector2.ZERO
+@export var sprite_frames_position: Vector2 = Vector2.ZERO
 ## Whether to randomly flip the sprite horizontally when spawned
 @export var flip_sprite_randomly := true
 ## Area of this object, in "tiles" used by world generation script.
-## Format: (width, height)
-@export var size_in_tiles := Vector2i(1, 1)
+@export_range(1, 5, 1) var width_in_tiles: int = 1
+@export_range(1, 5, 1) var height_in_tiles: int = 1
+var size_in_tiles: Vector2i
 
 ## Whether the object will block the player from moving through it
 @export var has_collision: bool = true
 ## Physics collision area (should be only the "floor area" to allow walking behind it)
 @export var floor_collision_area: Shape2D
+## Position offset of the floor_collision_area to achieve the desired "center/origin" position;
+## origin should be in lower middle of the object
+@export var floor_collision_area_position: Vector2 = Vector2.ZERO
 
 ## Whether the object can be broken by player's attacks
 @export var breakable: bool = true
 ## If breakable, the collision area for the object's hitbox
 @export var hitbox_area: Shape2D
+@export var hitbox_area_position: Vector2 = Vector2.ZERO
 
 ## Health of object (if breakable)
 @export var max_health: float = 10.0
@@ -34,6 +39,7 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 @export var interactible: bool = false
 ## The area in which the player must be to get the interaction prompt
 @export var interaction_area: Shape2D
+@export var interaction_area_position: Vector2 = Vector2.ZERO
 ## (optional) Interaction prompt override
 @export var interact_text: String
 
@@ -44,6 +50,7 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 @export var do_contact_damage: bool = false
 ## If do_contact_damage, the player will receive damage when entering this hurtbox area
 @export var hurtbox_area: Shape2D
+@export var hurtbox_area_position: Vector2 = Vector2.ZERO
 ## Contact damage dealt to player if do_contact_damage
 @export var damage: float = 1.0
 ## Knockback dealt to the player on dealing contact damage
@@ -53,3 +60,17 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 ## If interactible, will trigger transition on interact.
 ## Otherwise, will trigger automatically on player entering InteractionArea. (TODO)
 @export var trigger_level_transition: bool = false
+
+## Runtime checks to make sure all required fields are set
+func _ready() -> void:
+	size_in_tiles = Vector2i(height_in_tiles, width_in_tiles)
+	# Check all required animations are present.
+	var anims: PackedStringArray = sprite_frames.get_animation_names()
+	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
+	
+	#if stats.breakable:
+		#assert("death" in anims, "Missing 'death' animation")
+	if interactible and not trigger_level_transition:
+		assert("interact" in anims, "Missing 'interact' animation")
+	if trigger_level_transition:
+		assert(interactible, "non-interactive object that triggers level transition is not yet implemented")

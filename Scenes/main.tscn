@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=22 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://ckfohqhp1io7i" path="res://Objects/Enemy/enemy.tscn" id="8_ynf5e"]
 [ext_resource type="Resource" uid="uid://d0huronhodn5k" path="res://Resources/Enemy/cow.tres" id="9_hptm8"]
 [ext_resource type="PackedScene" uid="uid://dvycgqjw4nawe" path="res://Objects/Objects/breakable_object.tscn" id="9_ynf5e"]
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="11_6iyac"]
+[ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="12_fdnlq"]
 
 [sub_resource type="Animation" id="Animation_oynsq"]
 length = 0.001
@@ -46,6 +48,60 @@ _data = {
 &"RESET": SubResource("Animation_oynsq"),
 &"fade_out": SubResource("Animation_ax8oh")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
+size = Vector2(10.0002, 27.9999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypagi"]
+size = Vector2(30, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ru30"]
+radius = 22.65
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsflo"]
+atlas = ExtResource("12_fdnlq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbd5k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"interact",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_jkdf5"]
+resource_local_to_scene = true
+script = ExtResource("11_6iyac")
+category = 0
+sprite_frames = SubResource("SpriteFrames_pbd5k")
+flip_sprite_randomly = true
+width_in_tiles = 1
+height_in_tiles = 1
+has_collision = true
+floor_collision_area = SubResource("RectangleShape2D_6tbxr")
+breakable = true
+hitbox_area = SubResource("RectangleShape2D_ypagi")
+max_health = 10.0
+interactible = false
+interaction_area = SubResource("CircleShape2D_6ru30")
+interact_text = "do some work?"
+do_contact_damage = false
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
 [node name="Main" type="Node2D"]
 z_as_relative = false
@@ -106,5 +162,6 @@ gradient_texture = ExtResource("2_21xkr")
 
 [node name="BreakableObject" parent="." instance=ExtResource("9_ynf5e")]
 position = Vector2(42, -18)
+stats = SubResource("Resource_jkdf5")
 
 [editable path="Background/SproutLandsTileMap"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://b6p566ot88s0i"]
+[gd_scene load_steps=21 format=3 uid="uid://b6p566ot88s0i"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_4byl7"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_5ys3t"]
@@ -67,9 +67,9 @@ animations = [{
 script = ExtResource("2_5ys3t")
 category = 0
 sprite_frames = SubResource("SpriteFrames_dldfx")
-sprite_position = Vector2(0, 0)
 flip_sprite_randomly = true
-size_in_tiles = Vector2i(1, 1)
+width_in_tiles = 1
+height_in_tiles = 1
 has_collision = true
 breakable = true
 max_health = 20.0
@@ -81,20 +81,6 @@ damage = 1.0
 knockback = 10.0
 trigger_level_transition = false
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o3xvn"]
-radius = 12.0
-height = 24.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xetp"]
-radius = 8.0
-height = 26.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_05qsw"]
-radius = 21.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_6tbxr"]
-radius = 13.0
 
 [node name="BreakableObject" type="StaticBody2D"]
 z_index = 2
@@ -111,16 +97,13 @@ script = ExtResource("3_q35p5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 position = Vector2(0, -6)
-shape = SubResource("CapsuleShape2D_o3xvn")
 disabled = true
 
 [node name="FloorCollision" type="CollisionShape2D" parent="."]
 position = Vector2(1, -5)
 rotation = 1.57079
-shape = SubResource("CapsuleShape2D_3xetp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(-1, -4)
 sprite_frames = SubResource("SpriteFrames_dldfx")
 animation = &"idle"
 offset = Vector2(2, -5)
@@ -141,7 +124,6 @@ script = ExtResource("7_8gkyg")
 [node name="InteractionArea" parent="." instance=ExtResource("8_nhn1p")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
-shape = SubResource("CircleShape2D_05qsw")
 debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="."]
@@ -150,5 +132,4 @@ script = ExtResource("9_y582t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -6)
-shape = SubResource("CircleShape2D_6tbxr")
 debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)

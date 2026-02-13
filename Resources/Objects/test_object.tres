@@ -25,6 +25,14 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"interact",
+"speed": 5.0
 }]
 
 [resource]
@@ -32,18 +40,23 @@ resource_local_to_scene = true
 script = ExtResource("1_nmxko")
 category = 0
 sprite_frames = SubResource("SpriteFrames_pbd5k")
-sprite_position = Vector2(0, -10)
+sprite_frames_position = Vector2(0, -10)
 flip_sprite_randomly = true
-size_in_tiles = Vector2i(2, 1)
+width_in_tiles = 2
+height_in_tiles = 1
 has_collision = true
 floor_collision_area = SubResource("RectangleShape2D_6tbxr")
+floor_collision_area_position = Vector2(0, -1)
 breakable = true
 hitbox_area = SubResource("RectangleShape2D_ypagi")
+hitbox_area_position = Vector2(0, -6)
 max_health = 10.0
-interactible = false
+interactible = true
 interaction_area = SubResource("CircleShape2D_6ru30")
+interaction_area_position = Vector2(0, 0)
 interact_text = "do some work?"
 do_contact_damage = false
+hurtbox_area_position = Vector2(0, -6)
 damage = 1.0
 knockback = 10.0
 trigger_level_transition = false
