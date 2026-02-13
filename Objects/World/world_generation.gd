@@ -16,6 +16,10 @@ class_name WorldGeneration extends Node
 @onready var tile_map_layer_bush: TileMapLayer = $"../SproutLandsTileMap/Bush"
 @onready var tile_map_layer_objects: TileMapLayer = $"../SproutLandsTileMap/Objects"
 
+## Main scene for an object
+const BREAKABLE_OBJECT = preload("res://Objects/Objects/breakable_object.tscn")
+## Example object resource to use when instantiating a BreakableObject
+const TEST_OBJECT = preload("res://Resources/Objects/test_object.tres")
 
 const OBJECT_SCENES: Dictionary = {
 	"Tree" : preload("res://Objects/Objects/Specific/tree.tscn"),
@@ -151,11 +155,11 @@ var MAP_WATER: Map
 var OBJ_WEIGHTS: Dictionary[String, float] = {
 	"None" : 0.0,  # will be set to 1.0 - sum of other weights
 	"Tree" : 0.1,
-	"OrangeTree" : 0.01,
-	"RockPile" : 0.01,
+	#"OrangeTree" : 0.01,  # too big
+	#"RockPile" : 0.01,  # too big, TODO improve system overall and allow 2x2 things
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
-	"PicnicBasket" : 0.001,
+	"PicnicBasket" : 0.01,
 }
 var obj_keys: Array[String]
 var obj_weights: PackedFloat32Array
@@ -313,26 +317,57 @@ func generate_world() -> void:
 		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), pos_px)
 
 
-## Spawn an object of the given type randomly on the map.
-## size_tls gives area to mark tiles occupied, to avoid overlap with other objs and map edges.
-func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
-	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
-	if pos_tls == Vector2i.ZERO: return  # failed to find a valid cell
+## Spawn an object of the given type at the given location
+## @param obj_key: Key in OBJECT_SCENES
+## @param pos_tls: Position as int coords on MAP_GRASS
+func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
+	assert(obj_key in OBJECT_SCENES.keys())
+	if obj_key == "None": return  # spawn nothing
 	# Setup the actual object
-	var obj: BreakableObject = OBJECT_SCENES[obj_key].instantiate()
+	#var obj: BreakableObject = OBJECT_SCENES[obj_key].instantiate()
+	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+	obj.stats = TEST_OBJECT
 	obj.global_position = pos_tls * TILESIZE_PX
+	#if obj_key == "PicnicBasket": # and randf() < 0.5:
+		## sometimes spawn a blanket under it. TODO really need a way to force this to lowest zorder and prevent it from like being under a tree...
+		#var shifted_pos_tls: Vector2i = pos_tls + Vector2i(randi_range(-1, 1), randi_range(0,1))
+		##blanket.global_position += TILESIZE_PX.x * Vector2(randf(), randf())
+		#print("Spawning " + obj_key + " at tile ", pos_tls, ", adding blanket at ", shifted_pos_tls)
+		#spawn_obj_at_pos("PicnicBlanket", shifted_pos_tls)
 	if obj_key == "Well":
 		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
 
+## Spawn an object of the given type randomly on the map.
+## @param obj_key: Key in OBJECT_SCENES
+## @param size_tls: Size of area to mark occupied (in tiles), to avoid overlap with other objs and map edges
+func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
+	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
+	if pos_tls == Vector2i.ZERO: return  # failed to find a valid cell
+	# Setup the actual object
+	spawn_obj_at_pos(obj_key, pos_tls)
+
+
 ## Randomly sample an object (or more likely, nothing) on the given location
-func spawn_rand_obj_at_pos(pos: Vector2i) -> void:
-	if MAP_GRASS.occ_at(pos.x, pos.y): return
+## @param pos_tls: Position as int coords on MAP_GRASS. If already occupied, does nothing.
+func spawn_rand_obj_at_pos(pos_tls: Vector2i) -> void:
+	if MAP_GRASS.occ_at(pos_tls.x, pos_tls.y): return
 	# Randomly sample an object
-	var obj_type: String = obj_keys[rng.rand_weighted(obj_weights)]
-	if obj_type == "None": return  # spawn nothing
-	var obj: BreakableObject = OBJECT_SCENES[obj_type].instantiate()
-	obj.global_position = pos * TILESIZE_PX
-	main_node.add_child.call_deferred(obj)
-	MAP_GRASS.set_occ(pos.x, pos.y)
+	var obj_key: String = obj_keys[rng.rand_weighted(obj_weights)]
+	if obj_key == "None": return  # spawn nothing
+	spawn_obj_at_pos(obj_key, pos_tls)
+	# Mark the location as occupied
+	MAP_GRASS.set_occ(pos_tls.x, pos_tls.y)
+
+
+
+
+"""
+TODO make a save / reload system.
+- make a custom resource for like SaveGame
+- to save, get everything important, set an instance of SaveGame
+- var save_game_res: SaveGame = SaveGame.new()
+- ResourceSaver.save("user://resource_example/save_game.tres", save_game_res)
+- load later with load("user://resource_example/save_game.tres") just like other stuff
+"""

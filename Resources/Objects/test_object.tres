@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=8 format=3 uid="uid://cfvo8scj05qub"]
+
+[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_nmxko"]
+[ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_tsflo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
+size = Vector2(10.0002, 27.9999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypagi"]
+size = Vector2(30, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ru30"]
+radius = 22.65
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsflo"]
+atlas = ExtResource("2_tsflo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbd5k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_nmxko")
+category = 0
+sprite_frames = SubResource("SpriteFrames_pbd5k")
+sprite_position = Vector2(0, -10)
+flip_sprite_randomly = true
+size_in_tiles = Vector2i(2, 1)
+has_collision = true
+floor_collision_area = SubResource("RectangleShape2D_6tbxr")
+breakable = true
+hitbox_area = SubResource("RectangleShape2D_ypagi")
+max_health = 10.0
+interactible = false
+interaction_area = SubResource("CircleShape2D_6ru30")
+interact_text = "do some work?"
+do_contact_damage = false
+damage = 1.0
+knockback = 10.0
+trigger_level_transition = false
+metadata/_custom_type_script = "uid://bvyl0cxseohm"
