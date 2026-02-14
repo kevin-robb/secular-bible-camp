@@ -11,6 +11,8 @@ var inventory : Inventory = Inventory.new()
 @onready var label_fps: Label = $CanvasLayer/FullScreenWidth/Label_FPS
 @onready var stats_menu: Control = $CanvasLayer/FullScreenWidth/StatsMenuDisplay
 @onready var upgrades_display: Control = $CanvasLayer/FullScreenWidth/UpgradesDisplayControl
+@onready var floor_collision: CollisionShape2D = $FloorCollision
+@onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
 
 # --- Stats needed for generic EntityAnimation ---
 ## Whether currently alive
@@ -43,6 +45,12 @@ func _process(_delta: float) -> void:
 			crafting_menu.hide_crafting()
 		else:
 			crafting_menu.show_crafting()
+	if Input.is_action_just_pressed("toggle_noclip"):
+			print("Noclip: " + str(floor_collision.disabled))
+			floor_collision.disabled = !floor_collision.disabled
+	if Input.is_action_just_pressed("toggle_godmode"):
+			print("Godmode: " + str(hit_collision.disabled))
+			hit_collision.disabled = !hit_collision.disabled
 
 
 func on_damaged(attack: Attack) -> void:
