@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://2awi6an2gsdi"]
+
+[ext_resource type="Script" uid="uid://j3hrtf45d2vx" path="res://Util/Autoload/dev_console.gd" id="1_whqg2"]
+
+[node name="DevConsole" type="CanvasLayer"]
+script = ExtResource("1_whqg2")
+
+[node name="Container" type="MarginContainer" parent="."]
+offset_right = 1277.0
+offset_bottom = 286.0
+
+[node name="Background" type="ColorRect" parent="Container"]
+layout_mode = 2
+color = Color(0.430057, 0.430057, 0.430057, 1)
+
+[node name="Contents" type="VBoxContainer" parent="Container"]
+layout_mode = 2
+
+[node name="Console" type="RichTextLabel" parent="Container/Contents"]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Container/Contents"]
+layout_mode = 2
