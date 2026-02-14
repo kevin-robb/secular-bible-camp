@@ -127,18 +127,6 @@ func _physics_process(_delta: float) -> void:
 	else:
 		anim_direction = moving_direction
 	
-	"""
-	# TODO make a debug/dev console that can display text live on the game window, editable anywhere in code
-	if false and entity is Player:
-		print("aim location: " + str(player_camera.aim_position)
-			+ ", pos: " + str(entity.global_position)
-			+ ", velocity: " + str(entity.velocity) 
-			+ ", current_speed: " + str(entity.current_speed) 
-			+ ", facing: " + as_suffix(facing_direction) 
-			+ ", moving: " + as_suffix(moving_direction) 
-			+ ", final: " + as_suffix(anim_direction))
-	"""
-	
 	## --------- Convert Directions to Animation Name ----------
 	var suffix: String = ""  # directional suffix
 	var anim_name: String  # final animation name
@@ -181,12 +169,6 @@ func _physics_process(_delta: float) -> void:
 		# Advance walk to run if moving fast
 		var anim_base: String = "walk" if entity.velocity.length() <= 50 else "run"
 		suffix = as_suffix(anim_direction)
-		## While player is firing/attacking, use that animation instead
-		#if player_camera and entity.using_action and entity.current_action_anim:
-			#anim_base = entity.current_action_anim
-			#print("setting to ", anim_base)
-			#non_interruptable_anim_active = true
-			#anim_speed_scale *= 5
 		# If we want to run, but have no animation, use walk and speed up the animation
 		if anim_base == "run" and anim_base + suffix not in anims:
 			anim_base = "walk"
@@ -203,16 +185,3 @@ func _physics_process(_delta: float) -> void:
 	
 	animated_sprite_2d.speed_scale = anim_speed_scale
 	animated_sprite_2d.play(anim_name)
-
-
-### Get current sprite texture from the player's animated sprite
-### TODO convert player animation to use just AnimatedSprite2D like everything else
-### https://www.reddit.com/r/godot/comments/18vw3br/comment/kftvp8e
-#func get_current_sprite_texture() -> Texture2D:
-	#var animated_sprite_2d: AnimatedSprite2D  # TODO should use player's
-	#var frameIndex: int = animated_sprite_2d.get_frame()
-	#var animationName: String = animated_sprite_2d.animation
-	#var spriteFrames: SpriteFrames = animated_sprite_2d.get_sprite_frames()
-	#var currentTexture: Texture2D = spriteFrames.get_frame_texture(animationName, frameIndex)
-	##$Sprite2D.texture = currentTexture
-	#return currentTexture

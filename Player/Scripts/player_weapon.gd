@@ -81,7 +81,6 @@ func _physics_process(_delta: float) -> void:
 
 
 func on_cooldown_timer_finished():
-	#player.using_action = false  # TODO instead of cooldown, make this based on animation?
 	is_cooldown = false
 	# For a weapon with non-negligible cooldown, prevent telling other classes we're
 	# using an action when we press the button before it's off cooldown.

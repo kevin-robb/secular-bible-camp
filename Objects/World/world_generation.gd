@@ -272,12 +272,11 @@ func generate_world() -> void:
 	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
-	# TODO make the axe able to break & destroy fences
 	
 	###### OBJECTS ######
 	# spawn the level transition
 	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
-	# maybe spawn a chicken coop. TODO make "level themes" that affect features like this, type of enemies that can spawn, etc
+	# maybe spawn a chicken coop
 	if randf() < 0.2:
 		spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
 	if randf() < 0.5:
@@ -365,19 +364,3 @@ func spawn_rand_obj_at_pos(pos_tls: Vector2i) -> void:
 	spawn_obj_at_pos(obj_key, pos_tls)
 	# Mark the location as occupied
 	MAP_GRASS.set_occ(pos_tls.x, pos_tls.y)
-
-
-
-
-"""
-TODO make a save / reload system.
-- make a custom resource for like SaveGame
-- to save, get everything important, set an instance of SaveGame
-- var save_game_res: SaveGame = SaveGame.new()
-- ResourceSaver.save("user://resource_example/save_game.tres", save_game_res)
-- load later with load("user://resource_example/save_game.tres") just like other stuff
-
-TODO make it so when you hover your mouse over the upgrade display, it gives a tooltip description
-
-TODO make a dev key for noclip, one for godmode, one to give all upgrades for testing
-"""
