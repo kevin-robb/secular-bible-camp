@@ -25,6 +25,8 @@ region = Rect2(64, 16, 16, 16)
 
 [resource]
 script = ExtResource("2_eoflv")
+hurt_enemies = true
+hurt_player = false
 area_radius = 20.0
 damage = 3.0
 cooldown_time = 1.0

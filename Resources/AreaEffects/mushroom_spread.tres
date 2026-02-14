@@ -21,8 +21,10 @@ region = Rect2(80, 0, 16, 16)
 
 [resource]
 script = ExtResource("2_5ueeh")
+hurt_enemies = true
+hurt_player = true
 area_radius = 25.0
-damage = 1.0
+damage = 2.0
 cooldown_time = 1.0
 knockback = 30.0
 lifetime = 10.0

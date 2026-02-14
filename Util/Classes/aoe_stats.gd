@@ -1,5 +1,10 @@
 class_name AoEStats extends Resource
 
+## Whether this area of effect will hurt enemies
+@export var hurt_enemies := true
+## Whether this area of effect will hurt the player
+@export var hurt_player := false
+
 ## Radius of circular area of effect, in px
 @export_range(0.0, 30.0, 5.0) var area_radius := 25.0
 ## Damage dealt per tick

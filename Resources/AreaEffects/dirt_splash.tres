@@ -25,6 +25,8 @@ region = Rect2(16, 16, 16, 16)
 
 [resource]
 script = ExtResource("2_w1du2")
+hurt_enemies = true
+hurt_player = false
 area_radius = 10.0
 damage = 1.0
 cooldown_time = 1.0

@@ -10,6 +10,13 @@ class_name AoEDamage
 var current_lifetime := 0.0
 
 func _ready() -> void:
+	# Set layers based on who this will damage
+	effect_area.collision_mask = 0  # clear to 0
+	if stats.hurt_enemies:
+		effect_area.collision_mask += 4  # bit 2, value 4 = ENEMY
+	if stats.hurt_player:
+		effect_area.collision_mask += 1  # bit 0, value 1 = PLAYER
+	
 	proc_timer.wait_time = stats.cooldown_time
 	proc_timer.timeout.connect(on_proc_timer)
 	
