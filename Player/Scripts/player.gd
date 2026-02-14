@@ -46,11 +46,11 @@ func _process(_delta: float) -> void:
 		else:
 			crafting_menu.show_crafting()
 	if Input.is_action_just_pressed("toggle_noclip"):
-			print("Noclip: " + str(floor_collision.disabled))
 			floor_collision.disabled = !floor_collision.disabled
+			print("Noclip: " + str(floor_collision.disabled))
 	if Input.is_action_just_pressed("toggle_godmode"):
-			print("Godmode: " + str(hit_collision.disabled))
 			hit_collision.disabled = !hit_collision.disabled
+			print("Godmode: " + str(hit_collision.disabled))
 
 
 func on_damaged(attack: Attack) -> void:

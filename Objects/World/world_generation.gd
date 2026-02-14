@@ -237,6 +237,15 @@ func clear_world() -> void:
 	MAP_GRASS.reset()
 	MAP_WATER.reset()
 
+#var fence_cells: Array[Vector2i] = []
+#func _process(_delta: float) -> void:
+	#if randf() < 0.01 and not fence_cells.is_empty():
+		## remove a fence
+		#var cell: Vector2i = fence_cells.pick_random()
+		#tile_map_layer_fences.set_cell(cell, -1)
+		## TODO this does remove it, but does not update the neighbors' connection sprites
+		## TODO now how to detect when a particular tile was hit with the axe
+
 ## Generate tiles for the world, and randomly place objects and level transition
 func generate_world() -> void:
 	###### TILES ######
