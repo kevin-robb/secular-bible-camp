@@ -66,13 +66,13 @@ class Map:
 		# populate possible spawn cells
 		possible_spawn_cells = []
 		@warning_ignore("integer_division")
-		for r in range(-rows / 2 + 2, rows / 2 - 1):
+		for r in range(-half_rows + 2, half_rows - 1):
 			@warning_ignore("integer_division")
-			for c in range(-cols / 2 + 2, cols / 2 - 1):
+			for c in range(-half_cols + 2, half_cols - 1):
 				possible_spawn_cells.append(Vector2i(r, c))
 		# immediately mark area around the player's spawn as occupied so we don't end up spawning stuck in a tree
 		# TODO this still doesn't seem to work...
-		set_occ_in_area(Vector2i(0, 0), Vector2i(3, 3))
+		set_occ_in_area(Vector2i(-1, -1), Vector2i(3, 3))
 	## Reset map by setting all cells back to false.
 	func reset() -> void:
 		map_1d.fill(false)
@@ -83,7 +83,7 @@ class Map:
 		var r_trans: int = r + half_rows
 		var c_trans: int = c + half_cols
 		if r_trans < 0 or r_trans >= rows or c_trans < 0 or c_trans >= cols:
-			print("out of bounds: ", r, ", ", c)
+			#print("out of bounds: ", r, ", ", c)
 			return true
 		return map_1d[r_trans * cols + c_trans]
 	## Set the value of a cell
@@ -97,33 +97,34 @@ class Map:
 	func set_occ(r: int, c: int) -> void:
 		set_val(r, c, true)
 	## Check if there are any occupied cells in a given area
-	func occ_in_area(pos: Vector2i, size: Vector2i) -> bool:
+	## @param pos (r,c) to check
+	## @param size_tls (height,width) of area
+	## @note if size_tls > (1,1), pos is the top-left cell
+	func occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1,1)) -> bool:
 		var r = pos.x
 		var c = pos.y
-		@warning_ignore("integer_division")
-		var rr = floor(size.x / 2)
-		@warning_ignore("integer_division")
-		var rc = floor(size.y / 2)
-		## TODO handle neg to pos for dr, handle position in middle, incl for even sizes
-		for dr in range(-rr, rr+1):
-			for dc in range(-rc, rc+1):
+		var h = size_tls.x
+		var w = size_tls.y
+		for dr in range(0, h):
+			for dc in range(0, w):
 				if occ_at(r+dr, c+dc):
 					return true
 		return false
 	## Stamp a region as occupied
-	func set_occ_in_area(pos: Vector2i, size: Vector2i) -> void:
+	## @param pos (r,c) to check
+	## @param size_tls (height,width) of area
+	## @note if size_tls > (1,1), pos is the top-left cell
+	func set_occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1,1)) -> void:
 		var r = pos.x
 		var c = pos.y
-		@warning_ignore("integer_division")
-		var rr = floor(size.x / 2)
-		@warning_ignore("integer_division")
-		var rc = floor(size.y / 2)
-		## TODO handle neg to pos for dr, handle position in middle, incl for even sizes
-		for dr in range(-rr, rr+1):
-			for dc in range(-rc, rc+1):
+		var h = size_tls.x
+		var w = size_tls.y
+		for dr in range(0, h):
+			for dc in range(0, w):
 				set_occ(r+dr, c+dc)
 	## Find a random region of free cells of the given size.
 	## size_tls: size of free area needed (default 1x1), to avoid overlap with other objects and map edges.
+	##           if size > (1,1), returned coord will be for top-left of area.
 	## mark_occ: whether to mark the area as occupied before returning.
 	## returns coords of chosen cell, or ZERO if failed.
 	## Note this assumes ZERO will never be a valid spawn location.
@@ -269,22 +270,21 @@ func generate_world() -> void:
 					fence_cells.append(cell)
 
 	# assign cells and generate tilemap, including collision
+	# TODO MAP_GRASS.possible_spawn_cells is basically the same as grass_cells plus a border
 	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
 	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
 	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
 	
 	###### OBJECTS ######
 	# spawn the level transition
-	spawn_obj_at_rand_pos("Well", Vector2i(2,3))
+	spawn_obj_at_rand_pos("Well")
 	# maybe spawn a chicken coop
-	if randf() < 0.2:
-		spawn_obj_at_rand_pos("ChickenCoop", Vector2i(2,3))
-	if randf() < 0.5:
-		spawn_obj_at_rand_pos("PicnicBlanket", Vector2i(2,3))
+	if randf() < 0.2: spawn_obj_at_rand_pos("ChickenCoop")
+	if randf() < 0.5: spawn_obj_at_rand_pos("PicnicBlanket")
 	
 	# spawn docked boat on the south corner
 	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x+2, VISIBLE_AREA_TLS.y+1)
-	MAP_WATER.set_occ_in_area(boat_cell, Vector2i(2,3))  # block off this spot
+	MAP_WATER.set_occ_in_area(boat_cell, OBJECT_STATS["Boat"].size_in_tiles)  # block off this spot
 	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 	obj.stats = OBJECT_STATS["Boat"]
 	obj.global_position = boat_cell * TILESIZE_PX
@@ -292,21 +292,25 @@ func generate_world() -> void:
 	
 	# randomly spawn trees, chests, etc
 	for cell in MAP_GRASS.possible_spawn_cells:
-			spawn_rand_obj_at_pos(cell)
+		spawn_rand_obj_at_pos(cell)
 	
 	# decorations on land
 	@warning_ignore("narrowing_conversion")
 	var NUM_GRASS_DECORATIONS_TO_SPAWN: int = GRASS_DECORATION_DENSITY * MAP_GRASS.possible_spawn_cells.size()
+	#for pos_tls in MAP_GRASS.possible_spawn_cells:  # uncomment to fill all possible cells, for testing. (also disable previous spawn_obj_ calls above)
+		#if MAP_GRASS.occ_in_area(pos_tls): continue
 	for _i in range(NUM_GRASS_DECORATIONS_TO_SPAWN):
 		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
 		var atlas_coord = Vector2i(randi_range(0, 6), randi_range(0, 16))
 		tile_map_layer_objects.set_cell(pos_tls, 0, atlas_coord)
-
+	
 	# decorations out on the water
-	MAP_WATER.set_occ_in_area(Vector2i.ZERO, CAMERA_CENTER_TLS)  # block out middle area where there is not water
+	MAP_WATER.set_occ_in_area(Vector2i.ZERO - CAMERA_CENTER_TLS / 2, CAMERA_CENTER_TLS + Vector2i(1, 1))  # block out middle area where there is not water
 	@warning_ignore("narrowing_conversion")
 	var NUM_WATER_DECORATIONS_TO_SPAWN: int = WATER_DECORATION_DENSITY * MAP_WATER.possible_spawn_cells.size()
+	#for pos_tls in MAP_WATER.possible_spawn_cells:  # uncomment to fill all possible cells, for testing.
+		#if MAP_WATER.occ_in_area(pos_tls): continue
 	for _i in range(NUM_WATER_DECORATIONS_TO_SPAWN):
 		var pos_tls: Vector2i = MAP_WATER.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
@@ -332,35 +336,39 @@ func generate_world() -> void:
 func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
 	assert(obj_key in OBJECT_STATS.keys())
 	if obj_key == "None": return  # spawn nothing
-	# Setup the actual object
+	if pos_tls == Vector2i.ZERO: return  # failed to find a valid cell
 	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 	obj.stats = OBJECT_STATS[obj_key]
-	obj.global_position = pos_tls * TILESIZE_PX
+	# global position will be center of object, while pos_tls is the top-left. so, need to correct
+	var obj_center_tls: Vector2 = pos_tls + ((obj.stats.size_in_tiles - Vector2i(1, 1)) / 2)
+	obj.global_position = obj_center_tls * Vector2(TILESIZE_PX)
 	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5  # perturb position randomly
-	if obj_key == "PicnicBlanket": # and randf() < 0.5:
-		spawn_obj_at_pos("PicnicBasket", pos_tls)  # spawn a basket on it
-	if obj_key == "Well":
-		obj.interaction_triggered.connect(clear_and_generate_world)
+	if obj_key == "PicnicBlanket":  spawn_obj_at_pos("PicnicBasket", obj_center_tls)  # spawn a basket on it
+	if obj_key == "Well":  obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
 
 ## Spawn an object of the given type randomly on the map.
 ## @param obj_key: Key in OBJECT_STATS
-## @param size_tls: Size of area to mark occupied (in tiles), to avoid overlap with other objs and map edges
-func spawn_obj_at_rand_pos(obj_key:String, size_tls:Vector2i) -> void:
+func spawn_obj_at_rand_pos(obj_key:String) -> void:
+	var size_tls: Vector2i = OBJECT_STATS[obj_key].size_in_tiles
 	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
-	if pos_tls == Vector2i.ZERO: return  # failed to find a valid cell
-	# Setup the actual object
 	spawn_obj_at_pos(obj_key, pos_tls)
 
 
 ## Randomly sample an object (or more likely, nothing) on the given location
 ## @param pos_tls: Position as int coords on MAP_GRASS. If already occupied, does nothing.
-func spawn_rand_obj_at_pos(pos_tls: Vector2i) -> void:
-	if MAP_GRASS.occ_at(pos_tls.x, pos_tls.y): return
+## @return bool: whether an object was successfully spawned
+func spawn_rand_obj_at_pos(pos_tls: Vector2i) -> bool:
+	#if MAP_GRASS.occ_at(pos_tls.x, pos_tls.y): return false
 	# Randomly sample an object
 	var obj_key: String = obj_keys[rng.rand_weighted(obj_weights)]
-	if obj_key == "None": return  # spawn nothing
+	if obj_key == "None": return false  # spawn nothing
+	# Check if position works for this object's size
+	if MAP_GRASS.occ_in_area(pos_tls, OBJECT_STATS[obj_key].size_in_tiles):
+		print("failed to spawn ", obj_key, " at ", pos_tls, " since map area is not free")
+		return false
 	spawn_obj_at_pos(obj_key, pos_tls)
 	# Mark the location as occupied
-	MAP_GRASS.set_occ(pos_tls.x, pos_tls.y)
+	MAP_GRASS.set_occ_in_area(pos_tls, OBJECT_STATS[obj_key].size_in_tiles)
+	return true

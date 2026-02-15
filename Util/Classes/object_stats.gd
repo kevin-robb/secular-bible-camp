@@ -1,7 +1,8 @@
 class_name ObjectStats extends Resource
 
-enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
-@export var category: OBJECT_CATEGORY = OBJECT_CATEGORY.NONE
+## Categories for special behaviors (see hurtbox.gd)
+enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
+@export var category: OBJECT_CATEGORY = OBJECT_CATEGORY.BREAKABLE
 
 ## Sprite sheet including animations, at minimum must have:
 ## idle  (fine if only one frame)
@@ -14,8 +15,8 @@ enum OBJECT_CATEGORY {NONE, INDESTRUCTABLE, TREE, CHEST}
 ## Whether to randomly flip the sprite horizontally when spawned
 @export var flip_sprite_randomly := true
 ## Area of this object, in "tiles" used by world generation script.
-@export_range(1, 5, 1) var width_in_tiles: int = 1
 @export_range(1, 5, 1) var height_in_tiles: int = 1
+@export_range(1, 5, 1) var width_in_tiles: int = 1
 var size_in_tiles: Vector2i
 
 ## Whether the object will block the player from moving through it

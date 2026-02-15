@@ -27,6 +27,7 @@ func on_area_entered(area: Area2D):
 			if area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.INDESTRUCTABLE:
 				attack.weapon_breaks = true
 			elif area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.TREE and WeaponStats.BULLET_ATTRIBUTE.CAN_BREAK_TREES not in owner.stats.attributes:
+				# TODO only make specifically the axe weapon work, instead of all weapons if player has the attribute upgrade
 				attack.weapon_breaks = true
 				attack.damage = 1
 		area.damage(attack)
