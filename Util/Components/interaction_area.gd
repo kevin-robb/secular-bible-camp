@@ -7,15 +7,27 @@ class_name InteractionArea
 ## The function that will be called when interacted with.
 var interact: Callable = func(): pass
 
+## Signal emitted to forward along the entered/exit status w/o unnecessary args.
+## true: area entered & registered
+## false: area exited & unregistered
+signal area_registered(entered: bool)
+
+## Flag to disable registration with InteractionManager; use only to override for proximity-based auto-interaction
+var use_only_for_proximity := false
+
 #func _ready() -> void:
 	#self.collision_layer = 0  # NONE
 	#self.collision_mask  = 1  # MATCH PLAYER COLLISION LAYER
 
 func _on_body_entered(_body: Node2D) -> void:
-	InteractionManager.register_area(self)
+	if not use_only_for_proximity:
+		InteractionManager.register_area(self)
+	area_registered.emit(true)
 
 func _on_body_exited(_body: Node2D) -> void:
-	InteractionManager.unregister_area(self)
+	if not use_only_for_proximity:
+		InteractionManager.unregister_area(self)
+	area_registered.emit(false)
 
 
 ## Example usage in a parent node:

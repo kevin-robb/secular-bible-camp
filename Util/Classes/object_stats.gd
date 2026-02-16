@@ -41,8 +41,17 @@ var size_in_tiles: Vector2i
 ## Health of object (if breakable)
 @export var max_health: float = 10.0
 
+## Options for how the enemy will behave on seeing the player
+enum INTERACT_BEHAVIOR {
+	NONE,  # default, not interactible
+	SIGNAL,  # nothing special, send signals for dropping from loot_table
+	TRIGGER_LEVEL_TRANSITION,
+	OPEN_CRAFTING_MENU,
+}
 ## Whether the object can be interacted with by the player
 @export var interactible: bool = false
+## What happens when interacted with
+@export var interact_behavior := INTERACT_BEHAVIOR.NONE
 ## The area in which the player must be to get the interaction prompt
 @export var interaction_area: Shape2D
 @export var interaction_area_position: Vector2 = Vector2.ZERO
@@ -62,11 +71,6 @@ var size_in_tiles: Vector2i
 ## Knockback dealt to the player on dealing contact damage
 @export var knockback := 10.0
 
-## Whether this object represents a level transition.
-## If interactible, will trigger transition on interact.
-## Otherwise, will trigger automatically on player entering InteractionArea. (TODO)
-@export var trigger_level_transition: bool = false
-
 ## z-layer of the object. treated as relative, but objects default to 2, so they will
 ## appear in front or behind the player based on vertical position offset. The background
 ## is layer -2. So, to make an object behind everything except the bg, use -1
@@ -81,7 +85,7 @@ func _ready() -> void:
 	
 	#if stats.breakable:
 		#assert("death" in anims, "Missing 'death' animation")
-	if interactible and not trigger_level_transition:
-		assert("interact" in anims, "Missing 'interact' animation")
-	if trigger_level_transition:
-		assert(interactible, "non-interactive object that triggers level transition is not yet implemented")
+	if interactible:
+		assert(interact_behavior != INTERACT_BEHAVIOR.NONE, "Interactible object missing interact_behavior")
+		if interact_behavior == INTERACT_BEHAVIOR.SIGNAL:
+			assert("interact" in anims, "Missing 'interact' animation")

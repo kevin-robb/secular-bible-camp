@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal damaged
 
+@export var DEV_CONTROLS_ENABLED := true
+
 @export var inventory_ui : Control
 var inventory : Inventory = Inventory.new()
 @onready var crafting_menu: Control = $CanvasLayer/CraftingMenu
@@ -37,17 +39,23 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
-	if Input.is_action_just_pressed("ui_focus_next"):
-		if crafting_menu.crafting:
-			crafting_menu.hide_crafting()
-		else:
-			crafting_menu.show_crafting()
-	if Input.is_action_just_pressed("toggle_noclip"):
+	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("ui_focus_next"):
+		toggle_crafting_menu(true)
+	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("toggle_noclip"):
 			floor_collision.disabled = !floor_collision.disabled
 			print("Noclip: " + str(floor_collision.disabled))
-	if Input.is_action_just_pressed("toggle_godmode"):
+	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("toggle_godmode"):
 			hit_collision.disabled = !hit_collision.disabled
 			print("Godmode: " + str(hit_collision.disabled))
+
+## Toggle the crafting menu
+## @param toggle: true to toggle opposite to current state,
+##				false to hide it only; if already hidden, do nothing.
+func toggle_crafting_menu(toggle: bool = false) -> void:
+	if toggle and not crafting_menu.crafting:
+		crafting_menu.show_crafting()
+	elif crafting_menu.crafting:
+		crafting_menu.hide_crafting()
 
 
 func on_damaged(attack: Attack) -> void:

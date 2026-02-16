@@ -107,6 +107,11 @@ func setup_from_stats():
 		interaction_area.interact = Callable(self, "_on_interact")
 		if stats.interact_text:
 			interaction_area.action_name = stats.interact_text
+			
+		if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			## Open/close crafting menu based on proximity to workbench
+			interaction_area.area_registered.connect(player.toggle_crafting_menu)
+			interaction_area.use_only_for_proximity = true
 	else:
 		interaction_area.queue_free()
 		
@@ -133,7 +138,7 @@ func on_damaged(attack: Attack) -> void:
 
 func on_death() -> void:
 	alive = false
-	if stats.trigger_level_transition:
+	if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 		interaction_triggered.emit()
 		return  # will be culled along with everything else
 	# disable getting hit and physics collision
@@ -171,7 +176,14 @@ func _play_interact_anim() -> bool:
 			return true
 	return false
 
+
+@onready var player : Player = get_tree().get_first_node_in_group("player")
+
+
 func _on_interact() -> void:
+	if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+		player.toggle_crafting_menu(true)
+		return  # no animations, don't die
 	if await _play_interact_anim():
 		return  # if interact_done, don't die now
 	on_death()

@@ -281,6 +281,7 @@ func generate_world() -> void:
 	# maybe spawn a chicken coop
 	if randf() < 0.2: spawn_obj_at_rand_pos("ChickenCoop")
 	if randf() < 0.5: spawn_obj_at_rand_pos("PicnicBlanket")
+	spawn_obj_at_rand_pos("Workbench")
 	
 	# spawn docked boat on the south corner
 	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x+2, VISIBLE_AREA_TLS.y+1)
@@ -344,7 +345,8 @@ func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
 	obj.global_position = obj_center_tls * Vector2(TILESIZE_PX)
 	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5  # perturb position randomly
 	if obj_key == "PicnicBlanket":  spawn_obj_at_pos("PicnicBasket", obj_center_tls)  # spawn a basket on it
-	if obj_key == "Well":  obj.interaction_triggered.connect(clear_and_generate_world)
+	if obj.stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_node.add_child.call_deferred(obj)
 
 

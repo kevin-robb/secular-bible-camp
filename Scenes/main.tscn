@@ -99,6 +99,7 @@ hitbox_area = SubResource("RectangleShape2D_ypagi")
 hitbox_area_position = Vector2(0, -6)
 max_health = 10.0
 interactible = false
+interact_behavior = 0
 interaction_area = SubResource("CircleShape2D_6ru30")
 interaction_area_position = Vector2(0, 0)
 interact_text = "do some work?"
@@ -106,7 +107,6 @@ do_contact_damage = false
 hurtbox_area_position = Vector2(0, -6)
 damage = 1.0
 knockback = 10.0
-trigger_level_transition = false
 z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"
 
