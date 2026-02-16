@@ -40,7 +40,7 @@ func _ready() -> void:
 	set_current_weapon()
 
 	assert(player)
-	player.unlock_weapon.connect(_unlock_weapon)
+	UpgradeManager.unlock_weapon.connect(_unlock_weapon)
 
 ## Check for new keypresses to possibly change the active weapon
 func _physics_process(_delta: float) -> void:

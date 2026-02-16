@@ -23,6 +23,8 @@ func _ready():
 		set_stat_value("Health", health_node.max_health)
 	if player_movement:
 		set_stat_value("PlayerSpeed", player_movement.max_speed)
+	
+	UpgradeManager.update_stat_menu_entry.connect(update_stat)
 
 ## Get the current value of given stat
 func get_stat_value(stat_key: String) -> float:

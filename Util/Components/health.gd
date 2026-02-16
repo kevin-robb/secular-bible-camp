@@ -54,9 +54,9 @@ func _ready():
 	max_health_changed.emit(max_health)
 	health_changed.emit(health)
 	
-	if "change_max_health" in owner:
-		# signal emitted from player.gd when max health is upgraded
-		owner.change_max_health.connect(on_max_health_change)
+	if owner is Player:
+		# signal emitted from upgrade_manager.gd when max health is upgraded
+		UpgradeManager.change_max_health.connect(on_max_health_change)
 	
 	# other nodes can emit a signal to start i-frames too
 	set_invincible.connect(on_start_invincibility)

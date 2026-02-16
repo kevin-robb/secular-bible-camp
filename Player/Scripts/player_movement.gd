@@ -31,10 +31,8 @@ extends Node
 
 
 func _ready() -> void:
-	if "change_max_speed" in player:
-		player.change_max_speed.connect(on_max_speed_change)
-	if "change_dash_stats" in player:
-		player.change_dash_stats.connect(on_dash_stats_change)
+	UpgradeManager.change_max_speed.connect(on_max_speed_change)
+	UpgradeManager.change_dash_stats.connect(on_dash_stats_change)
 	if not can_dash:
 		dash.state = Dash.DASH_STATE.DISABLED
 

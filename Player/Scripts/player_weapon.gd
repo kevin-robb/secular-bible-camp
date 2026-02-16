@@ -66,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 		
 		if spawned_bullet is Bullet:
 			# Apply all player-level upgrades to the spawned bullet
-			for strategy in player.upgrades:
+			for strategy in UpgradeManager.bullet_upgrades:
 				strategy.apply_upgrade(spawned_bullet)
 			
 		get_tree().root.add_child(spawned_bullet)

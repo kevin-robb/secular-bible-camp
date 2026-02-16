@@ -10,6 +10,8 @@ func _ready():
 	for child in h_box_container.get_children():
 		if child is UpgradeDisplaySlot:
 			displayed_upgrades[child.upgrade.item_name] = child
+	
+	UpgradeManager.add_upgrade_display.connect(add_upgrade)
 
 ## Record a new upgrade pickup, and update the display
 func add_upgrade(upgrade: Item) -> void:
