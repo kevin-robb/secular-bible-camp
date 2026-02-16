@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=15 format=3 uid="uid://bx67wqm045m5a"]
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=17 format=3 uid="uid://bx67wqm045m5a"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_a5sgb"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_c0iih"]
@@ -35,23 +35,34 @@ item_rolls = Array[ExtResource("1_a5sgb")]([SubResource("Resource_nnlrr"), SubRe
 roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i5cuu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tbxr"]
 atlas = ExtResource("6_uac5q")
-region = Rect2(160, 13, 32, 35)
+region = Rect2(96, 16, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(80, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0yjj"]
 atlas = ExtResource("6_uac5q")
 region = Rect2(128, 13, 32, 35)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5cuu"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(160, 13, 32, 35)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dldfx"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_i5cuu")
+"texture": SubResource("AtlasTexture_6tbxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
 }],
 "loop": false,
 "name": &"death",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -59,6 +70,33 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0yjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}],
+"loop": false,
+"name": &"interact_done",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5cuu")
+}],
+"loop": false,
+"name": &"moss",
 "speed": 5.0
 }]
 
@@ -70,6 +108,7 @@ sprite_frames_position = Vector2(0, -7)
 flip_sprite_randomly = true
 height_in_tiles = 2
 width_in_tiles = 2
+death_anim_offset = Vector2i(0, 0)
 has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_a5sgb")
 floor_collision_area_position = Vector2(0, -3)

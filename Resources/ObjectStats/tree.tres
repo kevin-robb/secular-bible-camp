@@ -20,6 +20,7 @@ sprite_frames_position = Vector2(0, -10)
 flip_sprite_randomly = true
 height_in_tiles = 1
 width_in_tiles = 1
+death_anim_offset = Vector2i(0, 0)
 has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_f4b3o")
 floor_collision_area_position = Vector2(0, -1)

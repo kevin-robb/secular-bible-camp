@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=43 format=3 uid="uid://uh5qw60etpyo"]
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=37 format=3 uid="uid://uh5qw60etpyo"]
 
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="1_qojwl"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_itlsj"]
@@ -123,30 +123,6 @@ region = Rect2(528, 144, 48, 48)
 atlas = ExtResource("4_itlsj")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rerl2"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(0, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jqt66"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(48, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q2npn"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(96, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y74ob"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(144, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fd616"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(192, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dppft"]
-atlas = ExtResource("3_h15xx")
-region = Rect2(240, 96, 48, 48)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_7vtbl"]
 animations = [{
 "frames": [{
@@ -249,29 +225,6 @@ animations = [{
 "loop": true,
 "name": &"interact_done",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rerl2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jqt66")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q2npn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y74ob")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fd616")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dppft")
-}],
-"loop": true,
-"name": &"stunned",
-"speed": 10.0
 }]
 
 [resource]

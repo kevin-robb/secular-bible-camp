@@ -126,9 +126,9 @@ func on_damaged(attack: Attack) -> void:
 		health_bar.visible = true
 	if stats.breakable:
 		damaged.emit(attack)
-	# count a damage as an interact
-	if stats.interactible:
-		_play_interact_anim()
+	# Count a damage as an interact and try to play interact -> interact_done.
+	# If anims not present, does nothing.
+	_play_interact_anim()
 
 
 func on_death() -> void:
@@ -159,8 +159,9 @@ func on_death() -> void:
 ## @return whether "interact_done" was played at the end
 func _play_interact_anim() -> bool:
 	# only do this once
+	if animated_sprite_2d.animation == "interact_done": return false
 	if interaction_area:  interaction_area.queue_free()
-	else:  return false  # already triggered
+	elif stats.interactible:  return false  # already triggered
 	# play the animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
 		animated_sprite_2d.play("interact")
@@ -174,7 +175,3 @@ func _on_interact() -> void:
 	if await _play_interact_anim():
 		return  # if interact_done, don't die now
 	on_death()
-	
-	#DialogManager.start_dialog(global_position, lines, speech_sound)
-	#sprite.flip_h = interaction_area.get_overlapping_bodies()[0].global_position.x < global_position.x
-	#await DialogManager.dialog_finished  # wait here for dialog to finish before re-enabling InteractionManager
