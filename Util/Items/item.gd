@@ -19,6 +19,9 @@ enum TYPE {
 ## Description to show with item on hover/popup
 @export var description: String = ""
 
+## Whether this item/upgrade is unique, so only one should ever exist
+@export var unique := false
+
 ## Optional sound to play when picked up by the player. See SoundManager.db for valid keys.
 @export var pickup_sound_key: String = "CollectItem"
 

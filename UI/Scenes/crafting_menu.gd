@@ -87,6 +87,11 @@ func _on_craft_button_pressed() -> void:
 		return
 	
 	selected_recipe.craft(player.inventory)
+	# if this crafted a unique item, remove it from the menu now
+	if selected_recipe.disabled:
+		for c in recipe_container.get_children():
+			if c.crafting_recipe.output == selected_recipe.output:
+				c.queue_free()
 
 
 func on_inventory_updated() -> void:

@@ -7,10 +7,10 @@ extends MarginContainer
 var auto_hide_timer: Timer
 
 ## Key in SoundManager.db for sound to play when popup appears
-var sfx_key: String = "DialogText"
+const SFX_KEY: String = "DialogText"
 ## How long to show the popup before fading out [s]
-var fade_time: float = 1.5
-## Maximum number of characters wide to show in a text box
+const FADE_TIME: float = 1.0
+## Maximum text box width [px], additional text adds a new row
 const MAX_WIDTH: int = 256
 
 ## Current text to display
@@ -26,7 +26,7 @@ func init(text:String, sprite:Texture2D, pos:Vector2) -> void:
 
 ## Called when entering node tree; setup and trigger the popup
 func _ready() -> void:
-	assert(sfx_key in SoundManager.db.keys(), "Invalid speech sound effect key, see SoundManager.db")
+	assert(SFX_KEY in SoundManager.db.keys(), "Invalid speech sound effect key, see SoundManager.db")
 	assert(upgrade_image, "Must set upgrade sprite")
 	assert(text_to_display, "Must set upgrade text")
 	scale = Vector2.ZERO  # start out hidden, will grow on popup
@@ -49,12 +49,12 @@ func _ready() -> void:
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(self, "scale", Vector2(1,1), 0.15).set_trans(Tween.TRANS_BACK)
 	# play the popup sound
-	await SoundManager.play_sound(sfx_key).finished
+	await SoundManager.play_sound(SFX_KEY).finished
 	# set it up so text box will automatically close after a few seconds
 	if not auto_hide_timer:
 		auto_hide_timer = Timer.new()
 		auto_hide_timer.autostart = true
-		auto_hide_timer.wait_time = fade_time
+		auto_hide_timer.wait_time = FADE_TIME
 		auto_hide_timer.timeout.connect(_on_message_auto_hide)
 		add_child(auto_hide_timer)
 	

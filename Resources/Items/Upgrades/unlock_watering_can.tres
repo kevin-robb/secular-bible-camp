@@ -20,6 +20,7 @@ type = 1
 item_name = "Watering Can"
 sprite = SubResource("AtlasTexture_jvlvd")
 description = "New weapon unlocked!"
+unique = true
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_jdftr")
