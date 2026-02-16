@@ -11,8 +11,6 @@ var item_resources: Array[Item] = [
 	preload("res://Resources/Items/Materials/small_rock.tres"),
 	preload("res://Resources/Items/Materials/stick.tres"),
 	preload("res://Resources/Items/Materials/twig.tres"),
-	preload("res://Resources/Items/Tools/stone_hoe.tres"),
-	preload("res://Resources/Items/Tools/watering_can.tres"),
 ]
 
 func _ready() -> void:
@@ -25,7 +23,6 @@ func _ready() -> void:
 
 const DIRPATHS_WITH_COLLECTIBLE_ITEMS: Array[String] = [
 	"res://Resources/Items/Materials/",
-	"res://Resources/Items/Tools/"
 ]
 ## Want to preload all resources so they are available after exporting.
 ## As a debugging aid, trigger an error if any files are not explicitly loaded.

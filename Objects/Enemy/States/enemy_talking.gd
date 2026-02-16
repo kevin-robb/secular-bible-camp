@@ -3,7 +3,7 @@ extends EnemyState
 @onready var health: Health = $"../../Health"
 
 ## When player gets this far away from the speaker, they will stop talking
-@export var distance_to_stop_talking: float = 100
+@export var distance_to_stop_talking: float = 40
 var sq_dist_to_stop_talking: float
 
 ## Upon moving to this state

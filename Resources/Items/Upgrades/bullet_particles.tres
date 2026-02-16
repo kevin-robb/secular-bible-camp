@@ -20,6 +20,7 @@ script = ExtResource("1_5sxyw")
 type = 1
 item_name = "Seed Packet"
 sprite = SubResource("AtlasTexture_d8gal")
+description = "Spread seeds with each shot"
 pickup_sound_key = "CollectItem"
 max_stack_size = 1
 upgrade_strategy = SubResource("Resource_pliu7")

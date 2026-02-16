@@ -18,6 +18,7 @@ script = ExtResource("1_lpwy5")
 type = 1
 item_name = "Red Mushroom"
 sprite = SubResource("AtlasTexture_ra1qa")
+description = "Move speed up!"
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_tmr23")

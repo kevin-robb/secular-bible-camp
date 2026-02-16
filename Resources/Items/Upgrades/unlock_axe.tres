@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://lndyvwcekt5m"]
+[gd_resource type="Resource" script_class="Item" load_steps=7 format=3 uid="uid://lndyvwcekt5m"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_e7ej7"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_dr1iw"]
 [ext_resource type="Script" uid="uid://byy4t1ehw0t30" path="res://Util/Strategy/weapon_unlock_strategy.gd" id="3_vk25o"]
+[ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Resources/WeaponStats/axe.tres" id="4_ixv1r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45a7x"]
 atlas = ExtResource("2_dr1iw")
@@ -10,7 +11,7 @@ region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="Resource" id="Resource_ixv1r"]
 script = ExtResource("3_vk25o")
-weapon_to_unlock = "Axe"
+weapon_to_unlock = ExtResource("4_ixv1r")
 metadata/_custom_type_script = "uid://byy4t1ehw0t30"
 
 [resource]
@@ -18,6 +19,7 @@ script = ExtResource("1_e7ej7")
 type = 1
 item_name = "Axe"
 sprite = SubResource("AtlasTexture_45a7x")
+description = "New weapon unlocked!"
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_ixv1r")

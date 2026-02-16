@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cxg2mitfmifvx" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_orange_sprites.png" id="3_h15xx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qojwl"]
-radius = 3.0
+radius = 5.0
 height = 10.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_itlsj"]
@@ -170,11 +170,11 @@ category = 2
 sprite_frames = SubResource("SpriteFrames_7vtbl")
 sprite_frames_position = Vector2(0, -15)
 flip_sprite_randomly = true
-width_in_tiles = 2
 height_in_tiles = 2
+width_in_tiles = 2
 has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_qojwl")
-floor_collision_area_position = Vector2(0, 0)
+floor_collision_area_position = Vector2(0, -1)
 breakable = true
 hitbox_area = SubResource("CapsuleShape2D_itlsj")
 hitbox_area_position = Vector2(0, -12)

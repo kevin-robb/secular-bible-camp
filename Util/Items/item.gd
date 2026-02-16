@@ -16,6 +16,9 @@ enum TYPE {
 @export var item_name : String = ""
 ## Displayed image for the ItemDrop for this Item
 @export var sprite : Texture2D = AtlasTexture.new()
+## Description to show with item on hover/popup
+@export var description: String = ""
+
 ## Optional sound to play when picked up by the player. See SoundManager.db for valid keys.
 @export var pickup_sound_key: String = "CollectItem"
 

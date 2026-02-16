@@ -155,8 +155,8 @@ var MAP_WATER: Map
 var OBJ_WEIGHTS: Dictionary[String, float] = {
 	"None" : 0.0,  # will be set to 1.0 - sum of other weights
 	"Tree" : 0.1,
-	#"OrangeTree" : 0.01,  # too big
-	#"RockPile" : 0.01,  # too big, TODO improve system overall and allow 2x2 things
+	"OrangeTree" : 0.01,
+	"RockPile" : 0.01,
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
 	#"PicnicBasket" : 0.001,  # only on blanket

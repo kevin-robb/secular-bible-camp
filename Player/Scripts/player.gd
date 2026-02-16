@@ -90,4 +90,12 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 		elif upgrade_strategy is PlayerDashStrategy:
 			change_dash_stats.emit(true)
 		elif upgrade_strategy is WeaponUnlockStrategy:
-			unlock_weapon.emit(upgrade_strategy.weapon_to_unlock)
+			unlock_weapon.emit(upgrade_strategy.weapon_to_unlock.display_name)
+
+const POPUP_MESSAGE = preload("res://UI/Scenes/popup_message.tscn")
+
+## Popup a text box describing the newly-aquired upgrade
+func show_upgrade_popup(upgrade: Item) -> void:
+	var popup: PopupMessage = POPUP_MESSAGE.instantiate()
+	popup.init(upgrade.item_name + "\n" + upgrade.description, upgrade.sprite, global_position)
+	get_tree().root.add_child(popup)

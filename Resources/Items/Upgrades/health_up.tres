@@ -18,6 +18,7 @@ script = ExtResource("1_qkmkh")
 type = 1
 item_name = "Apple"
 sprite = SubResource("AtlasTexture_8uf4t")
+description = "Max health up!"
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_ixha2")

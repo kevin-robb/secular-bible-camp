@@ -18,6 +18,7 @@ script = ExtResource("1_rnpt7")
 type = 1
 item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")
+description = "Was it worth it?"
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_rnpt7")
