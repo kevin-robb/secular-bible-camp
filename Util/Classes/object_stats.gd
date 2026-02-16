@@ -8,6 +8,7 @@ enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 ## idle  (fine if only one frame)
 ## death (if destructable)
 ## interact (if interactable)
+## interact_done [optional] (if interactable, this becomes new idle after interacted with)
 @export var sprite_frames: SpriteFrames
 ## Position offset of the AnimatedSprite2D to achieve the desired "center/origin" position;
 ## origin should be in lower middle of the object
@@ -18,6 +19,10 @@ enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 @export_range(1, 5, 1) var height_in_tiles: int = 1
 @export_range(1, 5, 1) var width_in_tiles: int = 1
 var size_in_tiles: Vector2i
+
+## If death animation needs an offset to align with the other anims, specify this
+@export var death_anim_offset := Vector2i.ZERO
+
 
 ## Whether the object will block the player from moving through it
 @export var has_collision: bool = true

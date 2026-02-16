@@ -32,6 +32,9 @@ signal interaction_triggered()
 
 ## Whether this object is "alive"; set to false after broken or interaction
 var alive := true
+var death_anim_offset: Vector2
+## Flag set once interaction is done to prevent it triggering again
+var interaction_done := false
 
 ## Apply the current stats to this scene instance
 func update_from_stats():
@@ -81,9 +84,11 @@ func _ready():
 ## One-time setup after setting stats, skipped for editor-only
 func setup_from_stats():
 	z_index = stats.z_index
+	death_anim_offset = stats.death_anim_offset  # make local copy so we can freely modify it w/o affecting other objects of this type
 	if stats.flip_sprite_randomly and randf() < 0.5:
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.offset.x *= -1
+		death_anim_offset.x *= -1
 	# for some reason the hitboxes started being disabled by default, so this fixes them
 	hitbox_collision.disabled = false
 
@@ -121,6 +126,9 @@ func on_damaged(attack: Attack) -> void:
 		health_bar.visible = true
 	if stats.breakable:
 		damaged.emit(attack)
+	# count a damage as an interact
+	if stats.interactible:
+		_play_interact_anim()
 
 
 func on_death() -> void:
@@ -137,6 +145,7 @@ func on_death() -> void:
 		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	# death animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.offset += death_anim_offset
 		animated_sprite_2d.play("death")
 		await animated_sprite_2d.animation_finished
 	# fade out then queue_free
@@ -146,10 +155,24 @@ func on_death() -> void:
 	#tween.tween_callback(queue_free).set_delay(2)  # free after 2 seconds
 	tween.play()
 
-func _on_interact() -> void:
-	# interact to open chest is same as breaking it
+## Play "interact" animation, wait for it to finish, and play "interact_done" if present
+## @return whether "interact_done" was played at the end
+func _play_interact_anim() -> bool:
+	# only do this once
+	if interaction_area:  interaction_area.queue_free()
+	else:  return false  # already triggered
+	# play the animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
 		animated_sprite_2d.play("interact")
+		await animated_sprite_2d.animation_finished  # wait for it to finish
+		if animated_sprite_2d.sprite_frames.has_animation("interact_done"):
+			animated_sprite_2d.play("interact_done")
+			return true
+	return false
+
+func _on_interact() -> void:
+	if await _play_interact_anim():
+		return  # if interact_done, don't die now
 	on_death()
 	
 	#DialogManager.start_dialog(global_position, lines, speech_sound)
