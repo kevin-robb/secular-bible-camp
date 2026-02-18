@@ -1,8 +1,6 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=17 format=3 uid="uid://bpr5t586vfy43"]
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=13 format=3 uid="uid://bpr5t586vfy43"]
 
-[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_fyp06"]
-[ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="2_0y48s"]
-[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="3_dk3qy"]
+[ext_resource type="Resource" uid="uid://bg1uoex8ncptr" path="res://Resources/LootTables/chicken_loot.tres" id="1_hjg05"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="4_8ulfc"]
 [ext_resource type="Texture2D" uid="uid://dor381820ymke" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="5_t5n3f"]
 
@@ -11,20 +9,6 @@ height = 44.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0y48s"]
 size = Vector2(46, 42)
-
-[sub_resource type="Resource" id="Resource_6tvav"]
-script = ExtResource("1_fyp06")
-item = ExtResource("2_0y48s")
-count_min = 2
-count_max = 7
-weight = 0.5
-metadata/_custom_type_script = "uid://bay81awffhdv4"
-
-[sub_resource type="Resource" id="Resource_brima"]
-script = ExtResource("3_dk3qy")
-item_rolls = Array[ExtResource("1_fyp06")]([SubResource("Resource_6tvav")])
-roll_times = 1
-metadata/_custom_type_script = "uid://woegck7rl0l3"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_alhcu"]
 atlas = ExtResource("5_t5n3f")
@@ -107,6 +91,7 @@ sprite_frames_position = Vector2(0, -19)
 flip_sprite_randomly = true
 height_in_tiles = 3
 width_in_tiles = 3
+death_anim_offset = Vector2i(0, 0)
 has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_fyp06")
 floor_collision_area_position = Vector2(0, 0)
@@ -115,13 +100,14 @@ hitbox_area = SubResource("RectangleShape2D_0y48s")
 hitbox_area_position = Vector2(0, -13)
 max_health = 30.0
 interactible = false
+interact_behavior = 0
 interaction_area_position = Vector2(0, 0)
 interact_text = ""
-loot_table = SubResource("Resource_brima")
+death_loot_table = ExtResource("1_hjg05")
+LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
 do_contact_damage = false
 hurtbox_area_position = Vector2(0, 0)
 damage = 1.0
 knockback = 10.0
-trigger_level_transition = false
 z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

@@ -19,6 +19,7 @@ type = 1
 item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")
 description = "Was it worth it?"
+unique = false
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_rnpt7")

@@ -12,5 +12,7 @@ script = ExtResource("1_x31qh")
 type = 0
 item_name = "Stick"
 sprite = SubResource("AtlasTexture_dxxx6")
+description = ""
+unique = false
 pickup_sound_key = "CollectItem"
 max_stack_size = 100

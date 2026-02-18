@@ -12,5 +12,7 @@ script = ExtResource("1_t7rbg")
 type = 0
 item_name = "Egg"
 sprite = SubResource("AtlasTexture_uxnqe")
+description = ""
+unique = false
 pickup_sound_key = "CollectItem"
 max_stack_size = 10

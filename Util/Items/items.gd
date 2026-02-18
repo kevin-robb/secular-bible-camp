@@ -11,6 +11,7 @@ var item_resources: Array[Item] = [
 	preload("res://Resources/Items/Materials/small_rock.tres"),
 	preload("res://Resources/Items/Materials/stick.tres"),
 	preload("res://Resources/Items/Materials/twig.tres"),
+	preload("res://Resources/Items/Materials/orange.tres"),
 ]
 
 func _ready() -> void:

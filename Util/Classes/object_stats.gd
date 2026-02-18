@@ -44,7 +44,9 @@ var size_in_tiles: Vector2i
 ## Options for how the enemy will behave on seeing the player
 enum INTERACT_BEHAVIOR {
 	NONE,  # default, not interactible
-	SIGNAL,  # nothing special, send signals for dropping from loot_table
+	DROP_LOOT,  # drop loot from interact_loot_table
+	DROP_LOOT_AND_DISAPPEAR,  # drop loot from interact_loot_table and then die
+	TALK,  # start talking, requires dialog
 	TRIGGER_LEVEL_TRANSITION,
 	OPEN_CRAFTING_MENU,
 }
@@ -58,8 +60,16 @@ enum INTERACT_BEHAVIOR {
 ## (optional) Interaction prompt override
 @export var interact_text: String
 
-## Loot to drop when broken / interacted with
-@export var loot_table: LootTable
+## Loot to drop when interacted with
+@export var interact_loot_table: LootTable
+## Loot to drop when destroyed
+@export var death_loot_table: LootTable
+
+## Dialog lines when interacted with
+@export var LINES: Array[String] = [
+	"Hello, I am an object",
+	"Well,... see ya"
+]
 
 ## Whether the player will receive contact damage on touching the object
 @export var do_contact_damage: bool = false
@@ -86,6 +96,10 @@ func _ready() -> void:
 	#if stats.breakable:
 		#assert("death" in anims, "Missing 'death' animation")
 	if interactible:
+		match(interact_behavior):
+			INTERACT_BEHAVIOR.NONE:  assert(false, "Interactible object missing interact_behavior")
+			INTERACT_BEHAVIOR.DROP_LOOT, INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:  assert(interact_loot_table, "Missing interact loot table")
+			INTERACT_BEHAVIOR.TALK:  assert(LINES, "Missing dialog")
+			_: pass
 		assert(interact_behavior != INTERACT_BEHAVIOR.NONE, "Interactible object missing interact_behavior")
-		if interact_behavior == INTERACT_BEHAVIOR.SIGNAL:
-			assert("interact" in anims, "Missing 'interact' animation")
+		#assert("interact" in anims, "Missing 'interact' animation")

@@ -45,6 +45,9 @@ func _ready():
 	damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
 	#damage_numbers_position = Vector2(0, -sprite.texture.get_height() * 0.4)  # normal Sprite2D syntax
 	
+	if "stats" in owner:
+		max_health = owner.stats.max_health
+	
 	health = max_health
 	if hitbox:
 		hitbox.damaged.connect(on_damaged)
@@ -134,3 +137,6 @@ func on_max_health_change(max_health_increase: float):
 		health += max_health_increase  # only ever increase current health
 	if max_health <= 0:
 		death()
+	# bring current health down to max health if it's lower
+	health = min(health, max_health)
+	

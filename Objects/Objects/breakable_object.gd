@@ -20,7 +20,6 @@ signal interaction_triggered()
 			update_from_stats()
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var health: Health = $Health
 @onready var hitbox_collision: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var health_bar: HealthBar = $HealthBar
 @onready var hitbox: Hitbox = $Hitbox
@@ -30,11 +29,14 @@ signal interaction_triggered()
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 
+## Reference to the player node
+@onready var player : Player = get_tree().get_first_node_in_group("player")
 ## Whether this object is "alive"; set to false after broken or interaction
 var alive := true
+## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
 var death_anim_offset: Vector2
-## Flag set once interaction is done to prevent it triggering again
-var interaction_done := false
+## Flag set once interaction is done to prevent its loot table from triggering again
+var interact_loot_table_triggered := false
 
 ## Apply the current stats to this scene instance
 func update_from_stats():
@@ -93,16 +95,15 @@ func setup_from_stats():
 	hitbox_collision.disabled = false
 
 	if stats.breakable:
-		health.max_health = stats.max_health
 		# make the health bar green if friendly, red if not
 		if stats.do_contact_damage:  health_bar.self_modulate = Color(1.0, 0.0, 0.0)
 		else:  health_bar.self_modulate = Color(0.0, 1.0, 0.0)
 	else:
 		## Not breakable, don't need some components
 		#hitbox.queue_free()  # still need it for bullets to break on contact
-		health.queue_free()
+		$Health.queue_free()
 		health_bar.queue_free()
-
+	
 	if stats.interactible:
 		interaction_area.interact = Callable(self, "_on_interact")
 		if stats.interact_text:
@@ -127,10 +128,8 @@ func setup_from_stats():
 
 func on_damaged(attack: Attack) -> void:
 	# show health bar on taking any damage
-	if health_bar:
-		health_bar.visible = true
-	if stats.breakable:
-		damaged.emit(attack)
+	if health_bar:  health_bar.visible = true
+	if stats.breakable:  damaged.emit(attack)
 	# Count a damage as an interact and try to play interact -> interact_done.
 	# If anims not present, does nothing.
 	_play_interact_anim()
@@ -138,16 +137,13 @@ func on_damaged(attack: Attack) -> void:
 
 func on_death() -> void:
 	alive = false
-	if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-		interaction_triggered.emit()
-		return  # will be culled along with everything else
 	# disable getting hit and physics collision
 	if hitbox:
 		hitbox.set_deferred("disabled", true)
 	if floor_collision:
 		floor_collision.set_deferred("disabled", true)
-	if stats.loot_table:
-		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+	if stats.death_loot_table:
+		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	# death animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 		animated_sprite_2d.offset += death_anim_offset
@@ -160,6 +156,12 @@ func on_death() -> void:
 	#tween.tween_callback(queue_free).set_delay(2)  # free after 2 seconds
 	tween.play()
 
+## Trigger a one-time drop from the interact_loot_table (if exists)
+func _trigger_interact_loot_table() -> void:
+	if stats.interact_loot_table and not interact_loot_table_triggered:
+		interact_loot_table_triggered = true
+		stats.interact_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+
 ## Play "interact" animation, wait for it to finish, and play "interact_done" if present
 ## @return whether "interact_done" was played at the end
 func _play_interact_anim() -> bool:
@@ -167,6 +169,8 @@ func _play_interact_anim() -> bool:
 	if animated_sprite_2d.animation == "interact_done": return false
 	if interaction_area:  interaction_area.queue_free()
 	elif stats.interactible:  return false  # already triggered
+	# trigger the loot table drop (one-time)
+	_trigger_interact_loot_table()
 	# play the animation
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
 		animated_sprite_2d.play("interact")
@@ -177,13 +181,17 @@ func _play_interact_anim() -> bool:
 	return false
 
 
-@onready var player : Player = get_tree().get_first_node_in_group("player")
-
-
 func _on_interact() -> void:
-	if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
-		player.toggle_crafting_menu(true)
-		return  # no animations, don't die
-	if await _play_interact_anim():
-		return  # if interact_done, don't die now
-	on_death()
+	match(stats.interact_behavior):
+		ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			player.toggle_crafting_menu(true)
+		ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+			interaction_triggered.emit() # nothing else needed; node will be culled along with everything else
+		ObjectStats.INTERACT_BEHAVIOR.DROP_LOOT:
+			_trigger_interact_loot_table()
+			await _play_interact_anim()
+		ObjectStats.INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:
+			_trigger_interact_loot_table()
+			await _play_interact_anim()
+			on_death()
+		_: assert(false, "Unhandled interact_behavior: " + str(stats.interact_behavior))

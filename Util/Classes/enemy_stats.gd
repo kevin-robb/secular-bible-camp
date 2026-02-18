@@ -16,7 +16,7 @@ extends Resource
 @export var atlas_texture_variants: Array[Texture2D]
 
 ## Pool of possible item drops on death
-@export var loot_table : LootTable
+@export var death_loot_table : LootTable
 
 @export_group("Basic Stats")
 ## Total health

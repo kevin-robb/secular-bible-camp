@@ -6,7 +6,6 @@ signal damaged(attack: Attack)
 @export var stats: EnemyStats
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var health: Health = $Health
 @onready var interaction_area: InteractionArea = $InteractionArea
 
 var alive := true
@@ -21,7 +20,6 @@ func _ready():
 	stats = stats.duplicate(true)  # <-- makes any changes to stats at runtime affect only one individual enemy
 	stats.setup()  # randomly set speeds from parameters
 	# Distribute stats where they need to be
-	health.max_health = stats.max_health
 	
 	animated_sprite_2d.sprite_frames = stats.sprite_frames
 	#sprite.texture = stats.texture
@@ -80,9 +78,8 @@ func on_damaged(attack: Attack) -> void:
 func on_death() -> void:
 	alive = false
 	$"Hurtbox/Hurt Collision".set_deferred("disabled", true)  # don't damage the player any more
-	if stats.loot_table:
-		stats.loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
-	# TODO replace some parts of the animation player with tweens to make it more generalizable
+	if stats.death_loot_table:
+		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:

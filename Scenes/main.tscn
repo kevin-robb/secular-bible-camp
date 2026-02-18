@@ -103,6 +103,7 @@ interact_behavior = 0
 interaction_area = SubResource("CircleShape2D_6ru30")
 interaction_area_position = Vector2(0, 0)
 interact_text = "do some work?"
+LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
 do_contact_damage = false
 hurtbox_area_position = Vector2(0, -6)
 damage = 1.0

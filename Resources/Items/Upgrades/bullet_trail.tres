@@ -19,6 +19,7 @@ type = 1
 item_name = "Grapes"
 sprite = SubResource("AtlasTexture_uogm0")
 description = "Adds a cool purple trail to your bullets"
+unique = false
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
 upgrade_strategy = SubResource("Resource_pyrwj")

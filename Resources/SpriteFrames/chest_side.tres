@@ -65,4 +65,15 @@ animations = [{
 "loop": false,
 "name": &"interact",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ms815")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdoyr")
+}],
+"loop": true,
+"name": &"interact_done",
+"speed": 1.0
 }]

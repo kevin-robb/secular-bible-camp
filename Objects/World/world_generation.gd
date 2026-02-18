@@ -280,8 +280,8 @@ func generate_world() -> void:
 	spawn_obj_at_rand_pos("Well")
 	# maybe spawn a chicken coop
 	if randf() < 0.2: spawn_obj_at_rand_pos("ChickenCoop")
-	if randf() < 0.5: spawn_obj_at_rand_pos("PicnicBlanket")
-	spawn_obj_at_rand_pos("Workbench")
+	if randf() < 1.0: spawn_obj_at_rand_pos("PicnicBlanket")
+	if randf() < 1.0: spawn_obj_at_rand_pos("Workbench")
 	
 	# spawn docked boat on the south corner
 	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x+2, VISIBLE_AREA_TLS.y+1)
