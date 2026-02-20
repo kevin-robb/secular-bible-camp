@@ -1,6 +1,5 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=9 format=3 uid="uid://chtlku3uac0f5"]
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=8 format=3 uid="uid://chtlku3uac0f5"]
 
-[ext_resource type="Resource" uid="uid://bg1uoex8ncptr" path="res://Resources/LootTables/chicken_loot.tres" id="1_m8xrb"]
 [ext_resource type="Texture2D" uid="uid://cvo1142c4os82" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_blue.png" id="1_xm1ne"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_deq7v"]
 [ext_resource type="Texture2D" uid="uid://bfgvyjrusyinu" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_brown.png" id="2_gv27a"]
@@ -13,7 +12,6 @@
 script = ExtResource("2_deq7v")
 sprite_frames = ExtResource("3_m8xrb")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_xm1ne"), ExtResource("2_gv27a"), ExtResource("3_x0jq3"), ExtResource("4_f66os"), ExtResource("5_e23y4")])
-loot_table = ExtResource("1_m8xrb")
 max_health = 5.0
 damage = 1.0
 knockback = 10.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=23 format=4 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="1_g1d0g"]
 [ext_resource type="TileSet" uid="uid://b85qnllu1g4bs" path="res://Resources/Tileset/blue_tiles.tres" id="1_g52gg"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dvycgqjw4nawe" path="res://Objects/Objects/breakable_object.tscn" id="9_ynf5e"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="11_6iyac"]
 [ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="12_fdnlq"]
+[ext_resource type="Script" uid="uid://bstm80cs1caqv" path="res://Util/Components/enemy_spawner.gd" id="13_fdnlq"]
 
 [sub_resource type="Animation" id="Animation_oynsq"]
 length = 0.001
@@ -81,7 +82,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_6iyac"]
+[sub_resource type="Resource" id="Resource_jkdf5"]
 resource_local_to_scene = true
 script = ExtResource("11_6iyac")
 category = 0
@@ -170,6 +171,9 @@ gradient_texture = ExtResource("2_21xkr")
 
 [node name="BreakableObject" parent="." instance=ExtResource("9_ynf5e")]
 position = Vector2(42, -18)
-stats = SubResource("Resource_6iyac")
+stats = SubResource("Resource_jkdf5")
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("13_fdnlq")
 
 [editable path="Background/SproutLandsTileMap"]

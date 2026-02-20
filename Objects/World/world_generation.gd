@@ -4,6 +4,7 @@ class_name WorldGeneration extends Node
 #@onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
 @onready var level_transition_anim_player: AnimationPlayer = $"../LevelTransitionFade/AnimationPlayer"
+@onready var enemy_spawner: EnemySpawner = $"../../EnemySpawner"
 
 ##### TILE MAP LAYERS #####
 @onready var sprout_lands_tile_map: Node2D = $"../SproutLandsTileMap"
@@ -328,7 +329,7 @@ func generate_world() -> void:
 		var pos_px: Vector2i = pos_tls * TILESIZE_PX
 		assert(pos_px not in spawned_enemy_positions, "Attempting to spawn on enemy on top of another")
 		spawned_enemy_positions.append(pos_px)
-		EnemySpawner.spawn_enemy(EnemySpawner.enemy_stats.pick_random(), pos_px)
+		enemy_spawner.spawn_enemy(enemy_spawner.enemy_stats.pick_random(), pos_px)
 
 
 ## Spawn an object of the given type at the given location

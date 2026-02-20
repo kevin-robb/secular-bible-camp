@@ -1,10 +1,6 @@
+class_name EnemySpawner
 extends Node2D
 
-################################################
-# This is an autoloaded node that allows you
-# to spawn an enemy at mouse pos on pressing "T"
-# or num keys for specific entries in list
-################################################
 const ENEMY_SCENE : PackedScene = preload("res://Objects/Enemy/enemy.tscn")
 
 var enemy_stats: Array[EnemyStats] = [
@@ -42,6 +38,12 @@ func spawn_enemy(stats: EnemyStats, pos = null):
 	else:
 		spawned_enemy.global_position = pos
 	main_node.add_child.call_deferred(spawned_enemy)
+
+## Randomly choose an enemy from enemy_stats to spawn
+## @param pos Position [px] to spawn the enemy at
+func spawn_random_enemy(pos: Vector2) -> void:
+	spawn_enemy(enemy_stats.pick_random(), pos)
+
 
 ## Test whether the given position is valid for spawning an enemy.
 ## Ensures two enemies are not spawned on top of each other.
