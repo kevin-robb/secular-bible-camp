@@ -82,7 +82,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_jkdf5"]
+[sub_resource type="Resource" id="Resource_fdnlq"]
 resource_local_to_scene = true
 script = ExtResource("11_6iyac")
 category = 0
@@ -171,9 +171,9 @@ gradient_texture = ExtResource("2_21xkr")
 
 [node name="BreakableObject" parent="." instance=ExtResource("9_ynf5e")]
 position = Vector2(42, -18)
-stats = SubResource("Resource_jkdf5")
+stats = SubResource("Resource_fdnlq")
 
-[node name="EnemySpawner" type="Node" parent="."]
+[node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("13_fdnlq")
 
 [editable path="Background/SproutLandsTileMap"]

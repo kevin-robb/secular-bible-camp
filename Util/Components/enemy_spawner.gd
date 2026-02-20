@@ -15,10 +15,11 @@ var enemy_stats: Array[EnemyStats] = [
 ]
 
 ## Enemies will be added to Main so y sort works
-var main_node: Node2D
+@onready var main_node: Node2D = $".."
 
 func _ready() -> void:
-	main_node = get_tree().root.get_child(-1)
+	#main_node = get_tree().root.get_child(-1)
+	pass
 
 func _physics_process(_delta: float) -> void:
 	for i in enemy_stats.size():
@@ -31,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 ## Spawn an enemy of the given type at the given position.
 ## If position is not specified, spawn at mouse cursor.
 func spawn_enemy(stats: EnemyStats, pos = null):
+	await self.ready
 	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats
 	if pos == null:
