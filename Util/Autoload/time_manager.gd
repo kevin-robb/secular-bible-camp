@@ -11,7 +11,7 @@ signal night_start()
 ## Possible time intervals to use for emission frequency
 enum TIME_PRECISION {MINUTE, TEN_MINUTE, HOUR}
 ## New time will only be emitted when it is at least this different from the last emitted time
-@export var signal_precision: TIME_PRECISION = TIME_PRECISION.MINUTE
+@export var signal_precision: TIME_PRECISION = TIME_PRECISION.TEN_MINUTE
 
 ## Constant time conversion values for convenience
 const SECONDS_PER_MINUTE: int = 60

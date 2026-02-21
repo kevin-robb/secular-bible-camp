@@ -42,6 +42,7 @@ _data = {
 
 [sub_resource type="SystemFont" id="SystemFont_h6jt3"]
 font_names = PackedStringArray("Z003")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7w4jk"]
 font = SubResource("SystemFont_h6jt3")
@@ -51,6 +52,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_7w4jk"]
 font_names = PackedStringArray("Z003")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_2oafp"]
 font = SubResource("SystemFont_7w4jk")
