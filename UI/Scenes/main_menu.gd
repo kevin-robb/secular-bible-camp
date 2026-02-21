@@ -3,6 +3,7 @@ class_name MainMenu
 
 @onready var main_menu_margin_container: MarginContainer = $MainMenuMarginContainer
 @onready var options_menu: OptionsMenu = $OptionsMenu
+@onready var level_transition_anim_player: AnimationPlayer = $LevelTransitionFade/AnimationPlayer
 
 func _ready() -> void:
 	options_menu.exit_options_menu.connect(_on_options_menu_exit_button_pressed)
@@ -10,6 +11,8 @@ func _ready() -> void:
 ## Called when the Play button inside the MainMenu is pressed.
 ## Switches the scene to the main game
 func _on_play_button_pressed() -> void:
+	level_transition_anim_player.play("fade_out")
+	await level_transition_anim_player.animation_finished
 	get_tree().change_scene_to_packed(GlobalSettings.MAIN_SCENE)
 	#GlobalSettings.switch_scene(GlobalSettings.MAIN_SCENE)
 

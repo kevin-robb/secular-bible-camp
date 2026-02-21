@@ -1,5 +1,5 @@
 class_name EnemySpawner
-extends Node2D
+extends Node
 
 const ENEMY_SCENE : PackedScene = preload("res://Objects/Enemy/enemy.tscn")
 
@@ -28,13 +28,13 @@ func reset(node: Node) -> void:
 	# assign the new parent node
 	main_node = node
 
-func _physics_process(_delta: float) -> void:
-	for i in enemy_stats.size():
-		if Input.is_action_just_pressed("spawn_" + str(i+1)):
-			spawn_enemy(enemy_stats[i], get_global_mouse_position())
-	
-	if Input.is_action_just_pressed("spawn_enemy"):
-		spawn_enemy(enemy_stats.pick_random(), get_global_mouse_position())
+#func _physics_process(_delta: float) -> void:
+	#for i in enemy_stats.size():
+		#if Input.is_action_just_pressed("spawn_" + str(i+1)):
+			#spawn_enemy(enemy_stats[i], get_global_mouse_position())
+	#
+	#if Input.is_action_just_pressed("spawn_enemy"):
+		#spawn_enemy(enemy_stats.pick_random(), get_global_mouse_position())
 
 ## Spawn an enemy of the given type at the given position.
 ## @param stats Specific enemy to spawn

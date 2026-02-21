@@ -2,20 +2,20 @@ class_name WorldGeneration extends Node
 
 #@onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 #@onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
-@onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../../CanvasModulate_DayNightCycle"
+@onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../CanvasModulate_DayNightCycle"
 @onready var level_transition_anim_player: AnimationPlayer = $"../LevelTransitionFade/AnimationPlayer"
-@onready var enemy_spawner: EnemySpawner = $"../../EnemySpawner"
+@onready var enemy_spawner: EnemySpawner = $"../EnemySpawner"
 
 ##### TILE MAP LAYERS #####
-@onready var sprout_lands_tile_map: Node2D = $"../SproutLandsTileMap"
-@onready var tile_map_layer_grass: TileMapLayer = $"../SproutLandsTileMap/Grass"
-@onready var tile_map_layer_fences: TileMapLayer = $"../SproutLandsTileMap/Fence"
-@onready var tile_map_layer_stone: TileMapLayer = $"../SproutLandsTileMap/Stone"
-@onready var tile_map_layer_water: TileMapLayer = $"../SproutLandsTileMap/Water"
-@onready var tile_map_layer_soil: TileMapLayer = $"../SproutLandsTileMap/Soil"
-@onready var tile_map_layer_path: TileMapLayer = $"../SproutLandsTileMap/Path"
-@onready var tile_map_layer_bush: TileMapLayer = $"../SproutLandsTileMap/Bush"
-@onready var tile_map_layer_objects: TileMapLayer = $"../SproutLandsTileMap/Objects"
+@onready var sprout_lands_tile_map: Node2D = $"../Background/SproutLandsTileMap"
+@onready var tile_map_layer_grass: TileMapLayer = $"../Background/SproutLandsTileMap/Grass"
+@onready var tile_map_layer_fences: TileMapLayer = $"../Background/SproutLandsTileMap/Fence"
+@onready var tile_map_layer_stone: TileMapLayer = $"../Background/SproutLandsTileMap/Stone"
+@onready var tile_map_layer_water: TileMapLayer = $"../Background/SproutLandsTileMap/Water"
+@onready var tile_map_layer_soil: TileMapLayer = $"../Background/SproutLandsTileMap/Soil"
+@onready var tile_map_layer_path: TileMapLayer = $"../Background/SproutLandsTileMap/Path"
+@onready var tile_map_layer_bush: TileMapLayer = $"../Background/SproutLandsTileMap/Bush"
+@onready var tile_map_layer_objects: TileMapLayer = $"../Background/SproutLandsTileMap/Objects"
 
 ## Main scene for an object
 const BREAKABLE_OBJECT = preload("res://Objects/Objects/breakable_object.tscn")
@@ -208,6 +208,8 @@ func _ready() -> void:
 	clear_world()
 	# generate the initial world
 	generate_world()
+	# fade in from black
+	level_transition_anim_player.play_backwards("fade_out")
 
 ## Reset the world to a fresh random state
 func clear_and_generate_world() -> void:
