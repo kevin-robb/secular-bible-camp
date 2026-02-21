@@ -19,7 +19,7 @@ script = ExtResource("1_emb5i")
 item = ExtResource("2_emb5i")
 count_min = 1
 count_max = 1
-weight = 0.9
+weight = 0.3
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_hc1ct"]
@@ -27,7 +27,7 @@ script = ExtResource("1_emb5i")
 item = ExtResource("2_yqc7v")
 count_min = 1
 count_max = 1
-weight = 0.1
+weight = 0.7
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_emb5i"]

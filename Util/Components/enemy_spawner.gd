@@ -15,30 +15,35 @@ var enemy_stats: Array[EnemyStats] = [
 ]
 
 ## Enemies will be added to Main so y sort works
-@onready var main_node: Node2D = $".."
+@onready var main_node: Node
 
-func _ready() -> void:
-	#main_node = get_tree().root.get_child(-1)
-	pass
+## Init/Reset the node, by assigning the parent of all enemies, and clearing all existing enemies.
+func reset(node: Node) -> void:
+	assert(node)
+	# clear all previously spawned enemies
+	if main_node:
+		for c in main_node.get_children():
+			if c is Enemy:
+				c.queue_free()
+	# assign the new parent node
+	main_node = node
 
 func _physics_process(_delta: float) -> void:
 	for i in enemy_stats.size():
 		if Input.is_action_just_pressed("spawn_" + str(i+1)):
-			spawn_enemy(enemy_stats[i])
+			spawn_enemy(enemy_stats[i], get_global_mouse_position())
 	
 	if Input.is_action_just_pressed("spawn_enemy"):
-		spawn_enemy(enemy_stats.pick_random())
+		spawn_enemy(enemy_stats.pick_random(), get_global_mouse_position())
 
 ## Spawn an enemy of the given type at the given position.
-## If position is not specified, spawn at mouse cursor.
-func spawn_enemy(stats: EnemyStats, pos = null):
-	await self.ready
+## @param stats Specific enemy to spawn
+## @param pos Position [px] to spawn enemy at
+func spawn_enemy(stats: EnemyStats, pos: Vector2i):
+	assert(main_node, "WorldGeneration must first call EnemySpawner.reset() and provide the main_node to attach Enemy children to")
 	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats
-	if pos == null:
-		spawned_enemy.global_position = get_global_mouse_position()
-	else:
-		spawned_enemy.global_position = pos
+	spawned_enemy.global_position = pos
 	main_node.add_child.call_deferred(spawned_enemy)
 
 ## Randomly choose an enemy from enemy_stats to spawn

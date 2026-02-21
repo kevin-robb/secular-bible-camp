@@ -238,6 +238,7 @@ func clear_world() -> void:
 			c.call_deferred("queue_free")
 	MAP_GRASS.reset()
 	MAP_WATER.reset()
+	enemy_spawner.reset(main_node)
 
 #var fence_cells: Array[Vector2i] = []
 #func _process(_delta: float) -> void:
@@ -329,7 +330,7 @@ func generate_world() -> void:
 		var pos_px: Vector2i = pos_tls * TILESIZE_PX
 		assert(pos_px not in spawned_enemy_positions, "Attempting to spawn on enemy on top of another")
 		spawned_enemy_positions.append(pos_px)
-		enemy_spawner.spawn_enemy(enemy_spawner.enemy_stats.pick_random(), pos_px)
+		enemy_spawner.spawn_random_enemy(pos_px)
 
 
 ## Spawn an object of the given type at the given location

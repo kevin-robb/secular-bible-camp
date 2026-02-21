@@ -45,7 +45,7 @@ scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_2auns")
 region_rect = Rect2(208, 96, 16, 16)
 
-[node name="Label" type="Label" parent="."]
+[node name="CountLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 37.0
@@ -58,3 +58,12 @@ theme_override_constants/shadow_offset_x = 6
 theme_override_constants/shadow_offset_y = 6
 theme_override_font_sizes/font_size = 48
 text = "64"
+
+[node name="HoverLabel" type="Label" parent="."]
+layout_mode = 0
+offset_top = 57.0
+offset_right = 40.0
+offset_bottom = 77.6667
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
