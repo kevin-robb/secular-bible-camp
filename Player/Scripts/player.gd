@@ -35,6 +35,7 @@ func _ready():
 	Engine.time_scale = 0.1
 	inventory_ui.display_inventory(inventory)
 	UpgradeManager.player = self
+	InteractionManager.player = self
 
 
 func _process(_delta: float) -> void:

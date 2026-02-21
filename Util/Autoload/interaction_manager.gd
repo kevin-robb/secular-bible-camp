@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var player = get_tree().get_first_node_in_group("player")
+@onready var player: Player
 @onready var label: Label = $Label
 
 const BASE_TEXT = "[E] to "
@@ -20,6 +20,7 @@ func unregister_area(area: InteractionArea) -> void:
 		active_areas.remove_at(index)
 
 func _process(_delta: float) -> void:
+	if not player: return  # wait for the game to be active
 	if active_areas.size() > 0 and can_interact and not DialogManager.is_dialog_active:
 		active_areas.sort_custom(_sort_by_distance_to_player)
 		label.text = BASE_TEXT + active_areas[0].action_name

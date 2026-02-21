@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Secular Bible Camp"
-run/main_scene="res://Scenes/main.tscn"
+run/main_scene="uid://cms0jc56acibw"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,7 @@ InteractionManager="*res://Util/Autoload/interaction_manager.tscn"
 DialogManager="*res://Util/Autoload/dialog_manager.gd"
 DamageNumbers="*res://Util/Autoload/damage_numbers.gd"
 UpgradeManager="*res://Util/Autoload/upgrade_manager.gd"
+GlobalSettings="*res://Util/Autoload/global_settings.gd"
 
 [display]
 
