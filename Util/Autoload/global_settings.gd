@@ -4,8 +4,7 @@ extends Node
 
 
 ## Preloaded scenes
-const MAIN_SCENE: PackedScene = preload("res://Scenes/main.tscn")
-const MAIN_MENU: PackedScene = preload("res://UI/Scenes/main_menu.tscn")
+#const MAIN_MENU: PackedScene = preload("res://UI/Scenes/main_menu.tscn")
 
 #var MAIN_SCENE = load("res://Scenes/main.tscn").instantiate()
 #var MAIN_MENU = load("res://UI/Scenes/main_menu.tscn").instantiate()

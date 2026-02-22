@@ -1,0 +1,80 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0omnxmx0o04f"]
+
+[ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
+[ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
+[ext_resource type="PackedScene" uid="uid://1pjcwbbbjicc" path="res://UI/Scenes/options_menu.tscn" id="3_kb7ii"]
+[ext_resource type="PackedScene" uid="uid://bus54fh5v3s0b" path="res://UI/Scenes/keybindings_menu.tscn" id="4_14dti"]
+
+[sub_resource type="Animation" id="Animation_oynsq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ax8oh"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rl3xk"]
+_data = {
+&"RESET": SubResource("Animation_oynsq"),
+&"fade_out": SubResource("Animation_ax8oh")
+}
+
+[node name="ActiveSceneManager" type="Node" node_paths=PackedStringArray("initial_menu")]
+script = ExtResource("1_lly31")
+initial_menu = NodePath("Menus/MainMenu")
+
+[node name="LevelTransitionFade" type="Node" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="LevelTransitionFade"]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="LevelTransitionFade/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelTransitionFade"]
+libraries = {
+&"": SubResource("AnimationLibrary_rl3xk")
+}
+
+[node name="Menus" type="Node" parent="."]
+
+[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu") instance=ExtResource("2_0rp5t")]
+options_menu = NodePath("../OptionsMenu")
+
+[node name="OptionsMenu" parent="Menus" node_paths=PackedStringArray("keybindings_menu", "previous_menu") instance=ExtResource("3_kb7ii")]
+visible = false
+keybindings_menu = NodePath("../KeybindingsMenu")
+previous_menu = NodePath("../MainMenu")
+
+[node name="KeybindingsMenu" parent="Menus" node_paths=PackedStringArray("previous_menu") instance=ExtResource("4_14dti")]
+visible = false
+previous_menu = NodePath("../OptionsMenu")

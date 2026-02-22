@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Secular Bible Camp"
-run/main_scene="uid://cms0jc56acibw"
+run/main_scene="uid://d0omnxmx0o04f"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 

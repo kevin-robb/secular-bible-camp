@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://kyhmhag8d2e5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km5qv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuyhq"]
+bg_color = Color(1, 1, 1, 0.52549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eu6n5"]
+bg_color = Color(0, 0, 0, 0.505882)
+
+[sub_resource type="SystemFont" id="SystemFont_km5qv"]
+font_names = PackedStringArray("Ubuntu Sans Mono")
+subpixel_positioning = 0
+
+[node name="InputButton" type="Button"]
+custom_minimum_size = Vector2(0, 24)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+focus_mode = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_km5qv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tuyhq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tuyhq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_eu6n5")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ActionLabel" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = SubResource("SystemFont_km5qv")
+text = "action name"
+vertical_alignment = 1
+
+[node name="_Separator" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="InputLabel" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = SubResource("SystemFont_km5qv")
+text = "input key"
+vertical_alignment = 1

@@ -59,6 +59,10 @@ text = "Resolution"
 [node name="ResolutionOptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 
+[node name="KeybindingsButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Change Keybindings"
+
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Back"
@@ -66,4 +70,5 @@ text = "Back"
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
 [connection signal="item_selected" from="MarginContainer/VBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

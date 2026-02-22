@@ -1,7 +1,12 @@
 extends Control
 class_name OptionsMenu
 
-signal exit_options_menu
+## Reference to keybindings menu
+@export var keybindings_menu: KeybindingsMenu
+## Reference to previous scene to go Back to
+@export var previous_menu: Control
+
+@onready var active_scene_manager: MenuScenesManager = $"../.."
 
 ## Supported resolutions
 var resolutions: Array[Vector2i] = [
@@ -24,6 +29,7 @@ func _ready() -> void:
 	for r in resolutions:
 		resolution_option_button.add_item(str(r.x) + "x" + str(r.y))
 	set_volume_label(volume_slider.value)
+	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _on_volume_slider_value_changed(value: float) -> void:
@@ -49,7 +55,7 @@ func _on_resolution_option_button_item_selected(index: int) -> void:
 	DisplayServer.window_set_size(r)
 
 func _on_back_button_pressed() -> void:
-	#GlobalSettings.switch_scene(GlobalSettings.MAIN_MENU)
-	#get_tree().change_scene_to_packed(GlobalSettings.MAIN_MENU)
-	exit_options_menu.emit()
-	process_mode = Node.PROCESS_MODE_DISABLED
+	active_scene_manager.switch_active_scene.emit(self, previous_menu)
+
+func _on_keybindings_button_pressed() -> void:
+	active_scene_manager.switch_active_scene.emit(self, keybindings_menu)

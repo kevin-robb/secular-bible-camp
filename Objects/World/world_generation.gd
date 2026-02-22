@@ -3,8 +3,8 @@ class_name WorldGeneration extends Node
 #@onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
 #@onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../CanvasModulate_DayNightCycle"
-@onready var level_transition_anim_player: AnimationPlayer = $"../LevelTransitionFade/AnimationPlayer"
 @onready var enemy_spawner: EnemySpawner = $"../EnemySpawner"
+var level_transition_anim_player: AnimationPlayer
 
 ##### TILE MAP LAYERS #####
 @onready var sprout_lands_tile_map: Node2D = $"../Background/SproutLandsTileMap"
@@ -34,8 +34,9 @@ const OBJECT_STATS: Dictionary = {
 	"Workbench" : preload("res://Resources/ObjectStats/workbench.tres"),
 }
 
+
 ## Objects will be added to Main so y sort works
-var main_node: Node2D
+@onready var main_game_node: Node2D = $".."
 ## Reference to the player for resetting the world state
 var player : Player
 
@@ -176,6 +177,7 @@ const NUM_ENEMIES_TO_SPAWN: int = 20
 
 
 func _ready() -> void:
+	assert(level_transition_anim_player, "Must set MainGame.level_transition_anim_player before add_child")
 	var total_weight: float = 0.0
 	for w in OBJ_WEIGHTS.values():
 		total_weight += w
@@ -194,7 +196,7 @@ func _ready() -> void:
 
 	player = get_tree().get_first_node_in_group("player")
 	canvas_modulate_day_night_cycle.visible = true
-	main_node = get_tree().root.get_child(-1)
+	#main_game_node = get_tree().root.get_child(-1)
 	# get size of camera window in tiles
 	CAMERA_CENTER_PX = get_viewport().get_visible_rect().get_center()
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
@@ -232,7 +234,7 @@ func clear_world() -> void:
 	for c in sprout_lands_tile_map.get_children(true):
 		if c is TileMapLayer:
 			c.clear()
-	for c in main_node.get_children():
+	for c in main_game_node.get_children():
 		if c is BreakableObject or c is Enemy or c is ItemDrop:
 			c.call_deferred("queue_free")
 	for c in get_tree().root.get_children():
@@ -240,7 +242,7 @@ func clear_world() -> void:
 			c.call_deferred("queue_free")
 	MAP_GRASS.reset()
 	MAP_WATER.reset()
-	enemy_spawner.reset(main_node)
+	enemy_spawner.reset(main_game_node)
 
 #var fence_cells: Array[Vector2i] = []
 #func _process(_delta: float) -> void:
@@ -293,7 +295,7 @@ func generate_world() -> void:
 	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 	obj.stats = OBJECT_STATS["Boat"]
 	obj.global_position = boat_cell * TILESIZE_PX
-	main_node.add_child.call_deferred(obj)
+	main_game_node.add_child.call_deferred(obj)
 	
 	# randomly spawn trees, chests, etc
 	for cell in MAP_GRASS.possible_spawn_cells:
@@ -351,7 +353,7 @@ func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
 	if obj_key == "PicnicBlanket":  spawn_obj_at_pos("PicnicBasket", obj_center_tls)  # spawn a basket on it
 	if obj.stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 		obj.interaction_triggered.connect(clear_and_generate_world)
-	main_node.add_child.call_deferred(obj)
+	main_game_node.add_child.call_deferred(obj)
 
 
 ## Spawn an object of the given type randomly on the map.
