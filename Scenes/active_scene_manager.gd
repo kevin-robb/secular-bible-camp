@@ -22,11 +22,9 @@ func _ready() -> void:
 	for c in menus.get_children():
 		c.visible = false
 		c.process_mode = Node.PROCESS_MODE_DISABLED
-	#main_game.visible = false
-	#main_game.process_mode = Node.PROCESS_MODE_DISABLED
 	initial_menu.visible = true
 	initial_menu.process_mode = Node.PROCESS_MODE_INHERIT
-	Engine.time_scale = 0 if game_paused else 1
+	_toggle_pause(true)  # start paused
 	switch_active_scene.connect(_switch_menu_scene)
 	set_game_paused.connect(_toggle_pause)
 	start_game.connect(_start_game)
@@ -34,7 +32,13 @@ func _ready() -> void:
 ## Pause or un-pause the game
 func _toggle_pause(paused: bool) -> void:
 	game_paused = paused
-	Engine.time_scale = 0 if game_paused else 1
+	if game_paused:
+		Engine.time_scale = 0
+		TimeManager.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		Engine.time_scale = 1
+		TimeManager.start_game_time()
+		TimeManager.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _start_game(prev_scene: Control) -> void:
 	level_transition_anim_player.play("fade_out")

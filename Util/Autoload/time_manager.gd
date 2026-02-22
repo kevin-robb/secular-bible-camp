@@ -62,9 +62,13 @@ var last_time_interval: int = -1
 
 ## Set initial time and connect required signals
 func _ready() -> void:
-	ingame_time_seconds = INITIAL_HOUR * SECONDS_PER_HOUR
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
+
+## Function called when game starts
+func start_game_time() -> void:
+	real_seconds_since_game_start = 0.0
+	ingame_time_seconds = INITIAL_HOUR * SECONDS_PER_HOUR
 	# begin the background audio track for the initial day/night state
 	if is_nighttime(INITIAL_HOUR):
 		on_nighttime_start()
