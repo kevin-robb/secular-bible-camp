@@ -4,9 +4,7 @@ class_name KeybindingsMenu
 ## Reference to previous scene to go Back to
 @export var previous_menu: Control
 @onready var active_scene_manager: MenuScenesManager = $"../.."
-
 const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keybindings_menu_input_button.tscn")
-
 @onready var action_list: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList
 
 ## Whether currently remapping a key
@@ -17,11 +15,21 @@ var action_to_remap: String
 var remapping_button: Button
 
 func _ready() -> void:
-	create_action_list()
-	process_mode = Node.PROCESS_MODE_DISABLED
-	
-func create_action_list() -> void:
 	InputMap.load_from_project_settings()
+	_load_keybindings_from_settings()
+	_create_action_list()
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+## Read keybindings from config file, delete current bindings, and set them to the ones from file
+func _load_keybindings_from_settings() -> void:
+	var keybindings: Dictionary[StringName, InputEvent] = ConfigFileHandler.load_keybindings()
+	for action in keybindings.keys():
+		InputMap.action_erase_events(action)
+		InputMap.action_add_event(action, keybindings[action])
+
+## Generate the list of action-key buttons for the menu
+func _create_action_list() -> void:
+	#InputMap.load_from_project_settings()
 	for c in action_list.get_children():
 		c.queue_free()
 	
@@ -53,9 +61,11 @@ func _sanitize_action_name(action: String) -> String:
 				out += c
 	return out
 
+## When Back is pressed, switch to the previous menu
 func _on_back_button_pressed() -> void:
 	active_scene_manager.switch_active_scene.emit(self, previous_menu)
 
+## When an action-key button is pressed, begin listening for keypress to remap to
 func _on_input_button_pressed(button: Button, action: String) -> void:
 	if is_remapping: return
 	is_remapping = true
@@ -63,6 +73,7 @@ func _on_input_button_pressed(button: Button, action: String) -> void:
 	remapping_button = button
 	button.find_child("InputLabel").text = "Press key to bind..."
 
+## During keymapping, listen for keypress event to complete the keybind
 func _input(event: InputEvent) -> void:
 	if not is_remapping: return
 	if (
@@ -75,13 +86,17 @@ func _input(event: InputEvent) -> void:
 		
 		InputMap.action_erase_events(action_to_remap)
 		InputMap.action_add_event(action_to_remap, event)
+		ConfigFileHandler.save_keybinding(action_to_remap, event)
 		_update_action_list(remapping_button, event)
 		is_remapping = false
 		
 		accept_event()  # stop the event propagating further up the tree
 
+## When a rebind is complete, call this to update its text to the new key
 func _update_action_list(button: Button, event: InputEvent) -> void:
 	button.find_child("InputLabel").text = event.as_text().trim_suffix(" (Physical)")
 
+## When Reset is pressed, revert all keybindings to default
 func _on_reset_button_pressed() -> void:
-	create_action_list()
+	ConfigFileHandler.init_keybinding_config()
+	_create_action_list()

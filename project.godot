@@ -28,6 +28,7 @@ DialogManager="*res://Util/Autoload/dialog_manager.gd"
 DamageNumbers="*res://Util/Autoload/damage_numbers.gd"
 UpgradeManager="*res://Util/Autoload/upgrade_manager.gd"
 GlobalSettings="*res://Util/Autoload/global_settings.gd"
+ConfigFileHandler="*res://Util/Autoload/config_file_handler.gd"
 
 [display]
 

@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="13_3osdq"]
 [ext_resource type="Resource" uid="uid://dk0dgfac1g1om" path="res://Resources/WeaponStats/spinner.tres" id="14_8viyr"]
 [ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
-[ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Resources/WeaponStats/axe.tres" id="15_sm0op"]
+[ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Util/axe.tres" id="15_sm0op"]
 [ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
 [ext_resource type="Resource" uid="uid://cau25n72bvef1" path="res://Resources/WeaponStats/hoe.tres" id="16_76lrf"]
 [ext_resource type="Resource" uid="uid://bamabai3lsn04" path="res://Resources/WeaponStats/old_gun.tres" id="17_755ss"]

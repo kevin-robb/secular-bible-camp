@@ -1,23 +1,23 @@
 [gd_resource type="Resource" script_class="WeaponStats" load_steps=6 format=3 uid="uid://dvmnlm8fv545r"]
 
-[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_i3hhe"]
-[ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="2_fvo7x"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_la768"]
-[ext_resource type="Script" uid="uid://cqu3px3lruqdn" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_ogelx"]
+[ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_liiqy"]
+[ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="2_r5dpm"]
+[ext_resource type="Script" uid="uid://cqu3px3lruqdn" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_22p1i"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_xpvbr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_la768"]
-atlas = ExtResource("2_la768")
+atlas = ExtResource("4_xpvbr")
 region = Rect2(32, 0, 16, 16)
 
 [resource]
-script = ExtResource("2_fvo7x")
+script = ExtResource("2_r5dpm")
 display_name = "Axe"
 texture = SubResource("AtlasTexture_la768")
 type = 1
 unlocked = false
 attributes = Array[int]([1])
 player_use_animation = "axe"
-starting_upgrades = Array[ExtResource("3_ogelx")]([])
+starting_upgrades = Array[ExtResource("3_22p1i")]([])
 firing_cooldown = 1.0
 damage = 5.0
 knockback = 10.0
@@ -26,7 +26,7 @@ crit_chance = 0.3
 crit_damage_mult = 2.0
 lifetime = 0.1
 spawn_dist_from_player = 10.0
-bullet_variants = Array[ExtResource("1_i3hhe")]([])
+bullet_variants = Array[ExtResource("1_liiqy")]([])
 has_physics_collision = false
 speed = 200.0
 max_pierce = 1

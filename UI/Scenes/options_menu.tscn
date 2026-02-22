@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://1pjcwbbbjicc"]
+[gd_scene load_steps=5 format=3 uid="uid://1pjcwbbbjicc"]
 
 [ext_resource type="Script" uid="uid://1svekmlm3vq7" path="res://UI/Scenes/options_menu.gd" id="1_acbx6"]
 [ext_resource type="FontFile" uid="uid://bqwsa1p5dxurc" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_cim28"]
+[ext_resource type="PackedScene" uid="uid://q63v6n5kokki" path="res://UI/Scenes/volume_label_with_slider.tscn" id="3_qdp0k"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qdp0k"]
 font = ExtResource("2_cim28")
@@ -39,18 +40,21 @@ text = "Options"
 label_settings = SubResource("LabelSettings_qdp0k")
 horizontal_alignment = 1
 
-[node name="VolumeLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="MasterVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
-text = "Volume"
+volume_type = "master"
 
-[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer"]
+[node name="MusicVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
-min_value = -50.0
-max_value = 50.0
+volume_type = "music"
+
+[node name="SfxVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+layout_mode = 2
+volume_type = "sfx"
 
 [node name="MuteCheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Mute"
+text = "Mute all audio"
 
 [node name="ResolutionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -67,7 +71,6 @@ text = "Change Keybindings"
 layout_mode = 2
 text = "Back"
 
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
 [connection signal="item_selected" from="MarginContainer/VBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
