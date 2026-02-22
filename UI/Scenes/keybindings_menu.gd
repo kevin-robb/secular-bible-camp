@@ -26,13 +26,31 @@ func create_action_list() -> void:
 		c.queue_free()
 	
 	for action in InputMap.get_actions():
+		if action.substr(0, 3) == "ui_": continue  # skip built-in
 		var button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
 		var action_label = button.find_child("ActionLabel")
 		var input_label = button.find_child("InputLabel")
-		action_label.text = action
+		action_label.text = _sanitize_action_name(action)
 		var events = InputMap.action_get_events(action)
-		input_label.text = "" if events.is_empty() else events[0].as_text()
+		input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 		action_list.add_child(button)
+
+## Clean up the official input map's action_name into a more display-friendly version
+func _sanitize_action_name(action: String) -> String:
+	var out: String = ""
+	var start_of_word := true
+	for c in action:
+		if c == '_':
+			if not start_of_word:
+				out += ' '
+			start_of_word = true
+		else:
+			if start_of_word:
+				start_of_word = false
+				out += c.to_upper()
+			else:
+				out += c
+	return out
 
 
 func _on_back_button_pressed() -> void:

@@ -44,9 +44,9 @@ func _ready() -> void:
 
 ## Check for new keypresses to possibly change the active weapon
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("scroll_up"):
+	if Input.is_action_just_pressed("next_weapon"):
 		change_current_weapon(+1)
-	elif Input.is_action_just_pressed("scroll_down"):
+	elif Input.is_action_just_pressed("previous_weapon"):
 		change_current_weapon(-1)
 
 ## In response to a scroll, change the active weapon
