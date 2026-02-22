@@ -12,9 +12,9 @@ const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keyb
 ## Whether currently remapping a key
 var is_remapping := false
 ## If set, action being remapped
-var action_to_remap = null
+var action_to_remap: String
 ## If set, button to remap
-var remapping_button = null
+var remapping_button: Button
 
 func _ready() -> void:
 	create_action_list()
@@ -34,6 +34,7 @@ func create_action_list() -> void:
 		var events = InputMap.action_get_events(action)
 		input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 		action_list.add_child(button)
+		button.pressed.connect(_on_input_button_pressed.bind(button, action))
 
 ## Clean up the official input map's action_name into a more display-friendly version
 func _sanitize_action_name(action: String) -> String:
@@ -52,6 +53,35 @@ func _sanitize_action_name(action: String) -> String:
 				out += c
 	return out
 
-
 func _on_back_button_pressed() -> void:
 	active_scene_manager.switch_active_scene.emit(self, previous_menu)
+
+func _on_input_button_pressed(button: Button, action: String) -> void:
+	if is_remapping: return
+	is_remapping = true
+	action_to_remap = action
+	remapping_button = button
+	button.find_child("InputLabel").text = "Press key to bind..."
+
+func _input(event: InputEvent) -> void:
+	if not is_remapping: return
+	if (
+		event is InputEventKey or 
+		(event is InputEventMouseButton and event.pressed)
+	):
+		# turn double-click into single-click
+		if event is InputEventMouseButton and event.double_click:
+			event.double_click = false
+		
+		InputMap.action_erase_events(action_to_remap)
+		InputMap.action_add_event(action_to_remap, event)
+		_update_action_list(remapping_button, event)
+		is_remapping = false
+		
+		accept_event()  # stop the event propagating further up the tree
+
+func _update_action_list(button: Button, event: InputEvent) -> void:
+	button.find_child("InputLabel").text = event.as_text().trim_suffix(" (Physical)")
+
+func _on_reset_button_pressed() -> void:
+	create_action_list()
