@@ -33,10 +33,10 @@ func _ready():
 func _process(_delta: float) -> void:
 	#if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("ui_focus_next"):
 		#toggle_crafting_menu(true)
-	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("toggle_noclip"):
+	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("dev_toggle_noclip"):
 			floor_collision.disabled = !floor_collision.disabled
 			print("Noclip: " + str(floor_collision.disabled))
-	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("toggle_godmode"):
+	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("dev_toggle_godmode"):
 			hit_collision.disabled = !hit_collision.disabled
 			print("Godmode: " + str(hit_collision.disabled))
 

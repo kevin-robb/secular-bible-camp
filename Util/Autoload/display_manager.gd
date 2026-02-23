@@ -11,15 +11,13 @@ func _ready() -> void:
 		get_window().grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 
-func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("toggle_fullscreen"):
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_fullscreen"):
 		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	elif Input.is_action_just_pressed("ui_cancel"):
-		get_tree().quit()  # kill the game on q/Escape
-	elif Input.is_action_just_pressed("toggle_visible_collisions") and allow_dev_actions:
+	elif event.is_action_pressed("dev_toggle_visible_collisions") and allow_dev_actions:
 		toggle_2d_collision_shape_visibility()
 
 

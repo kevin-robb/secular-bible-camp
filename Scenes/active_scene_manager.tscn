@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://d0omnxmx0o04f"]
+[gd_scene load_steps=9 format=3 uid="uid://d0omnxmx0o04f"]
 
 [ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
 [ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
 [ext_resource type="PackedScene" uid="uid://1pjcwbbbjicc" path="res://UI/Scenes/options_menu.tscn" id="3_kb7ii"]
 [ext_resource type="PackedScene" uid="uid://bus54fh5v3s0b" path="res://UI/Scenes/keybindings_menu.tscn" id="4_14dti"]
+[ext_resource type="PackedScene" uid="uid://b2edxkklwr2pu" path="res://UI/Scenes/pause_menu.tscn" id="5_k5tjc"]
 
 [sub_resource type="Animation" id="Animation_oynsq"]
 length = 0.001
@@ -67,8 +68,9 @@ libraries = {
 
 [node name="Menus" type="Node" parent="."]
 
-[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu") instance=ExtResource("2_0rp5t")]
+[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "game_scene") instance=ExtResource("2_0rp5t")]
 options_menu = NodePath("../OptionsMenu")
+game_scene = NodePath("../GameActivePlaceholder")
 
 [node name="OptionsMenu" parent="Menus" node_paths=PackedStringArray("keybindings_menu", "previous_menu") instance=ExtResource("3_kb7ii")]
 visible = false
@@ -78,3 +80,14 @@ previous_menu = NodePath("../MainMenu")
 [node name="KeybindingsMenu" parent="Menus" node_paths=PackedStringArray("previous_menu") instance=ExtResource("4_14dti")]
 visible = false
 previous_menu = NodePath("../OptionsMenu")
+
+[node name="PauseMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "main_menu", "previous_menu") instance=ExtResource("5_k5tjc")]
+visible = false
+options_menu = NodePath("../OptionsMenu")
+main_menu = NodePath("../MainMenu")
+previous_menu = NodePath("../GameActivePlaceholder")
+
+[node name="GameActivePlaceholder" type="Control" parent="Menus"]
+visible = false
+layout_mode = 3
+anchors_preset = 0

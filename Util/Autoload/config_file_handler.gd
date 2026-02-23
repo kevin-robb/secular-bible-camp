@@ -25,7 +25,7 @@ func _ready() -> void:
 		config.save(SETTINGS_FILE_PATH)
 		#config.set_value("video", "fullscreen", true)
 		init_keybinding_config()
-		print("Created settings.ini file on disk")
+		print("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
 	else:
 		config.load(SETTINGS_FILE_PATH)
 
