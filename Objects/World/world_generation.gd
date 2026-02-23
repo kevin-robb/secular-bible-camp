@@ -215,6 +215,8 @@ func _ready() -> void:
 
 ## Reset the world to a fresh random state
 func clear_and_generate_world() -> void:
+	# disable player's processes so enemies can't kill player while it fades to black
+	player.process_mode = Node.PROCESS_MODE_DISABLED
 	# fade to black, wait before doing anything
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
@@ -223,6 +225,8 @@ func clear_and_generate_world() -> void:
 	generate_world()
 	# put the player back at 0,0
 	player.global_position = Vector2(0, 0)
+	# re-enable the player's processes
+	player.process_mode = Node.PROCESS_MODE_INHERIT
 	# fade back from black, don't wait
 	level_transition_anim_player.play_backwards("fade_out")
 

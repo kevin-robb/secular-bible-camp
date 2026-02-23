@@ -29,8 +29,7 @@ signal interaction_triggered()
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 
 ## Reference to the player node
-@onready var player : Player = get_tree().get_first_node_in_group("player")
-@onready var player_hud : PlayerHUD = get_tree().get_first_node_in_group("player_hud")
+@onready var player: Player
 ## Whether this object is "alive"; set to false after broken or interaction
 var alive := true
 ## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
@@ -110,6 +109,7 @@ func setup_from_stats():
 			interaction_area.action_name = stats.interact_text
 			
 		if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			var player_hud : PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			## Open/close crafting menu based on proximity to workbench
 			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
 			interaction_area.use_only_for_proximity = true
@@ -182,6 +182,7 @@ func _play_interact_anim() -> bool:
 func _on_interact() -> void:
 	match(stats.interact_behavior):
 		ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			if not player: player = get_tree().get_first_node_in_group("player")
 			player.toggle_crafting_menu(true)
 		ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 			interaction_triggered.emit() # nothing else needed; node will be culled along with everything else
