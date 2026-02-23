@@ -32,7 +32,7 @@ func _ready():
 
 
 func _physics_process(_delta: float) -> void:
-	if !player.alive || player.crafting:
+	if !player.alive: # || player.crafting:
 		return
 	# For a weapon with negligible cooldown time, constantly advertise when the action is pressed.
 	if !has_cooldown:

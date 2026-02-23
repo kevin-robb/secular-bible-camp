@@ -30,6 +30,7 @@ signal interaction_triggered()
 
 ## Reference to the player node
 @onready var player : Player = get_tree().get_first_node_in_group("player")
+@onready var player_hud : PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 ## Whether this object is "alive"; set to false after broken or interaction
 var alive := true
 ## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
@@ -110,7 +111,7 @@ func setup_from_stats():
 			
 		if stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
 			## Open/close crafting menu based on proximity to workbench
-			interaction_area.area_registered.connect(player.toggle_crafting_menu)
+			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
 			interaction_area.use_only_for_proximity = true
 	else:
 		interaction_area.queue_free()

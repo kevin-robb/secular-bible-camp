@@ -1,0 +1,204 @@
+[gd_scene load_steps=19 format=3 uid="uid://b2nhcmd6sys5a"]
+
+[ext_resource type="Script" uid="uid://bohfqcf4tgdvr" path="res://UI/Scenes/player_hud.gd" id="1_vuljm"]
+[ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://UI/Scenes/daynightcycle_ui.tscn" id="1_x1e7m"]
+[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="2_vuljm"]
+[ext_resource type="Script" uid="uid://chwj0ussonmos" path="res://UI/Scripts/inventory_display.gd" id="3_m6j81"]
+[ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="4_gif84"]
+[ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="5_pmv7j"]
+[ext_resource type="Script" uid="uid://b7aji0bsexqbo" path="res://UI/Scripts/stats_menu_display.gd" id="6_6gsdm"]
+[ext_resource type="PackedScene" uid="uid://d007k3qs1vutk" path="res://UI/Scenes/stats_menu_entry.tscn" id="7_p0vtf"]
+[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="8_541kd"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="9_13xen"]
+[ext_resource type="Script" uid="uid://2iybdgv2iwnv" path="res://UI/Scripts/upgrades_display.gd" id="10_45lrf"]
+[ext_resource type="PackedScene" uid="uid://bu678h6ermwno" path="res://UI/Scenes/active_weapon_display.tscn" id="11_f5886"]
+[ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="12_iea7i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
+atlas = ExtResource("8_541kd")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76lrf"]
+atlas = ExtResource("8_541kd")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
+atlas = ExtResource("9_13xen")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_755ss"]
+atlas = ExtResource("9_13xen")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qemgg"]
+atlas = ExtResource("9_13xen")
+region = Rect2(32, 96, 16, 16)
+
+[node name="PlayerHUD" type="CanvasLayer"]
+script = ExtResource("1_vuljm")
+
+[node name="FullScreenWidth" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -640.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DayNightCycleUI" parent="FullScreenWidth" instance=ExtResource("1_x1e7m")]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 16.0
+offset_bottom = 15.0
+
+[node name="InventoryControl" type="Control" parent="FullScreenWidth"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 232.0
+offset_right = 320.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_vuljm")
+
+[node name="InventoryDisplay" type="Control" parent="FullScreenWidth/InventoryControl" node_paths=PackedStringArray("slot_parent")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 59.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_m6j81")
+slot_parent = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FullScreenWidth/InventoryControl/InventoryDisplay"]
+layout_direction = 1
+layout_mode = 0
+offset_left = -254.0
+offset_right = 254.0
+offset_bottom = 60.0
+theme_override_constants/separation = 4
+alignment = 1
+script = ExtResource("4_gif84")
+
+[node name="ItemSlot" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot2" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot3" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot4" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot5" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot6" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot7" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ItemSlot8" parent="FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("5_pmv7j")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CurrentWeaponLabel" type="Label" parent="FullScreenWidth/InventoryControl"]
+visible = false
+layout_mode = 0
+offset_left = 495.0
+offset_top = 43.0
+offset_right = 635.0
+offset_bottom = 126.0
+text = "Current Weapon Label"
+horizontal_alignment = 2
+vertical_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label_FPS" type="Label" parent="FullScreenWidth"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 64.0
+offset_right = 58.0
+offset_bottom = 87.0
+text = "FPS"
+
+[node name="StatsMenuDisplay" type="Control" parent="FullScreenWidth"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+script = ExtResource("6_6gsdm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FullScreenWidth/StatsMenuDisplay"]
+layout_mode = 1
+offset_right = 60.0
+offset_bottom = 188.0
+
+[node name="StatsMenuEntry" parent="FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("7_p0vtf")]
+layout_mode = 2
+stat_key = "Damage"
+texture = SubResource("AtlasTexture_sm0op")
+
+[node name="StatsMenuEntry2" parent="FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("7_p0vtf")]
+layout_mode = 2
+stat_key = "PlayerSpeed"
+texture = SubResource("AtlasTexture_76lrf")
+
+[node name="StatsMenuEntry3" parent="FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("7_p0vtf")]
+layout_mode = 2
+stat_key = "Piercing"
+texture = SubResource("AtlasTexture_efx54")
+
+[node name="StatsMenuEntry4" parent="FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("7_p0vtf")]
+layout_mode = 2
+stat_key = "BulletSpeed"
+texture = SubResource("AtlasTexture_755ss")
+
+[node name="StatsMenuEntry5" parent="FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("7_p0vtf")]
+layout_mode = 2
+stat_key = "Health"
+texture = SubResource("AtlasTexture_qemgg")
+
+[node name="UpgradesDisplayControl" type="Control" parent="FullScreenWidth"]
+anchors_preset = 0
+offset_left = 134.0
+offset_top = 17.0
+offset_right = 174.0
+offset_bottom = 57.0
+script = ExtResource("10_45lrf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FullScreenWidth/UpgradesDisplayControl"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ActiveWeaponDisplay" parent="FullScreenWidth" instance=ExtResource("11_f5886")]
+
+[node name="CraftingMenu" parent="." instance=ExtResource("12_iea7i")]

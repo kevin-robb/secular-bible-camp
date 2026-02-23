@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene load_steps=32 format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
@@ -12,32 +12,20 @@
 [ext_resource type="Resource" uid="uid://cve0rukfuwve0" path="res://Resources/WeaponStats/machine_gun.tres" id="9_dj0eo"]
 [ext_resource type="Script" uid="uid://i7kobwxyqksq" path="res://Player/weapon_manager.gd" id="10_n471f"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="11_7emwf"]
-[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="12_ixdkl"]
 [ext_resource type="Resource" uid="uid://di8qxum2o13ku" path="res://Resources/WeaponStats/big_shot.tres" id="12_o28un"]
-[ext_resource type="Script" uid="uid://chwj0ussonmos" path="res://UI/Scripts/inventory_display.gd" id="12_pqah6"]
-[ext_resource type="PackedScene" uid="uid://xieyefjkh2a1" path="res://UI/Scenes/item_slot.tscn" id="13_3osdq"]
 [ext_resource type="Resource" uid="uid://dk0dgfac1g1om" path="res://Resources/WeaponStats/spinner.tres" id="14_8viyr"]
-[ext_resource type="Script" uid="uid://cuv20kdi2h24s" path="res://UI/item_bar.gd" id="14_oxda4"]
 [ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Util/axe.tres" id="15_sm0op"]
-[ext_resource type="PackedScene" uid="uid://drlfovyb0gbep" path="res://UI/Scenes/crafting_menu.tscn" id="15_u7xu4"]
 [ext_resource type="Resource" uid="uid://cau25n72bvef1" path="res://Resources/WeaponStats/hoe.tres" id="16_76lrf"]
 [ext_resource type="Resource" uid="uid://bamabai3lsn04" path="res://Resources/WeaponStats/old_gun.tres" id="17_755ss"]
 [ext_resource type="Resource" uid="uid://bajmrm5gjkmyx" path="res://Resources/WeaponStats/watering_can.tres" id="17_bbimk"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
-[ext_resource type="PackedScene" uid="uid://ceolcwatpaicu" path="res://UI/Scenes/daynightcycle_ui.tscn" id="20_7emwf"]
-[ext_resource type="Script" uid="uid://b7aji0bsexqbo" path="res://UI/Scripts/stats_menu_display.gd" id="21_gpjlu"]
-[ext_resource type="PackedScene" uid="uid://d007k3qs1vutk" path="res://UI/Scenes/stats_menu_entry.tscn" id="21_hshwv"]
-[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="22_qemgg"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="23_8viyr"]
-[ext_resource type="Script" uid="uid://2iybdgv2iwnv" path="res://UI/Scripts/upgrades_display.gd" id="26_sm0op"]
-[ext_resource type="PackedScene" uid="uid://bu678h6ermwno" path="res://UI/Scenes/active_weapon_display.tscn" id="28_efx54"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ix7w"]
-radius = 4.0
-height = 14.0
+radius = 5.0
+height = 10.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7emwf"]
 blend_mode = 1
@@ -87,34 +75,13 @@ scale_over_velocity_curve = SubResource("CurveXYZTexture_k12tt")
 color_initial_ramp = SubResource("GradientTexture1D_6iyac")
 alpha_curve = SubResource("CurveTexture_hptm8")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
-atlas = ExtResource("22_qemgg")
-region = Rect2(96, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_76lrf"]
-atlas = ExtResource("22_qemgg")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_efx54"]
-atlas = ExtResource("23_8viyr")
-region = Rect2(16, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_755ss"]
-atlas = ExtResource("23_8viyr")
-region = Rect2(16, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qemgg"]
-atlas = ExtResource("23_8viyr")
-region = Rect2(32, 96, 16, 16)
-
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("inventory_ui") groups=["player"]]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 z_index = 2
 y_sort_enabled = true
 collision_layer = 5
 collision_mask = 128
 up_direction = Vector2(0, 1)
 script = ExtResource("1_8rogi")
-inventory_ui = NodePath("CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay")
 
 [node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("18_b1ygp")]
 health = NodePath("../Health")
@@ -175,173 +142,3 @@ lifetime = 0.5
 preprocess = 0.5
 visibility_rect = Rect2(-350, -200, 700, 400)
 process_material = SubResource("ParticleProcessMaterial_sm0op")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="FullScreenWidth" type="Control" parent="CanvasLayer"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -640.0
-offset_bottom = -360.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="DayNightCycleUI" parent="CanvasLayer/FullScreenWidth" instance=ExtResource("20_7emwf")]
-layout_mode = 1
-offset_left = 16.0
-offset_top = 15.0
-offset_right = 16.0
-offset_bottom = 15.0
-
-[node name="InventoryControl" type="Control" parent="CanvasLayer/FullScreenWidth"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 320.0
-offset_top = 232.0
-offset_right = 320.0
-offset_bottom = 232.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme = ExtResource("12_ixdkl")
-
-[node name="InventoryDisplay" type="Control" parent="CanvasLayer/FullScreenWidth/InventoryControl" node_paths=PackedStringArray("slot_parent")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = 59.0
-offset_bottom = 59.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("12_pqah6")
-slot_parent = NodePath("HBoxContainer")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay"]
-layout_direction = 1
-layout_mode = 0
-offset_left = -254.0
-offset_right = 254.0
-offset_bottom = 60.0
-theme_override_constants/separation = 4
-alignment = 1
-script = ExtResource("14_oxda4")
-
-[node name="ItemSlot" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot2" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot3" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot4" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot5" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot6" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot7" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ItemSlot8" parent="CanvasLayer/FullScreenWidth/InventoryControl/InventoryDisplay/HBoxContainer" instance=ExtResource("13_3osdq")]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="CurrentWeaponLabel" type="Label" parent="CanvasLayer/FullScreenWidth/InventoryControl"]
-visible = false
-layout_mode = 0
-offset_left = 495.0
-offset_top = 43.0
-offset_right = 635.0
-offset_bottom = 126.0
-text = "Current Weapon Label"
-horizontal_alignment = 2
-vertical_alignment = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Label_FPS" type="Label" parent="CanvasLayer/FullScreenWidth"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 64.0
-offset_right = 58.0
-offset_bottom = 87.0
-text = "FPS"
-
-[node name="StatsMenuDisplay" type="Control" parent="CanvasLayer/FullScreenWidth" node_paths=PackedStringArray("health_node", "player_movement")]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-grow_vertical = 0
-script = ExtResource("21_gpjlu")
-health_node = NodePath("../../../Health")
-player_movement = NodePath("../../../PlayerMovement")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay"]
-layout_mode = 1
-offset_right = 60.0
-offset_bottom = 188.0
-
-[node name="StatsMenuEntry" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("21_hshwv")]
-layout_mode = 2
-stat_key = "Damage"
-texture = SubResource("AtlasTexture_sm0op")
-
-[node name="StatsMenuEntry2" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("21_hshwv")]
-layout_mode = 2
-stat_key = "PlayerSpeed"
-texture = SubResource("AtlasTexture_76lrf")
-
-[node name="StatsMenuEntry3" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("21_hshwv")]
-layout_mode = 2
-stat_key = "Piercing"
-texture = SubResource("AtlasTexture_efx54")
-
-[node name="StatsMenuEntry4" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("21_hshwv")]
-layout_mode = 2
-stat_key = "BulletSpeed"
-texture = SubResource("AtlasTexture_755ss")
-
-[node name="StatsMenuEntry5" parent="CanvasLayer/FullScreenWidth/StatsMenuDisplay/VBoxContainer" instance=ExtResource("21_hshwv")]
-layout_mode = 2
-stat_key = "Health"
-texture = SubResource("AtlasTexture_qemgg")
-
-[node name="UpgradesDisplayControl" type="Control" parent="CanvasLayer/FullScreenWidth"]
-anchors_preset = 0
-offset_left = 134.0
-offset_top = 17.0
-offset_right = 174.0
-offset_bottom = 57.0
-script = ExtResource("26_sm0op")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/FullScreenWidth/UpgradesDisplayControl"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ActiveWeaponDisplay" parent="CanvasLayer/FullScreenWidth" instance=ExtResource("28_efx54")]
-
-[node name="CraftingMenu" parent="CanvasLayer" instance=ExtResource("15_u7xu4")]

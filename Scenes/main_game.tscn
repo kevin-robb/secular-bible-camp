@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c1mibcolpj6l1"]
+[gd_scene load_steps=8 format=3 uid="uid://c1mibcolpj6l1"]
 
 [ext_resource type="Script" uid="uid://dbtiwvsn4d2e6" path="res://UI/Scenes/day_night_cycle.gd" id="1_bb2iq"]
 [ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/UI/daynight_cycle_gradient.tres" id="2_18r40"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bstm80cs1caqv" path="res://Util/Components/enemy_spawner.gd" id="4_73nn6"]
 [ext_resource type="PackedScene" uid="uid://csv8m50kp3gk4" path="res://addons/sprout_lands_premium_tilesets/base/scenes/sprout_lands_tile_map.tscn" id="5_r0mdn"]
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="6_0xqxu"]
+[ext_resource type="PackedScene" uid="uid://b2nhcmd6sys5a" path="res://UI/Scenes/player_hud.tscn" id="7_18r40"]
 
 [node name="MainGame" type="Node2D"]
 z_as_relative = false
@@ -29,5 +30,7 @@ z_index = -2
 [node name="SproutLandsTileMap" parent="Background" instance=ExtResource("5_r0mdn")]
 
 [node name="Player" parent="." instance=ExtResource("6_0xqxu")]
+
+[node name="PlayerHUD" parent="." groups=["player_hud"] instance=ExtResource("7_18r40")]
 
 [editable path="Background/SproutLandsTileMap"]

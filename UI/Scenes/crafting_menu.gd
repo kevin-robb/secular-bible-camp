@@ -1,5 +1,8 @@
 extends Control
 
+## Signal to emit when the crafting menu is shown/hidden
+## Listened to by PlayerWeaponManager to disable attacking while on menu.
+signal crafting_menu_shown(shown: bool)
 
 @onready var ingredient_container: VBoxContainer = $PanelContainer/VBoxContainer/Ingredients/ScrollContainer/IngredientContainer
 @onready var recipe_container: HBoxContainer = $PanelContainer/VBoxContainer/Recipes/ScrollContainer/RecipeContainer
@@ -105,8 +108,10 @@ func on_inventory_updated() -> void:
 func show_crafting() -> void:
 	crafting = true
 	animation_player.play("show", -1, 1, false)
+	crafting_menu_shown.emit(true)
 
 
 func hide_crafting() -> void:
 	crafting = false
 	animation_player.play("show", -1, -1, true)
+	crafting_menu_shown.emit(false)

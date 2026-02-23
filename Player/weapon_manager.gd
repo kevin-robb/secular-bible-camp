@@ -13,14 +13,29 @@ class_name WeaponManager
 
 @onready var player : Player = get_owner()
 @onready var label: Label # = $"../CanvasLayer/FullScreenWidth/InventoryControl/CurrentWeaponLabel"
-@onready var stats_menu: Control = $"../CanvasLayer/FullScreenWidth/StatsMenuDisplay"
-@onready var active_weapon_display: ActiveWeaponDisplay = $"../CanvasLayer/FullScreenWidth/ActiveWeaponDisplay"
+## Stats menu in PlayerHUD, should be assigned at init
+@onready var stats_menu: Control # = $"../CanvasLayer/FullScreenWidth/StatsMenuDisplay"
+## Weapon display in PlayerHUD, should be assigned at init
+@onready var active_weapon: ActiveWeaponDisplay # = $"../CanvasLayer/FullScreenWidth/ActiveWeaponDisplay"
 
 var current_weapon_index: int = -1
 var current_weapon: Weapon
 var weapons: Array[Weapon]
 
+## Whether the player can currently use the weapon.
+## TODO This should be false while hovering over menus and such.
+##      For now it is just disabled while menu is open, regardless of mouse pos.
+var can_fire := false
+
+func toggle_weapons_disabled(disable: bool) -> void:
+	can_fire = not disable
+	if can_fire:
+		process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		process_mode = Node.PROCESS_MODE_DISABLED
+
 func _ready() -> void:
+	toggle_weapons_disabled(true)
 	assert(weapon_stats_list and !weapon_stats_list.is_empty())
 	var used_names: Array[String] = []
 	# init all weapons, and disable them by default
@@ -35,12 +50,17 @@ func _ready() -> void:
 		add_child(wp)
 		weapons.append(wp)
 	assert(current_weapon_index >= 0, "No initially unlocked weapon was found")
-	if stats_menu: await stats_menu.ready
-	if active_weapon_display: await active_weapon_display.ready
-	set_current_weapon()
-
 	assert(player)
 	UpgradeManager.unlock_weapon.connect(_unlock_weapon)
+
+## Initialize by activating the starting weapon.
+## Must wait on stats_menu and active_weapon_display or the HUD will not be setup correctly.
+func init(stats_menu_display: Control, active_weapon_display: ActiveWeaponDisplay) -> void:
+	assert(stats_menu_display); assert(active_weapon_display)
+	stats_menu = stats_menu_display
+	active_weapon = active_weapon_display
+	set_current_weapon()
+	toggle_weapons_disabled(false)
 
 ## Check for new keypresses to possibly change the active weapon
 func _physics_process(_delta: float) -> void:
@@ -72,15 +92,12 @@ func set_current_weapon() -> void:
 	current_weapon = weapons[current_weapon_index]
 	current_weapon.process_mode = Node.PROCESS_MODE_INHERIT
 	current_weapon.visible = true
-	#if label:
-		#label.text = current_weapon.stats.display_name
-	if active_weapon_display:
-		active_weapon_display.stats = current_weapon.stats
-	if stats_menu:
-		# compute change to stats given previous and current stats
-		stats_menu.update_stat("Damage", current_weapon.stats.damage - (previous_stats.damage if previous_stats else 0.0))
-		stats_menu.update_stat("BulletSpeed", current_weapon.stats.speed - (previous_stats.speed if previous_stats else 0.0))
-		stats_menu.update_stat("Piercing", current_weapon.stats.max_pierce - (previous_stats.max_pierce if previous_stats else 0))
+	# update displayed weapon
+	active_weapon.stats = current_weapon.stats
+	# compute change to stats given previous and current stats
+	stats_menu.update_stat("Damage", current_weapon.stats.damage - (previous_stats.damage if previous_stats else 0.0))
+	stats_menu.update_stat("BulletSpeed", current_weapon.stats.speed - (previous_stats.speed if previous_stats else 0.0))
+	stats_menu.update_stat("Piercing", current_weapon.stats.max_pierce - (previous_stats.max_pierce if previous_stats else 0))
 	
 	player.current_action_anim = current_weapon.stats.player_use_animation
 
