@@ -32,9 +32,11 @@ func _amfm_hour(hour:int) -> String:
 
 
 func _minute(minute:int) -> String:
-	if minute < 10:
-		return "0" + str(minute)
-	return str(minute)
+	# round down to nearest 10-minute for display label
+	var min_rounded = int(floor(minute / 10.0) * 10)
+	if min_rounded < 10:
+		return "0" + str(min_rounded)
+	return str(min_rounded)
 
 
 func _am_pm(hour:int) -> String:
