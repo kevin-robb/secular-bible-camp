@@ -17,7 +17,7 @@ enum TYPE {
 ## Displayed image for the ItemDrop for this Item
 @export var sprite : Texture2D = AtlasTexture.new()
 ## Description to show with item on hover/popup
-@export var description: String = ""
+@export_multiline var description: String = ""
 
 ## Whether this item/upgrade is unique, so only one should ever exist
 @export var unique := false

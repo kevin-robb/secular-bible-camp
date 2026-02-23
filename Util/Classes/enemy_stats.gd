@@ -20,13 +20,13 @@ extends Resource
 
 @export_group("Basic Stats")
 ## Total health
-@export_range(0.0, 100.0, 10.0) var max_health := 10.0
+@export_range(0.0, 100.0, 10.0, "or_greater") var max_health := 10.0
 ## Damage dealt on contact with the player
-@export_range(0.0, 100.0, 1.0) var damage := 1.0
+@export_range(0.0, 100.0, 1.0, "or_greater") var damage := 1.0
 ## Knockback dealt to the player on dealing contact damage
 @export_range(0.0, 100.0, 10.0) var knockback := 10.0
 ## Chance to critical hit
-@export_range(0.0, 1.0, 0.1) var crit_chance := 0.1
+@export_range(0.0, 1.0, 0.1, "or_less") var crit_chance := 0.1
 ## Multiplier applied to damage if it crits
 @export_range(0.0, 10.0, 0.5) var crit_damage_mult := 2.0
 
@@ -43,19 +43,10 @@ enum PLAYER_RESPONSE {
 @export var player_response: PLAYER_RESPONSE = PLAYER_RESPONSE.IGNORE
 ## If damaged by the player, enable do_contact_damage, become aggro, and chase the player
 @export var aggro_on_hit := false
-## Options for aggro group
-enum AGGRO_GROUP {
-	NONE,
-	CHICKENS,
-	COWS,
-	RED_DINOS,
-}
 ## If set, damaging this enemy will trigger this aggro group
-@export var trigger_aggro_group: AGGRO_GROUP = AGGRO_GROUP.NONE
-var trigger_aggro_group_str: String
+@export_enum("None", "Chickens", "Cows") var trigger_aggro_group: String = "None"
 ## If set, this enemy will aggro in response to a trigger in this group
-@export var respond_aggro_group: AGGRO_GROUP = AGGRO_GROUP.NONE
-var respond_aggro_group_str: String
+@export_enum("None", "Chickens", "Cows") var respond_aggro_group: String = "None"
 
 @export_group("Interactivity")
 ## Whether the enemy can be interacted with by the player
@@ -114,9 +105,6 @@ func setup() -> void:
 	# Set alternate texture
 	if atlas_texture_variants and not atlas_texture_variants.is_empty():
 		swap_textures(atlas_texture_variants.pick_random())
-	# Precompute strings from enums where needed
-	trigger_aggro_group_str = "enemy_" + AGGRO_GROUP.keys()[trigger_aggro_group]
-	respond_aggro_group_str = "enemy_" + AGGRO_GROUP.keys()[respond_aggro_group]
 	
 
 

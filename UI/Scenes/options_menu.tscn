@@ -42,7 +42,6 @@ horizontal_alignment = 1
 
 [node name="MasterVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
-volume_type = "master"
 
 [node name="MusicVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2

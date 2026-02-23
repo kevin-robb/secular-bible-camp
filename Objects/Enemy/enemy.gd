@@ -29,9 +29,8 @@ func _ready():
 	#animated_sprite_2d.frame = 0
 	
 	# Setup aggro group
-	if stats.respond_aggro_group != EnemyStats.AGGRO_GROUP.NONE:
-		#print("Adding enemy to aggro response group: ", stats.respond_aggro_group_str)
-		add_to_group(stats.respond_aggro_group_str)
+	if stats.respond_aggro_group != "None":
+		add_to_group(stats.respond_aggro_group)
 	
 	aggro = stats.do_contact_damage and stats.player_response == EnemyStats.PLAYER_RESPONSE.CHASE
 	
@@ -67,9 +66,8 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 
 
 func on_damaged(attack: Attack) -> void:
-	if stats.trigger_aggro_group != EnemyStats.AGGRO_GROUP.NONE:
-		#print("Triggering aggro group: ", stats.trigger_aggro_group_str)
-		get_tree().call_group(stats.trigger_aggro_group_str, "enable_aggro", global_position)
+	if stats.trigger_aggro_group != "None":
+		get_tree().call_group(stats.trigger_aggro_group, "enable_aggro", global_position)
 	elif stats.aggro_on_hit and (not stats.do_contact_damage or stats.player_response == EnemyStats.PLAYER_RESPONSE.IGNORE):
 		enable_aggro(global_position)
 	damaged.emit(attack)

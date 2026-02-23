@@ -4,6 +4,9 @@ class_name ObjectStats extends Resource
 enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 @export var category: OBJECT_CATEGORY = OBJECT_CATEGORY.BREAKABLE
 
+## Example multi-element checkboxes that are stored as powers of 2 in bits of the integer
+#@export_flags("Earth", "Wind", "Fire", "Water") var elements = 0
+
 ## Sprite sheet including animations, at minimum must have:
 ## idle  (fine if only one frame)
 ## death (if destructable)
@@ -16,8 +19,8 @@ enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 ## Whether to randomly flip the sprite horizontally when spawned
 @export var flip_sprite_randomly := true
 ## Area of this object, in "tiles" used by world generation script.
-@export_range(1, 5, 1) var height_in_tiles: int = 1
-@export_range(1, 5, 1) var width_in_tiles: int = 1
+@export_range(1, 5, 1, "or_greater") var height_in_tiles: int = 1
+@export_range(1, 5, 1, "or_greater") var width_in_tiles: int = 1
 var size_in_tiles: Vector2i
 
 ## If death animation needs an offset to align with the other anims, specify this
@@ -39,7 +42,7 @@ var size_in_tiles: Vector2i
 @export var hitbox_area_position: Vector2 = Vector2.ZERO
 
 ## Health of object (if breakable)
-@export var max_health: float = 10.0
+@export_range(0.0, 100.0, 10.0, "or_greater") var max_health := 10.0
 
 ## Options for how the enemy will behave on seeing the player
 enum INTERACT_BEHAVIOR {
@@ -77,9 +80,9 @@ enum INTERACT_BEHAVIOR {
 @export var hurtbox_area: Shape2D
 @export var hurtbox_area_position: Vector2 = Vector2.ZERO
 ## Contact damage dealt to player if do_contact_damage
-@export var damage: float = 1.0
+@export_range(0.0, 10.0, 1.0, "or_greater", "or_less") var damage := 1.0
 ## Knockback dealt to the player on dealing contact damage
-@export var knockback := 10.0
+@export_range(0.0, 100.0, 10.0) var knockback := 10.0
 
 ## z-layer of the object. treated as relative, but objects default to 2, so they will
 ## appear in front or behind the player based on vertical position offset. The background

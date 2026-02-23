@@ -2,7 +2,7 @@ extends HBoxContainer
 class_name VolumeLabelWithSlider
 
 ## Type of volume this controls (e.g., master)
-@export var volume_type: String
+@export_enum("master", "music", "sfx") var volume_type: String = "master"
 var volume_key: String
 var display_name: String
 
