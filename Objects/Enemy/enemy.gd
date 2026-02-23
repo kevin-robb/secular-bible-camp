@@ -1,8 +1,6 @@
 class_name Enemy
 extends CharacterBody2D
 
-signal damaged(attack: Attack)
-
 @export var stats: EnemyStats
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -64,15 +62,14 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 	stats.chase_radius = 1.5 * stats.aggro_radius  # immediately start chasing after detection
 	stats.detection_radius = stats.aggro_radius
 
-
-func on_damaged(attack: Attack) -> void:
+## Called by HealthComponent when hp goes down
+func on_damaged(_attack: Attack) -> void:
 	if stats.trigger_aggro_group != "None":
 		get_tree().call_group(stats.trigger_aggro_group, "enable_aggro", global_position)
 	elif stats.aggro_on_hit and (not stats.do_contact_damage or stats.player_response == EnemyStats.PLAYER_RESPONSE.IGNORE):
 		enable_aggro(global_position)
-	damaged.emit(attack)
 
-
+## Called by HealthComponent when hp reaches 0
 func on_death() -> void:
 	alive = false
 	$"Hurtbox/Hurt Collision".set_deferred("disabled", true)  # don't damage the player any more

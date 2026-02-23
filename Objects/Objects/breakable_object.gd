@@ -2,7 +2,6 @@
 extends StaticBody2D
 class_name BreakableObject
 
-signal damaged(attack: Attack)
 signal interaction_triggered()
 
 ## The main stats for a particular object.
@@ -126,15 +125,13 @@ func setup_from_stats():
 	# start idle animation, always run
 	animated_sprite_2d.play("idle")
 
-func on_damaged(attack: Attack) -> void:
-	# show health bar on taking any damage
-	if health_bar:  health_bar.visible = true
-	if stats.breakable:  damaged.emit(attack)
+## Called when Hitbox is triggered
+func on_damaged(_attack: Attack) -> void:
 	# Count a damage as an interact and try to play interact -> interact_done.
 	# If anims not present, does nothing.
 	_play_interact_anim()
 
-
+## Called by HealthComponent when hp reaches 0, OR on interact if should disappear after interaction
 func on_death() -> void:
 	alive = false
 	# disable getting hit and physics collision

@@ -43,15 +43,13 @@ func _ready():
 	if "material" in animated_sprite_2d and not animated_sprite_2d.material:
 		animated_sprite_2d.material = FLASH_EFFECT_SHADER_MATERIAL.duplicate()
 	damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
-	#damage_numbers_position = Vector2(0, -sprite.texture.get_height() * 0.4)  # normal Sprite2D syntax
 	
 	if "stats" in owner:
 		max_health = owner.stats.max_health
 	
 	health = max_health
 	if hitbox:
-		hitbox.damaged.connect(on_damaged)
-		#hitbox.damaged.connect(owner.on_damaged)  # done in hitbox._ready()
+		hitbox.damaged.connect(_on_hitbox_damaged)
 	died.connect(owner.on_death)
 	
 	max_health_changed.emit(max_health)
@@ -63,14 +61,14 @@ func _ready():
 	
 	# other nodes can emit a signal to start i-frames too
 	set_invincible.connect(on_start_invincibility)
-	#if invincibility_time > 0.0:
 	inv_timer = Timer.new()
 	inv_timer.one_shot = true
 	inv_timer.wait_time = invincibility_time
 	inv_timer.timeout.connect(on_inv_timer_timeout)
 	add_child(inv_timer)
 
-func on_damaged(attack: Attack):
+## Triggered by Hitbox when it is damaged
+func _on_hitbox_damaged(attack: Attack):
 	if !owner.alive or invincible:
 		return
 	

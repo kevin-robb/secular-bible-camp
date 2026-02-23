@@ -22,8 +22,7 @@ func set_volume(value: float) -> void:
 	assert(volume_label)
 	assert(volume_slider)
 	assert(display_name)
-	var range: float = volume_slider.max_value - volume_slider.min_value
-	var ratio: float = (value - volume_slider.min_value) / range  # ratio in [0, 1]
+	var ratio: float = (value - volume_slider.min_value) / (volume_slider.max_value - volume_slider.min_value)  # ratio in [0, 1]
 	volume_label.text = display_name + " (" + str(int(ratio * 100)) + "%)"
 	
 	# Assign the actual value in the AudioServer

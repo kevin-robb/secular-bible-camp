@@ -20,12 +20,15 @@ func enter():
 	
 	# Setup interrupt on death
 	health.died.connect(speaker_died)
-	enemy.damaged.connect(speaker_hit)
+	enemy.find_child("Hitbox").damaged.connect(speaker_hit)
 	# Setup transition out of the "talking" state when dialog is done
 	DialogManager.dialog_finished.connect(stop_talking)
 
+## Called when owner's Health reports it died
 func speaker_died():
 	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_DEATH)
+
+## Called when owner's Hitbox is triggered
 func speaker_hit(_attack: Attack):
 	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_HIT)
 
@@ -45,5 +48,4 @@ func exit():
 	enemy.talking = false
 	DialogManager.dialog_finished.disconnect(stop_talking)
 	health.died.disconnect(speaker_died)
-	enemy.damaged.disconnect(speaker_hit)
-	#self.queue_free()
+	enemy.find_child("Hitbox").damaged.disconnect(speaker_hit)

@@ -13,8 +13,7 @@ var player : Player
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
-	enemy.damaged.connect(on_damaged)
-	player.damaged.connect(on_player_damaged)
+	enemy.find_child("Hitbox").damaged.connect(on_damaged)
 
 ## Setup that must be done always on entering a new state
 func setup_connections_on_enter() -> void:
@@ -87,9 +86,6 @@ func on_damaged(attack: Attack):
 			if abs(scaled_knockback) > 0:
 				enemy.current_speed = scaled_knockback
 
-## Function triggered when the player is damaged
-func on_player_damaged(_attack: Attack):
-	pass
 
 ## Function triggered when enemy is interacted with
 func on_interact() -> void:

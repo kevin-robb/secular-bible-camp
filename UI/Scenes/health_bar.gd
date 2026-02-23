@@ -24,6 +24,7 @@ func _ready() -> void:
 	# initially invisible until taking damage
 	visible = false
 
+## Called when this owner's HealthComponent changes the current hp
 func on_health_changed(new_health):
 	value = new_health / max_health
 	if show_verbose_info:
@@ -33,11 +34,11 @@ func on_health_changed(new_health):
 	if new_health < max_health:
 		visible = true
 
-
+## Called when this owner's HealthComponent changes the max hp
 func on_max_health_changed(new_max_health: float):
 	self.max_health = new_max_health
 
-
+## Called when this owner's HealthComponent reaches 0 hp
 func on_death() -> void:
 	# fade out the health bar and then free it
 	var tween: Tween = create_tween()

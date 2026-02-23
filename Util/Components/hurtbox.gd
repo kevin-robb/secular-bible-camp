@@ -13,6 +13,7 @@ var disabled := false :
 func _ready() -> void:
 	area_entered.connect(on_area_entered)
 
+## When this Hurtbox enters a Hitbox, this is called and triggers the attack (or whatever)
 func on_area_entered(area: Area2D):
 	if disabled:
 		return

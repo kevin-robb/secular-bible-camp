@@ -1,9 +1,11 @@
+## Autoload node to handle config file reading/writing, mainly for setup and while in menus
 extends Node
-
-var config = ConfigFile.new()
-const SETTINGS_FILE_PATH = "user://settings.ini"
 const VERSION = "0.1.0"
+const SETTINGS_FILE_PATH = "user://settings.ini"
+var config = ConfigFile.new()
 
+## Default options used when creating the config file for the first time.
+## Keybinds use godot's ProjectSettings->InputMap as defaults
 const DEFAULT_OPTIONS = {
 	# audio
 	"master_volume": 0.5,

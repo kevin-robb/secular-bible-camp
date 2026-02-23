@@ -1,8 +1,6 @@
 class_name Player
 extends CharacterBody2D
 
-signal damaged
-
 @export var DEV_CONTROLS_ENABLED := true
 
 @export var inventory_ui : Control
@@ -15,9 +13,9 @@ var inventory : Inventory = Inventory.new()
 # --- Stats needed for generic EntityAnimation ---
 ## Whether currently alive
 var alive := true
-## Whether currently stunned
+## Whether currently stunned [not yet implemented for Player]
 var stunned := false
-## Whether currently has a dialog box
+## Whether currently has a dialog box [not yet implemented for Player]
 var talking := false
 ## Whether currently firing toward mouse cursor (used to flip animations to walk backwards)
 var using_action := false
@@ -59,9 +57,6 @@ func toggle_crafting_menu(toggle: bool = false) -> void:
 		crafting_menu.hide_crafting()
 
 
-func on_damaged(attack: Attack) -> void:
-	damaged.emit(attack)
-
-
+## Called by HealthComponent when hp reaches 0
 func on_death() -> void:
 	alive = false
