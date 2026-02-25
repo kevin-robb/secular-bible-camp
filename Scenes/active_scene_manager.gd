@@ -2,13 +2,15 @@ extends Node
 class_name MenuScenesManager
 
 @export var initial_menu: Control
-signal switch_active_scene(cur_scene: Control, new_scene: Control)
+signal switch_active_scene(cur_scene: MenuBase, new_scene: MenuBase)
 signal set_game_paused(paused: bool)
-signal start_game(prev_scene: Control)
-signal end_game
+signal start_game(cur_scene: MenuBase)
+signal end_game(cur_scene: MenuBase, go_to_main_menu: bool)
 
 @onready var menus: Node = $Menus
 @onready var pause_menu: PauseMenu = $Menus/PauseMenu
+@onready var main_menu: MainMenu = $Menus/MainMenu
+@onready var main_menu_background: TextureRect = $MainMenuBackground
 
 ## Once created, stores the main game scene
 var main_game: Node2D
@@ -22,12 +24,9 @@ var game_paused := true
 func _ready() -> void:
 	assert(initial_menu, "Must set initial menu")
 	for c in menus.get_children():
-		c.visible = false
-		c.process_mode = Node.PROCESS_MODE_DISABLED
-	initial_menu.visible = true
-	initial_menu.process_mode = Node.PROCESS_MODE_INHERIT
-	_toggle_pause(true)  # start paused
-	pause_menu.toggle_visible(false)  # but don't start with pause menu up
+		assert(c is MenuBase)
+		c.toggle_visible(c == initial_menu)
+	_toggle_pause(true, false)  # start paused, but don't show pause menu
 	switch_active_scene.connect(_switch_menu_scene)
 	set_game_paused.connect(_toggle_pause)
 	start_game.connect(_start_game)
@@ -41,14 +40,16 @@ func _input(event: InputEvent) -> void:
 
 
 ## Pause or un-pause the game
-func _toggle_pause(paused: bool) -> void:
+## @param pause True to pause, False to unpause
+## @param show_pause_menu Whether to show the pause menu if pausing during game
+func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 	game_paused = paused
 	if game_paused:
 		Engine.time_scale = 0
 		TimeManager.process_mode = Node.PROCESS_MODE_DISABLED
 		if main_game:
 			main_game.process_mode = Node.PROCESS_MODE_DISABLED
-			pause_menu.toggle_visible(true)
+			pause_menu.toggle_visible(show_pause_menu)
 	else:
 		Engine.time_scale = 1
 		TimeManager.process_mode = Node.PROCESS_MODE_INHERIT
@@ -57,11 +58,11 @@ func _toggle_pause(paused: bool) -> void:
 			pause_menu.toggle_visible(false)
 
 ## Fade out, init the MainGame, fade in, start time
-func _start_game(prev_scene: Control) -> void:
+func _start_game(cur_scene: MenuBase) -> void:
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
-	prev_scene.visible = false
-	prev_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	main_menu_background.visible = false
+	cur_scene.toggle_visible(false)
 	main_game = MAIN_GAME.instantiate()
 	var world_gen = main_game.find_child("WorldGeneration")
 	world_gen.level_transition_anim_player = level_transition_anim_player
@@ -70,19 +71,26 @@ func _start_game(prev_scene: Control) -> void:
 	TimeManager.start_game_time()
 
 ## Switch the active scene, handling visibility and process mode
-func _switch_menu_scene(cur_scene: Control, new_scene: Control):
-	cur_scene.visible = false
-	cur_scene.process_mode = Node.PROCESS_MODE_DISABLED
-	new_scene.visible = true
-	new_scene.process_mode = Node.PROCESS_MODE_INHERIT
-	if "previous_menu" in new_scene and not new_scene.previous_menu:
-		new_scene.previous_menu = cur_scene
+func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase):
+	cur_scene.toggle_visible(false)
+	new_scene.toggle_visible(true)
 
-## Kill the MainGame to prep to go back to the main menu
-func _end_game() -> void:
+## Kill the MainGame and go back to the main menu
+## @param cur_scene Previous scene to disable
+## @param go_to_main_menu True to switch to main menu, False to exit
+func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
-	_toggle_pause(true)
+	cur_scene.toggle_visible(false)
+	_toggle_pause(true, false)  # pause game, but don't show pause menu
 	if main_game:
 		main_game.queue_free()
 	# TODO stop all audio
+	if go_to_main_menu:
+		# switch back to main menu
+		main_menu_background.visible = true
+		main_menu.toggle_visible(true)
+		level_transition_anim_player.play_backwards("fade_out")
+	else:
+		# exit the game
+		get_tree().quit()

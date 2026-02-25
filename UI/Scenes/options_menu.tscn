@@ -8,7 +8,7 @@
 font = ExtResource("2_cim28")
 font_size = 48
 
-[node name="OptionsMenu" type="Control"]
+[node name="OptionsMenu" type="Control" node_paths=PackedStringArray("canvas_layer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,9 +16,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_acbx6")
+canvas_layer = NodePath("CanvasLayer")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -26,8 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 1
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,48 +39,47 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 300
 theme_override_constants/margin_bottom = 60
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Options"
 label_settings = SubResource("LabelSettings_qdp0k")
 horizontal_alignment = 1
 
-[node name="MasterVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="MasterVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 
-[node name="MusicVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="MusicVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "music"
 
-[node name="SfxVolume" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="SfxVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "sfx"
 
-[node name="MuteCheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer"]
+[node name="MuteCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Mute all audio"
 
-[node name="ResolutionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Resolution"
 
-[node name="ResolutionOptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer"]
+[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="KeybindingsButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Change Keybindings"
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Back"
 
-[connection signal="toggled" from="MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
-[connection signal="item_selected" from="MarginContainer/VBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
+[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]

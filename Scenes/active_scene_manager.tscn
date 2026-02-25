@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://d0omnxmx0o04f"]
+[gd_scene load_steps=10 format=3 uid="uid://d0omnxmx0o04f"]
 
 [ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
 [ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
+[ext_resource type="Texture2D" uid="uid://dry8lt32ucvq8" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/ground_tiles/new_tiles/simpel_versions/grass_tiles_v2_simple_cutout/grass_tiles_v2_mmid_moss1.png" id="2_wfe4l"]
 [ext_resource type="PackedScene" uid="uid://1pjcwbbbjicc" path="res://UI/Scenes/options_menu.tscn" id="3_kb7ii"]
 [ext_resource type="PackedScene" uid="uid://bus54fh5v3s0b" path="res://UI/Scenes/keybindings_menu.tscn" id="4_14dti"]
 [ext_resource type="PackedScene" uid="uid://b2edxkklwr2pu" path="res://UI/Scenes/pause_menu.tscn" id="5_k5tjc"]
@@ -66,28 +67,32 @@ libraries = {
 &"": SubResource("AnimationLibrary_rl3xk")
 }
 
+[node name="MainMenuBackground" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_wfe4l")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="Menus" type="Node" parent="."]
 
-[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "game_scene") instance=ExtResource("2_0rp5t")]
+[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("2_0rp5t")]
 options_menu = NodePath("../OptionsMenu")
-game_scene = NodePath("../GameActivePlaceholder")
+active_scene_manager = NodePath("../..")
 
-[node name="OptionsMenu" parent="Menus" node_paths=PackedStringArray("keybindings_menu", "previous_menu") instance=ExtResource("3_kb7ii")]
+[node name="OptionsMenu" parent="Menus" node_paths=PackedStringArray("keybindings_menu", "active_scene_manager") instance=ExtResource("3_kb7ii")]
 visible = false
 keybindings_menu = NodePath("../KeybindingsMenu")
-previous_menu = NodePath("../MainMenu")
+active_scene_manager = NodePath("../..")
 
-[node name="KeybindingsMenu" parent="Menus" node_paths=PackedStringArray("previous_menu") instance=ExtResource("4_14dti")]
+[node name="KeybindingsMenu" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("4_14dti")]
 visible = false
-previous_menu = NodePath("../OptionsMenu")
+active_scene_manager = NodePath("../..")
 
-[node name="PauseMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "main_menu", "previous_menu") instance=ExtResource("5_k5tjc")]
+[node name="PauseMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("5_k5tjc")]
 visible = false
 options_menu = NodePath("../OptionsMenu")
-main_menu = NodePath("../MainMenu")
-previous_menu = NodePath("../GameActivePlaceholder")
-
-[node name="GameActivePlaceholder" type="Control" parent="Menus"]
-visible = false
-layout_mode = 3
-anchors_preset = 0
+active_scene_manager = NodePath("../..")

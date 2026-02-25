@@ -1,11 +1,9 @@
-extends Control
+extends MenuBase
 class_name KeybindingsMenu
 
-## Reference to previous scene to go Back to
-@export var previous_menu: Control
-@onready var active_scene_manager: MenuScenesManager = $"../.."
 const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keybindings_menu_input_button.tscn")
-@onready var action_list: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList
+@onready var action_list: VBoxContainer = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList
+@onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
 
 ## Whether currently remapping a key
 var is_remapping := false
@@ -15,6 +13,7 @@ var action_to_remap: String
 var remapping_button: Button
 
 func _ready() -> void:
+	back_button.pressed.connect(go_to_previous_menu)
 	InputMap.load_from_project_settings()
 	_load_keybindings_from_settings()
 	_create_action_list()
@@ -60,10 +59,6 @@ func _sanitize_action_name(action: String) -> String:
 			else:
 				out += c
 	return out
-
-## When Back is pressed, switch to the previous menu
-func _on_back_button_pressed() -> void:
-	active_scene_manager.switch_active_scene.emit(self, previous_menu)
 
 ## When an action-key button is pressed, begin listening for keypress to remap to
 func _on_input_button_pressed(button: Button, action: String) -> void:
