@@ -25,6 +25,7 @@ func _load_keybindings_from_settings() -> void:
 	for action in keybindings.keys():
 		InputMap.action_erase_events(action)
 		InputMap.action_add_event(action, keybindings[action])
+		if action == "interact":  InteractionManager.set_base_text()  # update in-game label for interact prompt
 
 ## Generate the list of action-key buttons for the menu
 func _create_action_list() -> void:
@@ -84,6 +85,8 @@ func _input(event: InputEvent) -> void:
 		ConfigFileHandler.save_keybinding(action_to_remap, event)
 		_update_action_list(remapping_button, event)
 		is_remapping = false
+		
+		if action_to_remap == "interact":  InteractionManager.set_base_text()  # update in-game label for interact prompt
 		
 		accept_event()  # stop the event propagating further up the tree
 

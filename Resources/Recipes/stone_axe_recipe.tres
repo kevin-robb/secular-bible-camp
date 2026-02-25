@@ -9,12 +9,12 @@
 [sub_resource type="Resource" id="Resource_0sp4d"]
 script = ExtResource("1_7202a")
 item = ExtResource("2_s7dm3")
-count = 25
+count = 5
 
 [sub_resource type="Resource" id="Resource_6bp1p"]
 script = ExtResource("1_7202a")
 item = ExtResource("3_im87k")
-count = 30
+count = 15
 
 [sub_resource type="Resource" id="Resource_s7c8b"]
 script = ExtResource("1_7202a")

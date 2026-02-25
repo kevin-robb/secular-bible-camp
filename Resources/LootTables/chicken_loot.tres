@@ -9,7 +9,7 @@ script = ExtResource("1_3jynb")
 item = ExtResource("2_pnlwx")
 count_min = 1
 count_max = 1
-weight = 0.0
+weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [resource]

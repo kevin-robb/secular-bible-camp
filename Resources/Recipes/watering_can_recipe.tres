@@ -1,20 +1,14 @@
-[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=9 format=3 uid="uid://duwxk8u1avxov"]
+[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=7 format=3 uid="uid://duwxk8u1avxov"]
 
 [ext_resource type="Script" uid="uid://dke7if7f0r0mt" path="res://Util/Items/crafting_ingredient.gd" id="1_e6l77"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_65us1"]
 [ext_resource type="Script" uid="uid://xwsqr7ymrclu" path="res://Util/Items/crafting_recipe.gd" id="2_jpdg1"]
-[ext_resource type="Resource" uid="uid://dh5d7qp354vxq" path="res://Resources/Items/Upgrades/bullet_damage_up.tres" id="3_0b6fp"]
 [ext_resource type="Resource" uid="uid://df7xgc2v4p61p" path="res://Resources/Items/Upgrades/unlock_watering_can.tres" id="4_ygjlo"]
 
 [sub_resource type="Resource" id="Resource_tadrt"]
 script = ExtResource("1_e6l77")
 item = ExtResource("2_65us1")
-count = 25
-
-[sub_resource type="Resource" id="Resource_v0ss6"]
-script = ExtResource("1_e6l77")
-item = ExtResource("3_0b6fp")
-count = 30
+count = 15
 
 [sub_resource type="Resource" id="Resource_bdawa"]
 script = ExtResource("1_e6l77")
@@ -23,5 +17,5 @@ count = 1
 
 [resource]
 script = ExtResource("2_jpdg1")
-ingredients = Array[ExtResource("1_e6l77")]([SubResource("Resource_tadrt"), SubResource("Resource_v0ss6")])
+ingredients = Array[ExtResource("1_e6l77")]([SubResource("Resource_tadrt")])
 output = SubResource("Resource_bdawa")
