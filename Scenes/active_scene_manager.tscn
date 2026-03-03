@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://d0omnxmx0o04f"]
+[gd_scene load_steps=11 format=3 uid="uid://d0omnxmx0o04f"]
 
 [ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
 [ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://1pjcwbbbjicc" path="res://UI/Scenes/options_menu.tscn" id="3_kb7ii"]
 [ext_resource type="PackedScene" uid="uid://bus54fh5v3s0b" path="res://UI/Scenes/keybindings_menu.tscn" id="4_14dti"]
 [ext_resource type="PackedScene" uid="uid://b2edxkklwr2pu" path="res://UI/Scenes/pause_menu.tscn" id="5_k5tjc"]
+[ext_resource type="PackedScene" uid="uid://c3feu4smcqoq6" path="res://UI/Scenes/death_screen.tscn" id="7_nrqea"]
 
 [sub_resource type="Animation" id="Animation_oynsq"]
 length = 0.001
@@ -95,4 +96,8 @@ active_scene_manager = NodePath("../..")
 [node name="PauseMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("5_k5tjc")]
 visible = false
 options_menu = NodePath("../OptionsMenu")
+active_scene_manager = NodePath("../..")
+
+[node name="DeathScreen" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("7_nrqea")]
+visible = false
 active_scene_manager = NodePath("../..")

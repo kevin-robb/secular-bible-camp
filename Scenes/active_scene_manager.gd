@@ -9,6 +9,7 @@ signal end_game(cur_scene: MenuBase, go_to_main_menu: bool)
 
 @onready var menus: Node = $Menus
 @onready var pause_menu: PauseMenu = $Menus/PauseMenu
+@onready var death_screen: DeathScreen = $Menus/DeathScreen
 @onready var main_menu: MainMenu = $Menus/MainMenu
 @onready var main_menu_background: TextureRect = $MainMenuBackground
 
@@ -20,6 +21,8 @@ const MAIN_GAME = preload("res://Scenes/main_game.tscn")
 
 ## Whether we are in a menu, so game is paused
 var game_paused := true
+## Whether the pause key can be pressed to pause the game
+var can_pause := false
 
 func _ready() -> void:
 	assert(initial_menu, "Must set initial menu")
@@ -33,11 +36,10 @@ func _ready() -> void:
 	end_game.connect(_end_game)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
+	if event.is_action_pressed("pause") and can_pause:
 		_toggle_pause(not game_paused)
 	elif event.is_action_pressed("dev_force_quit"):
 		get_tree().quit()  # kill the game
-
 
 ## Pause or un-pause the game
 ## @param pause True to pause, False to unpause
@@ -48,7 +50,8 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 		Engine.time_scale = 0
 		TimeManager.process_mode = Node.PROCESS_MODE_DISABLED
 		if main_game:
-			main_game.process_mode = Node.PROCESS_MODE_DISABLED
+			#main_game.process_mode = Node.PROCESS_MODE_DISABLED
+			main_game.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 			pause_menu.toggle_visible(show_pause_menu)
 	else:
 		Engine.time_scale = 1
@@ -69,6 +72,10 @@ func _start_game(cur_scene: MenuBase) -> void:
 	self.add_child(main_game)
 	_toggle_pause(false)
 	TimeManager.start_game_time()
+	# once the game instance has started, we can get the player and connect its death signal
+	var player: Player = get_tree().get_first_node_in_group("player")
+	player.player_death.connect(_death_screen)
+	can_pause = true
 
 ## Switch the active scene, handling visibility and process mode
 func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase):
@@ -79,6 +86,7 @@ func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase):
 ## @param cur_scene Previous scene to disable
 ## @param go_to_main_menu True to switch to main menu, False to exit
 func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
+	can_pause = false
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
 	cur_scene.toggle_visible(false)
@@ -94,3 +102,9 @@ func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
 	else:
 		# exit the game
 		get_tree().quit()
+
+## On death, call this to open the DeathScreen
+func _death_screen() -> void:
+	can_pause = false
+	_toggle_pause(true, false)  # pause game, but don't show pause menu
+	death_screen.toggle_visible(true)

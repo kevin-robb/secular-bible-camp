@@ -1,6 +1,9 @@
 class_name Player
 extends CharacterBody2D
 
+## Signal emitted on player death; used by high-level scene manager to open the DeathScreen
+signal player_death()
+
 @export var DEV_CONTROLS_ENABLED := true
 
 @onready var floor_collision: CollisionShape2D = $FloorCollision
@@ -44,3 +47,4 @@ func _process(_delta: float) -> void:
 ## Called by HealthComponent when hp reaches 0
 func on_death() -> void:
 	alive = false
+	player_death.emit()
