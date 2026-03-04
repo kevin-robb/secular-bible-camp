@@ -35,6 +35,7 @@ func _create_action_list() -> void:
 	
 	for action in InputMap.get_actions():
 		if action.substr(0, 3) == "ui_": continue  # skip built-in
+		if action.substr(0, 4) == "dev_" and not GlobalSettings.DEVELOPER_MODE: continue
 		var button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
 		var action_label = button.find_child("ActionLabel")
 		var input_label = button.find_child("InputLabel")

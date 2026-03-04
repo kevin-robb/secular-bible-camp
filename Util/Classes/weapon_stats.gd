@@ -14,6 +14,8 @@ enum WEAPON_TYPE {GUN, MELEE}
 
 ## Whether this weapon is (initially) unlocked for the player to use
 @export var unlocked := true
+## Whether this weapon is unlocked only in developer mode
+@export var dev_only := false
 
 enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 ## Special attributes can be applied by appending to this list
@@ -73,3 +75,13 @@ func _ready() -> void:
 	for bs in bullet_variants:
 		assert(bs.key not in used_keys, "Bullet variants for " + display_name + " has repeated key " + bs.key)
 		used_keys.append(bs.key)
+
+## Check if this weapon is currently usable
+## @return bool
+func usable() -> bool:
+	if not unlocked:
+		return false
+	elif dev_only:
+		return GlobalSettings.DEVELOPER_MODE
+	else:
+		return true

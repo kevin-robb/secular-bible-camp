@@ -38,7 +38,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and can_pause:
 		_toggle_pause(not game_paused)
-	elif event.is_action_pressed("dev_force_quit"):
+	elif event.is_action_pressed("dev_force_quit") and GlobalSettings.DEVELOPER_MODE:
 		get_tree().quit()  # kill the game
 
 ## Pause or un-pause the game

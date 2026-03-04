@@ -18,6 +18,7 @@ func _ready() -> void:
 	if not FileAccess.file_exists(SETTINGS_FILE_PATH):
 		# example settings to create the file with default values
 		config.set_value("metadata", "version", VERSION)
+		config.set_value("metadata", "developer_mode", GlobalSettings.DEVELOPER_MODE)
 		config.set_value("audio", "master_volume", DEFAULT_OPTIONS["master_volume"])
 		config.set_value("audio", "music_volume", DEFAULT_OPTIONS["music_volume"])
 		config.set_value("audio", "sfx_volume", DEFAULT_OPTIONS["sfx_volume"])

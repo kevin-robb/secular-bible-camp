@@ -4,8 +4,6 @@ extends CharacterBody2D
 ## Signal emitted on player death; used by high-level scene manager to open the DeathScreen
 signal player_death()
 
-@export var DEV_CONTROLS_ENABLED := true
-
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
 
@@ -34,12 +32,10 @@ func _ready():
 
 
 func _process(_delta: float) -> void:
-	#if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("ui_focus_next"):
-		#toggle_crafting_menu(true)
-	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("dev_toggle_noclip"):
+	if GlobalSettings.DEVELOPER_MODE and Input.is_action_just_pressed("dev_toggle_noclip"):
 			floor_collision.disabled = !floor_collision.disabled
 			print("Noclip: " + str(floor_collision.disabled))
-	if DEV_CONTROLS_ENABLED and Input.is_action_just_pressed("dev_toggle_godmode"):
+	if GlobalSettings.DEVELOPER_MODE and Input.is_action_just_pressed("dev_toggle_godmode"):
 			hit_collision.disabled = !hit_collision.disabled
 			print("Godmode: " + str(hit_collision.disabled))
 

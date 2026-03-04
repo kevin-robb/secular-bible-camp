@@ -10,17 +10,19 @@ var SUPPORTED_RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(1600, 900),
 	Vector2i(240, 180),
 ]
-@onready var resolution_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/ResolutionOptionButton
 @onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MasterVolume
 @onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MusicVolume
 @onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/SfxVolume
 @onready var mute_check_box: CheckBox = $CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox
+@onready var resolution_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
+@onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
 @onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
 
 ## Read current options from config, assign them across the codebase, then disable self until activated
 func _ready() -> void:
 	back_button.pressed.connect(go_to_previous_menu)
 	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted")  # will trigger callback immediately
+	dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode")
 	
 	# Init resolution options
 	for r in SUPPORTED_RESOLUTIONS:
@@ -46,5 +48,11 @@ func _on_resolution_option_button_item_selected(index: int) -> void:
 
 ## When Keybindings is pressed, go to keybindings scene
 func _on_keybindings_button_pressed() -> void:
+	keybindings_menu._create_action_list()  # recreate the keybindings action list to show/hide the dev keys
 	keybindings_menu.previous_menu = self
 	active_scene_manager.switch_active_scene.emit(self, keybindings_menu)
+
+## When Developer Mode checkbox is clicked
+func _on_dev_mode_check_button_toggled(toggled_on: bool) -> void:
+	GlobalSettings.DEVELOPER_MODE = toggled_on
+	ConfigFileHandler.save_setting("metadata", "developer_mode", toggled_on)

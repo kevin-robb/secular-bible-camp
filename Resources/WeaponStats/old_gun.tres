@@ -20,6 +20,7 @@ display_name = "Gun"
 texture = ExtResource("5_w885o")
 type = 0
 unlocked = true
+dev_only = true
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("5_fvvmb")]([])

@@ -77,7 +77,7 @@ func change_current_weapon(scroll_dir: int) -> void:
 	while max_iters > 0:
 		max_iters -= 1
 		current_weapon_index = (current_weapon_index + scroll_dir) % weapons.size()
-		if weapons[current_weapon_index].stats.unlocked:
+		if weapons[current_weapon_index].stats.usable():
 			set_current_weapon()
 			return
 	assert(false, "Failed to change_current_weapon(" + str(scroll_dir) + ") after looping over all weapons")

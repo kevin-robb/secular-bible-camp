@@ -1,13 +1,8 @@
 extends Node
 
-## Whether to allow dev keypresses such as showing collision shapes
-@export var allow_dev_actions: bool = true
-## Whether the game will capture focus during gameplay
-@export var capture_focus : bool = false
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # this node will run while game is paused or unpaused
-	if capture_focus:
+	if GlobalSettings.WIN_CAPTURE_FOCUS:
 		get_window().grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 
@@ -17,7 +12,7 @@ func _input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	elif event.is_action_pressed("dev_toggle_visible_collisions") and allow_dev_actions:
+	elif event.is_action_pressed("dev_toggle_visible_collisions") and GlobalSettings.DEVELOPER_MODE:
 		toggle_2d_collision_shape_visibility()
 
 

@@ -1,12 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://1pjcwbbbjicc"]
+[gd_scene load_steps=7 format=3 uid="uid://1pjcwbbbjicc"]
 
 [ext_resource type="Script" uid="uid://1svekmlm3vq7" path="res://UI/Scenes/options_menu.gd" id="1_acbx6"]
 [ext_resource type="FontFile" uid="uid://bqwsa1p5dxurc" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_cim28"]
 [ext_resource type="PackedScene" uid="uid://q63v6n5kokki" path="res://UI/Scenes/volume_label_with_slider.tscn" id="3_qdp0k"]
+[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_t7y7n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qdp0k"]
 font = ExtResource("2_cim28")
 font_size = 48
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuglg"]
+atlas = ExtResource("4_t7y7n")
+region = Rect2(16, 208, 16, 16)
 
 [node name="OptionsMenu" type="Control" node_paths=PackedStringArray("canvas_layer")]
 layout_mode = 3
@@ -65,12 +70,22 @@ volume_type = "sfx"
 layout_mode = 2
 text = "Mute all audio"
 
-[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+
+[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Resolution"
 
-[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+
+[node name="DevModeCheckButton" type="CheckButton" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Developer Mode"
+icon = SubResource("AtlasTexture_vuglg")
 
 [node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -81,5 +96,6 @@ layout_mode = 2
 text = "Back"
 
 [connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
-[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
+[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
+[connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
