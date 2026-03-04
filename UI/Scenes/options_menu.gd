@@ -22,7 +22,14 @@ var SUPPORTED_RESOLUTIONS: Array[Vector2i] = [
 func _ready() -> void:
 	back_button.pressed.connect(go_to_previous_menu)
 	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted")  # will trigger callback immediately
-	dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode")
+	
+	if OS.is_debug_build():
+		# in a debug build, load developer_mode from settings.
+		dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode")
+	else:
+		# in a release build, force developer_mode to false and hide the option to enable it.
+		GlobalSettings.DEVELOPER_MODE = false
+		dev_mode_check_button.queue_free()
 	
 	# Init resolution options
 	for r in SUPPORTED_RESOLUTIONS:

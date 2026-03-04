@@ -23,6 +23,7 @@ display_name = "Watering Can"
 texture = SubResource("AtlasTexture_eh1rs")
 type = 1
 unlocked = false
+dev_only = false
 attributes = Array[int]([])
 player_use_animation = "water"
 starting_upgrades = Array[ExtResource("3_48hbr")]([SubResource("Resource_a652a")])

@@ -52,6 +52,7 @@ display_name = "Big Rock"
 texture = SubResource("AtlasTexture_bx6hf")
 type = 0
 unlocked = true
+dev_only = false
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("5_bx6hf")]([])

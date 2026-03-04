@@ -39,6 +39,7 @@ display_name = "Spinner"
 texture = SubResource("AtlasTexture_w874l")
 type = 0
 unlocked = false
+dev_only = false
 attributes = Array[int]([])
 player_use_animation = ""
 starting_upgrades = Array[ExtResource("4_w874l")]([])

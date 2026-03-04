@@ -14,7 +14,10 @@ func _input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	elif event.is_action_pressed("dev_toggle_visible_collisions") and GlobalSettings.DEVELOPER_MODE:
 		toggle_2d_collision_shape_visibility()
-
+	elif event.is_action_pressed("screenshot"):
+		var img: Image = get_viewport().get_texture().get_image()
+		DirAccess.make_dir_recursive_absolute(GlobalSettings.SCREENSHOTS_DIR)
+		img.save_png(GlobalSettings.SCREENSHOTS_DIR + "/" + GlobalSettings.datetime() + ".png")
 
 # Currently godot can't toggle visibility of 2D collision shapes at runtime, this is a workaround.
 # https://github.com/godotengine/godot-proposals/issues/11790#issuecomment-2663234347

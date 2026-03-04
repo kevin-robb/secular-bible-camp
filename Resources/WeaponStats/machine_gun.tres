@@ -51,6 +51,7 @@ display_name = "Seed Packets"
 texture = SubResource("AtlasTexture_xkf8s")
 type = 0
 unlocked = false
+dev_only = false
 attributes = Array[int]([])
 player_use_animation = "water"
 starting_upgrades = Array[ExtResource("5_wiw0y")]([])
