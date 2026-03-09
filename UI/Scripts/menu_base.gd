@@ -20,6 +20,10 @@ func toggle_visible(on: bool) -> void:
 	if canvas_layer:
 		canvas_layer.visible = on
 	process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	if on:
+		# save reference at highest level so we can properly close this menu in the
+		# case where pause -> options -> unpause w/o going back from options -> pause menu
+		active_scene_manager.current_active_menu = self
 
 ## When Back is pressed, switch to the previous menu
 func go_to_previous_menu() -> void:

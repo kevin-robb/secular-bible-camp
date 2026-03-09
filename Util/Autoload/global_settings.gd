@@ -20,3 +20,6 @@ func datetime() -> String:
 		else:
 			out += c
 	return out
+
+#push_warning("this is a warning")
+#push_error("this is an error")

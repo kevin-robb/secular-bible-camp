@@ -13,6 +13,9 @@ signal end_game(cur_scene: MenuBase, go_to_main_menu: bool)
 @onready var main_menu: MainMenu = $Menus/MainMenu
 @onready var main_menu_background: TextureRect = $MainMenuBackground
 
+## Reference to currently active menu
+var current_active_menu: MenuBase
+
 ## Once created, stores the main game scene
 var main_game: Node2D
 const MAIN_GAME = preload("res://Scenes/main_game.tscn")
@@ -35,9 +38,10 @@ func _ready() -> void:
 	start_game.connect(_start_game)
 	end_game.connect(_end_game)
 
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and can_pause:
-		_toggle_pause(not game_paused)
+		set_game_paused.emit(not game_paused)
 	elif event.is_action_pressed("dev_force_quit") and GlobalSettings.DEVELOPER_MODE:
 		get_tree().quit()  # kill the game
 
@@ -50,7 +54,6 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 		Engine.time_scale = 0
 		TimeManager.process_mode = Node.PROCESS_MODE_DISABLED
 		if main_game:
-			#main_game.process_mode = Node.PROCESS_MODE_DISABLED
 			main_game.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 			pause_menu.toggle_visible(show_pause_menu)
 	else:
@@ -58,6 +61,8 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 		TimeManager.process_mode = Node.PROCESS_MODE_INHERIT
 		if main_game:
 			main_game.process_mode = Node.PROCESS_MODE_INHERIT
+			if current_active_menu and current_active_menu != pause_menu:
+				current_active_menu.toggle_visible(false)
 			pause_menu.toggle_visible(false)
 
 ## Fade out, init the MainGame, fade in, start time
@@ -76,6 +81,9 @@ func _start_game(cur_scene: MenuBase) -> void:
 	var player: Player = get_tree().get_first_node_in_group("player")
 	player.player_death.connect(_death_screen)
 	can_pause = true
+	# connect the pause signal to the player hud / crafting menu
+	var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
+	set_game_paused.connect(player_hud.toggle_pause)
 
 ## Switch the active scene, handling visibility and process mode
 func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase):

@@ -20,6 +20,8 @@ func _ready():
 	var weapon_mgr: WeaponManager = player.find_child("WeaponManager")
 	crafting_menu.crafting_menu_shown.connect(weapon_mgr.toggle_weapons_disabled)
 	weapon_mgr.init(stats_menu_display, active_weapon_display)
+	# setup crafting menu to close on player death, so it doesn't get in the way of death screen
+	player.player_death.connect(toggle_pause)
 
 func _process(_delta: float) -> void:
 	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
@@ -32,3 +34,17 @@ func toggle_crafting_menu(toggle: bool = false) -> void:
 		crafting_menu.show_crafting()
 	elif crafting_menu.crafting:
 		crafting_menu.hide_crafting()
+
+## Flag to track the crafting status while game is paused, so it can be hidden and brought back
+var crafting_but_paused := false
+## Called when game is paused; if crafting menu is open,
+## hide it and queue it to bring back when game is unpaused
+func toggle_pause(toggle_on: bool = true) -> void:
+	if toggle_on and crafting:
+		crafting_but_paused = true
+		crafting_menu.visible = false
+		#crafting_menu.hide_crafting()  # NOTE doesn't work since it uses a tween but the game itself is paused...
+	elif crafting_but_paused:
+		crafting_but_paused = false
+		crafting_menu.visible = true
+		#crafting_menu.show_crafting()
