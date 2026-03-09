@@ -19,7 +19,8 @@ script = ExtResource("1_5uiww")
 type = 1
 item_name = "Watering Can"
 sprite = SubResource("AtlasTexture_jvlvd")
-description = "New weapon unlocked!"
+description = "New weapon unlocked!
+[{next_weapon}] to change active weapon"
 unique = true
 pickup_sound_key = "CollectItem"
 max_stack_size = 100

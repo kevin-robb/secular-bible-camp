@@ -40,8 +40,9 @@ func _create_action_list() -> void:
 		var action_label = button.find_child("ActionLabel")
 		var input_label = button.find_child("InputLabel")
 		action_label.text = _sanitize_action_name(action)
-		var events = InputMap.action_get_events(action)
-		input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
+		#var events = InputMap.action_get_events(action)
+		#input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
+		input_label.text = GlobalSettings.get_keybind_text(action)
 		action_list.add_child(button)
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
 

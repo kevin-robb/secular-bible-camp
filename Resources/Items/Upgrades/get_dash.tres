@@ -17,7 +17,8 @@ script = ExtResource("1_ykc8e")
 type = 1
 item_name = "Old Clock"
 sprite = SubResource("AtlasTexture_ra1qa")
-description = "Try pressing Shift..."
+description = "New ability unlocked!
+Press [{dash}] while moving to dash"
 unique = false
 pickup_sound_key = "CollectItem"
 max_stack_size = 100

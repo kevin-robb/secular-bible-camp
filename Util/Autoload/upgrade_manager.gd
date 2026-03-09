@@ -43,7 +43,7 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 		elif upgrade_strategy is WeaponUnlockStrategy:
 			unlock_weapon.emit(upgrade_strategy.weapon_to_unlock.display_name)
 
-const POPUP_MESSAGE = preload("res://UI/Scenes/popup_message.tscn")
+const POPUP_MESSAGE: PackedScene = preload("res://UI/Scenes/popup_message.tscn")
 
 ## Popup a text box describing the newly-aquired upgrade
 ## @param upgrade: Upgrade to show
@@ -52,7 +52,9 @@ func show_upgrade_popup(upgrade: Item) -> void:
 		print("WARNING: Cannot show upgrade popup, since player reference is null!")
 		return
 	var popup: PopupMessage = POPUP_MESSAGE.instantiate()
-	popup.init(upgrade.item_name + "\n" + upgrade.description, upgrade.sprite, player.global_position)
+	# Determine popup text, which may need some text replacement to show current keybinds
+	var description = GlobalSettings.fill_keybind_action_text(upgrade.description)
+	popup.init(upgrade.item_name + "\n" + description, upgrade.sprite, player.global_position)
 	get_tree().root.add_child(popup)
 
 ## External function for classes (e.g., ItemDrop, CraftingRecipe) to apply an upgrade
@@ -61,3 +63,5 @@ func acquire_upgrade(upgrade: Item):
 		obtain_upgrade(upgrade.upgrade_strategy)
 		show_upgrade_popup(upgrade)
 		add_upgrade_display.emit(upgrade)
+
+# TODO for testing, make a dev hotkey to give a random upgrade

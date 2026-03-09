@@ -8,8 +8,6 @@ var auto_hide_timer: Timer
 
 ## Key in SoundManager.db for sound to play when popup appears
 const SFX_KEY: String = "DialogText"
-## How long to show the popup before fading out [s]
-const FADE_TIME: float = 1.0
 ## Maximum text box width [px], additional text adds a new row
 const MAX_WIDTH: int = 256
 
@@ -17,12 +15,16 @@ const MAX_WIDTH: int = 256
 var text_to_display: String
 ## Sprite texture to display
 var upgrade_image: Texture2D
+## How long to show the popup before fading out [s]
+var fade_time: float = 1.0
 
 ## Initialization function
 func init(text:String, sprite:Texture2D, pos:Vector2) -> void:
 	text_to_display = text
 	upgrade_image = sprite
 	global_position = pos
+	# Make popup duration longer the more text there is to read
+	fade_time = len(text) / 30.0
 
 ## Called when entering node tree; setup and trigger the popup
 func _ready() -> void:
@@ -54,7 +56,7 @@ func _ready() -> void:
 	if not auto_hide_timer:
 		auto_hide_timer = Timer.new()
 		auto_hide_timer.autostart = true
-		auto_hide_timer.wait_time = FADE_TIME
+		auto_hide_timer.wait_time = fade_time
 		auto_hide_timer.timeout.connect(_on_message_auto_hide)
 		add_child(auto_hide_timer)
 	

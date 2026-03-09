@@ -19,7 +19,8 @@ script = ExtResource("1_gok6j")
 type = 1
 item_name = "Hoe"
 sprite = SubResource("AtlasTexture_fdt62")
-description = "New weapon unlocked!"
+description = "New weapon unlocked!
+[{next_weapon}] to change active weapon"
 unique = true
 pickup_sound_key = "CollectItem"
 max_stack_size = 100
