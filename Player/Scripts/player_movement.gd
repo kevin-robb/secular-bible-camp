@@ -1,10 +1,6 @@
 extends Node
-
-##########################################################
-# This is the player's movement controller.
-# Instead of placing all of the movement stuff inside
-# of the player, we move the code to a separate component
-##########################################################
+## The player's movement controller.
+class_name PlayerMovement
 
 @export var can_move_during_dialog := true
 
@@ -13,6 +9,8 @@ extends Node
 @export var max_speed := 100.0
 ## Acceleration applied while changing player speed
 @export var acceleration_time := 0.1
+## Multiplier for max speed. Mainly used to increase speed for dev testing
+var max_speed_mult := 1.0
 
 @export_group("Dash")
 ## Whether dashing is allowed
@@ -60,7 +58,7 @@ func _physics_process(delta):
 	var velocity = player.velocity
 	# Combine input keys to determine desired motion direction as a unit vector
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var target_speed := max_speed
+	var target_speed := max_speed * max_speed_mult
 	# Check for dash start, and set direction
 	if can_dash and dash.state == Dash.DASH_STATE.READY and Input.is_action_just_pressed("dash"):
 		dash.start_dash(dash_duration)

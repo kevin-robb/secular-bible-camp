@@ -6,6 +6,7 @@ signal player_death()
 
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
+@onready var player_movement: PlayerMovement = $PlayerMovement
 
 ## The player's inventory
 var inventory : Inventory = Inventory.new()
@@ -33,11 +34,18 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if GlobalSettings.DEVELOPER_MODE and Input.is_action_just_pressed("dev_toggle_noclip"):
-			floor_collision.disabled = !floor_collision.disabled
-			print("Noclip: " + str(floor_collision.disabled))
+		floor_collision.disabled = !floor_collision.disabled
+		print("Noclip: " + str(floor_collision.disabled))
 	if GlobalSettings.DEVELOPER_MODE and Input.is_action_just_pressed("dev_toggle_godmode"):
-			hit_collision.disabled = !hit_collision.disabled
-			print("Godmode: " + str(hit_collision.disabled))
+		hit_collision.disabled = !hit_collision.disabled
+		print("Godmode: " + str(hit_collision.disabled))
+	if GlobalSettings.DEVELOPER_MODE and Input.is_action_just_pressed("dev_toggle_super_speed"):
+		if player_movement.max_speed_mult == 1.0:
+			player_movement.max_speed_mult = 10.0;
+			print("Super speed: " + str(int(player_movement.max_speed_mult)) + "x")
+		else:
+			player_movement.max_speed_mult = 1.0
+			print("Super speed disabled")
 
 
 ## Called by HealthComponent when hp reaches 0

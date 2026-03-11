@@ -31,6 +31,6 @@ z_index = -2
 
 [node name="Player" parent="." instance=ExtResource("6_0xqxu")]
 
-[node name="PlayerHUD" parent="." groups=["player_hud"] instance=ExtResource("7_18r40")]
+[node name="PlayerHUD" parent="." instance=ExtResource("7_18r40")]
 
 [editable path="Background/SproutLandsTileMap"]
