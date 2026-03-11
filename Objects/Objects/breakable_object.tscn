@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene load_steps=19 format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="Texture2D" uid="uid://dor381820ymke" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="4_ypagi"]
-[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="7_dc7qi"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_rciku"]
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="10_ypagi"]
 
@@ -129,9 +128,6 @@ hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 invincibility_time = 0.1
 
-[node name="RenderDistance" type="Node" parent="."]
-script = ExtResource("7_dc7qi")
-
 [node name="InteractionArea" parent="." instance=ExtResource("9_rciku")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
@@ -144,3 +140,5 @@ script = ExtResource("10_ypagi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]

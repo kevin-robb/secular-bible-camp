@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://ckfohqhp1io7i"]
+[gd_scene load_steps=21 format=3 uid="uid://ckfohqhp1io7i"]
 
 [ext_resource type="Script" uid="uid://dl2o7na27826t" path="res://Objects/Enemy/enemy.gd" id="1_i5ap4"]
 [ext_resource type="Resource" uid="uid://d0vpr4kgckjx6" path="res://Resources/Enemy/yellow_dino.tres" id="2_cu4um"]
@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="12_42qi7"]
 [ext_resource type="Script" uid="uid://cdt5v4p8nwyiy" path="res://Objects/Enemy/States/enemy_stun.gd" id="12_wj4lm"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="15_7xgv2"]
-[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="15_pwkdx"]
 [ext_resource type="Script" uid="uid://dafltvm1n7tky" path="res://Objects/Enemy/States/enemy_talking.gd" id="15_wj4lm"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="16_pwkdx"]
 
@@ -103,12 +102,11 @@ script = ExtResource("12_wj4lm")
 [node name="Talking" type="Node" parent="EnemyStateMachine"]
 script = ExtResource("15_wj4lm")
 
-[node name="RenderDistance" type="Node" parent="."]
-script = ExtResource("15_pwkdx")
-
 [node name="InteractionArea" parent="." instance=ExtResource("16_pwkdx")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("CircleShape2D_pwkdx")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
