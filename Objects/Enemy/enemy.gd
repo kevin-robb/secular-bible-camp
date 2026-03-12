@@ -11,9 +11,9 @@ var stunned := false
 var aggro := false  # whether currently aggressive towards player
 var talking := false  # whether currently has a dialog box
 
-var current_speed := 0.0
+var current_speed : float = 0.0
 
-func _ready():
+func _ready() -> void:
 	randomize()
 	stats = stats.duplicate(true)  # <-- makes any changes to stats at runtime affect only one individual enemy
 	stats.setup()  # randomly set speeds from parameters

@@ -9,7 +9,7 @@ var base_text: String
 ## when the player enters the area, and unregister when the player leaves.
 var active_areas = []
 ## Flag to prevent interaction while processing a previous interaction.
-var can_interact := true
+var can_interact : bool = true
 
 ## Read the config keybinding for "interact" to set the base interact prompt text.
 ## This will be called by keybindings_menu.gd on startup, and anytime the keybind is changed.

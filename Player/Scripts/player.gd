@@ -23,10 +23,10 @@ var using_action := false
 ## [Optional] Animation to play while using the currently-selected action
 var current_action_anim: String
 ## Magnitude of velocity, saved by PlayerMovement and used to decide which animation to play
-var current_speed := 0.0
+var current_speed : float = 0.0
 
 
-func _ready():
+func _ready() -> void:
 	Engine.time_scale = 0.1
 	UpgradeManager.player = self
 	InteractionManager.player = self

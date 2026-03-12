@@ -8,10 +8,10 @@ extends CanvasLayer
 # Source: https://docs.godotengine.org/en/stable/classes/class_expression.html
 var expression = Expression.new()
 
-func _ready():
+func _ready() -> void:
 	line_edit.text_submitted.connect(self._on_text_submitted)
 
-func _on_text_submitted(command):
+func _on_text_submitted(command) -> void:
 	var error = expression.parse(command)
 	if error != OK:
 		print(expression.get_error_text())

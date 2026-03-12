@@ -6,21 +6,21 @@ class_name PlayerMovement
 
 @export_group("Speed Values")
 ## Initial player speed. May be increased by upgrades
-@export var max_speed := 100.0
+@export var max_speed : float = 100.0
 ## Acceleration applied while changing player speed
-@export var acceleration_time := 0.1
+@export var acceleration_time : float = 0.1
 ## Multiplier for max speed. Mainly used to increase speed for dev testing
-var max_speed_mult := 1.0
+var max_speed_mult : float = 1.0
 
 @export_group("Dash")
 ## Whether dashing is allowed
-@export var can_dash := true
+@export var can_dash : bool = true
 ## Player speed is multiplied by this during dash
-@export var dash_speed_mult := 3.0
+@export var dash_speed_mult : float = 3.0
 ## How long the dash lasts (seconds)
-@export var dash_duration := 0.2
+@export var dash_duration : float = 0.2
 ## Seconds from start of dash that player is invincible (0 to disable)
-@export var dash_invincibility_duration := 0.5
+@export var dash_invincibility_duration : float = 0.5
 
 
 @onready var player : Player = get_owner()
@@ -58,7 +58,7 @@ func _physics_process(delta):
 	var velocity = player.velocity
 	# Combine input keys to determine desired motion direction as a unit vector
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var target_speed := max_speed * max_speed_mult
+	var target_speed : float = max_speed * max_speed_mult
 	# Check for dash start, and set direction
 	if can_dash and dash.state == Dash.DASH_STATE.READY and Input.is_action_just_pressed("dash"):
 		dash.start_dash(dash_duration)

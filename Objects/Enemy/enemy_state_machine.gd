@@ -12,7 +12,7 @@ var current_state : EnemyState
 var states : Dictionary = {}
 
 
-func _ready():
+func _ready() -> void:
 	for child in get_children():
 		if child is EnemyState:
 			states[child.name.to_lower()] = child
@@ -23,17 +23,17 @@ func _ready():
 		current_state.enter()
 
 
-func _process(delta):
+func _process(delta) -> void:
 	if current_state:
 		current_state.process_state(delta)
 
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	if current_state:
 		current_state.physics_process_state(delta)
 
 
-func on_child_transition(state: EnemyState, new_state_name: String):
+func on_child_transition(state: EnemyState, new_state_name: String) -> void:
 	if state != current_state:
 		#assert(false, "Can't transition, likely already in desired state " + str(new_state_name))
 		return

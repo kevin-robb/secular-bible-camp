@@ -31,7 +31,7 @@ static func _assert_all_files_appear(path: String) -> bool:
 static func get_craftable(inventory: Inventory) -> Array[CraftingRecipe]:
 	var valid_recipes : Array[CraftingRecipe]
 	
-	for r in recipes:
+	for r: CraftingRecipe in recipes:
 		if r.can_craft(inventory):
 			valid_recipes.append(r)
 	

@@ -9,16 +9,16 @@ var stats : WeaponStats
 ## Individual stats for this bullet (selected randomly from WeaponStats.bullet_variants at ready-time)
 var bullet_stats: BulletStats
 
-var current_lifetime := 0.0
-var current_pierce_count := 0
-var current_speed := 0.0
+var current_lifetime : float = 0.0
+var current_pierce_count : float = 0
+var current_speed : float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 var overlay_color: Color  # may be set by upgrades
 ## CCW radians to rotate the sprite so that "forwards" points to the right
 var sprite_rotation_offset_rad: float = PI/2
 
-func _ready():
+func _ready() -> void:
 	assert(stats)
 	current_speed = stats.speed
 	if hurtbox:
@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	# update bullet velocity vector
 	velocity = direction * current_speed * delta
 	# die on physics collision
-	var collision := move_and_collide(velocity)
+	var collision: KinematicCollision2D = move_and_collide(velocity)
 	if stats.has_physics_collision and collision:
 		remove()
 	# die on stopping

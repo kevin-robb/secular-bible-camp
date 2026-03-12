@@ -5,7 +5,7 @@ extends Button
 func set_craftable(d) -> void:
 	disabled = !d
 	
-	var text_color := Color.WHITE
+	var text_color : Color = Color.WHITE
 	
 	if disabled:
 		text_color = Color.RED

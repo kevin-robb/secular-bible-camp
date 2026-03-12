@@ -23,22 +23,22 @@ func _process(_delta: float) -> void:
 			items.append(node)
 	fix_ordering(items, 2)
 
-func fix_ordering(items, minimum):
-	for item in items:
+func fix_ordering(items: Array, minimum: int) -> void:
+	for item: Node in items:
 		item.z_index = minimum
 	
-	var current_index = minimum
-	var repeat = true
+	var current_index: int = minimum
+	var repeat: bool = true
 	while repeat:
 		repeat = false
-		for j in range(len(items)):
+		for j: int in range(len(items)):
 			if j > 0:
 				if items[j].global_position.y < items[j-1].global_position.y:
-					var tmp_item = items[j]
+					var tmp_item: Node = items[j]
 					items[j] = items[j-1]
 					items[j-1] = tmp_item
 					repeat = true
 
-	for item in items:
+	for item: Node in items:
 		item.z_index = current_index
 		current_index += 1

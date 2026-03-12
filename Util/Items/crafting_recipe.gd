@@ -6,10 +6,10 @@ extends Resource
 ## The result of crafting
 @export var output : CraftingIngredient
 ## Whether this recipe should be disabled/hidden, e.g., after crafting a unique item
-var disabled := false
+var disabled : bool = false
 
 func craft(inventory: Inventory) -> void:
-	for ingredient in ingredients:
+	for ingredient: CraftingIngredient in ingredients:
 		inventory.remove_item(ingredient.item, ingredient.count)
 	# if this is crafting an upgrade, apply it instead of adding to inventory
 	if output.item.type == Item.TYPE.UPGRADE:
@@ -23,9 +23,9 @@ func craft(inventory: Inventory) -> void:
 
 
 func can_craft(inventory: Inventory) -> bool:
-	var valid = true
+	var valid: bool = true
 	
-	for ingredient in ingredients:
+	for ingredient: CraftingIngredient in ingredients:
 		if !inventory.has_count(ingredient.item, ingredient.count):
 			valid = false
 	

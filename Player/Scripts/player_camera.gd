@@ -1,7 +1,7 @@
 extends Camera2D
 
 ## How far the camera should follow the cursor
-@export var sensitivity := 0.1
+@export var sensitivity : float = 0.1
 ## Where the mouse cursor is currently
 var aim_position : Vector2 = Vector2(1, 0)
 
@@ -17,7 +17,7 @@ func _physics_process(_delta: float) -> void:
 	apply_movement()
 	offset = CameraShake.get_offset()
 
-func apply_movement():
+func apply_movement() -> void:
 	var target_position = aim_position * sensitivity
 	position = position.lerp(target_position, 0.25)
 

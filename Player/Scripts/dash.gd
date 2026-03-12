@@ -6,9 +6,9 @@ class_name Dash extends Node
 @onready var ghost_timer: Timer = $GhostTimer
 
 @export var incorporeal_during_dash := true
-@export var dash_recovery_time := 0.15  # extra time after dash that player is still moving fast, so still show ghosts
-@export var dash_cooldown := 0.5
-@export var ghost_spawn_time := 0.03
+@export var dash_recovery_time : float = 0.15  # extra time after dash that player is still moving fast, so still show ghosts
+@export var dash_cooldown : float = 0.5
+@export var ghost_spawn_time : float = 0.03
 
 const DASH_GHOST = preload("res://Player/Scripts/dash_ghost.tscn")
 func spawn_ghost() -> void:

@@ -1,13 +1,15 @@
 extends ProgressBar
 class_name HealthBar
 
+@onready var label: Label = $Label
+
 @export var health: Health
 @export var color: Color = Color("f77664")
 @export var y_offset: float = -17.405
 
 @export var show_verbose_info: bool = false
 
-var max_health := 0.0
+var max_health : float = 0.0
 
 func _ready() -> void:
 	if health:
@@ -20,22 +22,22 @@ func _ready() -> void:
 		position.y = y_offset
 	# don't need the label if verbose info is off
 	if not show_verbose_info:
-		$Label.queue_free()
+		label.queue_free()
 	# initially invisible until taking damage
 	visible = false
 
 ## Called when this owner's HealthComponent changes the current hp
-func on_health_changed(new_health):
+func on_health_changed(new_health: float) -> void:
 	value = new_health / max_health
 	if show_verbose_info:
 		#var health_str = "%.2f" % new_health
-		$Label.text = "Health: " + str(int(new_health))
+		label.text = "Health: " + str(int(new_health))
 	# make health bar only visible when not at full health
 	if new_health < max_health:
 		visible = true
 
 ## Called when this owner's HealthComponent changes the max hp
-func on_max_health_changed(new_max_health: float):
+func on_max_health_changed(new_max_health: float) -> void:
 	self.max_health = new_max_health
 
 ## Called when this owner's HealthComponent reaches 0 hp

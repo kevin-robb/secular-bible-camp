@@ -23,13 +23,13 @@ const MAIN_GAME = preload("res://Scenes/main_game.tscn")
 @onready var level_transition_anim_player: AnimationPlayer = $LevelTransitionFade/AnimationPlayer
 
 ## Whether we are in a menu, so game is paused
-var game_paused := true
+var game_paused : bool = true
 ## Whether the pause key can be pressed to pause the game
-var can_pause := false
+var can_pause : bool = false
 
 func _ready() -> void:
 	assert(initial_menu, "Must set initial menu")
-	for c in menus.get_children():
+	for c: MenuBase in menus.get_children():
 		assert(c is MenuBase)
 		c.toggle_visible(c == initial_menu)
 	_toggle_pause(true, false)  # start paused, but don't show pause menu

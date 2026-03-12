@@ -10,13 +10,13 @@ var text_box_position: Vector2
 
 var sfx_key: String
 
-var is_dialog_active := false
-var can_advance_line := false
+var is_dialog_active : bool = false
+var can_advance_line : bool = false
 
 ## Reason for dialog to be interrupted
 enum INTERRUPT_CAUSE {NONE, SPEAKER_DEATH, SPEAKER_HIT, PLAYER_WALKED_AWAY}
 ## Flag to allow interrupting display, like when the speaker dies
-var need_to_interrupt := false
+var need_to_interrupt : bool = false
 
 var auto_hide_timer: Timer
 

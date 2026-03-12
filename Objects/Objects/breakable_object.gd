@@ -28,17 +28,15 @@ signal interaction_triggered()
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 
-## Reference to the player node
-@onready var player: Player
 ## Whether this object is "alive"; set to false after broken or interaction
-var alive := true
+var alive : bool = true
 ## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
 var death_anim_offset: Vector2
 ## Flag set once interaction is done to prevent its loot table from triggering again
-var interact_loot_table_triggered := false
+var interact_loot_table_triggered : bool = false
 
 ## Apply the current stats to this scene instance
-func update_from_stats():
+func update_from_stats() -> void:
 	# TODO Use get_node instead of @onready if the setter runs early
 	if not stats:  return
 	# Update the SpriteFrames
@@ -72,18 +70,18 @@ func update_stats_from_editor() -> void:
 
 ## This ensures that any edits in inside the resource cause the
 ## change to be reflected in the editor viewport instantly.
-func _process(_delta):
+func _process(_delta: float) -> void:
 	if stats and Engine.is_editor_hint():
 		#update_from_stats()  # handled with signals
 		update_stats_from_editor()
 
-func _ready():
+func _ready() -> void:
 	assert(stats, "Must set ObjectStats")
 	randomize()
 	update_from_stats()
 
 ## One-time setup after setting stats, skipped for editor-only
-func setup_from_stats():
+func setup_from_stats() -> void:
 	z_index = stats.z_index
 	death_anim_offset = stats.death_anim_offset  # make local copy so we can freely modify it w/o affecting other objects of this type
 	if stats.flip_sprite_randomly and randf() < 0.5:
@@ -182,8 +180,8 @@ func _play_interact_anim() -> bool:
 func _on_interact() -> void:
 	match(stats.interact_behavior):
 		ObjectStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
-			if not player: player = get_tree().get_first_node_in_group("player")
-			player.toggle_crafting_menu(true)
+			var player_hud : PlayerHUD = get_tree().get_first_node_in_group("player_hud")
+			player_hud.toggle_crafting_menu(true)
 		ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 			interaction_triggered.emit() # nothing else needed; node will be culled along with everything else
 		ObjectStats.INTERACT_BEHAVIOR.DROP_LOOT:

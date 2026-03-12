@@ -6,7 +6,7 @@ var displayed_upgrades: Dictionary[String, UpgradeDisplaySlot] = {}
 ## Child node to hold all UpgradeDisplaySlots
 @onready var h_box_container: HBoxContainer = $HBoxContainer
 
-func _ready():
+func _ready() -> void:
 	for child in h_box_container.get_children():
 		if child is UpgradeDisplaySlot:
 			displayed_upgrades[child.upgrade.item_name] = child

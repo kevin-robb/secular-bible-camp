@@ -4,9 +4,9 @@ var target : Node2D
 
 var aoe_stats: AoEStats
 
-const AOE_DAMAGE = preload("res://Objects/Weapon/aoe_damage.tscn")
+const AOE_DAMAGE: PackedScene = preload("res://Objects/Weapon/aoe_damage.tscn")
 
-func _ready():
+func _ready() -> void:
 	top_level = true
 	# Here, we reparent the node to the root but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
@@ -35,5 +35,5 @@ func on_bullet_expired() -> void:
 	finished.connect(on_finished)
 
 # Finished is called when all particles have disappeared
-func on_finished():
+func on_finished() -> void:
 	queue_free()

@@ -5,7 +5,7 @@ class_name InteractionArea
 @export var action_name: String = "interact"
 
 ## The function that will be called when interacted with.
-var interact: Callable = func(): pass
+var interact: Callable = func()->void: pass
 
 ## Signal emitted to forward along the entered/exit status w/o unnecessary args.
 ## true: area entered & registered
@@ -13,7 +13,7 @@ var interact: Callable = func(): pass
 signal area_registered(entered: bool)
 
 ## Flag to disable registration with InteractionManager; use only to override for proximity-based auto-interaction
-var use_only_for_proximity := false
+var use_only_for_proximity : bool = false
 
 #func _ready() -> void:
 	#self.collision_layer = 0  # NONE
@@ -21,11 +21,13 @@ var use_only_for_proximity := false
 
 func _on_body_entered(_body: Node2D) -> void:
 	if not use_only_for_proximity:
+		@warning_ignore("unsafe_method_access")
 		InteractionManager.register_area(self)
 	area_registered.emit(true)
 
 func _on_body_exited(_body: Node2D) -> void:
 	if not use_only_for_proximity:
+		@warning_ignore("unsafe_method_access")
 		InteractionManager.unregister_area(self)
 	area_registered.emit(false)
 

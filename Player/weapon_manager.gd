@@ -12,11 +12,11 @@ class_name WeaponManager
 @export var weapon_stats_list: Array[WeaponStats]
 
 @onready var player : Player = get_owner()
-@onready var label: Label # = $"../CanvasLayer/FullScreenWidth/InventoryControl/CurrentWeaponLabel"
+@onready var label: Label
 ## Stats menu in PlayerHUD, should be assigned at init
-@onready var stats_menu: Control # = $"../CanvasLayer/FullScreenWidth/StatsMenuDisplay"
+@onready var stats_menu: StatsMenuDisplay
 ## Weapon display in PlayerHUD, should be assigned at init
-@onready var active_weapon: ActiveWeaponDisplay # = $"../CanvasLayer/FullScreenWidth/ActiveWeaponDisplay"
+@onready var active_weapon: ActiveWeaponDisplay
 
 var current_weapon_index: int = -1
 var current_weapon: Weapon
@@ -25,7 +25,7 @@ var weapons: Array[Weapon]
 ## Whether the player can currently use the weapon.
 ## TODO This should be false while hovering over menus and such.
 ##      For now it is just disabled while menu is open, regardless of mouse pos.
-var can_fire := false
+var can_fire : bool = false
 
 func toggle_weapons_disabled(disable: bool) -> void:
 	can_fire = not disable
@@ -39,12 +39,12 @@ func _ready() -> void:
 	assert(weapon_stats_list and !weapon_stats_list.is_empty())
 	var used_names: Array[String] = []
 	# init all weapons, and disable them by default
-	for ws in weapon_stats_list:
+	for ws: WeaponStats in weapon_stats_list:
 		assert(ws.display_name not in used_names, "Multiple WeaponStats entries with identical display_name: " + ws.display_name)
 		used_names.append(ws.display_name)
 		if ws.unlocked and current_weapon_index < 0:
 			current_weapon_index = weapons.size()
-		var wp = Weapon.new(ws)
+		var wp: Weapon = Weapon.new(ws)
 		wp.process_mode = Node.PROCESS_MODE_DISABLED
 		wp.visible = false
 		add_child(wp)
@@ -55,7 +55,7 @@ func _ready() -> void:
 
 ## Initialize by activating the starting weapon.
 ## Must wait on stats_menu and active_weapon_display or the HUD will not be setup correctly.
-func init(stats_menu_display: Control, active_weapon_display: ActiveWeaponDisplay) -> void:
+func init(stats_menu_display: StatsMenuDisplay, active_weapon_display: ActiveWeaponDisplay) -> void:
 	assert(stats_menu_display); assert(active_weapon_display)
 	stats_menu = stats_menu_display
 	active_weapon = active_weapon_display
@@ -73,7 +73,7 @@ func _physics_process(_delta: float) -> void:
 ## @param scroll_dir: 1 for next, -1 for previous
 func change_current_weapon(scroll_dir: int) -> void:
 	assert(scroll_dir == 1 or scroll_dir == -1)
-	var max_iters := weapons.size()  # prevents infinite loop
+	var max_iters : int = weapons.size()  # prevents infinite loop
 	while max_iters > 0:
 		max_iters -= 1
 		current_weapon_index = (current_weapon_index + scroll_dir) % weapons.size()
@@ -102,7 +102,7 @@ func set_current_weapon() -> void:
 	player.current_action_anim = current_weapon.stats.player_use_animation
 
 func _unlock_weapon(wpn_name: String) -> void:
-	for wp in weapons:
+	for wp: Weapon in weapons:
 		if wp.stats.display_name == wpn_name:
 			wp.stats.unlocked = true
 			return

@@ -2,17 +2,17 @@ extends CanvasLayer
 ## HUD elements for the player, e.g., inventory, crafting, stats, upgrades, time, active weapon
 class_name PlayerHUD
 
-@onready var inventory_display: Control = $FullScreenWidth/InventoryControl/InventoryDisplay
-@onready var crafting_menu: Control = $CraftingMenu
+@onready var inventory_display: InventoryDisplay = $FullScreenWidth/InventoryControl/InventoryDisplay
+@onready var crafting_menu: CraftingMenu = $CraftingMenu
 @onready var label_fps: Label = $FullScreenWidth/Label_FPS
-@onready var stats_menu_display: Control = $FullScreenWidth/StatsMenuDisplay
+@onready var stats_menu_display: StatsMenuDisplay = $FullScreenWidth/StatsMenuDisplay
 @onready var active_weapon_display: ActiveWeaponDisplay = $FullScreenWidth/ActiveWeaponDisplay
 
-var crafting :
+var crafting : bool :
 	get():
 		return crafting_menu.crafting
 
-func _ready():
+func _ready() -> void:
 	# link display to player's inventory
 	var player: Player = get_tree().get_first_node_in_group("player")
 	inventory_display.display_inventory(player.inventory)
@@ -36,7 +36,7 @@ func toggle_crafting_menu(toggle: bool = false) -> void:
 		crafting_menu.hide_crafting()
 
 ## Flag to track the crafting status while game is paused, so it can be hidden and brought back
-var crafting_but_paused := false
+var crafting_but_paused : bool = false
 ## Called when game is paused; if crafting menu is open,
 ## hide it and queue it to bring back when game is unpaused
 func toggle_pause(toggle_on: bool = true) -> void:

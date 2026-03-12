@@ -165,7 +165,7 @@ var OBJ_WEIGHTS: Dictionary[String, float] = {
 }
 var obj_keys: Array[String]
 var obj_weights: PackedFloat32Array
-var rng := RandomNumberGenerator.new()
+var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
 ## Spawn densities of non-interactive decoration sprites.
 ## We will attempt to spawn decor on this ratio of total free cells of specified type.
@@ -179,7 +179,7 @@ const NUM_ENEMIES_TO_SPAWN: int = 20
 func _ready() -> void:
 	assert(level_transition_anim_player, "Must set MainGame.level_transition_anim_player before add_child")
 	var total_weight: float = 0.0
-	for w in OBJ_WEIGHTS.values():
+	for w: float in OBJ_WEIGHTS.values():
 		total_weight += w
 	assert(total_weight <= 1.0, "Object spawn rates must sum to <= 1")
 	# assign remaining weight to None
@@ -267,7 +267,7 @@ func generate_world() -> void:
 	var HALF_WATER_AREA_TLS = WATER_AREA_TLS / 2
 	for r in range(-HALF_WATER_AREA_TLS.x, HALF_WATER_AREA_TLS.x+1):
 		for c in range(-HALF_WATER_AREA_TLS.y, HALF_WATER_AREA_TLS.y+1):
-			var cell := Vector2i(r, c)
+			var cell : Vector2i = Vector2i(r, c)
 			water_cells.append(cell)  # Water behind all cells
 			# On or inside border gets grass, otherwise water
 			if abs(r) <= VISIBLE_AREA_TLS.x and abs(c) <= VISIBLE_AREA_TLS.y:

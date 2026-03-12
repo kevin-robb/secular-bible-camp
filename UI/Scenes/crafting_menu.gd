@@ -1,4 +1,5 @@
 extends Control
+class_name CraftingMenu
 
 ## Signal to emit when the crafting menu is shown/hidden
 ## Listened to by PlayerWeaponManager to disable attacking while on menu.
@@ -20,9 +21,9 @@ var recipe_button_scene : PackedScene = preload("res://UI/Scenes/recipe_button.t
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
-var crafting := false
+var crafting : bool = false
 
-func _ready():
+func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
 	
 	for c in recipe_container.get_children():
@@ -47,6 +48,7 @@ func show_recipe(recipe: CraftingRecipe) -> void:
 		c.queue_free()
 	
 	for ingredient in recipe.ingredients:
+		@warning_ignore("inferred_declaration")
 		var spawned_in := ingredient_scene.instantiate()
 		spawned_in.crafting_ingredient = ingredient
 		ingredient_container.add_child(spawned_in)
@@ -54,6 +56,7 @@ func show_recipe(recipe: CraftingRecipe) -> void:
 	for c in output_container.get_children():
 		c.queue_free()
 	
+	@warning_ignore("inferred_declaration")
 	var spawned_out := ingredient_scene.instantiate()
 	spawned_out.crafting_ingredient = recipe.output
 	output_container.add_child(spawned_out)

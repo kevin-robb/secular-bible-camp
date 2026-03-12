@@ -3,7 +3,7 @@ extends EnemyState
 var timer : Timer
 
 # Upon moving to this state, initialize timer and stun enemy
-func enter():
+func enter() -> void:
 	# no moving while stunned
 	enemy.velocity = Vector2.ZERO
 	enemy.current_speed = 0.0
@@ -18,7 +18,7 @@ func enter():
 
 # Upon leaving this state, clear and free all
 # state relevant stuff
-func exit():
+func exit() -> void:
 	timer.stop()
 	timer.timeout.disconnect(on_timer_finished)
 	timer.queue_free()
@@ -26,7 +26,7 @@ func exit():
 	enemy.stunned = false
 
 
-func on_timer_finished():
+func on_timer_finished() -> void:
 	# stay in the stun state until velocity recovers to 0
 	#if enemy.current_speed < 0.0:
 		#timer.start()

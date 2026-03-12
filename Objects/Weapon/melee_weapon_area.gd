@@ -6,9 +6,9 @@ extends Node2D
 ## Stats for the weapon that generated this attack area
 var stats : WeaponStats
 
-var current_lifetime := 0.0
+var current_lifetime : float = 0.0
 
-func _ready():
+func _ready() -> void:
 	assert(stats)
 	if hurtbox:
 		hurtbox.hit_enemy.connect(on_enemy_hit)
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		remove()
 
 ## Callback from hurtbox when hitting an enemy
-func on_enemy_hit(_attack: Attack):
+func on_enemy_hit(_attack: Attack) -> void:
 	HitPause.slow_down_timer(0.75, 0.05)
 
 ## Signal emitted when we've reached end of life and are about to be deleted

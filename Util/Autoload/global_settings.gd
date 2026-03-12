@@ -14,7 +14,7 @@ var SCREENSHOTS_DIR: String = "user://screenshots"
 ## Get the current datetime as a sanitized string appropriate for a filename
 func datetime() -> String:
 	var out: String = ""
-	for c in Time.get_datetime_string_from_system():
+	for c: String in Time.get_datetime_string_from_system():
 		if c == ':':
 			out += '-'
 		else:
@@ -23,13 +23,13 @@ func datetime() -> String:
 
 ## Get the keybinding for an action, sanitizing it for display in-game
 func get_keybind_text(action: String) -> String:
-	var events = InputMap.action_get_events(action)
+	var events: Array[InputEvent] = InputMap.action_get_events(action)
 	return "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 
 ## Search the provided text for pattern {action}, replacing with the current keybind for "action"
 func fill_keybind_action_text(message: String) -> String:
-	var regex = RegEx.create_from_string("[{](.)+[}]")
-	var result = regex.search(message)
+	var regex: RegEx = RegEx.create_from_string("[{](.)+[}]")
+	var result: RegExMatch = regex.search(message)
 	if result:
 		var action: String = result.get_string()
 		action = action.substr(1, len(action)-2)  # remove {}

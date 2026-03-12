@@ -1,8 +1,8 @@
 ## Wrapper for an Item and its count
 class_name ItemStack
 signal item_changed(item: Item)
-var max_count := 100
-var count : int
+var max_count: int = 100
+var count: int
 
 var item : Item:
 	set(val):
@@ -12,7 +12,7 @@ var item : Item:
 
 
 @warning_ignore("shadowed_variable")
-func _init(item: Item, count: int = 0):
+func _init(item: Item, count: int = 0) -> void:
 	self.item = item
 	self.count = count
 

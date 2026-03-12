@@ -4,10 +4,10 @@ extends Node
 var noise : FastNoiseLite = preload("res://Resources/UI/camera_noise.tres")
 
 
-var shake_strength := 0.0
-var shake_speed := 30.0
-var noise_index := 0.0
-var decay_rate := 8.0
+var shake_strength: float = 0.0
+var shake_speed: float = 30.0
+var noise_index: float = 0.0
+var decay_rate: float = 8.0
 
 
 func add_trauma(amount: float) -> void:

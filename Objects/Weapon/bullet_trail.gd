@@ -2,10 +2,10 @@ extends CPUParticles2D
 
 var target : Node2D
 
-@export var shrink_time := 0.5
-@export var delay_before_shrink := 0.5
+@export var shrink_time : float = 0.5
+@export var delay_before_shrink : float = 0.5
 
-func _ready():
+func _ready() -> void:
 	# Here, we reparent the node to the root but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
@@ -23,5 +23,5 @@ func _physics_process(_delta: float) -> void:
 
 
 # Finished is called when all particles have disappeared
-func on_finished():
+func on_finished() -> void:
 	queue_free()

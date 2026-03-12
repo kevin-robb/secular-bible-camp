@@ -12,9 +12,8 @@ func physics_process_state(delta: float):
 	
 	if !direction || enemy.current_speed >= 0:
 		direction = player.global_position - enemy.global_position
-	#var direction := player.global_position - enemy.global_position
 	
-	var distance = direction.length()
+	var distance: float = direction.length()
 	if distance > enemy.stats.chase_radius:
 		transitioned.emit(self, "wander")
 		return

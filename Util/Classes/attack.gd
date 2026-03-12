@@ -3,13 +3,13 @@ class_name Attack
 # Strictly a data class, used for passing attack information
 # between hurtboxes and hitboxes
 
-var damage := 10.0
-var knockback := 0.0
+var damage: float = 10.0
+var knockback : float = 0.0
 ## Whether this is a critical hit
-var is_critical := false
+var is_critical : bool = false
 
 ## Whether this weapon (e.g., bullet) should break on applying the attack
-var weapon_breaks := false
+var weapon_breaks : bool = false
 
 func roll_crit(crit_chance: float, crit_damage_mult: float) -> void:
 	is_critical = randf() < crit_chance

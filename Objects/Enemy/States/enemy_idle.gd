@@ -4,7 +4,7 @@ var idle_timer : Timer
 
 # Upon moving to this state, initialize the 
 # timer with a random duration.
-func enter():
+func enter() -> void:
 	enemy.velocity = Vector2.ZERO
 	
 	idle_timer = Timer.new()
@@ -14,7 +14,7 @@ func enter():
 	add_child(idle_timer)
 
 
-func on_timeout():
+func on_timeout() -> void:
 	transitioned.emit(self, "wander")
 
 
@@ -26,7 +26,7 @@ func _physics_process(_delta: float) -> void:
 # disconnect signals, and free timer
 # Technically, just queue_free() would be required, but
 # I like showcasing all of the options
-func exit():
+func exit() -> void:
 	idle_timer.stop()
 	idle_timer.timeout.disconnect(on_timeout)
 	idle_timer.queue_free()

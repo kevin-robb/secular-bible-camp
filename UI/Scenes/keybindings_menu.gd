@@ -6,7 +6,7 @@ const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keyb
 @onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
 
 ## Whether currently remapping a key
-var is_remapping := false
+var is_remapping : bool = false
 ## If set, action being remapped
 var action_to_remap: String
 ## If set, button to remap
@@ -49,7 +49,7 @@ func _create_action_list() -> void:
 ## Clean up the official input map's action_name into a more display-friendly version
 func _sanitize_action_name(action: String) -> String:
 	var out: String = ""
-	var start_of_word := true
+	var start_of_word : bool = true
 	for c in action:
 		if c == '_':
 			if not start_of_word:

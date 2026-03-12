@@ -29,7 +29,7 @@ const MINUTES_PER_SECOND: float = 1.0 / SECONDS_PER_MINUTE
 var INGAME_SECONDS_PER_REAL_SECOND: float = float(SECONDS_PER_DAY) / float(REAL_SECONDS_PER_INGAME_DAY)
 
 ## Chance to rain on transition between day/night
-@export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE := 0.1
+@export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE: float = 0.1
 
 ## Types of weather states
 enum WEATHER_STATE {CLEAR, RAIN}
@@ -86,11 +86,11 @@ func _process(delta: float) -> void:
 func _recalculate_time() -> void:
 	var total_minutes: int = int(ingame_time_seconds * MINUTES_PER_SECOND)
 	@warning_ignore("integer_division")
-	var day = int(total_minutes / MINUTES_PER_DAY)
-	var current_day_minutes = total_minutes % MINUTES_PER_DAY
+	var day: int = int(total_minutes / MINUTES_PER_DAY)
+	var current_day_minutes: int = total_minutes % MINUTES_PER_DAY
 	@warning_ignore("integer_division")
-	var hour = int(current_day_minutes / MINUTES_PER_HOUR)
-	var minute = int(current_day_minutes % MINUTES_PER_HOUR)
+	var hour: int = int(current_day_minutes / MINUTES_PER_HOUR)
+	var minute: int = int(current_day_minutes % MINUTES_PER_HOUR)
 	# Only emit a signal if the new time is more than the specified signal_precision
 	match signal_precision:
 		TIME_PRECISION.MINUTE:
@@ -131,21 +131,21 @@ func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
 	return WEATHER_STATE.CLEAR
 
 ## Do stuff when it becomes daytime
-func on_daytime_start():
+func on_daytime_start() -> void:
 	SoundManager.play_sound("DayStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 ## Do stuff when it becomes nighttime
-func on_nighttime_start():
+func on_nighttime_start() -> void:
 	SoundManager.play_sound("NightStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 
 
 ####### Bullet time stuff that doesn't seem to actually work #######
-#var bullet_time_active := false
-#var bullet_time_scale := 0.01
+#var bullet_time_active : bool = false
+#var bullet_time_scale : float = 0.01
 #func _process(_delta) -> void:
 	#if Input.is_action_just_pressed("bullet_time"):
 		#bullet_time_active = not bullet_time_active

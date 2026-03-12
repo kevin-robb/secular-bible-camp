@@ -4,7 +4,7 @@ extends Area2D
 signal hit_enemy
 
 ## flag to allow disabling this node for friendly enemies to not hurt the player
-var disabled := false :
+var disabled : bool = false :
 	set(val):
 		disabled = val
 		for c in get_children():
@@ -17,13 +17,13 @@ func _ready() -> void:
 func on_area_entered(area: Area2D):
 	if disabled:
 		return
-	var valid := true
+	var valid : bool = true
 	if owner && owner is Bullet && owner.is_queued_for_deletion():
 		valid = false
 	
 	if area is Hitbox && valid:
 		# check if this is a bullet hitting something and it doesn't have the right attribute
-		var attack := Attack.new(owner.stats if "stats" in owner else null)
+		var attack : Attack = Attack.new(owner.stats if "stats" in owner else null)
 		if area.owner is BreakableObject and owner is Bullet:
 			if area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.INDESTRUCTABLE:
 				attack.weapon_breaks = true

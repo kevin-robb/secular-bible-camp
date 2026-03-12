@@ -1,4 +1,5 @@
 extends Control
+class_name StatsMenuDisplay
 
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 ## Keyed references to all child nodes created during initialization.
@@ -10,7 +11,7 @@ var stat_icon_nodes: Dictionary[String, StatsMenuEntry] = {}
 @export var player_movement: Node
 
 
-func _ready():
+func _ready() -> void:
 	for child in v_box_container.get_children():
 		if child is StatsMenuEntry:
 			stat_icon_nodes[child.stat_key] = child

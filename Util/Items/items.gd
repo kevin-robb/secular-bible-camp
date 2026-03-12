@@ -16,23 +16,24 @@ var item_resources: Array[Item] = [
 
 func _ready() -> void:
 	Items.EMPTY.item_name = "EMPTY"
-	for res in item_resources:
+	for res: Item in item_resources:
 		assert(res.item_name)
 		assert(res.item_name not in item_registry.keys(), "Duplicate item_registry key: " + res.item_name)
 		item_registry[res.item_name] = res
 	assert(_assert_all_files_appear(), "One or more files in Resources/Items/ do not appear in the item_registry")
 
-const DIRPATHS_WITH_COLLECTIBLE_ITEMS: Array[String] = [
+const DIRPATHS_WITH_COLLECTIBLE_ITEMS: Array[StringName] = [
 	"res://Resources/Items/Materials/",
 ]
 ## Want to preload all resources so they are available after exporting.
 ## As a debugging aid, trigger an error if any files are not explicitly loaded.
 ## @return assertion result
 func _assert_all_files_appear() -> bool:
-	for dirpath in DIRPATHS_WITH_COLLECTIBLE_ITEMS:
-		for filepath in DirAccess.get_files_at(dirpath):  
+	for dirpath: StringName in DIRPATHS_WITH_COLLECTIBLE_ITEMS:
+		for filepath: String in DirAccess.get_files_at(dirpath):  
 			var res: Resource = load(dirpath + filepath.trim_suffix(".remap"))
 			if res is Item:
+				@warning_ignore("unsafe_property_access")
 				if res.item_name not in item_registry.keys():
 					return false
 	return true

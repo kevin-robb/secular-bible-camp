@@ -7,7 +7,7 @@ extends EnemyState
 var sq_dist_to_stop_talking: float
 
 ## Upon moving to this state
-func enter():
+func enter() -> void:
 	sq_dist_to_stop_talking = distance_to_stop_talking * distance_to_stop_talking
 	# no moving while talking
 	enemy.velocity = Vector2.ZERO
@@ -25,7 +25,7 @@ func enter():
 	DialogManager.dialog_finished.connect(stop_talking)
 
 ## Called when owner's Health reports it died
-func speaker_died():
+func speaker_died() -> void:
 	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_DEATH)
 
 ## Called when owner's Hitbox is triggered
@@ -44,7 +44,7 @@ func stop_talking() -> void:
 	transitioned.emit(self, "idle")
 
 ## When leaving this state (for any reason)
-func exit():
+func exit() -> void:
 	enemy.talking = false
 	DialogManager.dialog_finished.disconnect(stop_talking)
 	health.died.disconnect(speaker_died)

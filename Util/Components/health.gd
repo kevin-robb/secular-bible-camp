@@ -25,15 +25,15 @@ var damage_numbers_position: Vector2
 
 ## Invincibility time (sec) after taking any damage
 @export var invincibility_time: float = 0.0
-var invincible := false
+var invincible : bool = false
 var inv_timer : Timer
 
-@export var max_health := 10.0 :
+@export var max_health : float = 10.0 :
 	set(val):
 		max_health = val
 		max_health_changed.emit(max_health)
 		#health = max_health
-@onready var health := max_health:
+@onready var health : float = max_health:
 	set(val):
 		health = val
 		health_changed.emit(health)

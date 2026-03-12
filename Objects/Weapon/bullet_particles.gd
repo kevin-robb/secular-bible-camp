@@ -7,7 +7,7 @@ const AOE_DAMAGE = preload("res://Objects/Weapon/aoe_damage.tscn")
 
 var last_aoe_spawn_pos: Vector2
 
-func _ready():
+func _ready() -> void:
 	top_level = true
 	# Here, we reparent the node to the root but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
@@ -36,5 +36,5 @@ func _physics_process(_delta: float) -> void:
 
 
 # Finished is called when all particles have disappeared
-func on_finished():
+func on_finished() -> void:
 	queue_free()

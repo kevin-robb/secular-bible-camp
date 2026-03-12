@@ -25,7 +25,7 @@ var punctuation_time: float = 0.06
 signal finished_displaying()
 
 ## Flag to allow interrupting display, like when the speaker dies
-var need_to_interrupt := false
+var need_to_interrupt : bool = false
 
 func _ready() -> void:
 	next_indicator.visible = false

@@ -4,9 +4,9 @@ extends Resource
 ## All possible Item/Upgrade drops with their relative weights
 @export var item_rolls : Array[ItemRoll]
 ## Number of rolls on the table
-@export var roll_times := 1
+@export var roll_times : int = 1
 
-var rng := RandomNumberGenerator.new()
+var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
 var ITEM_DROP : PackedScene = preload("res://Util/Items/item_drop.tscn")
 
@@ -16,15 +16,15 @@ func roll_loot() -> Array[ItemStack]:
 		return items
 	var weights: Array = item_rolls.map(func(roll: ItemRoll): return roll.weight)
 	var total_weight: float = 0.0
-	for w in weights:
+	for w: float in weights:
 		total_weight += w
 	if total_weight <= 1:
 		# remaining weight is chance for NO drop
 		var weight_no_drop: float = 1.0 - total_weight
 		weights.append(weight_no_drop)  # final entry will correspond to NO DROP
 	
-	for i in roll_times:
-		var index := rng.rand_weighted(weights)
+	for i: int in roll_times:
+		var index : int = rng.rand_weighted(weights)
 		if index == item_rolls.size():
 			continue  # this roll => no drop
 		var roll: ItemRoll = item_rolls[index]

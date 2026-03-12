@@ -1,7 +1,7 @@
 class_name ItemDrop
 extends Node2D
 
-@export var randomize_color := false
+@export var randomize_color : bool = false
 ## Target node (e.g., the player) to move towards
 var target: Node2D = null
 ## Speed used while being pulled into a target for collection.
@@ -22,7 +22,7 @@ var velocity : Vector2
 var velocity_tween : Tween
 
 
-func _ready():
+func _ready() -> void:
 	add_to_group("loot")
 	if stack.item.type == Item.TYPE.UPGRADE:
 		# must be much closer to attract upgrades
@@ -39,7 +39,7 @@ func _ready():
 	velocity_tween.set_ease(Tween.EASE_OUT)
 
 
-func update_display():
+func update_display() -> void:
 	item_sprite.texture = stack.item.sprite
 	match stack.item.type:
 		Item.TYPE.COLLECTIBLE:
