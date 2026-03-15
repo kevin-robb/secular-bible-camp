@@ -13,7 +13,8 @@ config_version=5
 config/name="Secular Bible Camp"
 run/main_scene="uid://d0omnxmx0o04f"
 config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="uid://bgmd74tctpd42"
+config/icon="uid://by7sq2t43n8a"
 
 [autoload]
 
@@ -64,9 +65,11 @@ folder_colors={
 "res://Art/": "purple",
 "res://Objects/": "orange",
 "res://Player/": "red",
+"res://References/": "yellow",
 "res://Resources/": "teal",
 "res://Scenes/": "green",
 "res://Sound/": "blue",
+"res://Tools/": "yellow",
 "res://UI/": "pink",
 "res://Util/": "gray"
 }
