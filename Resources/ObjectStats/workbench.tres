@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=8 format=3 uid="uid://cfvo8scj05qub"]
+[gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://cfvo8scj05qub"]
 
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_xbw2s"]
 [ext_resource type="Texture2D" uid="uid://dnj45a52kkocl" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
@@ -38,29 +38,16 @@ animations = [{
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_xbw2s")
-category = 0
 sprite_frames = SubResource("SpriteFrames_pbd5k")
 sprite_frames_position = Vector2(0, -10)
-flip_sprite_randomly = true
-height_in_tiles = 1
 width_in_tiles = 2
-death_anim_offset = Vector2i(0, 0)
-has_collision = true
 floor_collision_area = SubResource("RectangleShape2D_6tbxr")
 floor_collision_area_position = Vector2(0, -1)
-breakable = true
 hitbox_area = SubResource("RectangleShape2D_ypagi")
 hitbox_area_position = Vector2(0, -6)
-max_health = 10.0
 interactible = true
 interact_behavior = 5
 interaction_area = SubResource("CircleShape2D_6ru30")
-interaction_area_position = Vector2(0, 0)
 interact_text = "do some work?"
-LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
-do_contact_damage = false
 hurtbox_area_position = Vector2(0, -6)
-damage = 1.0
-knockback = 10.0
-z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeaponStats" load_steps=7 format=3 uid="uid://bamabai3lsn04"]
+[gd_resource type="Resource" script_class="WeaponStats" format=3 uid="uid://bamabai3lsn04"]
 
 [ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_w885o"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="2_x2p1y"]
@@ -11,32 +11,17 @@ script = ExtResource("1_w885o")
 key = "BitBullet"
 texture = ExtResource("2_x2p1y")
 sprite_rotation_offset = 90.0
-extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [resource]
 script = ExtResource("4_5trrf")
 display_name = "Gun"
 texture = ExtResource("5_w885o")
-type = 0
-unlocked = true
 dev_only = true
-attributes = Array[int]([])
-player_use_animation = ""
-starting_upgrades = Array[ExtResource("5_fvvmb")]([])
 firing_cooldown = 0.01
 damage = 50.0
 knockback = 10.0
 camera_shake_amount = 1.0
-crit_chance = 0.1
-crit_damage_mult = 2.0
-lifetime = 1.0
-spawn_dist_from_player = 5.0
 bullet_variants = Array[ExtResource("1_w885o")]([SubResource("Resource_3a1gj")])
-has_physics_collision = false
-speed = 200.0
-max_pierce = 1
-inaccuracy = 10.0
 dampening_ratio = 0.02
 dampening = 10.0
-spiral_speed = 0.0

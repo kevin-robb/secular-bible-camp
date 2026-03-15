@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://d007k3qs1vutk"]
+[gd_scene format=3 uid="uid://d007k3qs1vutk"]
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_rbbua"]
 [ext_resource type="Script" uid="uid://b83mut6vbfiyv" path="res://UI/Scenes/stats_menu_entry.gd" id="3_rbbua"]
@@ -8,7 +8,7 @@
 atlas = ExtResource("3_w6pkq")
 region = Rect2(96, 0, 16, 16)
 
-[node name="StatsMenuEntry" type="Control"]
+[node name="StatsMenuEntry" type="Control" unique_id=17674619]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 3
 anchors_preset = 0
@@ -19,13 +19,13 @@ size_flags_vertical = 4
 theme = ExtResource("1_rbbua")
 script = ExtResource("3_rbbua")
 
-[node name="ItemSprite" type="Sprite2D" parent="."]
+[node name="ItemSprite" type="Sprite2D" parent="." unique_id=927999639]
 position = Vector2(30, 30)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_4j0xk")
 region_rect = Rect2(208, 96, 16, 16)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1252187772]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=5 format=3 uid="uid://c86nlgqm08raf"]
+[gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://c86nlgqm08raf"]
 
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="1_qfx3y"]
 [ext_resource type="Texture2D" uid="uid://bgde1t34cjo80" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_blanket.png" id="2_ixoe1"]
@@ -22,24 +22,9 @@ animations = [{
 script = ExtResource("1_qfx3y")
 category = 1
 sprite_frames = SubResource("SpriteFrames_yrpfk")
-sprite_frames_position = Vector2(0, 0)
-flip_sprite_randomly = true
 height_in_tiles = 2
 width_in_tiles = 3
-death_anim_offset = Vector2i(0, 0)
 has_collision = false
-floor_collision_area_position = Vector2(0, 0)
 breakable = false
-hitbox_area_position = Vector2(0, 0)
-max_health = 10.0
-interactible = false
-interact_behavior = 0
-interaction_area_position = Vector2(0, 0)
-interact_text = ""
-LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
-do_contact_damage = false
-hurtbox_area_position = Vector2(0, 0)
-damage = 1.0
-knockback = 10.0
 z_index = -1
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

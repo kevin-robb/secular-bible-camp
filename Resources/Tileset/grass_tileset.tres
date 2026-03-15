@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=17 format=3 uid="uid://d1kfxjswtisx8"]
+[gd_resource type="TileSet" format=3 uid="uid://d1kfxjswtisx8"]
 
 [ext_resource type="Texture2D" uid="uid://b7t56nw35xavx" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/grass.png" id="1_6jx3d"]
 [ext_resource type="Texture2D" uid="uid://bk0svf68j4rns" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/basic_pack_tilesets/hills.png" id="2_yq4qo"]

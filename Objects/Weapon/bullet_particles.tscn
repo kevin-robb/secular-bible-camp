@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://drl8260u6fogv"]
+[gd_scene format=3 uid="uid://drl8260u6fogv"]
 
 [ext_resource type="Script" uid="uid://deamt8xshbn2i" path="res://Objects/Weapon/bullet_particles.gd" id="1_0u1m1"]
 [ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_3k5n8"]
@@ -22,7 +22,7 @@ initial_velocity_max = 50.0
 gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_gftm8")
 
-[node name="BulletParticles" type="GPUParticles2D"]
+[node name="BulletParticles" type="GPUParticles2D" unique_id=2123316402]
 texture = SubResource("AtlasTexture_6l6yj")
 process_material = SubResource("ParticleProcessMaterial_p1lar")
 script = ExtResource("1_0u1m1")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=8 format=3 uid="uid://chtlku3uac0f5"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://chtlku3uac0f5"]
 
 [ext_resource type="Texture2D" uid="uid://cvo1142c4os82" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_blue.png" id="1_xm1ne"]
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_deq7v"]
@@ -13,30 +13,12 @@ script = ExtResource("2_deq7v")
 sprite_frames = ExtResource("3_m8xrb")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_xm1ne"), ExtResource("2_gv27a"), ExtResource("3_x0jq3"), ExtResource("4_f66os"), ExtResource("5_e23y4")])
 max_health = 5.0
-damage = 1.0
-knockback = 10.0
-crit_chance = 0.1
-crit_damage_mult = 2.0
-do_contact_damage = false
 player_response = 1
 aggro_on_hit = true
 trigger_aggro_group = "Chickens"
 respond_aggro_group = "Chickens"
-interactible = false
-LINES = Array[String](["Mooooo", "Wait...", "Hey, knock it off!", "Well, see you later"])
-acceleration_time = 2.5
-knockback_recovery_time = 0.75
-friction = 1.0
 chase_speed_mean = 90.0
-chase_speed_variation = 10.0
 wander_speed_mean = 30.0
 wander_speed_variation = 10.0
-min_wander_time = 2.5
-max_wander_time = 10.0
 detection_radius = 50.0
 chase_radius = 100.0
-follow_radius = 25.0
-aggro_radius = 350.0
-stunnable = true
-stun_time = 1.0
-distance_range = 50.0

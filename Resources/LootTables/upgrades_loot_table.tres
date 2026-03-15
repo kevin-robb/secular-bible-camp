@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=14 format=3 uid="uid://y64yuufautik"]
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://y64yuufautik"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_gwfws"]
 [ext_resource type="Resource" uid="uid://l11ltiun6ojj" path="res://Resources/Items/Upgrades/move_speed_up.tres" id="2_ch23y"]
@@ -11,53 +11,34 @@
 [sub_resource type="Resource" id="Resource_gsaxs"]
 script = ExtResource("1_gwfws")
 item = ExtResource("2_ch23y")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_1ch8u"]
 script = ExtResource("1_gwfws")
 item = ExtResource("3_e230y")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_qiiij"]
 script = ExtResource("1_gwfws")
 item = ExtResource("4_owdho")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_37ho6"]
 script = ExtResource("1_gwfws")
 item = ExtResource("5_1uynk")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_rnlbv"]
 script = ExtResource("1_gwfws")
 item = ExtResource("2_ch23y")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [sub_resource type="Resource" id="Resource_1uynk"]
 script = ExtResource("1_gwfws")
 item = ExtResource("8_8egkp")
-count_min = 1
-count_max = 1
-weight = 0.5
 metadata/_custom_type_script = "uid://bay81awffhdv4"
 
 [resource]
 script = ExtResource("5_8egkp")
 item_rolls = Array[ExtResource("1_gwfws")]([SubResource("Resource_gsaxs"), SubResource("Resource_1ch8u"), SubResource("Resource_qiiij"), SubResource("Resource_37ho6"), SubResource("Resource_rnlbv"), SubResource("Resource_1uynk")])
-roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"

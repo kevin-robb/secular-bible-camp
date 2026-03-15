@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://1pjcwbbbjicc"]
+[gd_scene format=3 uid="uid://1pjcwbbbjicc"]
 
 [ext_resource type="Script" uid="uid://1svekmlm3vq7" path="res://UI/Scenes/options_menu.gd" id="1_acbx6"]
 [ext_resource type="FontFile" uid="uid://bqwsa1p5dxurc" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_cim28"]
@@ -13,7 +13,7 @@ font_size = 48
 atlas = ExtResource("4_t7y7n")
 region = Rect2(16, 208, 16, 16)
 
-[node name="OptionsMenu" type="Control" node_paths=PackedStringArray("canvas_layer")]
+[node name="OptionsMenu" type="Control" unique_id=1170949940 node_paths=PackedStringArray("canvas_layer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,9 +23,9 @@ grow_vertical = 2
 script = ExtResource("1_acbx6")
 canvas_layer = NodePath("CanvasLayer")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642126323]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=636970498]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1194750955]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,54 +44,54 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 300
 theme_override_constants/margin_bottom = 60
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=189755570]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1652702422]
 layout_mode = 2
 text = "Options"
 label_settings = SubResource("LabelSettings_qdp0k")
 horizontal_alignment = 1
 
-[node name="MasterVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="MasterVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=936195719 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 
-[node name="MusicVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="MusicVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1894144500 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "music"
 
-[node name="SfxVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" instance=ExtResource("3_qdp0k")]
+[node name="SfxVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1641964685 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "sfx"
 
-[node name="MuteCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="MuteCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=2096509739]
 layout_mode = 2
 text = "Mute all audio"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=885956474]
 layout_mode = 2
 
-[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=583783060]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Resolution"
 
-[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1085400409]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="DevModeCheckButton" type="CheckButton" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="DevModeCheckButton" type="CheckButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=731856386]
 layout_mode = 2
 text = "Developer Mode"
 icon = SubResource("AtlasTexture_vuglg")
 
-[node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1629829399]
 layout_mode = 2
 text = "Change Keybindings"
 
-[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1204827592]
 layout_mode = 2
 text = "Back"
 

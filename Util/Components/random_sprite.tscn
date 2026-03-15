@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://by6qo0wpafk1v"]
+[gd_scene format=3 uid="uid://by6qo0wpafk1v"]
 
 [ext_resource type="Script" uid="uid://bq0f6hrpnfjfe" path="res://Util/Components/random_sprite.gd" id="2_8palh"]
 
-[node name="RandomSprite" type="Sprite2D"]
+[node name="RandomSprite" type="Sprite2D" unique_id=457533806]
 region_enabled = true
 region_rect = Rect2(0, 0, 24, 24)
 script = ExtResource("2_8palh")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dvycgqjw4nawe"]
+[gd_scene format=3 uid="uid://dvycgqjw4nawe"]
 
 [ext_resource type="Script" uid="uid://cimkgnk0nka0o" path="res://Objects/Objects/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://b1vodf003tkfw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
@@ -91,7 +91,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_6q2kw"]
 radius = 23.0868
 
-[node name="BreakableObject" type="StaticBody2D"]
+[node name="BreakableObject" type="StaticBody2D" unique_id=951408276]
 z_index = 2
 y_sort_enabled = true
 collision_layer = 132
@@ -99,46 +99,46 @@ collision_mask = 196
 script = ExtResource("1_o3xvn")
 stats = ExtResource("2_4w7sr")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=577795148]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_yeoof")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1007246547]
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_0y48s")
 disabled = true
 
-[node name="FloorCollision" type="CollisionShape2D" parent="."]
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1778449323]
 rotation = 1.57079
 shape = SubResource("CapsuleShape2D_fyp06")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=807727995]
 position = Vector2(0, -19)
 sprite_frames = SubResource("SpriteFrames_brima")
 animation = &"death"
 
-[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
+[node name="HealthBar" parent="." unique_id=1705528697 node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
 visible = false
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+[node name="Health" type="Node" parent="." unique_id=268935558 node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("4_wq4af")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 invincibility_time = 0.1
 
-[node name="InteractionArea" parent="." instance=ExtResource("9_rciku")]
+[node name="InteractionArea" parent="." unique_id=591057670 instance=ExtResource("9_rciku")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=545107249]
 shape = SubResource("CircleShape2D_6q2kw")
 debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1796437293]
 collision_layer = 0
 script = ExtResource("10_ypagi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1912182853]
 debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)
 
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=308140729]

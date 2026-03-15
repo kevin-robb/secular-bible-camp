@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeaponStats" load_steps=12 format=3 uid="uid://cve0rukfuwve0"]
+[gd_resource type="Resource" script_class="WeaponStats" format=3 uid="uid://cve0rukfuwve0"]
 
 [ext_resource type="Script" uid="uid://cd616ekacjrlw" path="res://Util/Classes/bullet_stats.gd" id="1_6qkyp"]
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="1_yhiu8"]
@@ -26,7 +26,6 @@ script = ExtResource("1_6qkyp")
 key = "Wheat"
 texture = SubResource("AtlasTexture_8kbmx")
 sprite_rotation_offset = 225.0
-extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiw0y"]
@@ -38,7 +37,6 @@ script = ExtResource("1_6qkyp")
 key = "Plum"
 texture = SubResource("AtlasTexture_wiw0y")
 sprite_rotation_offset = 225.0
-extra_damage = 0.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkf8s"]
@@ -49,25 +47,11 @@ region = Rect2(0, 0, 16, 16)
 script = ExtResource("1_yhiu8")
 display_name = "Seed Packets"
 texture = SubResource("AtlasTexture_xkf8s")
-type = 0
 unlocked = false
-dev_only = false
-attributes = Array[int]([])
 player_use_animation = "water"
-starting_upgrades = Array[ExtResource("5_wiw0y")]([])
 firing_cooldown = 0.05
-damage = 5.0
 knockback = 10.0
 camera_shake_amount = 1.0
-crit_chance = 0.1
-crit_damage_mult = 2.0
-lifetime = 1.0
-spawn_dist_from_player = 5.0
 bullet_variants = Array[ExtResource("1_6qkyp")]([SubResource("Resource_gxst6"), SubResource("Resource_8kbmx"), SubResource("Resource_xkf8s")])
-has_physics_collision = false
-speed = 200.0
-max_pierce = 1
-inaccuracy = 10.0
 dampening_ratio = 0.02
 dampening = 10.0
-spiral_speed = 0.0

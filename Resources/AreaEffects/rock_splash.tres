@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AoEStats" load_steps=8 format=3 uid="uid://b023ykndrejj"]
+[gd_resource type="Resource" script_class="AoEStats" format=3 uid="uid://b023ykndrejj"]
 
 [ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_xmqic"]
 [ext_resource type="Script" uid="uid://bxuluid71svi1" path="res://Util/Classes/aoe_stats.gd" id="2_eoflv"]
@@ -25,11 +25,8 @@ region = Rect2(64, 16, 16, 16)
 
 [resource]
 script = ExtResource("2_eoflv")
-hurt_enemies = true
-hurt_player = false
 area_radius = 20.0
 damage = 3.0
-cooldown_time = 1.0
 knockback = 80.0
 lifetime = 1.5
 num_random_textures_to_add = 5

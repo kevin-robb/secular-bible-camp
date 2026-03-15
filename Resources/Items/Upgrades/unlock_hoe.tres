@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=7 format=3 uid="uid://d2msg3gyi40qb"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d2msg3gyi40qb"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_gok6j"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_6esb0"]
@@ -22,6 +22,4 @@ sprite = SubResource("AtlasTexture_fdt62")
 description = "New weapon unlocked!
 [{next_weapon}] to change active weapon"
 unique = true
-pickup_sound_key = "CollectItem"
-max_stack_size = 100
 upgrade_strategy = SubResource("Resource_xpvjx")

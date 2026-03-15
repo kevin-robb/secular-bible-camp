@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3 uid="uid://br1e6826mf6w2"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://br1e6826mf6w2"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_ehx7d"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_47bv1"]
@@ -9,10 +9,5 @@ region = Rect2(48, 80, 16, 16)
 
 [resource]
 script = ExtResource("1_ehx7d")
-type = 0
 item_name = "Rock"
 sprite = SubResource("AtlasTexture_aleq4")
-description = ""
-unique = false
-pickup_sound_key = "CollectItem"
-max_stack_size = 100

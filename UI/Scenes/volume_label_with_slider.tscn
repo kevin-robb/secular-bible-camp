@@ -1,20 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://q63v6n5kokki"]
+[gd_scene format=3 uid="uid://q63v6n5kokki"]
 
 [ext_resource type="Script" uid="uid://dcji1flknniql" path="res://UI/Scenes/volume_label_with_slider.gd" id="1_fuiea"]
 
-[node name="VolumeLabelWithSlider" type="HBoxContainer"]
+[node name="VolumeLabelWithSlider" type="HBoxContainer" unique_id=1473990161]
 script = ExtResource("1_fuiea")
 
-[node name="VolumeLabel" type="Label" parent="."]
+[node name="VolumeLabel" type="Label" parent="." unique_id=125863991]
 layout_mode = 2
 text = "Volume"
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1619907635]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VolumeSlider" type="HSlider" parent="."]
+[node name="VolumeSlider" type="HSlider" parent="." unique_id=1865585580]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 min_value = -50.0

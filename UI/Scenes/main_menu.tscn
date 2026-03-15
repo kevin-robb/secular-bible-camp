@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cms0jc56acibw"]
+[gd_scene format=3 uid="uid://cms0jc56acibw"]
 
 [ext_resource type="Script" uid="uid://brqna2cop0ueq" path="res://UI/Scenes/main_menu.gd" id="1_2sit6"]
 
@@ -22,7 +22,7 @@ font_size = 36
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[node name="MainMenu" type="Control" node_paths=PackedStringArray("canvas_layer")]
+[node name="MainMenu" type="Control" unique_id=2005566518 node_paths=PackedStringArray("canvas_layer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,9 +32,9 @@ grow_vertical = 2
 script = ExtResource("1_2sit6")
 canvas_layer = NodePath("CanvasLayer")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1234568846]
 
-[node name="MainMenuMarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="MainMenuMarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=275027653]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,47 +45,47 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 200
 theme_override_constants/margin_bottom = 50
 
-[node name="MainMenuVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer"]
+[node name="MainMenuVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer" unique_id=635696708]
 layout_mode = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="TitleVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer"]
+[node name="TitleVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer" unique_id=700937090]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/TitleVBoxContainer"]
+[node name="TitleLabel" type="Label" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/TitleVBoxContainer" unique_id=1821096987]
 layout_mode = 2
 text = "Secular Bible Camp"
 label_settings = SubResource("LabelSettings_7w4jk")
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/TitleVBoxContainer"]
+[node name="SubtitleLabel" type="Label" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/TitleVBoxContainer" unique_id=1414852934]
 layout_mode = 2
 text = "a little game project by kevin robb"
 label_settings = SubResource("LabelSettings_2oafp")
 horizontal_alignment = 1
 
-[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer"]
+[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer" unique_id=671804996]
 layout_mode = 2
 alignment = 1
 
-[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer"]
+[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer" unique_id=66527178]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+[node name="PlayButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=217117475]
 layout_mode = 2
 text = "Play"
 
-[node name="OptionsButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+[node name="OptionsButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=1177511911]
 layout_mode = 2
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+[node name="QuitButton" type="Button" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=458983178]
 layout_mode = 2
 text = "Quit"
 
-[node name="_Separator" type="Control" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer"]
+[node name="_Separator" type="Control" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer" unique_id=1828842827]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3

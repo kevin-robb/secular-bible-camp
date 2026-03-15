@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://bkljb81eqonm4"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bkljb81eqonm4"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_qkmkh"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_cdor8"]
@@ -10,7 +10,6 @@ region = Rect2(32, 96, 16, 16)
 
 [sub_resource type="Resource" id="Resource_ixha2"]
 script = ExtResource("3_8uf4t")
-max_health_increase = 1
 metadata/_custom_type_script = "uid://8y75f5q18mip"
 
 [resource]
@@ -19,8 +18,5 @@ type = 1
 item_name = "Apple"
 sprite = SubResource("AtlasTexture_8uf4t")
 description = "Max health up!"
-unique = false
-pickup_sound_key = "CollectItem"
-max_stack_size = 100
 upgrade_strategy = SubResource("Resource_ixha2")
 metadata/_custom_type_script = "uid://sujqkhedxmth"

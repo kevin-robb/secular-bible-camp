@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=8 format=3 uid="uid://d0huronhodn5k"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://d0huronhodn5k"]
 
 [ext_resource type="Texture2D" uid="uid://bqjfo055nim20" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_uw7ja"]
 [ext_resource type="Texture2D" uid="uid://dx0ioyksqalgh" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/green_cow_animation_sprites.png" id="2_8v3d1"]
@@ -14,29 +14,12 @@ sprite_frames = ExtResource("3_lvrnb")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_uw7ja"), ExtResource("2_8v3d1"), ExtResource("3_e0y8r"), ExtResource("4_8qdp7"), ExtResource("5_3k071")])
 max_health = 100.0
 damage = 8.0
-knockback = 10.0
-crit_chance = 0.1
-crit_damage_mult = 2.0
-do_contact_damage = false
-player_response = 0
-aggro_on_hit = false
-trigger_aggro_group = "None"
 respond_aggro_group = "Cows"
 interactible = true
 LINES = Array[String](["Mooooo", "Wait...", "Can cows usually talk?", "Well, see you later"])
-acceleration_time = 2.5
-knockback_recovery_time = 0.75
-friction = 1.0
 chase_speed_mean = 60.0
 chase_speed_variation = 20.0
-wander_speed_mean = 5.0
 wander_speed_variation = 5.0
-min_wander_time = 2.5
-max_wander_time = 10.0
 detection_radius = 50.0
 chase_radius = 100.0
-follow_radius = 25.0
-aggro_radius = 350.0
 stunnable = false
-stun_time = 1.0
-distance_range = 50.0

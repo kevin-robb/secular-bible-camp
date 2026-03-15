@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://db7l88n7phnjh"]
+[gd_scene format=3 uid="uid://db7l88n7phnjh"]
 
 [ext_resource type="Script" uid="uid://bw6qqjmhvv652" path="res://Objects/Weapon/bullet_trail.gd" id="1_a0tbd"]
 
@@ -10,7 +10,7 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_a0tbd"]
 colors = PackedColorArray(0.137255, 0.447059, 0.552941, 0.607843, 1, 0.32549, 1, 0.223529)
 
-[node name="BulletTrail" type="CPUParticles2D"]
+[node name="BulletTrail" type="CPUParticles2D" unique_id=2051083362]
 amount = 100
 preprocess = 0.1
 local_coords = true

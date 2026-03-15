@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=7 format=3 uid="uid://21167svkb1q3"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://21167svkb1q3"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_5sxyw"]
 [ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_gi6bc"]
@@ -11,8 +11,6 @@ region = Rect2(0, 192, 16, 16)
 
 [sub_resource type="Resource" id="Resource_pliu7"]
 script = ExtResource("3_7k8fx")
-upgrade_text = "AoE Particles"
-aoe_stats = ExtResource("3_saj1q")
 metadata/_custom_type_script = "uid://cfj30vxxwb311"
 
 [resource]
@@ -21,8 +19,6 @@ type = 1
 item_name = "Seed Packet"
 sprite = SubResource("AtlasTexture_d8gal")
 description = "Spread seeds with each shot"
-unique = false
-pickup_sound_key = "CollectItem"
 max_stack_size = 1
 upgrade_strategy = SubResource("Resource_pliu7")
 metadata/_custom_type_script = "uid://sujqkhedxmth"

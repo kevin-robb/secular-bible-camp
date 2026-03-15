@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://djmb1m14ys7k5"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djmb1m14ys7k5"]
 
 [ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_ykc8e"]
 [ext_resource type="Texture2D" uid="uid://c5enffpok68uv" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/basic_furniture.png" id="2_ykc8e"]
@@ -19,8 +19,5 @@ item_name = "Old Clock"
 sprite = SubResource("AtlasTexture_ra1qa")
 description = "New ability unlocked!
 Press [{dash}] while moving to dash"
-unique = false
-pickup_sound_key = "CollectItem"
-max_stack_size = 100
 upgrade_strategy = SubResource("Resource_0txfn")
 metadata/_custom_type_script = "uid://sujqkhedxmth"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=15 format=3 uid="uid://bx67wqm045m5a"]
+[gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://bx67wqm045m5a"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_a5sgb"]
 [ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_c0iih"]
@@ -9,7 +9,6 @@
 [sub_resource type="Resource" id="Resource_qutyj"]
 script = ExtResource("1_a5sgb")
 item = ExtResource("2_c0iih")
-count_min = 1
 count_max = 4
 weight = 1.0
 metadata/_custom_type_script = "uid://bay81awffhdv4"
@@ -17,7 +16,6 @@ metadata/_custom_type_script = "uid://bay81awffhdv4"
 [sub_resource type="Resource" id="Resource_a5sgb"]
 script = ExtResource("4_yamfp")
 item_rolls = Array[ExtResource("1_a5sgb")]([SubResource("Resource_qutyj")])
-roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a5sgb"]
@@ -93,29 +91,15 @@ animations = [{
 
 [resource]
 script = ExtResource("5_vr3ho")
-category = 0
 sprite_frames = SubResource("SpriteFrames_dldfx")
 sprite_frames_position = Vector2(0, -7)
-flip_sprite_randomly = true
 height_in_tiles = 2
 width_in_tiles = 2
-death_anim_offset = Vector2i(0, 0)
-has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_a5sgb")
 floor_collision_area_position = Vector2(0, -3)
-breakable = true
 hitbox_area = SubResource("CircleShape2D_c0iih")
 hitbox_area_position = Vector2(1, -5)
 max_health = 20.0
-interactible = false
-interact_behavior = 0
-interaction_area_position = Vector2(0, 0)
-interact_text = ""
 death_loot_table = SubResource("Resource_a5sgb")
-LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
-do_contact_damage = false
 hurtbox_area_position = Vector2(0, -6)
-damage = 1.0
-knockback = 10.0
-z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dqp2i3500hbfg"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dqp2i3500hbfg"]
 
 [ext_resource type="Shader" uid="uid://xgvog4un6wol" path="res://Objects/Shaders/flash_effect.gdshader" id="1_bkms1"]
 

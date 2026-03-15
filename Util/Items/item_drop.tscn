@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://gxenn5due63o"]
+[gd_scene format=3 uid="uid://gxenn5due63o"]
 
 [ext_resource type="Script" uid="uid://c5l3ejnktvl82" path="res://Util/Items/item_drop.gd" id="1_o1eft"]
 [ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="2_s8vul"]
@@ -15,26 +15,26 @@ radius = 33.0151
 [sub_resource type="CircleShape2D" id="CircleShape2D_hy23g"]
 radius = 9.0
 
-[node name="ItemDrop" type="Node2D"]
+[node name="ItemDrop" type="Node2D" unique_id=1078403523]
 z_index = 1
 z_as_relative = false
 script = ExtResource("1_o1eft")
 
-[node name="ItemSprite" type="Sprite2D" parent="."]
+[node name="ItemSprite" type="Sprite2D" parent="." unique_id=1801987531]
 texture = SubResource("AtlasTexture_jdmqt")
 
-[node name="DetectionHitbox" type="Area2D" parent="."]
+[node name="DetectionHitbox" type="Area2D" parent="." unique_id=1763623932]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionHitbox" unique_id=254944659]
 shape = SubResource("CircleShape2D_f3es1")
 debug_color = Color(0.643166, 0.758049, 0.224196, 0.42)
 
-[node name="CollectionHitbox" type="Area2D" parent="."]
+[node name="CollectionHitbox" type="Area2D" parent="." unique_id=829276336]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionHitbox" unique_id=1148572772]
 shape = SubResource("CircleShape2D_hy23g")
 
-[node name="CountLabel" type="Label" parent="."]
+[node name="CountLabel" type="Label" parent="." unique_id=1513732968]
 offset_top = -1.0
 offset_right = 40.0
 offset_bottom = 22.0
@@ -46,7 +46,7 @@ theme_override_constants/shadow_outline_size = 0
 theme_override_font_sizes/font_size = 16
 text = "64"
 
-[node name="OverheadLabel" type="Label" parent="."]
+[node name="OverheadLabel" type="Label" parent="." unique_id=15624731]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -63,5 +63,5 @@ theme_override_font_sizes/font_size = 16
 text = "ItemNameText"
 horizontal_alignment = 1
 
-[node name="RenderDistance" type="Node" parent="."]
+[node name="RenderDistance" type="Node" parent="." unique_id=404001744]
 script = ExtResource("4_kimni")

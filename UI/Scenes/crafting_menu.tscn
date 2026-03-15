@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://drlfovyb0gbep"]
+[gd_scene format=3 uid="uid://drlfovyb0gbep"]
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_lq2wk"]
 [ext_resource type="Script" uid="uid://c0ipxhy21ruxo" path="res://UI/Scenes/crafting_menu.gd" id="2_nrqbd"]
@@ -140,17 +140,17 @@ grow_begin = -3.0
 grow_end = -3.0
 thickness = 3
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f5f4s"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1id6"]
-bg_color = Color(1, 1, 1, 0.117647)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nld3j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fkuyj"]
 bg_color = Color(0, 0, 0, 0.286275)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nld3j"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1id6"]
+bg_color = Color(1, 1, 1, 0.117647)
 
-[node name="CraftingMenu" type="Control"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f5f4s"]
+
+[node name="CraftingMenu" type="Control" unique_id=1551873606]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,12 +161,10 @@ mouse_filter = 2
 theme = ExtResource("1_lq2wk")
 script = ExtResource("2_nrqbd")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_b4vsw")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1129887557]
+libraries/ = SubResource("AnimationLibrary_b4vsw")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1375796179]
 layout_mode = 0
 offset_left = 1327.0
 offset_top = 120.0
@@ -175,7 +173,7 @@ offset_bottom = 600.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8l3y2")
 
-[node name="Panel" type="NinePatchRect" parent="PanelContainer"]
+[node name="Panel" type="NinePatchRect" parent="PanelContainer" unique_id=262053554]
 layout_mode = 2
 texture = SubResource("AtlasTexture_8tt36")
 patch_margin_left = 5
@@ -185,18 +183,18 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1673265970]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer"]
+[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer" unique_id=115514267]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = " Recipes"
 vertical_alignment = 1
 
-[node name="Recipes" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="Recipes" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1880490632]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
@@ -205,22 +203,22 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 4
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer/Recipes"]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer/Recipes" unique_id=1572457367]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_n0rib")
 
-[node name="RecipeContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Recipes/ScrollContainer"]
+[node name="RecipeContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Recipes/ScrollContainer" unique_id=917404904]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RecipeButton" parent="PanelContainer/VBoxContainer/Recipes/ScrollContainer/RecipeContainer" instance=ExtResource("4_6om1k")]
+[node name="RecipeButton" parent="PanelContainer/VBoxContainer/Recipes/ScrollContainer/RecipeContainer" unique_id=347313247 instance=ExtResource("4_6om1k")]
 layout_mode = 2
 
-[node name="InputLabel" type="Label" parent="PanelContainer/VBoxContainer"]
+[node name="InputLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1068911532]
 layout_mode = 2
 text = " Input:"
 
-[node name="Ingredients" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="Ingredients" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1820176952]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
@@ -229,23 +227,23 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 4
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer/Ingredients"]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer/Ingredients" unique_id=404688661]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_n0rib")
 
-[node name="IngredientContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Ingredients/ScrollContainer"]
+[node name="IngredientContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Ingredients/ScrollContainer" unique_id=1779048412]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Ingredient" parent="PanelContainer/VBoxContainer/Ingredients/ScrollContainer/IngredientContainer" instance=ExtResource("4_0oedh")]
+[node name="Ingredient" parent="PanelContainer/VBoxContainer/Ingredients/ScrollContainer/IngredientContainer" unique_id=506824723 instance=ExtResource("4_0oedh")]
 layout_mode = 2
 size_flags_horizontal = 1
 
-[node name="OutputLabel" type="Label" parent="PanelContainer/VBoxContainer"]
+[node name="OutputLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1974518300]
 layout_mode = 2
 text = " Output:"
 
-[node name="Output" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="Output" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1032750345]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 24
@@ -253,30 +251,30 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 4
 
-[node name="OutputItem" parent="PanelContainer/VBoxContainer/Output" instance=ExtResource("4_0oedh")]
+[node name="OutputItem" parent="PanelContainer/VBoxContainer/Output" unique_id=666345391 instance=ExtResource("4_0oedh")]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 1
 
-[node name="HSeparator3" type="HSeparator" parent="PanelContainer/VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=908674100]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 theme_override_styles/separator = SubResource("StyleBoxLine_ffy6f")
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1522616720]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 theme_override_styles/separator = SubResource("StyleBoxLine_5rgka")
 
-[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=914530005]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = -1
 theme_override_styles/separator = SubResource("StyleBoxLine_ffy6f")
 
-[node name="CraftContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="CraftContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=682542276]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_filter = 2
@@ -285,20 +283,20 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
-[node name="CraftButton" type="Button" parent="PanelContainer/VBoxContainer/CraftContainer"]
+[node name="CraftButton" type="Button" parent="PanelContainer/VBoxContainer/CraftContainer" unique_id=1180117022]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 1
 theme = ExtResource("1_lq2wk")
 theme_override_colors/font_disabled_color = Color(0.835718, 3.22476e-06, 7.70092e-07, 1)
 theme_override_font_sizes/font_size = 32
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_f5f4s")
-theme_override_styles/hover = SubResource("StyleBoxFlat_l1id6")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_fkuyj")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_nld3j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fkuyj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l1id6")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_f5f4s")
 script = ExtResource("6_2uunc")
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/CraftContainer/CraftButton"]
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/CraftContainer/CraftButton" unique_id=2097221804]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://cg05tvrnnm3jh"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cg05tvrnnm3jh"]
 
 [ext_resource type="Texture2D" uid="uid://bteklpcv5v3v4" path="res://Art/sprout_lands_sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="1_4y7nh"]
 

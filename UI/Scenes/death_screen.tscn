@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c3feu4smcqoq6"]
+[gd_scene format=3 uid="uid://c3feu4smcqoq6"]
 
 [ext_resource type="Script" uid="uid://dk0erx60xliky" path="res://UI/Scenes/death_screen.gd" id="1_vrlv3"]
 
@@ -13,7 +13,7 @@ font_color = Color(0.711636, 0, 0.0553008, 1)
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[node name="DeathScreen" type="Control" node_paths=PackedStringArray("canvas_layer")]
+[node name="DeathScreen" type="Control" unique_id=381000500 node_paths=PackedStringArray("canvas_layer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,9 +23,9 @@ grow_vertical = 2
 script = ExtResource("1_vrlv3")
 canvas_layer = NodePath("CanvasLayer")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1231173065]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=817578132]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=730172102]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,30 +44,30 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 200
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1398915837]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=549951968]
 layout_mode = 2
 text = "Wasted"
 label_settings = SubResource("LabelSettings_u42pe")
 horizontal_alignment = 1
 
-[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=672824623]
 layout_mode = 2
 alignment = 1
 
-[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer"]
+[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer" unique_id=742002896]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=987076661]
 layout_mode = 2
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+[node name="QuitButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=2108053891]
 layout_mode = 2
 text = "Quit"
 

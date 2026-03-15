@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=7 format=3 uid="uid://c8mhfo5e4vjik"]
+[gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://c8mhfo5e4vjik"]
 
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="1_cwwpb"]
 [ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_dkphy"]
@@ -20,27 +20,11 @@ script = ExtResource("2_dkphy")
 category = 3
 sprite_frames = ExtResource("3_g30m4")
 sprite_frames_position = Vector2(3, -3)
-flip_sprite_randomly = true
-height_in_tiles = 1
-width_in_tiles = 1
-death_anim_offset = Vector2i(0, 0)
-has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_cwwpb")
-floor_collision_area_position = Vector2(0, 0)
-breakable = true
 hitbox_area = SubResource("CapsuleShape2D_dkphy")
 hitbox_area_position = Vector2(0, -5)
-max_health = 10.0
 interactible = true
 interact_behavior = 1
 interaction_area = SubResource("CircleShape2D_g30m4")
-interaction_area_position = Vector2(0, 0)
-interact_text = ""
 interact_loot_table = ExtResource("1_cwwpb")
-LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
-do_contact_damage = false
-hurtbox_area_position = Vector2(0, 0)
-damage = 1.0
-knockback = 10.0
-z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

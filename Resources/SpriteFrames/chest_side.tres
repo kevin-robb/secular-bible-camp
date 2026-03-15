@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://dcfysww7yy648"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dcfysww7yy648"]
 
 [ext_resource type="Texture2D" uid="uid://bo5gexswwhupk" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/chest.png" id="1_xh7sw"]
 

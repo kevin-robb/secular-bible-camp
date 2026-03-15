@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Secular Bible Camp"
 run/main_scene="uid://d0omnxmx0o04f"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/image="uid://bgmd74tctpd42"
 config/icon="uid://by7sq2t43n8a"
 
@@ -52,8 +52,8 @@ mouse_cursor/custom_image_hotspot=Vector2(13, 13)
 
 [editor]
 
-movie_writer/mjpeg_quality=1.0
 movie_writer/movie_file="D:/Godot/Godot Survivors/Video/output.avi"
+movie_writer/mjpeg_quality=1.0
 
 [editor_plugins]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://d0omnxmx0o04f"]
+[gd_scene format=3 uid="uid://d0omnxmx0o04f"]
 
 [ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
 [ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
@@ -44,16 +44,16 @@ _data = {
 &"fade_out": SubResource("Animation_ax8oh")
 }
 
-[node name="ActiveSceneManager" type="Node" node_paths=PackedStringArray("initial_menu")]
+[node name="ActiveSceneManager" type="Node" unique_id=500535099 node_paths=PackedStringArray("initial_menu")]
 script = ExtResource("1_lly31")
 initial_menu = NodePath("Menus/MainMenu")
 
-[node name="LevelTransitionFade" type="Node" parent="."]
+[node name="LevelTransitionFade" type="Node" parent="." unique_id=1308835109]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="LevelTransitionFade"]
+[node name="CanvasLayer" type="CanvasLayer" parent="LevelTransitionFade" unique_id=1722600706]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="LevelTransitionFade/CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="LevelTransitionFade/CanvasLayer" unique_id=768198305]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -63,12 +63,10 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelTransitionFade"]
-libraries = {
-&"": SubResource("AnimationLibrary_rl3xk")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelTransitionFade" unique_id=1368110989]
+libraries/ = SubResource("AnimationLibrary_rl3xk")
 
-[node name="MainMenuBackground" type="TextureRect" parent="."]
+[node name="MainMenuBackground" type="TextureRect" parent="." unique_id=2060902124]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -78,26 +76,26 @@ texture = ExtResource("2_wfe4l")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Menus" type="Node" parent="."]
+[node name="Menus" type="Node" parent="." unique_id=1537707360]
 
-[node name="MainMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("2_0rp5t")]
+[node name="MainMenu" parent="Menus" unique_id=901952211 node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("2_0rp5t")]
 options_menu = NodePath("../OptionsMenu")
 active_scene_manager = NodePath("../..")
 
-[node name="OptionsMenu" parent="Menus" node_paths=PackedStringArray("keybindings_menu", "active_scene_manager") instance=ExtResource("3_kb7ii")]
+[node name="OptionsMenu" parent="Menus" unique_id=588047527 node_paths=PackedStringArray("keybindings_menu", "active_scene_manager") instance=ExtResource("3_kb7ii")]
 visible = false
 keybindings_menu = NodePath("../KeybindingsMenu")
 active_scene_manager = NodePath("../..")
 
-[node name="KeybindingsMenu" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("4_14dti")]
+[node name="KeybindingsMenu" parent="Menus" unique_id=688726548 node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("4_14dti")]
 visible = false
 active_scene_manager = NodePath("../..")
 
-[node name="PauseMenu" parent="Menus" node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("5_k5tjc")]
+[node name="PauseMenu" parent="Menus" unique_id=155369874 node_paths=PackedStringArray("options_menu", "active_scene_manager") instance=ExtResource("5_k5tjc")]
 visible = false
 options_menu = NodePath("../OptionsMenu")
 active_scene_manager = NodePath("../..")
 
-[node name="DeathScreen" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("7_nrqea")]
+[node name="DeathScreen" parent="Menus" unique_id=771917659 node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("7_nrqea")]
 visible = false
 active_scene_manager = NodePath("../..")

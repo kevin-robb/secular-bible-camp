@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://xieyefjkh2a1"]
+[gd_scene format=3 uid="uid://xieyefjkh2a1"]
 
 [ext_resource type="Script" uid="uid://mgev638h6v4h" path="res://UI/Scenes/item_slot.gd" id="1_0oiiu"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_207lh"]
@@ -16,7 +16,7 @@ bg_color = Color(0.392157, 0.462745, 0.521569, 1)
 atlas = ExtResource("4_7b3ex")
 region = Rect2(528, 320, 16, 16)
 
-[node name="ItemSlot" type="TextureButton"]
+[node name="ItemSlot" type="TextureButton" unique_id=47834729]
 custom_minimum_size = Vector2(60, 60)
 offset_right = 60.0
 offset_bottom = 60.0
@@ -29,7 +29,7 @@ texture_normal = SubResource("AtlasTexture_bphbs")
 stretch_mode = 0
 script = ExtResource("1_0oiiu")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1812176440]
 self_modulate = Color(1, 1, 1, 0.580392)
 show_behind_parent = true
 layout_mode = 1
@@ -44,13 +44,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_17sth")
 
-[node name="ItemSprite" type="Sprite2D" parent="."]
+[node name="ItemSprite" type="Sprite2D" parent="." unique_id=1605780832]
 position = Vector2(30, 30)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_4j0xk")
 region_rect = Rect2(208, 96, 16, 16)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=513998414]
 layout_mode = 0
 offset_left = 4.0
 offset_right = 76.0

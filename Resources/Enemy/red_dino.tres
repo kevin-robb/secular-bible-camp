@@ -1,40 +1,14 @@
-[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://tj0ote0rmh7d"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://tj0ote0rmh7d"]
 
 [ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="1_aj1hj"]
 [ext_resource type="Texture2D" uid="uid://c5cbe07dk5lyn" path="res://Art/Arks/DinoSprites - mort.png" id="1_hcjll"]
-[ext_resource type="Resource" uid="uid://c0dfkrne28b5n" path="res://Resources/LootTables/red_dino_loot.tres" id="1_u7fct"]
 [ext_resource type="SpriteFrames" uid="uid://0wb8asj7hv0f" path="res://Resources/SpriteFrames/arks_dino.tres" id="4_xopyj"]
 
 [resource]
 script = ExtResource("1_aj1hj")
 sprite_frames = ExtResource("4_xopyj")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_hcjll")])
-loot_table = ExtResource("1_u7fct")
 max_health = 20.0
-damage = 1.0
-knockback = 10.0
-crit_chance = 0.1
-crit_damage_mult = 2.0
-do_contact_damage = false
 player_response = 1
 aggro_on_hit = true
-trigger_aggro_group = 3
-respond_aggro_group = 3
-interactible = false
-LINES = Array[String](["Mooooo", "Wait...", "Hey, knock it off!", "Well, see you later"])
-acceleration_time = 2.5
-knockback_recovery_time = 0.75
-friction = 1.0
 chase_speed_mean = 100.0
-chase_speed_variation = 10.0
-wander_speed_mean = 5.0
-wander_speed_variation = 3.0
-min_wander_time = 2.5
-max_wander_time = 10.0
-detection_radius = 100.0
-chase_radius = 200.0
-follow_radius = 25.0
-aggro_radius = 350.0
-stunnable = true
-stun_time = 1.0
-distance_range = 50.0

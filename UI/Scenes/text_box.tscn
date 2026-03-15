@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cccmcnak5hnqt"]
+[gd_scene format=3 uid="uid://cccmcnak5hnqt"]
 
 [ext_resource type="Script" uid="uid://rvou688hysgb" path="res://UI/Scenes/text_box.gd" id="1_hhnfw"]
 [ext_resource type="Texture2D" uid="uid://brnhdfvk5vews" path="res://Art/TextBox/text_box.png" id="1_qapqt"]
@@ -42,13 +42,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="TextBox" type="MarginContainer"]
+[node name="TextBox" type="MarginContainer" unique_id=1866188191]
 z_index = 20
 offset_right = 32.0
 offset_bottom = 37.0
 script = ExtResource("1_hhnfw")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=458623690]
 layout_mode = 2
 texture = ExtResource("1_qapqt")
 region_rect = Rect2(0, 0, 48, 48)
@@ -57,7 +57,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="ControlBottomCenter" type="Control" parent="NinePatchRect"]
+[node name="ControlBottomCenter" type="Control" parent="NinePatchRect" unique_id=7939769]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -70,11 +70,11 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="TailSprite" type="Sprite2D" parent="NinePatchRect/ControlBottomCenter"]
+[node name="TailSprite" type="Sprite2D" parent="NinePatchRect/ControlBottomCenter" unique_id=1726486563]
 position = Vector2(20, 42)
 texture = ExtResource("3_uygwy")
 
-[node name="ControlBottomRight" type="Control" parent="NinePatchRect"]
+[node name="ControlBottomRight" type="Control" parent="NinePatchRect" unique_id=702258856]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -84,28 +84,28 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="NextIndicator" type="AnimatedSprite2D" parent="NinePatchRect/ControlBottomRight"]
+[node name="NextIndicator" type="AnimatedSprite2D" parent="NinePatchRect/ControlBottomRight" unique_id=272923046]
 position = Vector2(-7, -6)
 scale = Vector2(0.5625, 0.5625)
 sprite_frames = SubResource("SpriteFrames_r13i5")
 autoplay = "default"
 frame_progress = 0.265062
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=870902717]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Label" type="Label" parent="MarginContainer"]
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1715750622]
 layout_mode = 2
 theme = ExtResource("2_usfrj")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 vertical_alignment = 1
 
-[node name="LetterDisplayTimer" type="Timer" parent="."]
+[node name="LetterDisplayTimer" type="Timer" parent="." unique_id=1334711543]
 one_shot = true
 
 [connection signal="timeout" from="LetterDisplayTimer" to="." method="_on_letter_display_timer_timeout"]

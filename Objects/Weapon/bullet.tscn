@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dvnhfujng2ybw"]
+[gd_scene format=3 uid="uid://dvnhfujng2ybw"]
 
 [ext_resource type="Script" uid="uid://jepa3fnwb7wg" path="res://Objects/Weapon/bullet.gd" id="1_7775e"]
 [ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="1_gclts"]
@@ -11,27 +11,27 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_jng58"]
 radius = 7.0
 
-[node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("hurtbox")]
+[node name="Bullet" type="CharacterBody2D" unique_id=625082862 node_paths=PackedStringArray("hurtbox")]
 top_level = true
 collision_layer = 0
 collision_mask = 128
 script = ExtResource("1_7775e")
 hurtbox = NodePath("BulletHurtbox")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1555066836]
 rotation = 1.5708
 texture = ExtResource("1_gclts")
 
-[node name="Floor Collision" type="CollisionShape2D" parent="."]
+[node name="Floor Collision" type="CollisionShape2D" parent="." unique_id=1939463187]
 shape = SubResource("CircleShape2D_0cebq")
 
-[node name="BulletHurtbox" type="Area2D" parent="."]
+[node name="BulletHurtbox" type="Area2D" parent="." unique_id=452192300]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("3_2ig4x")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHurtbox" unique_id=341456699]
 shape = SubResource("CircleShape2D_jng58")
 
-[node name="RenderDistance" type="Node" parent="."]
+[node name="RenderDistance" type="Node" parent="." unique_id=204554415]
 script = ExtResource("4_6wumr")

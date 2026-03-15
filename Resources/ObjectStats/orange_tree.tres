@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObjectStats" load_steps=42 format=3 uid="uid://uh5qw60etpyo"]
+[gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://uh5qw60etpyo"]
 
 [ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_tslo2"]
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_yqykt"]
@@ -19,7 +19,6 @@ height = 28.0
 [sub_resource type="Resource" id="Resource_tww1l"]
 script = ExtResource("1_tslo2")
 item = ExtResource("2_yqykt")
-count_min = 1
 count_max = 3
 weight = 1.0
 metadata/_custom_type_script = "uid://bay81awffhdv4"
@@ -27,7 +26,6 @@ metadata/_custom_type_script = "uid://bay81awffhdv4"
 [sub_resource type="Resource" id="Resource_ova8e"]
 script = ExtResource("3_tww1l")
 item_rolls = Array[ExtResource("1_tslo2")]([SubResource("Resource_tww1l")])
-roll_times = 1
 metadata/_custom_type_script = "uid://woegck7rl0l3"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h15xx"]
@@ -249,28 +247,18 @@ script = ExtResource("2_itlsj")
 category = 2
 sprite_frames = SubResource("SpriteFrames_7vtbl")
 sprite_frames_position = Vector2(0, -15)
-flip_sprite_randomly = true
 height_in_tiles = 2
 width_in_tiles = 2
 death_anim_offset = Vector2i(-8, 0)
-has_collision = true
 floor_collision_area = SubResource("CapsuleShape2D_qojwl")
 floor_collision_area_position = Vector2(0, -1)
-breakable = true
 hitbox_area = SubResource("CapsuleShape2D_itlsj")
 hitbox_area_position = Vector2(0, -12)
 max_health = 50.0
 interactible = true
 interact_behavior = 1
 interaction_area = SubResource("CircleShape2D_h15xx")
-interaction_area_position = Vector2(0, 0)
 interact_text = "shake the tree?"
 interact_loot_table = SubResource("Resource_ova8e")
 death_loot_table = ExtResource("1_yqykt")
-LINES = Array[String](["Hello, I am an object", "Well,... see ya"])
-do_contact_damage = false
-hurtbox_area_position = Vector2(0, 0)
-damage = 1.0
-knockback = 10.0
-z_index = 2
 metadata/_custom_type_script = "uid://bvyl0cxseohm"

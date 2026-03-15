@@ -1,23 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://2awi6an2gsdi"]
+[gd_scene format=3 uid="uid://2awi6an2gsdi"]
 
 [ext_resource type="Script" uid="uid://j3hrtf45d2vx" path="res://Util/Autoload/dev_console.gd" id="1_whqg2"]
 
-[node name="DevConsole" type="CanvasLayer"]
+[node name="DevConsole" type="CanvasLayer" unique_id=550937724]
 script = ExtResource("1_whqg2")
 
-[node name="Container" type="MarginContainer" parent="."]
+[node name="Container" type="MarginContainer" parent="." unique_id=1330497963]
 offset_right = 1277.0
 offset_bottom = 286.0
 
-[node name="Background" type="ColorRect" parent="Container"]
+[node name="Background" type="ColorRect" parent="Container" unique_id=1510334200]
 layout_mode = 2
 color = Color(0.430057, 0.430057, 0.430057, 1)
 
-[node name="Contents" type="VBoxContainer" parent="Container"]
+[node name="Contents" type="VBoxContainer" parent="Container" unique_id=215779569]
 layout_mode = 2
 
-[node name="Console" type="RichTextLabel" parent="Container/Contents"]
+[node name="Console" type="RichTextLabel" parent="Container/Contents" unique_id=288871613]
 layout_mode = 2
 
-[node name="LineEdit" type="LineEdit" parent="Container/Contents"]
+[node name="LineEdit" type="LineEdit" parent="Container/Contents" unique_id=944597104]
 layout_mode = 2

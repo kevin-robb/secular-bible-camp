@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cs2tmj6ktvng3"]
+[gd_scene format=3 uid="uid://cs2tmj6ktvng3"]
 
 [ext_resource type="Script" uid="uid://dv2efx5prdv02" path="res://UI/Scenes/health_bar.gd" id="1_un8si"]
 
@@ -8,7 +8,7 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwf2k"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="HealthBar" type="ProgressBar"]
+[node name="HealthBar" type="ProgressBar" unique_id=1501981276]
 z_index = 1
 y_sort_enabled = true
 offset_left = -12.0
@@ -22,7 +22,7 @@ value = 0.5
 show_percentage = false
 script = ExtResource("1_un8si")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1043104771]
 layout_mode = 0
 offset_top = 2.405
 offset_right = 50.0

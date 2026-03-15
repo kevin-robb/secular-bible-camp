@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dtwqi5eu0g10n"]
+[gd_scene format=3 uid="uid://dtwqi5eu0g10n"]
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_2auns"]
 [ext_resource type="Script" uid="uid://1yc1jdg43r8a" path="res://UI/Scenes/upgrade_display_slot.gd" id="2_nqxmf"]
@@ -11,7 +11,7 @@ bg_color = Color(0.392157, 0.462745, 0.521569, 1)
 atlas = ExtResource("3_nqxmf")
 region = Rect2(96, 0, 16, 16)
 
-[node name="UpgradeDisplaySlot" type="Control"]
+[node name="UpgradeDisplaySlot" type="Control" unique_id=234921578]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 3
 anchors_preset = 0
@@ -23,7 +23,7 @@ mouse_filter = 1
 theme = ExtResource("1_2auns")
 script = ExtResource("2_nqxmf")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1367314847]
 visible = false
 self_modulate = Color(1, 1, 1, 0.580392)
 show_behind_parent = true
@@ -39,13 +39,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_17sth")
 
-[node name="ItemSprite" type="Sprite2D" parent="."]
+[node name="ItemSprite" type="Sprite2D" parent="." unique_id=1760531285]
 position = Vector2(30, 30)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_2auns")
 region_rect = Rect2(208, 96, 16, 16)
 
-[node name="CountLabel" type="Label" parent="."]
+[node name="CountLabel" type="Label" parent="." unique_id=1974924171]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 37.0
@@ -59,7 +59,7 @@ theme_override_constants/shadow_offset_y = 6
 theme_override_font_sizes/font_size = 48
 text = "64"
 
-[node name="HoverLabel" type="Label" parent="."]
+[node name="HoverLabel" type="Label" parent="." unique_id=1546853089]
 layout_mode = 0
 offset_top = 57.0
 offset_right = 40.0

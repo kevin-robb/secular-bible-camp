@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=7 format=3 uid="uid://b16iqhmpycm5v"]
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://b16iqhmpycm5v"]
 
 [ext_resource type="Script" uid="uid://dke7if7f0r0mt" path="res://Util/Items/crafting_ingredient.gd" id="1_3f6jv"]
 [ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="2_ac084"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://cbwk8xwl2hah1"]
+[gd_scene format=3 uid="uid://cbwk8xwl2hah1"]
 
 [ext_resource type="Script" uid="uid://dk3bohwly35w" path="res://Util/Autoload/sound_manager.gd" id="1_4ylvi"]
 [ext_resource type="Script" uid="uid://l08nnxcpq5v1" path="res://Util/Classes/sound_effect_settings.gd" id="2_e6aic"]
@@ -45,71 +45,50 @@
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("21_b6hvy")])
 volume_linear = 0.5
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_e6aic"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("20_83btk")])
-volume_linear = 1.0
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_xiilo"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("5_lg62o"), ExtResource("6_83btk")])
 volume_linear = 0.5
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_2b4ok"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("20_83btk")])
-volume_linear = 1.0
-pitch_scale = 1.0
 pitch_range = 0.1
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_xq64o"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("23_v6xro"), ExtResource("24_8pjlb"), ExtResource("25_lg62o"), ExtResource("26_vyqr4"), ExtResource("27_83btk"), ExtResource("28_b6hvy"), ExtResource("29_ayh8c"), ExtResource("30_wcluh"), ExtResource("31_b0vim"), ExtResource("32_r3do4"), ExtResource("33_pomyb"), ExtResource("34_y8n37"), ExtResource("35_eu80y"), ExtResource("36_18aqh")])
-volume_linear = 1.0
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_hv3b2"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("20_83btk")])
-volume_linear = 1.0
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_wbw21"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("21_ayh8c")])
 volume_linear = 0.4
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_cv2sk"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("19_vyqr4")])
-volume_linear = 1.0
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_ghaat"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("22_ayh8c")])
 volume_linear = 0.1
-pitch_scale = 1.0
 pitch_range = 0.1
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
@@ -117,35 +96,27 @@ metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("6_4vtvp"), ExtResource("10_tbc56"), ExtResource("13_ti4ko")])
 volume_linear = 0.3
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_snpn4"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("12_lcw33"), ExtResource("30_b0vim")])
 volume_linear = 0.3
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_seuwq"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("14_d2cl1"), ExtResource("15_sl2ba"), ExtResource("16_v6xro"), ExtResource("17_8pjlb"), ExtResource("18_lg62o")])
 volume_linear = 0.2
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
 [sub_resource type="Resource" id="Resource_slqad"]
 script = ExtResource("2_e6aic")
 streams = Array[AudioStream]([ExtResource("3_ghaat"), ExtResource("4_fptfm"), ExtResource("5_il8ei"), ExtResource("6_4vtvp"), ExtResource("7_lyowp"), ExtResource("8_5060a"), ExtResource("9_f5xk6"), ExtResource("10_tbc56"), ExtResource("11_5ejk7"), ExtResource("12_lcw33"), ExtResource("13_ti4ko")])
 volume_linear = 0.5
-pitch_scale = 1.0
-pitch_range = 0.0
 metadata/_custom_type_script = "uid://l08nnxcpq5v1"
 
-[node name="SoundManager" type="Node2D"]
+[node name="SoundManager" type="Node2D" unique_id=1758168906]
 script = ExtResource("1_4ylvi")
 db = Dictionary[String, ExtResource("2_e6aic")]({
 "CollectGem": SubResource("Resource_lklqo"),

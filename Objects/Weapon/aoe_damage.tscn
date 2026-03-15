@@ -1,22 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://b87fsq0thjuux"]
+[gd_scene format=3 uid="uid://b87fsq0thjuux"]
 
 [ext_resource type="Script" uid="uid://bassydgnf06t0" path="res://Player/Scripts/aoe_damage.gd" id="1_04bd7"]
 [ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="3_37mgf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qeb0v"]
 
-[node name="AoEDamage" type="Node2D"]
+[node name="AoEDamage" type="Node2D" unique_id=2017935031]
 script = ExtResource("1_04bd7")
 
-[node name="ProcTimer" type="Timer" parent="."]
+[node name="ProcTimer" type="Timer" parent="." unique_id=224962099]
 autostart = true
 
-[node name="EffectArea" type="Area2D" parent="."]
+[node name="EffectArea" type="Area2D" parent="." unique_id=750220645]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EffectArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EffectArea" unique_id=804615202]
 shape = SubResource("CircleShape2D_qeb0v")
 
-[node name="RenderDistance" type="Node" parent="."]
+[node name="RenderDistance" type="Node" parent="." unique_id=2114040255]
 script = ExtResource("3_37mgf")

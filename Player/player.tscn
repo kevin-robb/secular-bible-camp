@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://dl7eyk012o1hp"]
+[gd_scene format=3 uid="uid://dl7eyk012o1hp"]
 
 [ext_resource type="Script" uid="uid://b7oa8lhi7ryyb" path="res://Player/Scripts/player.gd" id="1_8rogi"]
 [ext_resource type="Script" uid="uid://nxsu74gm3be6" path="res://Util/Components/health.gd" id="2_lfmf2"]
@@ -75,7 +75,7 @@ scale_over_velocity_curve = SubResource("CurveXYZTexture_k12tt")
 color_initial_ramp = SubResource("GradientTexture1D_6iyac")
 alpha_curve = SubResource("CurveTexture_hptm8")
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=367538972 groups=["player"]]
 z_index = 2
 y_sort_enabled = true
 collision_layer = 5
@@ -83,57 +83,57 @@ collision_mask = 128
 up_direction = Vector2(0, 1)
 script = ExtResource("1_8rogi")
 
-[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("18_b1ygp")]
+[node name="HealthBar" parent="." unique_id=218488884 node_paths=PackedStringArray("health") instance=ExtResource("18_b1ygp")]
 health = NodePath("../Health")
 color = Color(0, 0.490196, 0, 1)
 y_offset = -25.0
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+[node name="Health" type="Node" parent="." unique_id=1698000823 node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 hurt_sound_key = "PlayerHurt"
 invincibility_time = 1.5
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=801308831]
 collision_mask = 0
 script = ExtResource("8_pcl1g")
 
-[node name="Hit Collision" type="CollisionShape2D" parent="Hitbox"]
+[node name="Hit Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1916747661]
 shape = SubResource("CircleShape2D_5xbb6")
 
-[node name="FloorCollision" type="CollisionShape2D" parent="."]
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1552600213]
 position = Vector2(0, 3)
 rotation = 1.57079
 shape = SubResource("CapsuleShape2D_2ix7w")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1822454892]
 material = ExtResource("6_hshwv")
 sprite_frames = ExtResource("6_76lrf")
 animation = &"idle"
 
-[node name="EntityAnimation" type="Node" parent="." node_paths=PackedStringArray("animated_sprite_2d", "player_camera")]
+[node name="EntityAnimation" type="Node" parent="." unique_id=1919764545 node_paths=PackedStringArray("animated_sprite_2d", "player_camera")]
 script = ExtResource("7_efx54")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 player_camera = NodePath("../PlayerCamera")
 
-[node name="PlayerMovement" type="Node" parent="."]
+[node name="PlayerMovement" type="Node" parent="." unique_id=854753989]
 script = ExtResource("3_cjxe3")
 can_dash = false
 
-[node name="Dash" parent="PlayerMovement" node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
+[node name="Dash" parent="PlayerMovement" unique_id=982710883 node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
 physics_collision = NodePath("../../FloorCollision")
 
-[node name="WeaponManager" type="Node" parent="."]
+[node name="WeaponManager" type="Node" parent="." unique_id=1856325291]
 script = ExtResource("10_n471f")
 weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtResource("12_o28un"), ExtResource("14_8viyr"), ExtResource("15_sm0op"), ExtResource("16_76lrf"), ExtResource("17_bbimk"), ExtResource("17_755ss")])
 
-[node name="PlayerCamera" type="Camera2D" parent="."]
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=859688348]
 zoom = Vector2(2, 2)
 process_callback = 0
 script = ExtResource("5_dq44d")
 
-[node name="Rain" type="GPUParticles2D" parent="PlayerCamera"]
+[node name="Rain" type="GPUParticles2D" parent="PlayerCamera" unique_id=1723953212]
 z_index = 20
 material = SubResource("CanvasItemMaterial_7emwf")
 emitting = false
