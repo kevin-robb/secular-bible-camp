@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://byse7cskxv8bn" path="res://Util/Classes/weapon_stats.gd" id="11_7emwf"]
 [ext_resource type="Resource" uid="uid://di8qxum2o13ku" path="res://Resources/WeaponStats/big_shot.tres" id="12_o28un"]
 [ext_resource type="Resource" uid="uid://dk0dgfac1g1om" path="res://Resources/WeaponStats/spinner.tres" id="14_8viyr"]
-[ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Util/axe.tres" id="15_sm0op"]
+[ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Resources/WeaponStats/axe.tres" id="15_sm0op"]
 [ext_resource type="Resource" uid="uid://cau25n72bvef1" path="res://Resources/WeaponStats/hoe.tres" id="16_76lrf"]
 [ext_resource type="Resource" uid="uid://bamabai3lsn04" path="res://Resources/WeaponStats/old_gun.tres" id="17_755ss"]
 [ext_resource type="Resource" uid="uid://bajmrm5gjkmyx" path="res://Resources/WeaponStats/watering_can.tres" id="17_bbimk"]
