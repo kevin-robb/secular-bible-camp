@@ -41,15 +41,15 @@ func _process(delta: float) -> void:
 	current_lifetime += delta
 	if current_lifetime >= stats.lifetime:
 		remove()
-	var lifetime_ratio = (current_lifetime / stats.lifetime)
+	var lifetime_ratio: float = (current_lifetime / stats.lifetime)
 	sprite.modulate.a = 1 - lifetime_ratio**3
 
 func _physics_process(delta: float) -> void:
-	var direction = Vector2.RIGHT.rotated(rotation + stats.spiral_speed * current_lifetime)
+	var direction := Vector2.RIGHT.rotated(rotation + stats.spiral_speed * current_lifetime)
 	sprite.rotation = stats.spiral_speed * current_lifetime + sprite_rotation_offset_rad
 	# apply deceleration via damping
-	var flat_dampen = stats.dampening*delta
-	var scaled_dampen = stats.dampening_ratio * current_speed
+	var flat_dampen: float = stats.dampening*delta
+	var scaled_dampen: float = stats.dampening_ratio * current_speed
 	if flat_dampen > scaled_dampen:
 		scaled_dampen = flat_dampen
 	current_speed = move_toward(current_speed, 0, scaled_dampen)
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		remove()
 
 ## Callback from bullet's hurtbox when hitting an enemy
-func on_enemy_hit(attack: Attack):
+func on_enemy_hit(attack: Attack) -> void:
 	current_pierce_count += 1
 	HitPause.slow_down_timer(0.75, 0.05)
 	# die on reaching max targets pierced

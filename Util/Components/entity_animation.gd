@@ -68,7 +68,7 @@ func get_discrete_direction(vec: Vector2) -> DIRECTION:
 ## The direction the entity is facing
 var last_anim_direction: DIRECTION = DIRECTION.NONE
 
-func _ready():
+func _ready() -> void:
 	assert(animated_sprite_2d, "Must set AnimatedSprite2D reference")
 	# Determine if this component is working for an Enemy or the Player
 	entity = get_owner()

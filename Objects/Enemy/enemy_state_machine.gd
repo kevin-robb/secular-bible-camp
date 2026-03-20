@@ -23,12 +23,12 @@ func _ready() -> void:
 		current_state.enter()
 
 
-func _process(delta) -> void:
+func _process(delta: float) -> void:
 	if current_state:
 		current_state.process_state(delta)
 
 
-func _physics_process(delta) -> void:
+func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state.physics_process_state(delta)
 
@@ -38,7 +38,7 @@ func on_child_transition(state: EnemyState, new_state_name: String) -> void:
 		#assert(false, "Can't transition, likely already in desired state " + str(new_state_name))
 		return
 	
-	var new_state = states.get(new_state_name.to_lower())
+	var new_state: EnemyState = states.get(new_state_name.to_lower())
 	if !new_state:
 		return
 	

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://by6qo0wpafk1v"]
 
-[ext_resource type="Script" uid="uid://bq0f6hrpnfjfe" path="res://Util/Components/random_sprite.gd" id="2_8palh"]
+[ext_resource type="Script" uid="uid://dukjx2y3r5s17" path="res://Util/Components/random_sprite.gd" id="2_8palh"]
 
 [node name="RandomSprite" type="Sprite2D" unique_id=457533806]
 region_enabled = true

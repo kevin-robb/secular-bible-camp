@@ -38,7 +38,7 @@ var inv_timer : Timer
 		health = val
 		health_changed.emit(health)
 
-func _ready():
+func _ready() -> void:
 	assert(animated_sprite_2d, "Must set animated_sprite_2d")
 	if "material" in animated_sprite_2d and not animated_sprite_2d.material:
 		animated_sprite_2d.material = FLASH_EFFECT_SHADER_MATERIAL.duplicate()
@@ -68,7 +68,7 @@ func _ready():
 	add_child(inv_timer)
 
 ## Triggered by Hitbox when it is damaged
-func _on_hitbox_damaged(attack: Attack):
+func _on_hitbox_damaged(attack: Attack) -> void:
 	if !owner.alive or invincible:
 		return
 	
@@ -98,7 +98,7 @@ func _on_hitbox_damaged(attack: Attack):
 			#set_invincible.emit(invincibility_time)
 			on_start_invincibility(invincibility_time)
 
-func death():
+func death() -> void:
 	died.emit()
 	if hitbox:  # don't need to detect collisions anymore
 		hitbox.set_deferred("disabled", true)
@@ -123,13 +123,13 @@ func on_start_invincibility(inv_time: float) -> void:
 		hitbox.set_deferred("disabled", true)
 
 ## Exit invincible state
-func on_inv_timer_timeout():
+func on_inv_timer_timeout() -> void:
 	invincible = false
 	if hitbox:
 		hitbox.set_deferred("disabled", false)
 
 ## Use negative input to lower max health, positive input to increase it
-func on_max_health_change(max_health_increase: float):
+func on_max_health_change(max_health_increase: float) -> void:
 	max_health += max_health_increase
 	if max_health_increase > 0:
 		health += max_health_increase  # only ever increase current health

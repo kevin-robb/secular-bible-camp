@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://ceolcwatpaicu"]
 
-[ext_resource type="Script" uid="uid://bdgm7vottri0m" path="res://UI/Scenes/daynightcycle_ui.gd" id="1_altij"]
-[ext_resource type="Shader" uid="uid://pfwx0me6q4s" path="res://Art/Bitbrain/pixelperfect.gdshader" id="1_x3jdy"]
-[ext_resource type="FontFile" uid="uid://dt6jbuskqvs7g" path="res://Art/Bitbrain/pixelmix/pixelmix.ttf" id="3_6qa0r"]
-[ext_resource type="Texture2D" uid="uid://5dg67s0nkvqu" path="res://Art/Bitbrain/daynightcycle-ui.png" id="3_so0y8"]
+[ext_resource type="Script" uid="uid://bbo4ljkvuwlqu" path="res://UI/Scenes/daynightcycle_ui.gd" id="1_altij"]
+[ext_resource type="Shader" uid="uid://bpb74kos2bii7" path="res://Art/Bitbrain/pixelperfect.gdshader" id="1_x3jdy"]
+[ext_resource type="Texture2D" uid="uid://ci51mvskd86sn" path="res://Art/Bitbrain/daynightcycle-ui.png" id="3_so0y8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qhbnj"]
 shader = ExtResource("1_x3jdy")
@@ -50,7 +49,6 @@ offset_bottom = 20.0
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.898039, 0.576471, 0.419608, 1)
-theme_override_fonts/font = ExtResource("3_6qa0r")
 theme_override_font_sizes/font_size = 8
 text = "Day 13"
 metadata/_edit_lock_ = true
@@ -62,7 +60,6 @@ offset_top = -1.0
 offset_right = 33.0
 offset_bottom = 10.0
 theme_override_colors/font_color = Color(0.490196, 0.219608, 0.2, 1)
-theme_override_fonts/font = ExtResource("3_6qa0r")
 theme_override_font_sizes/font_size = 8
 text = "Day 13"
 metadata/_edit_lock_ = true
@@ -78,7 +75,6 @@ offset_bottom = 40.0
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.898039, 0.576471, 0.419608, 1)
-theme_override_fonts/font = ExtResource("3_6qa0r")
 theme_override_font_sizes/font_size = 8
 text = "12:00 am"
 metadata/_edit_lock_ = true
@@ -90,7 +86,6 @@ offset_top = -1.0
 offset_right = 41.0
 offset_bottom = 10.0
 theme_override_colors/font_color = Color(0.490196, 0.219608, 0.2, 1)
-theme_override_fonts/font = ExtResource("3_6qa0r")
 theme_override_font_sizes/font_size = 8
 text = "12:00 am"
 metadata/_edit_lock_ = true

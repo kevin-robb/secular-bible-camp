@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dk8r3tgnnmbj6"]
 
-[ext_resource type="Script" uid="uid://buv7lb27ifysn" path="res://Util/Components/interaction_area.gd" id="1_s4xqx"]
+[ext_resource type="Script" uid="uid://djjfpqfhypx14" path="res://Util/Components/interaction_area.gd" id="1_s4xqx"]
 
 [node name="InteractionArea" type="Area2D" unique_id=450233824]
 collision_layer = 0

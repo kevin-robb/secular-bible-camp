@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dvnhfujng2ybw"]
 
-[ext_resource type="Script" uid="uid://jepa3fnwb7wg" path="res://Objects/Weapon/bullet.gd" id="1_7775e"]
-[ext_resource type="Texture2D" uid="uid://cr8v60ue1jsl7" path="res://Art/Bitlytic/bullet.png" id="1_gclts"]
-[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="3_2ig4x"]
-[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="4_6wumr"]
+[ext_resource type="Script" uid="uid://cnpsk36cf3ojd" path="res://Objects/Weapon/bullet.gd" id="1_7775e"]
+[ext_resource type="Texture2D" uid="uid://g2xiu8gow55" path="res://Art/Bitlytic/bullet.png" id="1_gclts"]
+[ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="3_2ig4x"]
+[ext_resource type="Script" uid="uid://cotredg3rjfh" path="res://Util/Components/render_distance.gd" id="4_6wumr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0cebq"]
 radius = 6.0

@@ -35,14 +35,14 @@ func _ready() -> void:
 		dash.state = Dash.DASH_STATE.DISABLED
 
 ## Use negative input to lower max speed, positive input to increase it, 0 to just update display
-func on_max_speed_change(max_speed_increase: float):
+func on_max_speed_change(max_speed_increase: float) -> void:
 	max_speed += max_speed_increase
 	if max_speed_increase < 0:
 		# don't let max speed become negative or zero (or so small it's basically zero) 
 		max_speed = max(max_speed, 0.1)
 
 ## Set dash enable (& possibly other stats; add more params to signal)
-func on_dash_stats_change(dash_enabled: bool):
+func on_dash_stats_change(dash_enabled: bool) -> void:
 	if dash_enabled == can_dash:
 		return  # no change
 	can_dash = dash_enabled
@@ -51,13 +51,13 @@ func on_dash_stats_change(dash_enabled: bool):
 	else:
 		dash.state = Dash.DASH_STATE.DISABLED
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if !player.alive: return
 	if not can_move_during_dialog and DialogManager.is_dialog_active: return
 	# Read the player's current velocity
-	var velocity = player.velocity
+	var velocity: Vector2 = player.velocity
 	# Combine input keys to determine desired motion direction as a unit vector
-	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input_direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var target_speed : float = max_speed * max_speed_mult
 	# Check for dash start, and set direction
 	if can_dash and dash.state == Dash.DASH_STATE.READY and Input.is_action_just_pressed("dash"):

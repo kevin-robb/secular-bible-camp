@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dmmfjyiah7blc"]
 
-[ext_resource type="Shader" uid="uid://fplvw6tr4ws6" path="res://Objects/Shaders/whiten.gdshader" id="1_fevp0"]
+[ext_resource type="Shader" uid="uid://y8lvro3cuuv2" path="res://Objects/Shaders/whiten.gdshader" id="1_fevp0"]
 
 [resource]
 resource_local_to_scene = true

@@ -2,7 +2,7 @@ extends EnemyState
 
 var direction : Vector2
 
-func physics_process_state(delta: float):
+func physics_process_state(delta: float) -> void:
 	if !enemy.alive:
 		return
 	if !player.alive:

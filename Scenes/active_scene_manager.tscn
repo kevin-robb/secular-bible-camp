@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d0omnxmx0o04f"]
 
-[ext_resource type="Script" uid="uid://dny7kp65e6x4g" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
+[ext_resource type="Script" uid="uid://br4hc2flohw6v" path="res://Scenes/active_scene_manager.gd" id="1_lly31"]
 [ext_resource type="PackedScene" uid="uid://cms0jc56acibw" path="res://UI/Scenes/main_menu.tscn" id="2_0rp5t"]
-[ext_resource type="Texture2D" uid="uid://dry8lt32ucvq8" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/ground_tiles/new_tiles/simpel_versions/grass_tiles_v2_simple_cutout/grass_tiles_v2_mmid_moss1.png" id="2_wfe4l"]
+[ext_resource type="Texture2D" uid="uid://c4k5g7cbutkvu" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/ground_tiles/new_tiles/simpel_versions/grass_tiles_v2_simple_cutout/grass_tiles_v2_mmid_moss1.png" id="2_wfe4l"]
 [ext_resource type="PackedScene" uid="uid://1pjcwbbbjicc" path="res://UI/Scenes/options_menu.tscn" id="3_kb7ii"]
 [ext_resource type="PackedScene" uid="uid://bus54fh5v3s0b" path="res://UI/Scenes/keybindings_menu.tscn" id="4_14dti"]
 [ext_resource type="PackedScene" uid="uid://b2edxkklwr2pu" path="res://UI/Scenes/pause_menu.tscn" id="5_k5tjc"]

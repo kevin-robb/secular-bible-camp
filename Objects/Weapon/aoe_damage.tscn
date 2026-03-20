@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b87fsq0thjuux"]
 
-[ext_resource type="Script" uid="uid://bassydgnf06t0" path="res://Player/Scripts/aoe_damage.gd" id="1_04bd7"]
-[ext_resource type="Script" uid="uid://0y5l7ayyt8co" path="res://Util/Components/render_distance.gd" id="3_37mgf"]
+[ext_resource type="Script" uid="uid://buycrlenn26y5" path="res://Player/Scripts/aoe_damage.gd" id="1_04bd7"]
+[ext_resource type="Script" uid="uid://cotredg3rjfh" path="res://Util/Components/render_distance.gd" id="3_37mgf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qeb0v"]
 

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://chtlku3uac0f5"]
 
-[ext_resource type="Texture2D" uid="uid://cvo1142c4os82" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_blue.png" id="1_xm1ne"]
-[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="2_deq7v"]
-[ext_resource type="Texture2D" uid="uid://bfgvyjrusyinu" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_brown.png" id="2_gv27a"]
+[ext_resource type="Texture2D" uid="uid://37w5jkd8vlr3" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_blue.png" id="1_xm1ne"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/enemy_stats.gd" id="2_deq7v"]
+[ext_resource type="Texture2D" uid="uid://irlw66dh0de2" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_brown.png" id="2_gv27a"]
 [ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Resources/SpriteFrames/chicken.tres" id="3_m8xrb"]
-[ext_resource type="Texture2D" uid="uid://dmkrp6q1e2lgd" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_default.png" id="3_x0jq3"]
-[ext_resource type="Texture2D" uid="uid://1i77y4vwq8wy" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_green.png" id="4_f66os"]
-[ext_resource type="Texture2D" uid="uid://d2ue48ylxj608" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_red.png" id="5_e23y4"]
+[ext_resource type="Texture2D" uid="uid://cnbplt8btwkxa" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_default.png" id="3_x0jq3"]
+[ext_resource type="Texture2D" uid="uid://blxyjvlaqdxen" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_green.png" id="4_f66os"]
+[ext_resource type="Texture2D" uid="uid://bpu84uxpjnrmi" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_red.png" id="5_e23y4"]
 
 [resource]
 script = ExtResource("2_deq7v")

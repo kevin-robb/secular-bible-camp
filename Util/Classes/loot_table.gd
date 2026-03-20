@@ -14,7 +14,7 @@ func roll_loot() -> Array[ItemStack]:
 	var items: Array[ItemStack]
 	if item_rolls.size() < 1:
 		return items
-	var weights: Array = item_rolls.map(func(roll: ItemRoll): return roll.weight)
+	var weights: Array = item_rolls.map(func(roll: ItemRoll) -> float: return roll.weight)
 	var total_weight: float = 0.0
 	for w: float in weights:
 		total_weight += w

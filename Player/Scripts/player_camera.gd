@@ -18,10 +18,10 @@ func _physics_process(_delta: float) -> void:
 	offset = CameraShake.get_offset()
 
 func apply_movement() -> void:
-	var target_position = aim_position * sensitivity
+	var target_position: Vector2 = aim_position * sensitivity
 	position = position.lerp(target_position, 0.25)
 
-func on_weather_change(state: TimeManager.WEATHER_STATE):
+func on_weather_change(state: TimeManager.WEATHER_STATE) -> void:
 	match state:
 		TimeManager.WEATHER_STATE.CLEAR:
 			rain.emitting = false

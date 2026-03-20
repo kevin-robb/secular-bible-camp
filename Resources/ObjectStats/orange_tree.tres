@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://uh5qw60etpyo"]
 
-[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_tslo2"]
+[ext_resource type="Script" uid="uid://cb2qot4knrd1" path="res://Util/Items/item_roll.gd" id="1_tslo2"]
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_yqykt"]
-[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_itlsj"]
+[ext_resource type="Script" uid="uid://7n2xcysrbfev" path="res://Util/Classes/object_stats.gd" id="2_itlsj"]
 [ext_resource type="Resource" uid="uid://dh63n501xqc6x" path="res://Resources/Items/Materials/orange.tres" id="2_yqykt"]
-[ext_resource type="Texture2D" uid="uid://cxg2mitfmifvx" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_orange_sprites.png" id="3_h15xx"]
-[ext_resource type="Texture2D" uid="uid://hf7oevpylcf8" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_fall_animation_sprite_sheet.png" id="3_opeim"]
-[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="3_tww1l"]
-[ext_resource type="Texture2D" uid="uid://c2k01d1sq8to2" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_sprites.png" id="4_itlsj"]
+[ext_resource type="Texture2D" uid="uid://y05vhrjutpv" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_orange_sprites.png" id="3_h15xx"]
+[ext_resource type="Texture2D" uid="uid://c6135kj60wqdu" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_fall_animation_sprite_sheet.png" id="3_opeim"]
+[ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="3_tww1l"]
+[ext_resource type="Texture2D" uid="uid://b51q3w5y10o73" path="res://Art/sprout_lands_sprites_premium_pack/objects/tree_animations/tree_sprites.png" id="4_itlsj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qojwl"]
 radius = 5.0

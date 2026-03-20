@@ -8,9 +8,7 @@ var item_resources: Array[Item] = [
 	preload("res://Resources/Items/Materials/egg.tres"),
 	preload("res://Resources/Items/Materials/log.tres"),
 	preload("res://Resources/Items/Materials/rock.tres"),
-	preload("res://Resources/Items/Materials/small_rock.tres"),
 	preload("res://Resources/Items/Materials/stick.tres"),
-	preload("res://Resources/Items/Materials/twig.tres"),
 	preload("res://Resources/Items/Materials/orange.tres"),
 ]
 

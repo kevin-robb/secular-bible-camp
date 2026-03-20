@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://oe0rjdkho8ce"]
 
-[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_2j3r0"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_np0i5"]
-[ext_resource type="Script" uid="uid://cru1meqkbm6vx" path="res://Util/Strategy/pierce_bullet_strategy.gd" id="3_2j3r0"]
+[ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_2j3r0"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_np0i5"]
+[ext_resource type="Script" uid="uid://dt7nsrhrx371f" path="res://Util/Strategy/pierce_bullet_strategy.gd" id="3_2j3r0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tv74u"]
 atlas = ExtResource("2_np0i5")

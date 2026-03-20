@@ -1,4 +1,5 @@
 extends MarginContainer
+class_name TextBox
 
 @onready var label: Label = $MarginContainer/Label
 @onready var timer: Timer = $LetterDisplayTimer
@@ -81,7 +82,7 @@ func _display_letter() -> void:
 		_:
 			timer.start(letter_time)
 			# play sound when letter is shown
-			var _pitch_scale = 0.3 if text[letter_index] in [ "a", "e", "i", "o", "u" ] else 0.1
+			var _pitch_scale: float = 0.3 if text[letter_index] in [ "a", "e", "i", "o", "u" ] else 0.1
 			await SoundManager.play_sound(sfx_key).finished  # TODO add a way to pass varying pitch_scale w/o duplicating sfx instance
 
 

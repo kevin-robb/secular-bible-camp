@@ -22,7 +22,7 @@ func _ready() -> void:
 ## Read keybindings from config file, delete current bindings, and set them to the ones from file
 func _load_keybindings_from_settings() -> void:
 	var keybindings: Dictionary[StringName, InputEvent] = ConfigFileHandler.load_keybindings()
-	for action in keybindings.keys():
+	for action: String in keybindings.keys():
 		InputMap.action_erase_events(action)
 		InputMap.action_add_event(action, keybindings[action])
 		if action == "interact":  InteractionManager.set_base_text()  # update in-game label for interact prompt
@@ -36,9 +36,9 @@ func _create_action_list() -> void:
 	for action in InputMap.get_actions():
 		if action.substr(0, 3) == "ui_": continue  # skip built-in
 		if action.substr(0, 4) == "dev_" and not GlobalSettings.DEVELOPER_MODE: continue
-		var button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
-		var action_label = button.find_child("ActionLabel")
-		var input_label = button.find_child("InputLabel")
+		var button: Button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
+		var action_label: Label = button.find_child("ActionLabel")
+		var input_label: Label = button.find_child("InputLabel")
 		action_label.text = _sanitize_action_name(action)
 		#var events = InputMap.action_get_events(action)
 		#input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ObjectStats" format=3 uid="uid://bk0ocysbvkkx"]
 
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="1_6q44b"]
-[ext_resource type="Script" uid="uid://bvyl0cxseohm" path="res://Util/Classes/object_stats.gd" id="2_5xwok"]
+[ext_resource type="Script" uid="uid://7n2xcysrbfev" path="res://Util/Classes/object_stats.gd" id="2_5xwok"]
 [ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Resources/SpriteFrames/chest_front.tres" id="3_eqg60"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6q44b"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bus54fh5v3s0b"]
 
-[ext_resource type="Script" uid="uid://bwvqa0sqil2s0" path="res://UI/Scenes/keybindings_menu.gd" id="1_eu6n5"]
+[ext_resource type="Script" uid="uid://bhid0s1wn628r" path="res://UI/Scenes/keybindings_menu.gd" id="1_eu6n5"]
 [ext_resource type="PackedScene" uid="uid://kyhmhag8d2e5" path="res://UI/Scenes/keybindings_menu_input_button.tscn" id="1_tuyhq"]
 
 [node name="KeybindingsMenu" type="Control" unique_id=737288628 node_paths=PackedStringArray("canvas_layer")]

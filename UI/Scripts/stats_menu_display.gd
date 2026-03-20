@@ -18,7 +18,7 @@ func _ready() -> void:
 
 	# init all the stats
 	var initial_stat_value: float = 0.0
-	for stat_key in stat_icon_nodes.keys():
+	for stat_key: String in stat_icon_nodes.keys():
 		set_stat_value(stat_key, initial_stat_value)
 	if health_node:
 		set_stat_value("Health", health_node.max_health)

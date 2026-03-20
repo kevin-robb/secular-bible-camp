@@ -31,7 +31,7 @@ func _ready() -> void:
 	collection_hitbox.body_entered.connect(on_body_entered_collection_range)
 	update_display()
 	# Fling the item out randomly from the spawn point
-	var speed = randf_range(75, 100)
+	var speed: float = randf_range(75, 100)
 	velocity = Vector2.RIGHT.rotated(deg_to_rad(randf_range(0.0, 360.0))) * speed
 	velocity_tween = create_tween()
 	velocity_tween.tween_property(self, "velocity", Vector2.ZERO, 0.75)

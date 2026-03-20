@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://dmb6op7t8pn0a"]
 
-[ext_resource type="Texture2D" uid="uid://bpf7ct562385b" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby.png" id="1_uwbkd"]
-[ext_resource type="Texture2D" uid="uid://67p8x1b6wmlk" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_blue.png" id="2_34nv6"]
-[ext_resource type="Texture2D" uid="uid://ctqryupohoip7" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_brown.png" id="3_8b2dj"]
-[ext_resource type="Texture2D" uid="uid://d0tl77c61u5gm" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_green.png" id="4_ms2d0"]
-[ext_resource type="Texture2D" uid="uid://bkn3o2joev8k2" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_red.png" id="5_gf0t6"]
-[ext_resource type="Script" uid="uid://rc26kk2y7wlv" path="res://Util/Classes/enemy_stats.gd" id="7_q8b0f"]
+[ext_resource type="Texture2D" uid="uid://ds1dkmgv7mi48" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby.png" id="1_uwbkd"]
+[ext_resource type="Texture2D" uid="uid://bqmccq71k1bql" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_blue.png" id="2_34nv6"]
+[ext_resource type="Texture2D" uid="uid://bv8skhfdae4fn" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_brown.png" id="3_8b2dj"]
+[ext_resource type="Texture2D" uid="uid://cwj4u31d8mbs2" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_green.png" id="4_ms2d0"]
+[ext_resource type="Texture2D" uid="uid://fxi4ywhues6c" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken_baby/chicken_baby_red.png" id="5_gf0t6"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/enemy_stats.gd" id="7_q8b0f"]
 [ext_resource type="SpriteFrames" uid="uid://dlfph1xn1m11o" path="res://Resources/SpriteFrames/chicken_baby.tres" id="8_hds8v"]
 
 [resource]

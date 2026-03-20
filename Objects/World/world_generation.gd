@@ -103,10 +103,10 @@ class Map:
 	## @param size_tls (height,width) of area
 	## @note if size_tls > (1,1), pos is the top-left cell
 	func occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1,1)) -> bool:
-		var r = pos.x
-		var c = pos.y
-		var h = size_tls.x
-		var w = size_tls.y
+		var r: int = pos.x
+		var c: int = pos.y
+		var h: int = size_tls.x
+		var w: int = size_tls.y
 		for dr in range(0, h):
 			for dc in range(0, w):
 				if occ_at(r+dr, c+dc):
@@ -117,10 +117,10 @@ class Map:
 	## @param size_tls (height,width) of area
 	## @note if size_tls > (1,1), pos is the top-left cell
 	func set_occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1,1)) -> void:
-		var r = pos.x
-		var c = pos.y
-		var h = size_tls.x
-		var w = size_tls.y
+		var r: int = pos.x
+		var c: int = pos.y
+		var h: int = size_tls.x
+		var w: int = size_tls.y
 		for dr in range(0, h):
 			for dc in range(0, w):
 				set_occ(r+dr, c+dc)
@@ -200,7 +200,9 @@ func _ready() -> void:
 	# get size of camera window in tiles
 	CAMERA_CENTER_PX = get_viewport().get_visible_rect().get_center()
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
+	@warning_ignore("integer_division")
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
+	@warning_ignore("integer_division")
 	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
 	WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
 	# init the world map
@@ -264,7 +266,8 @@ func generate_world() -> void:
 	var fence_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	
-	var HALF_WATER_AREA_TLS = WATER_AREA_TLS / 2
+	@warning_ignore("integer_division")
+	var HALF_WATER_AREA_TLS: Vector2i = WATER_AREA_TLS / 2
 	for r in range(-HALF_WATER_AREA_TLS.x, HALF_WATER_AREA_TLS.x+1):
 		for c in range(-HALF_WATER_AREA_TLS.y, HALF_WATER_AREA_TLS.y+1):
 			var cell : Vector2i = Vector2i(r, c)
@@ -310,13 +313,14 @@ func generate_world() -> void:
 	var NUM_GRASS_DECORATIONS_TO_SPAWN: int = GRASS_DECORATION_DENSITY * MAP_GRASS.possible_spawn_cells.size()
 	#for pos_tls in MAP_GRASS.possible_spawn_cells:  # uncomment to fill all possible cells, for testing. (also disable previous spawn_obj_ calls above)
 		#if MAP_GRASS.occ_in_area(pos_tls): continue
-	for _i in range(NUM_GRASS_DECORATIONS_TO_SPAWN):
+	for _i: int in range(NUM_GRASS_DECORATIONS_TO_SPAWN):
 		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
-		var atlas_coord = Vector2i(randi_range(0, 6), randi_range(0, 16))
+		var atlas_coord := Vector2i(randi_range(0, 6), randi_range(0, 16))
 		tile_map_layer_objects.set_cell(pos_tls, 0, atlas_coord)
 	
 	# decorations out on the water
+	@warning_ignore("integer_division")
 	MAP_WATER.set_occ_in_area(Vector2i.ZERO - CAMERA_CENTER_TLS / 2, CAMERA_CENTER_TLS + Vector2i(1, 1))  # block out middle area where there is not water
 	@warning_ignore("narrowing_conversion")
 	var NUM_WATER_DECORATIONS_TO_SPAWN: int = WATER_DECORATION_DENSITY * MAP_WATER.possible_spawn_cells.size()
@@ -325,7 +329,7 @@ func generate_world() -> void:
 	for _i in range(NUM_WATER_DECORATIONS_TO_SPAWN):
 		var pos_tls: Vector2i = MAP_WATER.get_random_free_cell()
 		if pos_tls == Vector2i.ZERO: continue  # failed to find a valid cell
-		var atlas_coord = Vector2i(randi_range(0, 13), randi_range(0, 2))
+		var atlas_coord := Vector2i(randi_range(0, 13), randi_range(0, 2))
 		tile_map_layer_objects.set_cell(pos_tls, 3, atlas_coord)
 
 	###### ENEMIES ######
@@ -351,6 +355,7 @@ func spawn_obj_at_pos(obj_key:String, pos_tls: Vector2i) -> void:
 	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
 	obj.stats = OBJECT_STATS[obj_key]
 	# global position will be center of object, while pos_tls is the top-left. so, need to correct
+	@warning_ignore("integer_division")
 	var obj_center_tls: Vector2 = pos_tls + ((obj.stats.size_in_tiles - Vector2i(1, 1)) / 2)
 	obj.global_position = obj_center_tls * Vector2(TILESIZE_PX)
 	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5  # perturb position randomly

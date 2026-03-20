@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://husneprg38an"]
 
-[ext_resource type="Script" uid="uid://bay81awffhdv4" path="res://Util/Items/item_roll.gd" id="1_ffm27"]
-[ext_resource type="Script" uid="uid://woegck7rl0l3" path="res://Util/Classes/loot_table.gd" id="2_xea54"]
+[ext_resource type="Script" uid="uid://cb2qot4knrd1" path="res://Util/Items/item_roll.gd" id="1_ffm27"]
+[ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="2_xea54"]
 [ext_resource type="Resource" uid="uid://d1hxxi4cp6v82" path="res://Resources/Items/Upgrades/milk.tres" id="3_7seyc"]
 
 [sub_resource type="Resource" id="Resource_icnma"]

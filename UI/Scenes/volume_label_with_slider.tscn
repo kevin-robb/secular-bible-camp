@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q63v6n5kokki"]
 
-[ext_resource type="Script" uid="uid://dcji1flknniql" path="res://UI/Scenes/volume_label_with_slider.gd" id="1_fuiea"]
+[ext_resource type="Script" uid="uid://ceyu4ytpa8p2p" path="res://UI/Scenes/volume_label_with_slider.gd" id="1_fuiea"]
 
 [node name="VolumeLabelWithSlider" type="HBoxContainer" unique_id=1473990161]
 script = ExtResource("1_fuiea")

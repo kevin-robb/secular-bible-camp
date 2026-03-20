@@ -2,7 +2,7 @@
 extends Node
 const VERSION = "0.1.0"
 const SETTINGS_FILE_PATH = "user://settings.ini"
-var config = ConfigFile.new()
+var config := ConfigFile.new()
 
 ## Default options used when creating the config file for the first time.
 ## Keybinds use godot's ProjectSettings->InputMap as defaults
@@ -31,18 +31,18 @@ func _ready() -> void:
 		config.load(SETTINGS_FILE_PATH)
 
 ## Write a key: value pair to the given section in config file
-func save_setting(section: StringName, key: StringName, value) -> void:
+func save_setting(section: StringName, key: StringName, value: Variant) -> void:
 	config.set_value(section, key, value)
 	config.save(SETTINGS_FILE_PATH)
 
 ## Read the value for a specific section-key pair
-func load_setting(section: StringName, key: StringName):
+func load_setting(section: StringName, key: StringName) -> Variant:
 	return config.get_value(section, key)
 
 ## Read all configs for given section into a dictionary
 func load_section_settings(section: StringName) -> Dictionary:
 	assert(section != "keybinding", "For keybindings, use dedicated function")
-	var section_settings = {}
+	var section_settings: Dictionary = {}
 	for key in config.get_section_keys(section):
 		section_settings[key] = config.get_value(section, key)
 	return section_settings
@@ -53,7 +53,7 @@ func init_keybinding_config() -> void:
 	InputMap.load_from_project_settings()
 	for action in InputMap.get_actions():
 		if action.substr(0, 3) == "ui_": continue  # skip built-in
-		var events = InputMap.action_get_events(action)
+		var events := InputMap.action_get_events(action)
 		var event: InputEvent  # leave unset to indicate no keybind
 		if not events.is_empty():
 			event = events[0]
@@ -79,7 +79,7 @@ func load_keybindings() -> Dictionary[StringName, InputEvent]:
 	var keys: PackedStringArray = config.get_section_keys("keybinding")
 	for key in keys:
 		var input_event: InputEvent
-		var event_str = config.get_value("keybinding", key)
+		var event_str: String = config.get_value("keybinding", key)
 		if event_str.contains("mouse_"):
 			input_event = InputEventMouseButton.new()
 			input_event.button_index = int(event_str.split("_")[1])

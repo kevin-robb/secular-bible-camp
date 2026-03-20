@@ -16,8 +16,11 @@ func _init(stream: AudioStream = null) -> void:
 ## Apply these settings to a given audio stream player
 ## @param player AudioStreamPlayer or AudioStreamPlayer2D
 ## NOTE cannot specify player type since the options have no common parent
-func apply_settings(player: Node) -> void:
+## @return true if successful, false if not (i.e., no streams)
+func apply_settings(player: Node) -> bool:
 	assert(player is AudioStreamPlayer or player is AudioStreamPlayer2D)
+	if not streams or streams.is_empty():
+		return false
 	assert(streams and not streams.is_empty(), "no stream(s) defined")
 	@warning_ignore("unsafe_property_access")
 	player.stream = streams.pick_random()
@@ -25,4 +28,4 @@ func apply_settings(player: Node) -> void:
 	player.volume_db = linear_to_db(volume_linear)
 	@warning_ignore("unsafe_property_access")
 	player.pitch_scale = maxf(1 + randf_range(-pitch_range, pitch_range), 0.01)
-	
+	return true

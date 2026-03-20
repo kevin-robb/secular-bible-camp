@@ -7,22 +7,22 @@ var base_text: String
 
 ## All interaction areas will register themselves with the manager
 ## when the player enters the area, and unregister when the player leaves.
-var active_areas = []
+var active_areas: Array[Area2D] = []
 ## Flag to prevent interaction while processing a previous interaction.
 var can_interact : bool = true
 
 ## Read the config keybinding for "interact" to set the base interact prompt text.
 ## This will be called by keybindings_menu.gd on startup, and anytime the keybind is changed.
 func set_base_text() -> void:
-	var events = InputMap.action_get_events("interact")
-	var interact_key = "-" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
+	var events: Array = InputMap.action_get_events("interact")
+	var interact_key: String = "-" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 	base_text = "[" + interact_key + "] ";
 
 func register_area(area: InteractionArea) -> void:
 	active_areas.push_back(area)
 	
 func unregister_area(area: InteractionArea) -> void:
-	var index = active_areas.find(area)
+	var index: int = active_areas.find(area)
 	if index != -1:
 		active_areas.remove_at(index)
 
@@ -39,8 +39,8 @@ func _process(_delta: float) -> void:
 		label.hide()
 
 func _sort_by_distance_to_player(area1: InteractionArea, area2: InteractionArea) -> bool:
-	var area1_to_player = player.global_position.distance_to(area1.global_position)
-	var area2_to_player = player.global_position.distance_to(area2.global_position)
+	var area1_to_player: float = player.global_position.distance_to(area1.global_position)
+	var area2_to_player: float = player.global_position.distance_to(area2.global_position)
 	return area1_to_player < area2_to_player
 
 func _input(event: InputEvent) -> void:

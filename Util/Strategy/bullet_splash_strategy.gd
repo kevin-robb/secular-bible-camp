@@ -7,7 +7,7 @@ extends BaseBulletStrategy
 const PARTICLES_SCENE : PackedScene = preload("res://Objects/Weapon/bullet_splash.tscn")
 
 ## Apply the upgrade to a Bullet (or melee collision area)
-func apply_upgrade(bullet):
+func apply_upgrade(bullet: Bullet) -> void:
 	var spawned_particles : Node2D = PARTICLES_SCENE.instantiate()
 	spawned_particles.global_position = bullet.global_position
 	spawned_particles.aoe_stats = aoe_stats

@@ -11,13 +11,13 @@ const FALL_TIME_SEC: float = 0.5  # duration of fall/shrink after apex
 const FALL_DIST_PX: float = 20  # how far to fall after apex before disappearing
 
 func display_number(value: int, position: Vector2, is_critical: bool = false) -> void:
-	var number = Label.new()
+	var number := Label.new()
 	number.global_position = position
 	number.text = str(value)
 	number.z_index = 5  # in front of most things
 	number.label_settings = LabelSettings.new()
 	
-	var color = "#FFF8" if value == 0 else ("#FFF" if not is_critical else "#B22")
+	var color := "#FFF8" if value == 0 else ("#FFF" if not is_critical else "#B22")
 	number.label_settings.font_color = color
 	number.label_settings.font_size = 8
 	number.label_settings.outline_color = "#000"
@@ -28,8 +28,8 @@ func display_number(value: int, position: Vector2, is_critical: bool = false) ->
 	await number.resized
 	number.pivot_offset = Vector2(number.size / 2)
 	
-	var hspread = randfn(HORZ_SPREAD_PX_MEAN, HORZ_SPREAD_PX_STD)
-	var vjump = randfn(VERT_JUMP_PX_MEAN, VERT_JUMP_PX_STD)
+	var hspread: float = randfn(HORZ_SPREAD_PX_MEAN, HORZ_SPREAD_PX_STD)
+	var vjump: float = randfn(VERT_JUMP_PX_MEAN, VERT_JUMP_PX_STD)
 	
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
 	tween.tween_property(number, "position:x", number.position.x - hspread, JUMP_TIME_SEC).set_ease(Tween.EASE_OUT)

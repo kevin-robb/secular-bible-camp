@@ -18,6 +18,6 @@ extends BaseUpgradeStrategy
 # 1. Editing simple variables (ex. bullet.damage += 5)
 # 2. Calling any functions defined in the node
 # 3. Attaching components or changing properties of any attached component
-func apply_upgrade(_bullet: Bullet):
+func apply_upgrade(_bullet: Bullet) -> void:
 	# This does nothing by default
 	pass

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dcociw4yjcued"]
 
-[ext_resource type="Texture2D" uid="uid://bqjfo055nim20" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_pdtff"]
+[ext_resource type="Texture2D" uid="uid://clrrm6ctwln2n" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_pdtff"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gd8l"]
 atlas = ExtResource("1_pdtff")

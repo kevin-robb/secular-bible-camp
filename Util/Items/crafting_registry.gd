@@ -16,10 +16,10 @@ static func _assert_all_files_appear(path: String) -> bool:
 	if !path.ends_with("/"):
 		path += "/"
 	
-	var dir = DirAccess.open(path)
+	var dir := DirAccess.open(path)
 	if dir:
 		dir.list_dir_begin()
-		var file_name = dir.get_next()
+		var file_name := dir.get_next()
 		while file_name != "":
 			var recipe: Resource = load(path + file_name.trim_suffix(".remap"))
 			if recipe is CraftingRecipe:

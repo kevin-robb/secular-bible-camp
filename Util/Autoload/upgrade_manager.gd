@@ -53,13 +53,13 @@ func show_upgrade_popup(upgrade: Item) -> void:
 		return
 	var popup: PopupMessage = POPUP_MESSAGE.instantiate()
 	# Determine popup text, which may need some text replacement to show current keybinds
-	var description = GlobalSettings.fill_keybind_action_text(upgrade.description)
+	var description: String = GlobalSettings.fill_keybind_action_text(upgrade.description)
 	popup.init(upgrade.item_name + "\n" + description, upgrade.sprite, player.global_position)
 	get_tree().root.add_child(popup)
 
 ## External function for classes (e.g., ItemDrop, CraftingRecipe) to apply an upgrade
 ## @param upgrade: Upgrade to apply
-func acquire_upgrade(upgrade: Item):
+func acquire_upgrade(upgrade: Item) -> void:
 		obtain_upgrade(upgrade.upgrade_strategy)
 		show_upgrade_popup(upgrade)
 		add_upgrade_display.emit(upgrade)

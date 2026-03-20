@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cms0jc56acibw"]
 
-[ext_resource type="Script" uid="uid://brqna2cop0ueq" path="res://UI/Scenes/main_menu.gd" id="1_2sit6"]
+[ext_resource type="Script" uid="uid://dff31wtf5w176" path="res://UI/Scenes/main_menu.gd" id="1_2sit6"]
 
 [sub_resource type="SystemFont" id="SystemFont_h6jt3"]
 font_names = PackedStringArray("Z003")

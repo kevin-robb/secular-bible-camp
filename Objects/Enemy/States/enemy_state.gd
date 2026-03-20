@@ -28,12 +28,12 @@ func enter() -> void:
 
 
 # When the state is active, this is essentially the _process() function
-func process_state(_delta: float):
+func process_state(_delta: float) -> void:
 	pass
 
 
 # When the state is active, this is essentially the _physics_process() function
-func physics_process_state(_delta: float):
+func physics_process_state(_delta: float) -> void:
 	pass
 
 
@@ -69,7 +69,7 @@ func get_distance_to_player() -> float:
 # 2. Override the on_damaged() function to do nothing
 # 3. Override the _ready() function
 # This is the order I would recommend personally
-func on_damaged(attack: Attack):
+func on_damaged(attack: Attack) -> void:
 	if enemy.stats.stunnable:
 		transitioned.emit(self, "stun")
 	else:
@@ -80,9 +80,9 @@ func on_damaged(attack: Attack):
 		# with magnitude attack.knockback.
 		# then can change the physics process in enemy_stun.gd with simply a deceleration and move_and_slide()
 		if enemy.stats.distance_curve:
-			var distance = enemy.global_position.distance_to(player.global_position)
-			var impact_scale = enemy.stats.distance_curve.sample(distance / enemy.stats.distance_range)
-			var scaled_knockback = -attack.knockback * impact_scale
+			var distance: float = enemy.global_position.distance_to(player.global_position)
+			var impact_scale: float = enemy.stats.distance_curve.sample(distance / enemy.stats.distance_range)
+			var scaled_knockback: float = -attack.knockback * impact_scale
 			if abs(scaled_knockback) > 0:
 				enemy.current_speed = scaled_knockback
 

@@ -33,7 +33,7 @@ func _amfm_hour(hour:int) -> String:
 
 func _minute(minute:int) -> String:
 	# round down to nearest 10-minute for display label
-	var min_rounded = int(floor(minute / 10.0) * 10)
+	var min_rounded: int = int(floor(minute / 10.0) * 10)
 	if min_rounded < 10:
 		return "0" + str(min_rounded)
 	return str(min_rounded)
@@ -46,5 +46,5 @@ func _am_pm(hour:int) -> String:
 		return "pm"
 
 
-func _remap_rangef(input:float, minInput:float, maxInput:float, minOutput:float, maxOutput:float):
+func _remap_rangef(input:float, minInput:float, maxInput:float, minOutput:float, maxOutput:float) -> float:
 	return float(input - minInput) / float(maxInput - minInput) * float(maxOutput - minOutput) + minOutput

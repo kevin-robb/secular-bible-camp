@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dim3jrs64lx8s"]
 
-[ext_resource type="Texture2D" uid="uid://dnfmimtdyt0r0" path="res://Art/Kenney/1_bit_pack.png" id="1_7vsxu"]
-[ext_resource type="Script" uid="uid://3ymqmh3f080e" path="res://UI/Scenes/ingredient.gd" id="1_w8xpa"]
+[ext_resource type="Script" uid="uid://mbocojusydw2" path="res://UI/Scenes/ingredient.gd" id="1_w8xpa"]
+[ext_resource type="Texture2D" uid="uid://5jfl7htg81qe" path="res://addons/sprout_lands_premium_tilesets/assets/Objects/signs.png" id="2_08b7k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m36yp"]
-atlas = ExtResource("1_7vsxu")
-region = Rect2(560, 128, 16, 16)
+atlas = ExtResource("2_08b7k")
+region = Rect2(48, 16, 16, 16)
 
 [node name="Ingredient" type="HBoxContainer" unique_id=1016803002]
 size_flags_horizontal = 3
@@ -20,4 +20,6 @@ texture = SubResource("AtlasTexture_m36yp")
 
 [node name="Label" type="Label" parent="." unique_id=1257953834]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
 text = "x12"

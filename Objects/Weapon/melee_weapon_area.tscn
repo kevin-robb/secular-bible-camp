@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://oqechwmrb7jm"]
 
-[ext_resource type="Script" uid="uid://crdt7uwthn3h2" path="res://Objects/Weapon/melee_weapon_area.gd" id="1_kpm06"]
-[ext_resource type="Script" uid="uid://df5mfm4an674m" path="res://Util/Components/hurtbox.gd" id="2_vhq6e"]
+[ext_resource type="Script" uid="uid://c03jv8cuyyvu2" path="res://Objects/Weapon/melee_weapon_area.gd" id="1_kpm06"]
+[ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="2_vhq6e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cedqp"]
 

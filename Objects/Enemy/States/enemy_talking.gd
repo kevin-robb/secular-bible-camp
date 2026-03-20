@@ -29,11 +29,11 @@ func speaker_died() -> void:
 	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_DEATH)
 
 ## Called when owner's Hitbox is triggered
-func speaker_hit(_attack: Attack):
+func speaker_hit(_attack: Attack) -> void:
 	DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.SPEAKER_HIT)
 
 ## Called continuously while in this state
-func process_state(_delta: float):
+func process_state(_delta: float) -> void:
 	# check if player has moved too far away
 	if enemy.global_position.distance_squared_to(player.global_position) > sq_dist_to_stop_talking:
 		DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.PLAYER_WALKED_AWAY)

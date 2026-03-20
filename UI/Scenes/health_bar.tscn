@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cs2tmj6ktvng3"]
 
-[ext_resource type="Script" uid="uid://dv2efx5prdv02" path="res://UI/Scenes/health_bar.gd" id="1_un8si"]
+[ext_resource type="Script" uid="uid://bp5r3dgf0x1ud" path="res://UI/Scenes/health_bar.gd" id="1_un8si"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83vmd"]
 bg_color = Color(0, 0, 0, 1)

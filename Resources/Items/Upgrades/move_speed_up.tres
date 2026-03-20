@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://l11ltiun6ojj"]
 
-[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_lpwy5"]
-[ext_resource type="Texture2D" uid="uid://c1qlx1vjuntnx" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="2_l7iu0"]
-[ext_resource type="Script" uid="uid://dkv84v1pocdpv" path="res://Util/Strategy/player_speed_strategy.gd" id="3_fe4xf"]
+[ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_lpwy5"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="2_l7iu0"]
+[ext_resource type="Script" uid="uid://dn4rah7mxhv3d" path="res://Util/Strategy/player_speed_strategy.gd" id="3_fe4xf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ra1qa"]
 atlas = ExtResource("2_l7iu0")

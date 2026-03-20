@@ -16,7 +16,7 @@ func enter() -> void:
 	add_child(wander_timer)
 
 
-func physics_process_state(_delta: float):
+func physics_process_state(_delta: float) -> void:
 	enemy.velocity = wander_direction * enemy.stats.wander_speed
 	enemy.move_and_slide()
 	

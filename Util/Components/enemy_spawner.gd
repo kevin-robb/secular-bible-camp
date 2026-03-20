@@ -4,10 +4,6 @@ extends Node
 const ENEMY_SCENE : PackedScene = preload("res://Objects/Enemy/enemy.tscn")
 
 var enemy_stats: Array[EnemyStats] = [
-	#preload("res://Resources/Enemy/yellow_dino.tres"),
-	#preload("res://Resources/Enemy/red_dino.tres"),
-	#preload("res://Resources/Enemy/blue_dino.tres"),
-	#preload("res://Resources/Enemy/green_dino.tres"),
 	preload("res://Resources/Enemy/chicken.tres"),
 	preload("res://Resources/Enemy/chicken_baby.tres"),
 	preload("res://Resources/Enemy/cow.tres"),
@@ -39,7 +35,7 @@ func reset(node: Node) -> void:
 ## Spawn an enemy of the given type at the given position.
 ## @param stats Specific enemy to spawn
 ## @param pos Position [px] to spawn enemy at
-func spawn_enemy(stats: EnemyStats, pos: Vector2i):
+func spawn_enemy(stats: EnemyStats, pos: Vector2i) -> void:
 	assert(main_node, "WorldGeneration must first call EnemySpawner.reset() and provide the main_node to attach Enemy children to")
 	var spawned_enemy : Enemy = ENEMY_SCENE.instantiate()
 	spawned_enemy.stats = stats

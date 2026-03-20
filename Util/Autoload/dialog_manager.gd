@@ -5,7 +5,7 @@ const TEXT_BOX = preload("res://UI/Scenes/text_box.tscn")
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
 
-var text_box
+var text_box: TextBox
 var text_box_position: Vector2
 
 var sfx_key: String

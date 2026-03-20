@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2awi6an2gsdi"]
 
-[ext_resource type="Script" uid="uid://j3hrtf45d2vx" path="res://Util/Autoload/dev_console.gd" id="1_whqg2"]
+[ext_resource type="Script" uid="uid://40vl5eb16mvy" path="res://Util/Autoload/dev_console.gd" id="1_whqg2"]
 
 [node name="DevConsole" type="CanvasLayer" unique_id=550937724]
 script = ExtResource("1_whqg2")

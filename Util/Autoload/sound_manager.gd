@@ -76,7 +76,7 @@ func play_background_sound(channel:int, sound_key: String) -> AudioStreamPlayer:
 	var settings: SoundEffectSettings = db[sound_key]
 	await stop_background_channel(channel)
 	var player : AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
-	settings.apply_settings(player)
+	if not settings.apply_settings(player): return
 	if not FADE_BACKGROUND_TRANSITIONS: player.play(); return
 	# start silenced and fade in
 	var desired_vol: float = player.volume_db
@@ -97,7 +97,7 @@ func play_sound(sound_key: String) -> AudioStreamPlayer:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
 	var player: AudioStreamPlayer = NORMAL_AUDIO.get_audio_player()
-	settings.apply_settings(player)
+	if not settings.apply_settings(player): return
 	player.play()
 	return player
 
@@ -107,7 +107,7 @@ func play_sound_2d(pos: Vector2, sound_key: String) -> AudioStreamPlayer2D:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
 	var player: AudioStreamPlayer2D = SPATIAL_AUDIO.get_audio_player()
-	settings.apply_settings(player)
+	if not settings.apply_settings(player): return
 	player.global_position = pos
 	player.play()
 	return player

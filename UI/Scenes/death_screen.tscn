@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3feu4smcqoq6"]
 
-[ext_resource type="Script" uid="uid://dk0erx60xliky" path="res://UI/Scenes/death_screen.gd" id="1_vrlv3"]
+[ext_resource type="Script" uid="uid://wkmegwcugxhy" path="res://UI/Scenes/death_screen.gd" id="1_vrlv3"]
 
 [sub_resource type="SystemFont" id="SystemFont_h6jt3"]
 font_names = PackedStringArray("Z003")

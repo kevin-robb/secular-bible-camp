@@ -72,7 +72,7 @@ func _start_game(cur_scene: MenuBase) -> void:
 	main_menu_background.visible = false
 	cur_scene.toggle_visible(false)
 	main_game = MAIN_GAME.instantiate()
-	var world_gen = main_game.find_child("WorldGeneration")
+	var world_gen: WorldGeneration = main_game.find_child("WorldGeneration")
 	world_gen.level_transition_anim_player = level_transition_anim_player
 	self.add_child(main_game)
 	_toggle_pause(false)
@@ -86,7 +86,7 @@ func _start_game(cur_scene: MenuBase) -> void:
 	set_game_paused.connect(player_hud.toggle_pause)
 
 ## Switch the active scene, handling visibility and process mode
-func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase):
+func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase) -> void:
 	cur_scene.toggle_visible(false)
 	new_scene.toggle_visible(true)
 

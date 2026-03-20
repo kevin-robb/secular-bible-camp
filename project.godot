@@ -13,8 +13,8 @@ config_version=5
 config/name="Secular Bible Camp"
 run/main_scene="uid://d0omnxmx0o04f"
 config/features=PackedStringArray("4.6", "Forward Plus")
-boot_splash/image="uid://bgmd74tctpd42"
-config/icon="uid://by7sq2t43n8a"
+boot_splash/image="uid://b87u7ms205ewg"
+config/icon="uid://b87u7ms205ewg"
 
 [autoload]
 
@@ -34,10 +34,6 @@ ConfigFileHandler="*res://Util/Autoload/config_file_handler.gd"
 [debug]
 
 gdscript/warnings/untyped_declaration=1
-gdscript/warnings/inferred_declaration=1
-gdscript/warnings/unsafe_property_access=1
-gdscript/warnings/unsafe_method_access=1
-gdscript/warnings/unsafe_call_argument=1
 
 [display]
 

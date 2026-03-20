@@ -11,5 +11,5 @@ func _ready() -> void:
 		damaged.connect(owner.on_damaged)
 
 ## Called by Hurtbox when it collides with this Hitbox
-func damage(attack: Attack):
+func damage(attack: Attack) -> void:
 	damaged.emit(attack)

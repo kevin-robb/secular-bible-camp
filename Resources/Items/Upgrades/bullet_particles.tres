@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://21167svkb1q3"]
 
-[ext_resource type="Script" uid="uid://sujqkhedxmth" path="res://Util/Items/item.gd" id="1_5sxyw"]
-[ext_resource type="Texture2D" uid="uid://b0k8vyiwe04qs" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_gi6bc"]
-[ext_resource type="Script" uid="uid://cfj30vxxwb311" path="res://Util/Strategy/particle_bullet_strategy.gd" id="3_7k8fx"]
+[ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_5sxyw"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_gi6bc"]
+[ext_resource type="Script" uid="uid://dmsr7j2gdmjno" path="res://Util/Strategy/particle_bullet_strategy.gd" id="3_7k8fx"]
 [ext_resource type="Resource" uid="uid://c3f0xmnwimh7m" path="res://Resources/AreaEffects/mushroom_spread.tres" id="3_saj1q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d8gal"]
