@@ -12,6 +12,9 @@ const DEFAULT_OPTIONS = {
 	"music_volume": 0.5,
 	"sfx_volume": 0.5,
 	"muted": false,
+	# video
+	"window_mode": 0, # saved as index
+	"resolution": 0, # saved as index
 }
 
 func _ready() -> void:
@@ -24,11 +27,16 @@ func _ready() -> void:
 		config.set_value("audio", "sfx_volume", DEFAULT_OPTIONS["sfx_volume"])
 		config.set_value("audio", "muted", DEFAULT_OPTIONS["muted"])
 		config.save(SETTINGS_FILE_PATH)
-		#config.set_value("video", "fullscreen", true)
+		config.set_value("video", "window_mode", GlobalSettings.get_current_window_mode_index())
+		config.set_value("video", "resolution", DEFAULT_OPTIONS["resolution"])
 		init_keybinding_config()
 		print("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
 	else:
 		config.load(SETTINGS_FILE_PATH)
+
+## Wrapper for checking if the setting exists in the config
+func setting_exists(section: StringName, key: StringName) -> bool:
+	return config.has_section_key(section, key)
 
 ## Write a key: value pair to the given section in config file
 func save_setting(section: StringName, key: StringName, value: Variant) -> void:

@@ -70,6 +70,18 @@ volume_type = "sfx"
 layout_mode = 2
 text = "Mute all audio"
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1942471274]
+layout_mode = 2
+
+[node name="WindowModeLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2051437880]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Window Mode"
+
+[node name="WindowModeOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2109719105]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=885956474]
 layout_mode = 2
 
@@ -96,6 +108,7 @@ layout_mode = 2
 text = "Back"
 
 [connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
+[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton" to="." method="_on_window_mode_option_button_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
 [connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]

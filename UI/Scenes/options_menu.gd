@@ -4,16 +4,11 @@ class_name OptionsMenu
 ## Reference to keybindings menu
 @export var keybindings_menu: KeybindingsMenu
 
-## Supported resolutions
-var SUPPORTED_RESOLUTIONS: Array[Vector2i] = [
-	Vector2i(1280, 720),
-	Vector2i(1600, 900),
-	Vector2i(240, 180),
-]
 @onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MasterVolume
 @onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MusicVolume
 @onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/SfxVolume
 @onready var mute_check_box: CheckBox = $CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox
+@onready var window_mode_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton
 @onready var resolution_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
 @onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
 @onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
@@ -31,11 +26,35 @@ func _ready() -> void:
 		GlobalSettings.DEVELOPER_MODE = false
 		dev_mode_check_button.queue_free()
 	
+	# Init window mode options
+	for m in GlobalSettings.SUPPORTED_WINDOW_MODES:
+		window_mode_option_button.add_item(m)
+	# Init selection to current window mode
+	var w_ind: int
+	if ConfigFileHandler.setting_exists("video", "window_mode"):
+		w_ind = ConfigFileHandler.load_setting("video", "window_mode")
+		GlobalSettings.set_window_mode(w_ind)
+	else:
+		w_ind = GlobalSettings.get_current_window_mode_index()
+	window_mode_option_button.select(w_ind)
+	
 	# Init resolution options
-	for r in SUPPORTED_RESOLUTIONS:
+	for r in GlobalSettings.SUPPORTED_RESOLUTIONS:
 		resolution_option_button.add_item(str(r.x) + "x" + str(r.y))
+	# Init selection to current resolution
+	var r_ind: int
+	if ConfigFileHandler.setting_exists("video", "resolution"):
+		r_ind = ConfigFileHandler.load_setting("video", "resolution")
+		GlobalSettings.set_resolution(r_ind)
+	else:
+		r_ind = 0
+		# TODO load current res if I care about having default be the one in the godot settings instead of just the first in list
+		#r_ind = GlobalSettings.get_current_resolution_index()
+	resolution_option_button.select(r_ind)
+	
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
+
 
 ## Callback when Mute checkbox is clicked
 func _on_mute_check_box_toggled(toggled_on: bool) -> void:
@@ -47,11 +66,13 @@ func _on_mute_check_box_toggled(toggled_on: bool) -> void:
 
 ## Callback when a Resolution is chosen
 func _on_resolution_option_button_item_selected(index: int) -> void:
-	# change display/window/size/viewport_width and height, default 1280x720
-	# also changed style from canvas_items to viewport
-	assert(index >= 0 and index < SUPPORTED_RESOLUTIONS.size())
-	var r: Vector2i = SUPPORTED_RESOLUTIONS[index]
-	DisplayServer.window_set_size(r)
+	GlobalSettings.set_resolution(index)
+	ConfigFileHandler.save_setting("video", "resolution", index)
+
+## Callback when a Window Mode is chosen
+func _on_window_mode_option_button_item_selected(index: int) -> void:
+	GlobalSettings.set_window_mode(index)
+	ConfigFileHandler.save_setting("video", "window_mode", index)
 
 ## When Keybindings is pressed, go to keybindings scene
 func _on_keybindings_button_pressed() -> void:
