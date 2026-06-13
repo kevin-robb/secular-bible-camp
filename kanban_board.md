@@ -1,0 +1,88 @@
+---
+
+kanban-plugin: basic
+
+---
+
+## Bugs
+
+- [ ] [[Too dark at night]] <br>ambient moonlight? <br>glowing plants? <br>player as light source?
+
+- [ ] [[ItemDrop always fly to player]] <br>even if inventory is full, and it can't be collected
+
+- [ ] [[Too many particles]] <br>bullet particles/AoE spawn way too many and kill the FPS
+
+- [ ] [[Remove unique items from pool]] <br>once axe/hoe/etc is aquired, should be removed from drop pool and craft menu
+
+- [ ] [[z-order for orange trees]] <br>player showing in front too high
+
+- [ ] [[Volume sliders don't work]] <br>need to actually implement music_volume and sfx_volume
+
+## Features
+
+- [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world
+
+- [ ] [[Rock and Stick Piles]] <br>pickups to get small amount of resources easier
+
+- [ ] [[Ammo Tracking]] <br>for Big Rock (use rock pickups)
+
+- [ ] [[Axe can break fences]]
+
+- [ ] [[Board boat, drive around]]
+
+- [ ] [[Various seed packet upgrades]] <br>each add a new bullet variant to machine gun
+
+- [ ] [[New weapon: throw milk jars]] <br>smash animation, lingering effect
+
+- [ ] [[New weapon: swing a stick]]
+
+- [ ] [[Hoe visually change ground]] <br>after strike, change grass to tilled dirt, which slows enemies
+
+- [ ] [[Hoe can harvest crops]] <br>get seeds for machine gun upgrades or ammo
+
+- [ ] [[Enemy Flee behavior]]
+
+- [ ] [[Enemy celebrate player death]]
+
+- [ ] [[Level themes]] <br>chicken level with coops
+
+- [ ] [[Use player sprite for dash ghost]]
+
+- [ ] [[Dialogue improvements]] <br>more random and individual-based, not the same for all derived from same EnemyStats
+
+- [ ] [[Craftable watering can]]
+
+- [ ] [[Heal by eating oranges]]
+
+- [ ] [[Main menu sounds and music]]
+
+- [ ] [[Add Manifest Destiny]]
+
+- [ ] [[UI button improvements]] <br>make different button for continue vs end dialog, to exit convo to interact with something else
+
+## Dev Tools
+
+- [ ] [[Dev console]]
+
+- [ ] [[Debug option to acquire upgrade]] <br>key or cmd in dev console to get specific or all upgrades for testing
+
+- [ ] [[Debug text overlay]] <br>global text window shown over hud that any class can send text to and update async, instead of using print statements
+
+## Art
+
+- [ ] [[Player sprite]] <br>scarecrow? <br>hop to move <br>spin to attack?
+
+- [ ] [[Crow enemy]]
+
+- [ ] [[Aphid enemy]] <br>and other farmland pests
+
+## In Progress
+
+## Done
+
+
+%% kanban:settings
+```
+{"kanban-plugin":"basic"}
+```
+%%

@@ -1,0 +1,1 @@
+# Enemy celebrate player death

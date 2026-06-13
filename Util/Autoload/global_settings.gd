@@ -77,6 +77,7 @@ const SUPPORTED_RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(1280, 720),
 	Vector2i(1600, 900),
 	Vector2i(240, 180),
+	Vector2i(1920, 1080),
 ]
 ## Set the game resolution and resize the window
 func set_resolution(index: int) -> void:
