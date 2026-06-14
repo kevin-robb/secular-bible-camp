@@ -11,7 +11,6 @@ region = Rect2(0, 192, 16, 16)
 
 [sub_resource type="Resource" id="Resource_pliu7"]
 script = ExtResource("3_7k8fx")
-metadata/_custom_type_script = "uid://cfj30vxxwb311"
 
 [resource]
 script = ExtResource("1_5sxyw")
@@ -21,4 +20,3 @@ sprite = SubResource("AtlasTexture_d8gal")
 description = "Spread seeds with each shot"
 max_stack_size = 1
 upgrade_strategy = SubResource("Resource_pliu7")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

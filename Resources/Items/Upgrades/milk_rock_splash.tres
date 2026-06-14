@@ -11,7 +11,6 @@ region = Rect2(96, 16, 16, 16)
 
 [sub_resource type="Resource" id="Resource_wd52y"]
 script = ExtResource("3_yf0ev")
-metadata/_custom_type_script = "uid://coff4kxmuql7m"
 
 [resource]
 script = ExtResource("1_3cgnl")
@@ -20,4 +19,3 @@ item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")
 description = "Splash damage!"
 upgrade_strategy = SubResource("Resource_wd52y")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

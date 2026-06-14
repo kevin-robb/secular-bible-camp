@@ -201,9 +201,9 @@ offset_bottom = 40.0
 
 [node name="ActiveWeaponDisplay" parent="FullScreenWidth" unique_id=1941947253 instance=ExtResource("11_f5886")]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 60.0
-offset_bottom = 60.0
+offset_left = 1220.0
+offset_top = 660.0
+offset_right = 1280.0
+offset_bottom = 720.0
 
 [node name="CraftingMenu" parent="." unique_id=1480895637 instance=ExtResource("12_iea7i")]

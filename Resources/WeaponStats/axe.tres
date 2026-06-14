@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://lu7u0a4gceik" path="res://Util/Classes/bullet_stats.gd" id="1_liiqy"]
 [ext_resource type="Script" uid="uid://by8nsds1ve6ox" path="res://Util/Classes/weapon_stats.gd" id="2_r5dpm"]
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_22p1i"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_la768"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_la768"]
+atlas = ExtResource("4_la768")
 region = Rect2(32, 0, 16, 16)
 
 [resource]
@@ -21,4 +23,3 @@ camera_shake_amount = 30.0
 crit_chance = 0.3
 lifetime = 0.1
 spawn_dist_from_player = 10.0
-metadata/_custom_type_script = "uid://byse7cskxv8bn"

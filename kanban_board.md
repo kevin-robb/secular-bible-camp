@@ -18,6 +18,10 @@ kanban-plugin: basic
 
 - [ ] [[Volume sliders don't work]] <br>need to actually implement music_volume and sfx_volume
 
+- [ ] [[Keybind preview]] <br>shows on popup put not on hover <br>e.g., [{dash}] instead of Shift when hovering on clock
+
+- [ ] [[Popups are too long]] <br>should remove item name, just show upgrade text
+
 ## Features
 
 - [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world

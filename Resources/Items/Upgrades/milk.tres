@@ -10,7 +10,6 @@ region = Rect2(96, 16, 16, 16)
 
 [sub_resource type="Resource" id="Resource_rnpt7"]
 script = ExtResource("3_5sxyw")
-metadata/_custom_type_script = "uid://brtwi6ok42jua"
 
 [resource]
 script = ExtResource("1_rnpt7")
@@ -19,4 +18,3 @@ item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")
 description = "Was it worth it?"
 upgrade_strategy = SubResource("Resource_rnpt7")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

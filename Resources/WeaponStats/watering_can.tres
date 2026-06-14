@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_48hbr"]
 [ext_resource type="Resource" uid="uid://c3f0xmnwimh7m" path="res://Resources/AreaEffects/mushroom_spread.tres" id="4_ks2kc"]
 [ext_resource type="Script" uid="uid://bxcylvdfqnsdx" path="res://Util/Strategy/bullet_splash_strategy.gd" id="5_6gq27"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="6_ks2kc"]
 
 [sub_resource type="Resource" id="Resource_a652a"]
 script = ExtResource("5_6gq27")
@@ -12,6 +13,7 @@ aoe_stats = ExtResource("4_ks2kc")
 metadata/_custom_type_script = "uid://coff4kxmuql7m"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eh1rs"]
+atlas = ExtResource("6_ks2kc")
 region = Rect2(32, 16, 16, 16)
 
 [resource]
@@ -28,4 +30,3 @@ camera_shake_amount = 30.0
 crit_chance = 0.3
 lifetime = 0.0
 spawn_dist_from_player = 20.0
-metadata/_custom_type_script = "uid://byse7cskxv8bn"
