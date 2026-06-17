@@ -28,6 +28,7 @@ const OBJECT_STATS: Dictionary = {
 	"ChickenCoop" : preload("res://Resources/ObjectStats/chicken_coop.tres"),
 	"RockPile" : preload("res://Resources/ObjectStats/rock_pile.tres"),
 	"Pebble" : preload("res://Resources/ObjectStats/pebble.tres"),
+	"SmallStump" : preload("res://Resources/ObjectStats/small_stump.tres"),
 	"Boat" : preload("res://Resources/ObjectStats/boat.tres"),
 	"PicnicBlanket" : preload("res://Resources/ObjectStats/picnic_blanket.tres"),
 	"PicnicBasket" : preload("res://Resources/ObjectStats/picnic_basket.tres"),
@@ -160,7 +161,8 @@ var OBJ_WEIGHTS: Dictionary[String, float] = {
 	"Tree" : 0.1,
 	"OrangeTree" : 0.01,
 	"RockPile" : 0.01,
-	"Pebble" : 0.05,
+	"Pebble" : 0.02,
+	"SmallStump" : 0.02,
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
 	#"PicnicBasket" : 0.001,  # only on blanket
@@ -280,9 +282,9 @@ func generate_world() -> void:
 				# Border rows/cols get fence (on top of grass)
 				if abs(r) == VISIBLE_AREA_TLS.x or abs(c) == VISIBLE_AREA_TLS.y:
 					fence_cells.append(cell)
-				elif randf() <= 0.01:  # random fence posts to look like tree stumps
-					# TODO also spawn one of these on a tree's location when it's chopped down?
-					fence_cells.append(cell)
+				#elif randf() <= 0.01:  # random fence posts to look like tree stumps
+					## TODO also spawn one of these on a tree's location when it's chopped down?
+					#fence_cells.append(cell)
 
 	# assign cells and generate tilemap, including collision
 	# TODO MAP_GRASS.possible_spawn_cells is basically the same as grass_cells plus a border

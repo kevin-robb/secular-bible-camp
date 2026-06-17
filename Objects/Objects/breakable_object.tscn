@@ -2,46 +2,37 @@
 
 [ext_resource type="Script" uid="uid://x2gi0ljlvpxp" path="res://Objects/Objects/breakable_object.gd" id="1_o3xvn"]
 [ext_resource type="Script" uid="uid://dre8wuv1keiqw" path="res://Util/Components/hitbox.gd" id="1_yeoof"]
-[ext_resource type="Resource" uid="uid://by3hal6lx0jdl" path="res://Resources/ObjectStats/pebble.tres" id="2_qsrtl"]
+[ext_resource type="Resource" uid="uid://b2yjergbr3ini" path="res://Resources/ObjectStats/small_stump.tres" id="2_4w7sr"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="3_dc7qi"]
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="4_4w7sr"]
 [ext_resource type="Script" uid="uid://ceqihdb370cg3" path="res://Util/Components/health.gd" id="4_wq4af"]
 [ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Art/sprout_lands_sprites_premium_pack/objects/item_shadow.png" id="4_ypagi"]
-[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="6_6tbxr"]
+[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Art/sprout_lands_sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="5_ypagi"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_rciku"]
 [ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="10_ypagi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p56bc"]
+radius = 4.0
+height = 8.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
 atlas = ExtResource("4_ypagi")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x1yrg"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(0, 16, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8anqx"]
+atlas = ExtResource("5_ypagi")
+region = Rect2(0, 96, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_56oks"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(16, 16, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia0c4"]
+atlas = ExtResource("5_ypagi")
+region = Rect2(16, 96, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8nlbw"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(32, 16, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_26fqv"]
+atlas = ExtResource("5_ypagi")
+region = Rect2(96, 96, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4adjn"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(48, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d6u33"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(64, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_34k6s"]
-atlas = ExtResource("4_4w7sr")
-region = Rect2(80, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_58b1s"]
-atlas = ExtResource("6_6tbxr")
-region = Rect2(32, 80, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u22t"]
+atlas = ExtResource("5_ypagi")
+region = Rect2(38, 96, 19, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dldfx"]
 animations = [{
@@ -55,22 +46,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x1yrg")
+"texture": SubResource("AtlasTexture_8anqx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_56oks")
+"texture": SubResource("AtlasTexture_ia0c4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8nlbw")
+"texture": SubResource("AtlasTexture_26fqv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4adjn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d6u33")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_34k6s")
+"texture": SubResource("AtlasTexture_6u22t")
 }],
 "loop": true,
 "name": &"idle",
@@ -78,7 +63,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_58b1s")
+"texture": SubResource("AtlasTexture_6ru30")
 }],
 "loop": false,
 "name": &"interact",
@@ -101,7 +86,7 @@ y_sort_enabled = true
 collision_layer = 132
 collision_mask = 196
 script = ExtResource("1_o3xvn")
-stats = ExtResource("2_qsrtl")
+stats = ExtResource("2_4w7sr")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=577795148]
 collision_layer = 4
@@ -113,13 +98,14 @@ position = Vector2(1, -5)
 disabled = true
 
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1778449323]
-position = Vector2(0, -3)
+position = Vector2(0, -6)
 rotation = 1.57079
+shape = SubResource("CapsuleShape2D_p56bc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=807727995]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_dldfx")
-animation = &"death"
+animation = &"idle"
 
 [node name="HealthBar" parent="." unique_id=1705528697 node_paths=PackedStringArray("health") instance=ExtResource("3_dc7qi")]
 visible = false
