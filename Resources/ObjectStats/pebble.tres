@@ -20,7 +20,6 @@ item_rolls = Array[ExtResource("1_boftm")]([SubResource("Resource_668kw")])
 metadata/_custom_type_script = "uid://cibkj4rrjfq2l"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x1kme"]
-radius = 100.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
 atlas = ExtResource("5_668kw")
@@ -108,9 +107,9 @@ animations = [{
 script = ExtResource("4_wsd5h")
 sprite_frames = SubResource("SpriteFrames_dldfx")
 sprite_frames_position = Vector2(0, -7)
+pick_random_static_idle_frame = true
 floor_collision_area_position = Vector2(0, -3)
 hitbox_area_position = Vector2(1, -5)
-max_health = 20.0
 interactible = true
 interact_behavior = 2
 interaction_area = SubResource("CircleShape2D_x1kme")

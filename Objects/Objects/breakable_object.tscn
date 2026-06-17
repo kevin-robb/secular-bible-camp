@@ -11,12 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="9_rciku"]
 [ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="10_ypagi"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c0iih"]
-radius = 12.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a5sgb"]
-radius = 9.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
 atlas = ExtResource("4_ypagi")
 region = Rect2(0, 0, 16, 16)
@@ -99,6 +93,8 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1kme"]
+
 [node name="BreakableObject" type="StaticBody2D" unique_id=951408276]
 z_index = 2
 y_sort_enabled = true
@@ -114,13 +110,11 @@ script = ExtResource("1_yeoof")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1007246547]
 position = Vector2(1, -5)
-shape = SubResource("CircleShape2D_c0iih")
 disabled = true
 
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=1778449323]
 position = Vector2(0, -3)
 rotation = 1.57079
-shape = SubResource("CapsuleShape2D_a5sgb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=807727995]
 position = Vector2(0, -7)
@@ -140,6 +134,7 @@ invincibility_time = 0.1
 [node name="InteractionArea" parent="." unique_id=591057670 instance=ExtResource("9_rciku")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=545107249]
+shape = SubResource("CircleShape2D_x1kme")
 debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1796437293]

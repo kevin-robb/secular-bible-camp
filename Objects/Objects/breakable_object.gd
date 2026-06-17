@@ -83,7 +83,9 @@ func _ready() -> void:
 ## One-time setup after setting stats, skipped for editor-only
 func setup_from_stats() -> void:
 	z_index = stats.z_index
-	death_anim_offset = stats.death_anim_offset  # make local copy so we can freely modify it w/o affecting other objects of this type
+	# make local copies of some fields so we can freely modify them w/o affecting other objects of this type
+	death_anim_offset = stats.death_anim_offset
+	animated_sprite_2d.sprite_frames = stats.sprite_frames.duplicate(true)
 	if stats.flip_sprite_randomly and randf() < 0.5:
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.offset.x *= -1
@@ -120,6 +122,12 @@ func setup_from_stats() -> void:
 	if not stats.do_contact_damage:
 		# can't deal damage, don't need hurtbox
 		hurtbox.queue_free()
+	
+	if stats.pick_random_static_idle_frame:
+		# remove all "idle" frames other than one randomly chosen one
+		while animated_sprite_2d.sprite_frames.get_frame_count("idle") > 1:
+			var rmv_frame: int = randi_range(0, animated_sprite_2d.sprite_frames.get_frame_count("idle") - 1)
+			animated_sprite_2d.sprite_frames.remove_frame("idle", rmv_frame)
 	
 	# start idle animation, always run
 	animated_sprite_2d.play("idle")

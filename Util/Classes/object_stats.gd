@@ -18,6 +18,10 @@ enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 @export var sprite_frames_position: Vector2 = Vector2.ZERO
 ## Whether to randomly flip the sprite horizontally when spawned
 @export var flip_sprite_randomly: bool = true
+## Whether to randomly choose one static frame in this idle animation
+## (instead of actually playing it as an animation).
+## This is an easy way to give a random set of sprites for the same object.
+@export var pick_random_static_idle_frame: bool = false
 ## Area of this object, in "tiles" used by world generation script.
 @export_range(1, 5, 1, "or_greater") var height_in_tiles: int = 1
 @export_range(1, 5, 1, "or_greater") var width_in_tiles: int = 1
@@ -90,6 +94,7 @@ enum INTERACT_BEHAVIOR {
 @export var z_index: int = 2
 
 ## Runtime checks to make sure all required fields are set
+## TODO this function never gets called. changing it to _init only calls it with all class fields null
 func _ready() -> void:
 	size_in_tiles = Vector2i(height_in_tiles, width_in_tiles)
 	# Check all required animations are present.
