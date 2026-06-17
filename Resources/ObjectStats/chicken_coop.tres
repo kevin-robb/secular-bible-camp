@@ -118,4 +118,3 @@ interaction_area = SubResource("CircleShape2D_6q2kw")
 interact_text = "rob?"
 interact_loot_table = SubResource("Resource_a43ki")
 death_loot_table = ExtResource("1_6q2kw")
-metadata/_custom_type_script = "uid://bvyl0cxseohm"

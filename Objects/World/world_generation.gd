@@ -27,6 +27,7 @@ const OBJECT_STATS: Dictionary = {
 	"Well" : preload("res://Resources/ObjectStats/well.tres"),
 	"ChickenCoop" : preload("res://Resources/ObjectStats/chicken_coop.tres"),
 	"RockPile" : preload("res://Resources/ObjectStats/rock_pile.tres"),
+	"Pebble" : preload("res://Resources/ObjectStats/pebble.tres"),
 	"Boat" : preload("res://Resources/ObjectStats/boat.tres"),
 	"PicnicBlanket" : preload("res://Resources/ObjectStats/picnic_blanket.tres"),
 	"PicnicBasket" : preload("res://Resources/ObjectStats/picnic_basket.tres"),
@@ -159,6 +160,7 @@ var OBJ_WEIGHTS: Dictionary[String, float] = {
 	"Tree" : 0.1,
 	"OrangeTree" : 0.01,
 	"RockPile" : 0.01,
+	"Pebble" : 0.05,
 	"ChestFront" : 0.001,
 	"ChestSide" : 0.001,
 	#"PicnicBasket" : 0.001,  # only on blanket
