@@ -10,6 +10,8 @@
 
 [resource]
 script = ExtResource("2_deq7v")
+name = &"chicken"
+id = 1
 sprite_frames = ExtResource("3_m8xrb")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_xm1ne"), ExtResource("2_gv27a"), ExtResource("3_x0jq3"), ExtResource("4_f66os"), ExtResource("5_e23y4")])
 max_health = 5.0

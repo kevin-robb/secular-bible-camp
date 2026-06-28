@@ -26,6 +26,26 @@ func _ready() -> void:
 		GlobalSettings.DEVELOPER_MODE = false
 		dev_mode_check_button.queue_free()
 	
+	# Setup developer console (plugin by jitspoe)
+	Console.pause_enabled = true  # pause the game while the console is open
+	Console.enable_on_release_build = GlobalSettings.DEVELOPER_MODE
+	# --- other developer console usage ---
+	#Console.console_opened.connect(on_console_opened)
+	#Console.console_closed.connect(on_console_closed)
+	#Console.console_unknown_command.connect(on_unknown_command)
+	#Console.print_line("Console enabled!")
+	#Console.add_command("my_command", console_funcname, ["arg1", "arg2"], 2, "this is a description")
+	#func console_funcname(params: String):
+		#Console.print_line("Hello %s!" % params)
+		#var paramlist = params.split(" ")
+	# Or list all args explicitly
+	#func console_funcname(param1: String, param2: String):
+		#var x: float = param1.to_float()
+		#var y: float = param2.to_float()
+	# If node is not always loaded, need to remove commands on exit to avoid a crash if run afterwards
+	#func _exit_tree() -> void:
+		#Console.remove_command("spawn")
+	
 	# Init window mode options
 	for m in GlobalSettings.SUPPORTED_WINDOW_MODES:
 		window_mode_option_button.add_item(m)

@@ -1,9 +1,31 @@
-[gd_scene format=3 uid="uid://2awi6an2gsdi"]
+[gd_scene format=3 uid="uid://efcwffnk4pnb"]
 
-[ext_resource type="Script" uid="uid://40vl5eb16mvy" path="res://Util/Autoload/dev_console.gd" id="1_whqg2"]
+[sub_resource type="GDScript" id="GDScript_d7pwn"]
+script/source = "extends CanvasLayer
+# https://shaggydev.com/2024/01/09/dev-console/
+# TODO Make this scene AutoLoad and also add all the actual features and stuff
+
+@onready var line_edit: LineEdit = $Container/Contents/LineEdit
+
+
+# Source: https://docs.godotengine.org/en/stable/classes/class_expression.html
+var expression = Expression.new()
+
+func _ready() -> void:
+	line_edit.text_submitted.connect(self._on_text_submitted)
+
+func _on_text_submitted(command) -> void:
+	var error = expression.parse(command)
+	if error != OK:
+		print(expression.get_error_text())
+		return
+	var result = expression.execute()
+	if not expression.has_execute_failed():
+		line_edit.text = str(result)
+"
 
 [node name="DevConsole" type="CanvasLayer" unique_id=550937724]
-script = ExtResource("1_whqg2")
+script = SubResource("GDScript_d7pwn")
 
 [node name="Container" type="MarginContainer" parent="." unique_id=1330497963]
 offset_right = 1277.0

@@ -10,6 +10,8 @@
 
 [resource]
 script = ExtResource("7_1smx5")
+name = &"baby_cow"
+id = 4
 sprite_frames = ExtResource("7_v6bwy")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_wve4k"), ExtResource("2_gagd2"), ExtResource("3_dndq4"), ExtResource("4_d4sm0"), ExtResource("5_2qslk")])
 knockback = 1.0

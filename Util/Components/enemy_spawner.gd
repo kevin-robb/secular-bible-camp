@@ -53,3 +53,34 @@ func spawn_random_enemy(pos: Vector2) -> void:
 func test_position(_pos: Vector2) -> bool:
 	# TODO spawn a small collision area at the position, on all collision layers/masks, and check if it intersects with anything
 	return false
+
+
+
+
+func _ready() -> void:
+	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 1, "Spawn an enemy of ID (-1 for random) at x,y (default 0,0)")
+
+func console_spawn(enemy_id_param: String, x_pos_param: String, y_pos_param: String) -> void:
+	if not x_pos_param: x_pos_param = "0"
+	if not y_pos_param: y_pos_param = "0"
+	if not x_pos_param.is_valid_int() or not y_pos_param.is_valid_int():
+		Console.print_error("Invalid position %s, %s" % [x_pos_param, y_pos_param])
+		return
+	var pos: Vector2 = Vector2(x_pos_param.to_float(), y_pos_param.to_float())
+
+	if enemy_id_param in ["-1", "rand", "random", "any"]:
+		spawn_random_enemy(pos)
+		Console.print_line("Spawned random enemy at %s" % pos)
+		return
+
+	for e in enemy_stats:
+		if (enemy_id_param.is_valid_int() and enemy_id_param.to_int() == e.id) or \
+			(not enemy_id_param.is_valid_int() and enemy_id_param == e.name):
+			spawn_enemy(e, pos)
+			Console.print_line("Spawned %s at %s" % [e.name, pos])
+			return
+
+	Console.print_error("Unknown enemyID")
+
+func _exit_tree() -> void:
+	Console.remove_command("spawn")
