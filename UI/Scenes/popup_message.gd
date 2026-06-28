@@ -35,7 +35,7 @@ func _ready() -> void:
 	label.text = text_to_display
 	item_sprite.texture = upgrade_image
 	
-	margin_container["theme_override_constants/margin_bottom"] = 8  # may need to increase if we can ever display only one line of text
+	margin_container["theme_override_constants/margin_bottom"] = 8
 	await resized
 	custom_minimum_size.x = min(size.x, MAX_WIDTH)
 	if size.x > MAX_WIDTH:
@@ -43,6 +43,9 @@ func _ready() -> void:
 		await resized # wait for x resize
 		await resized # wait for y resize
 		custom_minimum_size.y = size.y
+	else:
+		# only one row of text; force the textbox to be tall enough so the image fits
+		custom_minimum_size.y = 64
 	global_position.x -= size.x / 2
 	global_position.y -= (size.y + 24)
 	
