@@ -52,9 +52,7 @@ func show_upgrade_popup(upgrade: Item) -> void:
 		print("WARNING: Cannot show upgrade popup, since player reference is null!")
 		return
 	var popup: PopupMessage = POPUP_MESSAGE.instantiate()
-	# Determine popup text, which may need some text replacement to show current keybinds
-	var description: String = GlobalSettings.fill_keybind_action_text(upgrade.description)
-	popup.init(upgrade.item_name + "\n" + description, upgrade.sprite, player.global_position)
+	popup.init(upgrade.prettyDescription(), upgrade.sprite, player.global_position)
 	get_tree().root.add_child(popup)
 
 ## External function for classes (e.g., ItemDrop, CraftingRecipe) to apply an upgrade

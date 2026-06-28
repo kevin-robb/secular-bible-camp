@@ -26,7 +26,7 @@ var count : int:
 func _on_mouse_entered() -> void:
 	assert(upgrade)
 	assert(hover_label)
-	hover_label.text = upgrade.item_name + "\n" + upgrade.description
+	hover_label.text = upgrade.item_name + "\n" + upgrade.prettyDescription()
 
 
 func _on_mouse_exited() -> void:

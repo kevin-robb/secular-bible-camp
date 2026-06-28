@@ -19,6 +19,10 @@ enum TYPE {
 ## Description to show with item on hover/popup
 @export_multiline var description: String = ""
 
+## Determine popup text, which may need some text replacement to show current keybinds
+func prettyDescription() -> String:
+	return GlobalSettings.fill_keybind_action_text(description)
+
 ## Whether this item/upgrade is unique, so only one should ever exist
 @export var unique: bool = false
 

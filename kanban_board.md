@@ -20,8 +20,6 @@ kanban-plugin: basic
 
 - [ ] [[Keybind preview]] <br>shows on popup put not on hover <br>e.g., [{dash}] instead of Shift when hovering on clock
 
-- [ ] [[Popups are too long]] <br>should remove item name, just show upgrade text
-
 ## Features
 
 - [ ] [[Ammo Tracking]] <br>for Big Rock (use rock pickups)
@@ -85,6 +83,8 @@ kanban-plugin: basic
 ## In Progress
 
 ## Done
+
+- [ ] [[Popups are too long]] <br>should remove item name, just show upgrade text
 
 - [ ] [[Skip main menu option]] <br>should be able to toggle in options menu, and only respect if built for dev and dev mode on
 
