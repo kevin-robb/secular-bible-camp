@@ -10,10 +10,11 @@ region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="Resource" id="Resource_cjxpq"]
 script = ExtResource("3_3jkqs")
-metadata/_custom_type_script = "uid://mvmguubqmvre"
 
 [resource]
 script = ExtResource("1_lifgn")
+name = &"bdmgup"
+id = 105
 type = 1
 item_name = "Death Shroom"
 sprite = SubResource("AtlasTexture_jf174")

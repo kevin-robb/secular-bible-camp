@@ -4,17 +4,33 @@ var item_registry: Dictionary[String, Item] = {}
 ## Comparison for whether an item is specified, or the slot is empty
 var EMPTY : Item = Item.new()
 ## List of item resource loads that will be compiled into the item_registry
-var item_resources: Array[Item] = [
-	preload("res://Resources/Items/Materials/egg.tres"),
-	preload("res://Resources/Items/Materials/log.tres"),
-	preload("res://Resources/Items/Materials/rock.tres"),
-	preload("res://Resources/Items/Materials/stick.tres"),
-	preload("res://Resources/Items/Materials/orange.tres"),
+var ITEM_RESOURCES: Array[Item] = [
+	load("res://Resources/Items/Materials/egg.tres"),
+	load("res://Resources/Items/Materials/log.tres"),
+	load("res://Resources/Items/Materials/rock.tres"),
+	load("res://Resources/Items/Materials/stick.tres"),
+	load("res://Resources/Items/Materials/orange.tres"),
+]
+## Registry of all possible upgrades
+var UPGRADE_RESOURCES: Array[Item] = [
+	load("res://Resources/Items/Upgrades/bullet_damage_up.tres"),
+	load("res://Resources/Items/Upgrades/bullet_particles.tres"),
+	load("res://Resources/Items/Upgrades/bullet_pierce_up.tres"),
+	load("res://Resources/Items/Upgrades/bullet_speed_up.tres"),
+	load("res://Resources/Items/Upgrades/bullet_trail.tres"),
+	load("res://Resources/Items/Upgrades/get_dash.tres"),
+	load("res://Resources/Items/Upgrades/health_up.tres"),
+	load("res://Resources/Items/Upgrades/milk_rock_splash.tres"),
+	load("res://Resources/Items/Upgrades/milk.tres"),
+	load("res://Resources/Items/Upgrades/move_speed_up.tres"),
+	load("res://Resources/Items/Upgrades/unlock_axe.tres"),
+	load("res://Resources/Items/Upgrades/unlock_hoe.tres"),
+	load("res://Resources/Items/Upgrades/unlock_watering_can.tres"),
 ]
 
 func _ready() -> void:
 	Items.EMPTY.item_name = "EMPTY"
-	for res: Item in item_resources:
+	for res: Item in ITEM_RESOURCES:
 		assert(res.item_name)
 		assert(res.item_name not in item_registry.keys(), "Duplicate item_registry key: " + res.item_name)
 		item_registry[res.item_name] = res

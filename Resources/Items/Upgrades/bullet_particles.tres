@@ -14,6 +14,8 @@ script = ExtResource("3_7k8fx")
 
 [resource]
 script = ExtResource("1_5sxyw")
+name = &"bpartup"
+id = 106
 type = 1
 item_name = "Seed Packet"
 sprite = SubResource("AtlasTexture_d8gal")

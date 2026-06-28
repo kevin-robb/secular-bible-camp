@@ -61,5 +61,3 @@ func acquire_upgrade(upgrade: Item) -> void:
 		obtain_upgrade(upgrade.upgrade_strategy)
 		show_upgrade_popup(upgrade)
 		add_upgrade_display.emit(upgrade)
-
-# TODO for testing, make a dev hotkey to give a random upgrade

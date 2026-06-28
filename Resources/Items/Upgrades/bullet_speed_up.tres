@@ -13,6 +13,8 @@ script = ExtResource("2_ddhab")
 
 [resource]
 script = ExtResource("1_wgibp")
+name = &"bspdup"
+id = 108
 type = 1
 item_name = "Corn"
 sprite = SubResource("AtlasTexture_34x3u")

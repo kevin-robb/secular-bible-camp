@@ -1,10 +1,19 @@
 extends Node
 
+## Whether the dev console is open
+var console_is_open: bool = false
+func on_console_opened() -> void:
+	console_is_open = true
+func on_console_closed() -> void:
+	console_is_open = false
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # this node will run while game is paused or unpaused
 	if GlobalSettings.WIN_CAPTURE_FOCUS:
 		get_window().grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+	Console.console_opened.connect(on_console_opened)
+	Console.console_closed.connect(on_console_closed)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_fullscreen"):
@@ -12,7 +21,8 @@ func _input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	elif event.is_action_pressed("dev_toggle_visible_collisions") and GlobalSettings.DEVELOPER_MODE:
+	elif not console_is_open and event.is_action_pressed("dev_toggle_visible_collisions") and GlobalSettings.DEVELOPER_MODE:
+		## (this keybind disabled while typing in the dev console)
 		toggle_2d_collision_shape_visibility()
 	elif event.is_action_pressed("screenshot"):
 		var img: Image = get_viewport().get_texture().get_image()
@@ -42,7 +52,7 @@ func toggle_2d_collision_shape_visibility() -> void:
 				node.queue_redraw()
 			node_stack.append_array(node.get_children())
 	#core.notify("2D Debug Draw: " + str(tree.debug_collisions_hint))
-	print("2D Debug Draw: " + str(tree.debug_collisions_hint))
+	Console.print_line("2D Debug Draw: " + str(tree.debug_collisions_hint))
 
 	
 

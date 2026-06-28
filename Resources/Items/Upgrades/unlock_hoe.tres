@@ -15,6 +15,8 @@ weapon_to_unlock = ExtResource("4_w18v6")
 
 [resource]
 script = ExtResource("1_gok6j")
+name = &"hoeup"
+id = 116
 type = 1
 item_name = "Hoe"
 sprite = SubResource("AtlasTexture_fdt62")

@@ -56,31 +56,44 @@ func test_position(_pos: Vector2) -> bool:
 
 
 
+######## DEV #######
 
 func _ready() -> void:
-	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 1, "Spawn an enemy of ID (-1 for random) at x,y (default 0,0)")
+	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 1, "Spawn an enemy")
 
 func console_spawn(enemy_id_param: String, x_pos_param: String, y_pos_param: String) -> void:
+	# Check help
+	if enemy_id_param in ["l", "list", "h", "help"]:
+		Console.print_line("Usage: spawn {enemy name|id} [x] [y]")
+		Console.print_line("where (x,y) are the coords to spawn at (default 0,0)")
+		Console.print_line("and {enemy name|id} can be any of the following:")
+		Console.print_line("    -1    random")
+		for e in enemy_stats:
+			Console.print_line("    %s    %s" % [e.id, e.name])
+		return
+	# Apply defaults
 	if not x_pos_param: x_pos_param = "0"
 	if not y_pos_param: y_pos_param = "0"
+	# Set position
 	if not x_pos_param.is_valid_int() or not y_pos_param.is_valid_int():
 		Console.print_error("Invalid position %s, %s" % [x_pos_param, y_pos_param])
 		return
 	var pos: Vector2 = Vector2(x_pos_param.to_float(), y_pos_param.to_float())
-
+	# Check random
 	if enemy_id_param in ["-1", "rand", "random", "any"]:
 		spawn_random_enemy(pos)
 		Console.print_line("Spawned random enemy at %s" % pos)
 		return
-
+	# Find requested enemy
 	for e in enemy_stats:
 		if (enemy_id_param.is_valid_int() and enemy_id_param.to_int() == e.id) or \
 			(not enemy_id_param.is_valid_int() and enemy_id_param == e.name):
 			spawn_enemy(e, pos)
 			Console.print_line("Spawned %s at %s" % [e.name, pos])
 			return
+	# Search failed
+	Console.print_error("Unknown enemy or id %s" % enemy_id_param)
 
-	Console.print_error("Unknown enemyID")
-
+## Remove command on node exit to prevent crash if called after game ends
 func _exit_tree() -> void:
 	Console.remove_command("spawn")

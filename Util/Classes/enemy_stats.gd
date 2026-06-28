@@ -4,7 +4,7 @@ extends Resource
 ## [DEV] Internal name for this entity, used for spawning
 @export var name: StringName
 ## [DEV] Internal ID for this entity, used for spawning
-@export var id: int
+@export_range(0, 255, 1) var id: int
 
 ## Sprite sheet including animations, at minimum must have:
 ## idle,   walk_right,   death

@@ -18,7 +18,7 @@ kanban-plugin: basic
 
 - [ ] [[Volume sliders don't work]] <br>need to actually implement music_volume and sfx_volume
 
-- [ ] [[Keybind preview]] <br>shows on popup put not on hover <br>e.g., [{dash}] instead of Shift when hovering on clock
+- [ ] [[cant type Q in dev console]]
 
 ## Features
 
@@ -66,9 +66,7 @@ kanban-plugin: basic
 
 ## Dev Tools
 
-- [ ] [[Dev console]]
-
-- [ ] [[Debug option to acquire upgrade]] <br>key or cmd in dev console to get specific or all upgrades for testing
+- [ ] [[Dev console]] <br>use fuzzy search or autofill for different spawn/give options
 
 - [ ] [[Debug text overlay]] <br>global text window shown over hud that any class can send text to and update async, instead of using print statements
 
@@ -83,6 +81,10 @@ kanban-plugin: basic
 ## In Progress
 
 ## Done
+
+- [ ] [[Keybind preview]] <br>shows on popup put not on hover <br>e.g., [{dash}] instead of Shift when hovering on clock
+
+- [ ] [[Debug option to acquire upgrade]] <br>key or cmd in dev console to get specific or all upgrades for testing
 
 - [ ] [[Popups are too long]] <br>should remove item name, just show upgrade text
 

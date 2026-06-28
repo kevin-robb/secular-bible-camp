@@ -9,5 +9,7 @@ region = Rect2(48, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_x31qh")
+name = &"stick"
+id = 104
 item_name = "Stick"
 sprite = SubResource("AtlasTexture_dxxx6")

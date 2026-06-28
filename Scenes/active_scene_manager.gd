@@ -27,19 +27,7 @@ var game_paused : bool = true
 ## Whether the pause key can be pressed to pause the game
 var can_pause : bool = false
 
-## Whether the dev console is open
-var console_is_open: bool = false
-func on_console_opened() -> void:
-	console_is_open = true
-func on_console_closed() -> void:
-	console_is_open = false
-# TODO can't press q in the console terminal even if it's rebound off quit??
-# TODO add "give" command to give player upgrades/items
-# TODO use fuzzy search and autofill for different spawn options?
-
 func _ready() -> void:
-	Console.console_opened.connect(on_console_opened)
-	Console.console_closed.connect(on_console_closed)
 	var dev_skip_menu: bool = GlobalSettings.DEVELOPER_MODE and GlobalSettings.DEV_SKIP_MAIN_MENU
 	assert(initial_menu, "Must set initial menu")
 	for c: MenuBase in menus.get_children():
@@ -57,7 +45,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if console_is_open: return
+	if DisplayManager.console_is_open: return
 	if event.is_action_pressed("pause") and can_pause:
 		set_game_paused.emit(not game_paused)
 	elif event.is_action_pressed("dev_force_quit") and GlobalSettings.DEVELOPER_MODE:

@@ -11,13 +11,13 @@ region = Rect2(16, 32, 16, 16)
 [sub_resource type="Resource" id="Resource_np0i5"]
 script = ExtResource("3_2j3r0")
 color = Color(0.77711, 0.330379, 0.111174, 1)
-metadata/_custom_type_script = "uid://cru1meqkbm6vx"
 
 [resource]
 script = ExtResource("1_2j3r0")
+name = &"bpierceup"
+id = 107
 type = 1
 item_name = "Carrot"
 sprite = SubResource("AtlasTexture_tv74u")
 description = "Bullet piercing up!"
 upgrade_strategy = SubResource("Resource_np0i5")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

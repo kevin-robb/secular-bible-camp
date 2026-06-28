@@ -10,14 +10,14 @@ region = Rect2(96, 48, 16, 16)
 
 [sub_resource type="Resource" id="Resource_0txfn"]
 script = ExtResource("3_fjklq")
-metadata/_custom_type_script = "uid://bk8xkhlxxdbft"
 
 [resource]
 script = ExtResource("1_ykc8e")
+name = &"dashup"
+id = 110
 type = 1
 item_name = "Old Clock"
 sprite = SubResource("AtlasTexture_ra1qa")
 description = "New ability unlocked!
 Press [{dash}] while moving to dash"
 upgrade_strategy = SubResource("Resource_0txfn")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

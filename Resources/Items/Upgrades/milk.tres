@@ -13,6 +13,8 @@ script = ExtResource("3_5sxyw")
 
 [resource]
 script = ExtResource("1_rnpt7")
+name = &"milkup"
+id = 112
 type = 1
 item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")

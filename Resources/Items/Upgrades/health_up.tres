@@ -10,13 +10,13 @@ region = Rect2(32, 96, 16, 16)
 
 [sub_resource type="Resource" id="Resource_ixha2"]
 script = ExtResource("3_8uf4t")
-metadata/_custom_type_script = "uid://8y75f5q18mip"
 
 [resource]
 script = ExtResource("1_qkmkh")
+name = &"hpup"
+id = 111
 type = 1
 item_name = "Apple"
 sprite = SubResource("AtlasTexture_8uf4t")
 description = "Max health up!"
 upgrade_strategy = SubResource("Resource_ixha2")
-metadata/_custom_type_script = "uid://sujqkhedxmth"

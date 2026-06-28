@@ -1,18 +1,22 @@
 ## Item dropped by enemies (or otherwise placed in the world) and picked up by player
 class_name Item
 extends Resource
-## Any new item must also be added to the all_items
+## Any new item must also be added to the item_registry
 ## list in items.gd, and can then be added to an
 ## enemy loot table.
+
+## [DEV] Internal name for this item, used for spawning
+@export var name: StringName
+## [DEV] Internal ID for this item, used for spawning
+@export_range(0, 255, 1) var id: int
 
 enum TYPE {
 	COLLECTIBLE, # An item that can go into the inventory, be used for crafting, etc
 	UPGRADE,     # An upgrade that is instantly applied to the player on collection
 }
-
 ## Type of "item" this is
 @export var type : TYPE = TYPE.COLLECTIBLE
-## In-game name for the item. Also used as dict key, so must be unique
+## In-game display name for the item
 @export var item_name : String = ""
 ## Displayed image for the ItemDrop for this Item
 @export var sprite : Texture2D = AtlasTexture.new()
