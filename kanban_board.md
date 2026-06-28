@@ -64,6 +64,8 @@ kanban-plugin: basic
 
 - [ ] [[Replace tree with stump when felled]]
 
+- [ ] [[Pick up chickens]] <br>add their walking sprite into inventory <br>hurt you over time if they were aggressive <br>need a way to drop them
+
 ## Dev Tools
 
 - [ ] [[Dev console]]
@@ -71,8 +73,6 @@ kanban-plugin: basic
 - [ ] [[Debug option to acquire upgrade]] <br>key or cmd in dev console to get specific or all upgrades for testing
 
 - [ ] [[Debug text overlay]] <br>global text window shown over hud that any class can send text to and update async, instead of using print statements
-
-- [ ] [[Skip main menu option]] <br>should be able to toggle in options menu, and only respect if built for dev and dev mode on
 
 ## Art
 
@@ -85,6 +85,8 @@ kanban-plugin: basic
 ## In Progress
 
 ## Done
+
+- [ ] [[Skip main menu option]] <br>should be able to toggle in options menu, and only respect if built for dev and dev mode on
 
 - [x] [[Rock and Stick Piles]] <br>pickups to get small amount of resources easier
 

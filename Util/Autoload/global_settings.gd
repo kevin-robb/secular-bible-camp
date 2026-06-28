@@ -2,6 +2,8 @@ extends Node
 #### Globally Available Settings ####
 ## Whether to allow dev keypresses and actions
 var DEVELOPER_MODE: bool = false
+## Dev option to boot straight into the game
+var DEV_SKIP_MAIN_MENU: bool = true
 ## Whether the game will capture focus during gameplay
 var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved

@@ -28,15 +28,20 @@ var game_paused : bool = true
 var can_pause : bool = false
 
 func _ready() -> void:
+	var dev_skip_menu: bool = GlobalSettings.DEVELOPER_MODE and GlobalSettings.DEV_SKIP_MAIN_MENU
 	assert(initial_menu, "Must set initial menu")
 	for c: MenuBase in menus.get_children():
 		assert(c is MenuBase)
-		c.toggle_visible(c == initial_menu)
-	_toggle_pause(true, false)  # start paused, but don't show pause menu
+		c.toggle_visible(c == initial_menu && !dev_skip_menu)
+	if !dev_skip_menu:
+		_toggle_pause(true, false)  # start paused, but don't show pause menu
 	switch_active_scene.connect(_switch_menu_scene)
 	set_game_paused.connect(_toggle_pause)
 	start_game.connect(_start_game)
 	end_game.connect(_end_game)
+	# if dev setting active, immediately start the game
+	if dev_skip_menu:
+		_start_game(initial_menu, true)
 
 
 func _input(event: InputEvent) -> void:
@@ -66,9 +71,13 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 			pause_menu.toggle_visible(false)
 
 ## Fade out, init the MainGame, fade in, start time
-func _start_game(cur_scene: MenuBase) -> void:
-	level_transition_anim_player.play("fade_out")
-	await level_transition_anim_player.animation_finished
+## @param cur_scene Current scene to fade out and disable first
+## @param skip_fade_out (optional) skip fading out first (e.g., for dev
+##                      testing to boot straight into the game)
+func _start_game(cur_scene: MenuBase, skip_fade_out: bool = false) -> void:
+	if not skip_fade_out:
+		level_transition_anim_player.play("fade_out")
+		await level_transition_anim_player.animation_finished
 	main_menu_background.visible = false
 	cur_scene.toggle_visible(false)
 	main_game = MAIN_GAME.instantiate()
