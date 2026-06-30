@@ -1,5 +1,6 @@
 ## Autoload node to handle config file reading/writing, mainly for setup and while in menus
 extends Node
+
 const VERSION = "0.1.0"
 const SETTINGS_FILE_PATH = "user://settings.ini"
 var config := ConfigFile.new()
@@ -16,6 +17,7 @@ const DEFAULT_OPTIONS = {
 	"window_mode": 0, # saved as index
 	"resolution": 0, # saved as index
 }
+
 
 func _ready() -> void:
 	if not FileAccess.file_exists(SETTINGS_FILE_PATH):
@@ -34,39 +36,46 @@ func _ready() -> void:
 	else:
 		config.load(SETTINGS_FILE_PATH)
 
+
 ## Wrapper for checking if the setting exists in the config
 func setting_exists(section: StringName, key: StringName) -> bool:
 	return config.has_section_key(section, key)
+
 
 ## Write a key: value pair to the given section in config file
 func save_setting(section: StringName, key: StringName, value: Variant) -> void:
 	config.set_value(section, key, value)
 	config.save(SETTINGS_FILE_PATH)
 
+
 ## Read the value for a specific section-key pair
 func load_setting(section: StringName, key: StringName) -> Variant:
 	return config.get_value(section, key)
 
+
 ## Read all configs for given section into a dictionary
 func load_section_settings(section: StringName) -> Dictionary:
 	assert(section != "keybinding", "For keybindings, use dedicated function")
-	var section_settings: Dictionary = {}
+	var section_settings: Dictionary = { }
 	for key in config.get_section_keys(section):
 		section_settings[key] = config.get_value(section, key)
 	return section_settings
+
 
 ## Read all keybinds from project and write to config file.
 ## This can be used to reset to default settings, or to initialize the file for the first time
 func init_keybinding_config() -> void:
 	InputMap.load_from_project_settings()
 	for action in InputMap.get_actions():
-		if action.substr(0, 3) == "ui_": continue  # skip built-in
+		if action.substr(0, 3) == "ui_":
+			continue # skip built-in
 		var events := InputMap.action_get_events(action)
-		var event: InputEvent  # leave unset to indicate no keybind
+		var event: InputEvent # leave unset to indicate no keybind
 		if not events.is_empty():
 			event = events[0]
 		save_keybinding(action, event)
-	
+
+
 ## Write an action-key pair to the keybinding section of config file
 func save_keybinding(action: StringName, event: InputEvent) -> void:
 	var event_str: String
@@ -78,12 +87,13 @@ func save_keybinding(action: StringName, event: InputEvent) -> void:
 		event_str = "mouse_" + str(event.button_index)
 	else:
 		assert(false, "Unhandled event type: " + str(event))
-	
+
 	save_setting("keybinding", action, event_str)
+
 
 ## Read all keybinding configs from file
 func load_keybindings() -> Dictionary[StringName, InputEvent]:
-	var keybindings: Dictionary[StringName, InputEvent] = {}
+	var keybindings: Dictionary[StringName, InputEvent] = { }
 	var keys: PackedStringArray = config.get_section_keys("keybinding")
 	for key in keys:
 		var input_event: InputEvent
@@ -94,6 +104,6 @@ func load_keybindings() -> Dictionary[StringName, InputEvent]:
 		else:
 			input_event = InputEventKey.new()
 			input_event.keycode = OS.find_keycode_from_string(event_str)
-		
+
 		keybindings[key] = input_event
 	return keybindings

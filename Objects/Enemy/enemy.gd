@@ -8,41 +8,42 @@ extends CharacterBody2D
 
 var alive := true
 var stunned := false
-var aggro := false  # whether currently aggressive towards player
-var talking := false  # whether currently has a dialog box
+var aggro := false # whether currently aggressive towards player
+var talking := false # whether currently has a dialog box
 
-var current_speed : float = 0.0
+var current_speed: float = 0.0
+
 
 func _ready() -> void:
 	randomize()
-	stats = stats.duplicate(true)  # <-- makes any changes to stats at runtime affect only one individual enemy
-	stats.setup()  # randomly set speeds from parameters
+	stats = stats.duplicate(true) # <-- makes any changes to stats at runtime affect only one individual enemy
+	stats.setup() # randomly set speeds from parameters
 	# Distribute stats where they need to be
-	
+
 	animated_sprite_2d.sprite_frames = stats.sprite_frames
 	#sprite.texture = stats.texture
 	animated_sprite_2d.modulate = Color("ffffff")
 	animated_sprite_2d.rotation = 0.0
 	animated_sprite_2d.position = Vector2.ZERO
 	#animated_sprite_2d.frame = 0
-	
+
 	# Setup aggro group
 	if stats.respond_aggro_group != "None":
 		add_to_group(stats.respond_aggro_group)
-	
+
 	aggro = stats.do_contact_damage and stats.player_response == EnemyStats.PLAYER_RESPONSE.CHASE
-	
+
 	# for some reason the hitboxes started being disabled by default, so this fixes them
 	$Hitbox/CollisionShape2D.disabled = false
 	$"Hurtbox/Hurt Collision".disabled = false
-	
+
 	if not stats.do_contact_damage:
-		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0)  # make the health bar green if friendly
-		$Hurtbox.disabled = true  # can't hurt the player, don't need a hurtbox
+		$HealthBar.self_modulate = Color(0.0, 1.0, 0.0) # make the health bar green if friendly
+		$Hurtbox.disabled = true # can't hurt the player, don't need a hurtbox
 	else:
 		stats.follow_radius = 0.0
 		$Hurtbox.disabled = false
-	
+
 	if not stats.interactible:
 		$InteractionArea.queue_free()
 	else:
@@ -52,15 +53,17 @@ func _ready() -> void:
 
 ## Make this enemy aggressive to the player, unless it is too far away from the originally damaged enemy "aggressor"
 func enable_aggro(aggressor_position: Vector2) -> void:
-	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius: return
+	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius:
+		return
 	aggro = true
 	stats.do_contact_damage = true
 	stats.player_response = EnemyStats.PLAYER_RESPONSE.CHASE
-	$HealthBar.self_modulate = $HealthBar.color  # set back to red
+	$HealthBar.self_modulate = $HealthBar.color # set back to red
 	$Hurtbox.disabled = false
-	stats.follow_radius = 0.0  # no following for baddies :/
-	stats.chase_radius = 1.5 * stats.aggro_radius  # immediately start chasing after detection
+	stats.follow_radius = 0.0 # no following for baddies :/
+	stats.chase_radius = 1.5 * stats.aggro_radius # immediately start chasing after detection
 	stats.detection_radius = stats.aggro_radius
+
 
 ## Called by HealthComponent when hp goes down
 func on_damaged(_attack: Attack) -> void:
@@ -69,10 +72,11 @@ func on_damaged(_attack: Attack) -> void:
 	elif stats.aggro_on_hit and (not stats.do_contact_damage or stats.player_response == EnemyStats.PLAYER_RESPONSE.IGNORE):
 		enable_aggro(global_position)
 
+
 ## Called by HealthComponent when hp reaches 0
 func on_death() -> void:
 	alive = false
-	$"Hurtbox/Hurt Collision".set_deferred("disabled", true)  # don't damage the player any more
+	$"Hurtbox/Hurt Collision".set_deferred("disabled", true) # don't damage the player any more
 	if stats.death_loot_table:
 		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 

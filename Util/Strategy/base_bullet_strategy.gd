@@ -10,7 +10,6 @@ extends BaseUpgradeStrategy
 # and implement apply_upgrade()
 ###########################################
 
-
 # This is the function that we later call when firing our bullet.
 # Since we pass in the instance of the bullet, we can do anything
 # to it that we could any other kind of node, plus more.

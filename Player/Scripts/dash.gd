@@ -1,4 +1,5 @@
-class_name Dash extends Node
+class_name Dash
+extends Node
 
 @onready var duration_timer: Timer = $DurationTimer
 @onready var recovery_timer: Timer = $RecoveryTimer
@@ -6,11 +7,13 @@ class_name Dash extends Node
 @onready var ghost_timer: Timer = $GhostTimer
 
 @export var incorporeal_during_dash := true
-@export var dash_recovery_time : float = 0.15  # extra time after dash that player is still moving fast, so still show ghosts
-@export var dash_cooldown : float = 0.5
-@export var ghost_spawn_time : float = 0.03
+@export var dash_recovery_time: float = 0.15 # extra time after dash that player is still moving fast, so still show ghosts
+@export var dash_cooldown: float = 0.5
+@export var ghost_spawn_time: float = 0.03
 
 const DASH_GHOST = preload("res://Player/Scripts/dash_ghost.tscn")
+
+
 func spawn_ghost() -> void:
 	var ghost: Sprite2D = DASH_GHOST.instantiate()
 	ghost.global_position = player.global_position
@@ -25,10 +28,11 @@ func spawn_ghost() -> void:
 var physics_disabled_before_dash: bool
 
 ## Possible dash states
-enum DASH_STATE {DISABLED, READY, DASHING, RECOVERY, COOLDOWN}
+enum DASH_STATE { DISABLED, READY, DASHING, RECOVERY, COOLDOWN }
 var state: DASH_STATE = DASH_STATE.READY
 
 var player: Player
+
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -41,10 +45,11 @@ func _ready() -> void:
 	cooldown_timer.timeout.connect(end_cooldown)
 	cooldown_timer.one_shot = true
 	cooldown_timer.wait_time = dash_cooldown
-	
+
 	ghost_timer.timeout.connect(spawn_ghost)
 	ghost_timer.one_shot = true
 	ghost_timer.wait_time = ghost_spawn_time
+
 
 func start_dash(duration: float) -> void:
 	state = DASH_STATE.DASHING
@@ -59,6 +64,7 @@ func start_dash(duration: float) -> void:
 	#player.player_sprite.material.set_shader_params("mix_weight", 0.7)
 	#player.player_sprite.material.set_shader_params("whiten", true)
 
+
 func end_dash() -> void:
 	state = DASH_STATE.RECOVERY
 	#player.player_sprite.material.set_shader_params("whiten", false)
@@ -68,8 +74,10 @@ func end_dash() -> void:
 		if not physics_disabled_before_dash and physics_collision.disabled:
 			physics_collision.disabled = physics_disabled_before_dash
 
+
 func end_cooldown() -> void:
 	state = DASH_STATE.READY
+
 
 func end_recovery() -> void:
 	state = DASH_STATE.COOLDOWN

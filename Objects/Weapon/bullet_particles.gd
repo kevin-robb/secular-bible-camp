@@ -1,11 +1,12 @@
 extends GPUParticles2D
 
-var target : Node2D
+var target: Node2D
 var aoe_stats: AoEStats
 
 const AOE_DAMAGE = preload("res://Objects/Weapon/aoe_damage.tscn")
 
 var last_aoe_spawn_pos: Vector2
+
 
 func _ready() -> void:
 	top_level = true
@@ -15,8 +16,10 @@ func _ready() -> void:
 	finished.connect(on_finished)
 	call_deferred("reparent", get_tree().root)
 
+
 func spawn_aoe_damage() -> void:
-	if not aoe_stats: return
+	if not aoe_stats:
+		return
 	# don't spawn AOE zones too close together
 	# TODO how to enforce this between bullets too?
 	if last_aoe_spawn_pos and last_aoe_spawn_pos.distance_to(global_position) < aoe_stats.area_radius:
@@ -26,6 +29,7 @@ func spawn_aoe_damage() -> void:
 	aoe.global_position = global_position
 	last_aoe_spawn_pos = aoe.global_position
 	get_tree().root.add_child(aoe)
+
 
 func _physics_process(_delta: float) -> void:
 	if target && is_instance_valid(target):

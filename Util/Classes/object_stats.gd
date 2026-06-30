@@ -1,7 +1,8 @@
-class_name ObjectStats extends Resource
+class_name ObjectStats
+extends Resource
 
 ## Categories for special behaviors (see hurtbox.gd)
-enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
+enum OBJECT_CATEGORY { BREAKABLE, INDESTRUCTABLE, TREE, CHEST }
 @export var category: OBJECT_CATEGORY = OBJECT_CATEGORY.BREAKABLE
 
 ## Example multi-element checkboxes that are stored as powers of 2 in bits of the integer
@@ -28,8 +29,7 @@ enum OBJECT_CATEGORY {BREAKABLE, INDESTRUCTABLE, TREE, CHEST}
 var size_in_tiles: Vector2i
 
 ## If death animation needs an offset to align with the other anims, specify this
-@export var death_anim_offset : Vector2i = Vector2i.ZERO
-
+@export var death_anim_offset: Vector2i = Vector2i.ZERO
 
 ## Whether the object will block the player from moving through it
 @export var has_collision: bool = true
@@ -46,21 +46,21 @@ var size_in_tiles: Vector2i
 @export var hitbox_area_position: Vector2 = Vector2.ZERO
 
 ## Health of object (if breakable)
-@export_range(0.0, 100.0, 10.0, "or_greater") var max_health : float = 10.0
+@export_range(0.0, 100.0, 10.0, "or_greater") var max_health: float = 10.0
 
 ## Options for how the enemy will behave on seeing the player
 enum INTERACT_BEHAVIOR {
-	NONE,  # default, not interactible
-	DROP_LOOT,  # drop loot from interact_loot_table
-	DROP_LOOT_AND_DISAPPEAR,  # drop loot from interact_loot_table and then die
-	TALK,  # start talking, requires dialog
+	NONE, # default, not interactible
+	DROP_LOOT, # drop loot from interact_loot_table
+	DROP_LOOT_AND_DISAPPEAR, # drop loot from interact_loot_table and then die
+	TALK, # start talking, requires dialog
 	TRIGGER_LEVEL_TRANSITION,
 	OPEN_CRAFTING_MENU,
 }
 ## Whether the object can be interacted with by the player
 @export var interactible: bool = false
 ## What happens when interacted with
-@export var interact_behavior : INTERACT_BEHAVIOR = INTERACT_BEHAVIOR.NONE
+@export var interact_behavior: INTERACT_BEHAVIOR = INTERACT_BEHAVIOR.NONE
 ## The area in which the player must be to get the interaction prompt
 @export var interaction_area: Shape2D
 @export var interaction_area_position: Vector2 = Vector2.ZERO
@@ -75,7 +75,7 @@ enum INTERACT_BEHAVIOR {
 ## Dialog lines when interacted with
 @export var LINES: Array[String] = [
 	"Hello, I am an object",
-	"Well,... see ya"
+	"Well,... see ya",
 ]
 
 ## Whether the player will receive contact damage on touching the object
@@ -84,14 +84,15 @@ enum INTERACT_BEHAVIOR {
 @export var hurtbox_area: Shape2D
 @export var hurtbox_area_position: Vector2 = Vector2.ZERO
 ## Contact damage dealt to player if do_contact_damage
-@export_range(0.0, 10.0, 1.0, "or_greater", "or_less") var damage : float = 1.0
+@export_range(0.0, 10.0, 1.0, "or_greater", "or_less") var damage: float = 1.0
 ## Knockback dealt to the player on dealing contact damage
-@export_range(0.0, 100.0, 10.0) var knockback : float = 10.0
+@export_range(0.0, 100.0, 10.0) var knockback: float = 10.0
 
 ## z-layer of the object. treated as relative, but objects default to 2, so they will
 ## appear in front or behind the player based on vertical position offset. The background
 ## is layer -2. So, to make an object behind everything except the bg, use -1
 @export var z_index: int = 2
+
 
 ## Runtime checks to make sure all required fields are set
 ## TODO this function never gets called. changing it to _init only calls it with all class fields null
@@ -99,15 +100,19 @@ func _ready() -> void:
 	size_in_tiles = Vector2i(height_in_tiles, width_in_tiles)
 	# Check all required animations are present.
 	var anims: PackedStringArray = sprite_frames.get_animation_names()
-	assert("idle" in anims, "Missing 'idle' animation")  # default animation, fine if only one frame
-	
+	assert("idle" in anims, "Missing 'idle' animation") # default animation, fine if only one frame
+
 	#if stats.breakable:
-		#assert("death" in anims, "Missing 'death' animation")
+	#assert("death" in anims, "Missing 'death' animation")
 	if interactible:
-		match(interact_behavior):
-			INTERACT_BEHAVIOR.NONE:  assert(false, "Interactible object missing interact_behavior")
-			INTERACT_BEHAVIOR.DROP_LOOT, INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:  assert(interact_loot_table, "Missing interact loot table")
-			INTERACT_BEHAVIOR.TALK:  assert(LINES, "Missing dialog")
-			_: pass
+		match (interact_behavior):
+			INTERACT_BEHAVIOR.NONE:
+				assert(false, "Interactible object missing interact_behavior")
+			INTERACT_BEHAVIOR.DROP_LOOT, INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:
+				assert(interact_loot_table, "Missing interact loot table")
+			INTERACT_BEHAVIOR.TALK:
+				assert(LINES, "Missing dialog")
+			_:
+				pass
 		assert(interact_behavior != INTERACT_BEHAVIOR.NONE, "Interactible object missing interact_behavior")
 		#assert("interact" in anims, "Missing 'interact' animation")

@@ -10,18 +10,19 @@ var text_box_position: Vector2
 
 var sfx_key: String
 
-var is_dialog_active : bool = false
-var can_advance_line : bool = false
+var is_dialog_active: bool = false
+var can_advance_line: bool = false
 
 ## Reason for dialog to be interrupted
-enum INTERRUPT_CAUSE {NONE, SPEAKER_DEATH, SPEAKER_HIT, PLAYER_WALKED_AWAY}
+enum INTERRUPT_CAUSE { NONE, SPEAKER_DEATH, SPEAKER_HIT, PLAYER_WALKED_AWAY }
 ## Flag to allow interrupting display, like when the speaker dies
-var need_to_interrupt : bool = false
+var need_to_interrupt: bool = false
 
 var auto_hide_timer: Timer
 
 ## Signal emitted when current dialog has finished being displayed
 signal dialog_finished()
+
 
 func start_dialog(position: Vector2, lines: Array[String], speech_sfx_key: String = "DialogText") -> void:
 	if is_dialog_active:
@@ -32,6 +33,7 @@ func start_dialog(position: Vector2, lines: Array[String], speech_sfx_key: Strin
 	_show_text_box()
 	is_dialog_active = true
 
+
 func _show_text_box() -> void:
 	text_box = TEXT_BOX.instantiate()
 	text_box.finished_displaying.connect(_on_text_box_finished_displaying)
@@ -39,13 +41,16 @@ func _show_text_box() -> void:
 	text_box.global_position = text_box_position
 	text_box.display_text(dialog_lines[current_line_index], sfx_key)
 	can_advance_line = false
-	
+
+
 func _on_text_box_finished_displaying() -> void:
 	can_advance_line = true
-	
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("advance_dialog"):
 		_advance_dialog_or_finish()
+
 
 func _advance_dialog_or_finish() -> void:
 	if not is_dialog_active or not can_advance_line:
@@ -70,12 +75,13 @@ func _advance_dialog_or_finish() -> void:
 	# New text box for next line
 	_show_text_box()
 
+
 ## Interrupt the dialog immediately; e.g., when the speaker is shot or killed
 func interrupt_dialog(cause: INTERRUPT_CAUSE = INTERRUPT_CAUSE.NONE) -> void:
 	assert(cause != INTERRUPT_CAUSE.NONE, "Cannot interrupt w/o cause")
 	if text_box:
 		text_box.need_to_interrupt = true
-	var fade_time: float = 1.0  # duration of text box fadeout in seconds
+	var fade_time: float = 1.0 # duration of text box fadeout in seconds
 	match cause:
 		INTERRUPT_CAUSE.PLAYER_WALKED_AWAY:
 			# softer response for walking away

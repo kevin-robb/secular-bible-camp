@@ -1,13 +1,16 @@
 ## Singleton to globally manage all audio
 extends Node
+
 ## Database of all sound effects with their settings
 @export var db: Dictionary[String, SoundEffectSettings]
 
+
 ## Small wrapper class to manage channels for a single audio player type
 class AudioChannelMultiplexer:
-	var num_channels : int = 10
+	var num_channels: int = 10
 	var audio_players: Array = []
 	var current_channel: int = 0
+
 
 	## Init the set of players for the specified type
 	## @param type Type of audio players, either AudioStreamPlayer or AudioStreamPlayer2D
@@ -19,9 +22,10 @@ class AudioChannelMultiplexer:
 			audio_players.append(type.new())
 			#add_child(new_player)  # TODO figure out how to add child nodes within this class
 
+
 	## Generic caller to get the next available audio player.
 	## Optionally request a specific channel.
-	func get_audio_player(channel:int = -1) -> Variant:
+	func get_audio_player(channel: int = -1) -> Variant:
 		if channel != -1:
 			return audio_players[channel]
 		var player: Variant = audio_players[current_channel]
@@ -39,17 +43,18 @@ const FADE_BACKGROUND_TRANSITIONS: bool = false
 ## Seconds to fade in/out background audio
 const BACKGROUND_AUDIO_FADE_DURATION: float = 5
 
+
 func _ready() -> void:
 	NORMAL_AUDIO = AudioChannelMultiplexer.new()
 	NORMAL_AUDIO.setup(AudioStreamPlayer, 10)
 	for p: Node in NORMAL_AUDIO.audio_players:
 		add_child(p)
-		
+
 	SPATIAL_AUDIO = AudioChannelMultiplexer.new()
 	SPATIAL_AUDIO.setup(AudioStreamPlayer2D, 10)
 	for p: Node in SPATIAL_AUDIO.audio_players:
 		add_child(p)
-		
+
 	BACKGROUND_AUDIO = AudioChannelMultiplexer.new()
 	BACKGROUND_AUDIO.setup(AudioStreamPlayer, 3)
 	for p: Node in BACKGROUND_AUDIO.audio_players:
@@ -57,10 +62,13 @@ func _ready() -> void:
 
 
 ## Stop the track playing in specified background channel.
-func stop_background_channel(channel:int) -> void:
-	var player : AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
-	if not player.is_playing(): return
-	if not FADE_BACKGROUND_TRANSITIONS: player.stop(); return
+func stop_background_channel(channel: int) -> void:
+	var player: AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
+	if not player.is_playing():
+		return
+	if not FADE_BACKGROUND_TRANSITIONS:
+		player.stop()
+		return
 	# use a tween to fade the audio out, then stop it
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(player, "volume_db", linear_to_db(0.001), BACKGROUND_AUDIO_FADE_DURATION).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
@@ -71,13 +79,16 @@ func stop_background_channel(channel:int) -> void:
 
 ## Play a sound on the specified background channel.
 ## If something is already playing on this channel, fade it out and fade in the new track.
-func play_background_sound(channel:int, sound_key: String) -> AudioStreamPlayer:
+func play_background_sound(channel: int, sound_key: String) -> AudioStreamPlayer:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
 	await stop_background_channel(channel)
-	var player : AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
-	if not settings.apply_settings(player): return
-	if not FADE_BACKGROUND_TRANSITIONS: player.play(); return
+	var player: AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
+	if not settings.apply_settings(player):
+		return
+	if not FADE_BACKGROUND_TRANSITIONS:
+		player.play()
+		return
 	# start silenced and fade in
 	var desired_vol: float = player.volume_db
 	player.volume_db = linear_to_db(0.001)
@@ -97,7 +108,8 @@ func play_sound(sound_key: String) -> AudioStreamPlayer:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
 	var player: AudioStreamPlayer = NORMAL_AUDIO.get_audio_player()
-	if not settings.apply_settings(player): return
+	if not settings.apply_settings(player):
+		return
 	player.play()
 	return player
 
@@ -107,7 +119,8 @@ func play_sound_2d(pos: Vector2, sound_key: String) -> AudioStreamPlayer2D:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
 	var player: AudioStreamPlayer2D = SPATIAL_AUDIO.get_audio_player()
-	if not settings.apply_settings(player): return
+	if not settings.apply_settings(player):
+		return
 	player.global_position = pos
 	player.play()
 	return player

@@ -15,14 +15,16 @@ var physics_render_dist_thresh_px_sq: float
 ## Backup of original process mode, so we can resore it when re-enabling the node.
 var orig_process_mode: Node.ProcessMode
 ## Reference to the player node so we can compute distance to the player.
-@onready var player : Player = get_tree().get_first_node_in_group("player")
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+
 
 func _ready() -> void:
 	orig_process_mode = owner.process_mode
 	@warning_ignore("unsafe_method_access")
 	var dist_player_to_corner_px: float = (owner.get_viewport_rect().size * 0.5).length() * 0.5
-	visuals_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_visuals)**2
-	physics_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_physics)**2
+	visuals_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_visuals) ** 2
+	physics_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_physics) ** 2
+
 
 func _physics_process(_delta: float) -> void:
 	@warning_ignore("unsafe_property_access")

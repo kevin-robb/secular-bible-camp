@@ -1,12 +1,13 @@
 extends EnemyState
 
-var idle_timer : Timer
+var idle_timer: Timer
+
 
 # Upon moving to this state, initialize the 
 # timer with a random duration.
 func enter() -> void:
 	enemy.velocity = Vector2.ZERO
-	
+
 	idle_timer = Timer.new()
 	idle_timer.wait_time = randi_range(3, 10)
 	idle_timer.timeout.connect(on_timeout)

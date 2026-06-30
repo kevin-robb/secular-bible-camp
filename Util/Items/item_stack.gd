@@ -4,7 +4,7 @@ signal item_changed(item: Item)
 var max_count: int = 100
 var count: int
 
-var item : Item:
+var item: Item:
 	set(val):
 		item = val
 		max_count = item.max_stack_size

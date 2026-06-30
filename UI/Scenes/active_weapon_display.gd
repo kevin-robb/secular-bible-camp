@@ -1,13 +1,13 @@
 class_name ActiveWeaponDisplay
 extends Control
 
-@onready var sprite : Sprite2D = $Sprite2D
-@onready var small_label : Label = $SmallLabel
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var small_label: Label = $SmallLabel
 @onready var name_label: Label = $NameLabel
 
 ## The weapon being displayed
 ## NOTE must wait until after add_child to set this, so the @onready sprite happens
-var stats : WeaponStats:
+var stats: WeaponStats:
 	set(val):
 		stats = val
 		assert(stats.texture)
@@ -17,7 +17,7 @@ var stats : WeaponStats:
 		# designed for 16x16 sprites; may need to recenter if this isn't the case
 
 ## Number for small corner label [UNUSED -- TODO maybe for seed packets gun?]
-var ammo : int:
+var ammo: int:
 	set(val):
 		assert(val >= 0)
 		ammo = val

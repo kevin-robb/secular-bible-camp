@@ -1,13 +1,13 @@
 class_name UpgradeDisplaySlot
 extends Control
 
-@onready var sprite : Sprite2D = $ItemSprite
+@onready var sprite: Sprite2D = $ItemSprite
 @onready var count_label: Label = $CountLabel
 @onready var hover_label: Label = $HoverLabel
 
 ## The upgrade this slot represents
 ## NOTE must wait until after add_child to set this, so the @onready sprite happens
-var upgrade : Item:
+var upgrade: Item:
 	set(val):
 		upgrade = val
 		assert(upgrade.sprite)
@@ -15,7 +15,7 @@ var upgrade : Item:
 		# designed for 16x16 sprites; may need to recenter if this isn't the case
 
 ## Number of these upgrades acquired (>=1)
-var count : int:
+var count: int:
 	set(val):
 		assert(val >= 1)
 		count = val

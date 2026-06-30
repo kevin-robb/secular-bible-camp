@@ -2,13 +2,14 @@ class_name LootTable
 extends Resource
 
 ## All possible Item/Upgrade drops with their relative weights
-@export var item_rolls : Array[ItemRoll]
+@export var item_rolls: Array[ItemRoll]
 ## Number of rolls on the table
-@export var roll_times : int = 1
+@export var roll_times: int = 1
 
-var rng : RandomNumberGenerator = RandomNumberGenerator.new()
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
-var ITEM_DROP : PackedScene = preload("res://Util/Items/item_drop.tscn")
+var ITEM_DROP: PackedScene = preload("res://Util/Items/item_drop.tscn")
+
 
 func roll_loot() -> Array[ItemStack]:
 	var items: Array[ItemStack]
@@ -21,22 +22,23 @@ func roll_loot() -> Array[ItemStack]:
 	if total_weight <= 1:
 		# remaining weight is chance for NO drop
 		var weight_no_drop: float = 1.0 - total_weight
-		weights.append(weight_no_drop)  # final entry will correspond to NO DROP
-	
+		weights.append(weight_no_drop) # final entry will correspond to NO DROP
+
 	for i: int in roll_times:
-		var index : int = rng.rand_weighted(weights)
+		var index: int = rng.rand_weighted(weights)
 		if index == item_rolls.size():
-			continue  # this roll => no drop
+			continue # this roll => no drop
 		var roll: ItemRoll = item_rolls[index]
 		if roll.item:
 			items.append(ItemStack.new(roll.item, randi_range(roll.count_min, roll.count_max)))
 	return items
 
+
 ## Roll loot, and spawn drops at the given position.
 ## Parent scene node must be provided, e.g., get_tree().current_scene
 func roll_and_spawn_loot(position: Vector2, parent_scene: Node) -> void:
 	for stack: ItemStack in self.roll_loot():
-		var spawned_item : ItemDrop = ITEM_DROP.instantiate()
+		var spawned_item: ItemDrop = ITEM_DROP.instantiate()
 		spawned_item.stack = stack
 		spawned_item.global_position = position
 		parent_scene.add_child.call_deferred(spawned_item)

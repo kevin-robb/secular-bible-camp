@@ -1,4 +1,5 @@
 extends Control
+
 class_name CraftingMenu
 
 ## Signal to emit when the crafting menu is shown/hidden
@@ -13,54 +14,55 @@ signal crafting_menu_shown(shown: bool)
 @onready var input_label: Label = $PanelContainer/VBoxContainer/InputLabel
 @onready var output_label: Label = $PanelContainer/VBoxContainer/OutputLabel
 
-var ingredient_scene : PackedScene = preload("res://UI/Scenes/ingredient.tscn")
+var ingredient_scene: PackedScene = preload("res://UI/Scenes/ingredient.tscn")
 
-var selected_recipe : CraftingRecipe
+var selected_recipe: CraftingRecipe
 
-var recipe_button_scene : PackedScene = preload("res://UI/Scenes/recipe_button.tscn")
+var recipe_button_scene: PackedScene = preload("res://UI/Scenes/recipe_button.tscn")
 
-@onready var player : Player = get_tree().get_first_node_in_group("player")
+@onready var player: Player = get_tree().get_first_node_in_group("player")
 
-var crafting : bool = false
+var crafting: bool = false
+
 
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
-	
+
 	for c in recipe_container.get_children():
 		c.queue_free()
-	
+
 	for r in CraftingRegistry.recipes:
-		var spawned : RecipeButton = recipe_button_scene.instantiate()
+		var spawned: RecipeButton = recipe_button_scene.instantiate()
 		spawned.crafting_recipe = r
 		spawned.selected.connect(on_recipe_selected)
 		recipe_container.add_child(spawned)
-	
+
 	player.inventory.updated.connect(on_inventory_updated)
 
 
 func show_recipe(recipe: CraftingRecipe) -> void:
 	selected_recipe = recipe
-	
+
 	input_label.show()
 	output_label.show()
-	
+
 	for c in ingredient_container.get_children():
 		c.queue_free()
-	
+
 	for ingredient in recipe.ingredients:
 		@warning_ignore("inferred_declaration")
 		var spawned_in := ingredient_scene.instantiate()
 		spawned_in.crafting_ingredient = ingredient
 		ingredient_container.add_child(spawned_in)
-	
+
 	for c in output_container.get_children():
 		c.queue_free()
-	
+
 	@warning_ignore("inferred_declaration")
 	var spawned_out := ingredient_scene.instantiate()
 	spawned_out.crafting_ingredient = recipe.output
 	output_container.add_child(spawned_out)
-	
+
 	craft_button.set_craftable(recipe.can_craft(player.inventory))
 
 
@@ -71,16 +73,16 @@ func on_visibility_changed() -> void:
 
 func clean_up() -> void:
 	selected_recipe = null
-	
+
 	input_label.hide()
 	output_label.hide()
-	
+
 	for c in ingredient_container.get_children():
 		c.queue_free()
-	
+
 	for c in output_container.get_children():
 		c.queue_free()
-	
+
 	craft_button.set_craftable(false)
 
 
@@ -91,7 +93,7 @@ func on_recipe_selected(recipe: CraftingRecipe) -> void:
 func _on_craft_button_pressed() -> void:
 	if !selected_recipe || !selected_recipe.can_craft(player.inventory):
 		return
-	
+
 	selected_recipe.craft(player.inventory)
 	# if this crafted a unique item, remove it from the menu now
 	if selected_recipe.disabled:
@@ -104,7 +106,7 @@ func on_inventory_updated() -> void:
 	if !selected_recipe:
 		craft_button.set_craftable(false)
 		return
-	
+
 	craft_button.set_craftable(selected_recipe.can_craft(player.inventory))
 
 

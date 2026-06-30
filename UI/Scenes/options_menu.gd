@@ -1,4 +1,5 @@
 extends MenuBase
+
 class_name OptionsMenu
 
 ## Reference to keybindings menu
@@ -13,11 +14,12 @@ class_name OptionsMenu
 @onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
 @onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
 
+
 ## Read current options from config, assign them across the codebase, then disable self until activated
 func _ready() -> void:
 	back_button.pressed.connect(go_to_previous_menu)
-	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted")  # will trigger callback immediately
-	
+	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted") # will trigger callback immediately
+
 	if OS.is_debug_build():
 		# in a debug build, load developer_mode from settings.
 		dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode")
@@ -25,9 +27,9 @@ func _ready() -> void:
 		# in a release build, force developer_mode to false and hide the option to enable it.
 		GlobalSettings.DEVELOPER_MODE = false
 		dev_mode_check_button.queue_free()
-	
+
 	# Setup developer console (plugin by jitspoe)
-	Console.pause_enabled = true  # pause the game while the console is open
+	Console.pause_enabled = true # pause the game while the console is open
 	Console.enable_on_release_build = GlobalSettings.DEVELOPER_MODE
 	# --- other developer console usage ---
 	#Console.console_opened.connect(on_console_opened)
@@ -36,16 +38,16 @@ func _ready() -> void:
 	#Console.print_line("Console enabled!")
 	#Console.add_command("my_command", console_funcname, ["arg1", "arg2"], 2, "this is a description")
 	#func console_funcname(params: String):
-		#Console.print_line("Hello %s!" % params)
-		#var paramlist = params.split(" ")
+	#Console.print_line("Hello %s!" % params)
+	#var paramlist = params.split(" ")
 	# Or list all args explicitly
 	#func console_funcname(param1: String, param2: String):
-		#var x: float = param1.to_float()
-		#var y: float = param2.to_float()
+	#var x: float = param1.to_float()
+	#var y: float = param2.to_float()
 	# If node is not always loaded, need to remove commands on exit to avoid a crash if run afterwards
 	#func _exit_tree() -> void:
-		#Console.remove_command("spawn")
-	
+	#Console.remove_command("spawn")
+
 	# Init window mode options
 	for m in GlobalSettings.SUPPORTED_WINDOW_MODES:
 		window_mode_option_button.add_item(m)
@@ -57,7 +59,7 @@ func _ready() -> void:
 	else:
 		w_ind = GlobalSettings.get_current_window_mode_index()
 	window_mode_option_button.select(w_ind)
-	
+
 	# Init resolution options
 	for r in GlobalSettings.SUPPORTED_RESOLUTIONS:
 		resolution_option_button.add_item(str(r.x) + "x" + str(r.y))
@@ -71,7 +73,7 @@ func _ready() -> void:
 		# TODO load current res if I care about having default be the one in the godot settings instead of just the first in list
 		#r_ind = GlobalSettings.get_current_resolution_index()
 	resolution_option_button.select(r_ind)
-	
+
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -84,21 +86,25 @@ func _on_mute_check_box_toggled(toggled_on: bool) -> void:
 	sfx_volume.toggle_mute(toggled_on)
 	ConfigFileHandler.save_setting("audio", "muted", toggled_on)
 
+
 ## Callback when a Resolution is chosen
 func _on_resolution_option_button_item_selected(index: int) -> void:
 	GlobalSettings.set_resolution(index)
 	ConfigFileHandler.save_setting("video", "resolution", index)
+
 
 ## Callback when a Window Mode is chosen
 func _on_window_mode_option_button_item_selected(index: int) -> void:
 	GlobalSettings.set_window_mode(index)
 	ConfigFileHandler.save_setting("video", "window_mode", index)
 
+
 ## When Keybindings is pressed, go to keybindings scene
 func _on_keybindings_button_pressed() -> void:
-	keybindings_menu._create_action_list()  # recreate the keybindings action list to show/hide the dev keys
+	keybindings_menu._create_action_list() # recreate the keybindings action list to show/hide the dev keys
 	keybindings_menu.previous_menu = self
 	active_scene_manager.switch_active_scene.emit(self, keybindings_menu)
+
 
 ## When Developer Mode checkbox is clicked
 func _on_dev_mode_check_button_toggled(toggled_on: bool) -> void:

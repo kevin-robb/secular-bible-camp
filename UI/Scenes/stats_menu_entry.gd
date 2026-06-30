@@ -4,8 +4,8 @@ extends Control
 @export var stat_key: String
 @export var texture: Texture2D
 
-@onready var sprite : Sprite2D = $ItemSprite
-@onready var label : Label = $Label
+@onready var sprite: Sprite2D = $ItemSprite
+@onready var label: Label = $Label
 
 ## Whether mouse is hovering over entry
 var hover_active: bool = false
@@ -20,6 +20,7 @@ var stat_value: float:
 		if not hover_active:
 			label.text = stat_label
 
+
 func _ready() -> void:
 	assert(stat_key)
 	assert(texture)
@@ -28,9 +29,9 @@ func _ready() -> void:
 
 func _on_mouse_entered() -> void:
 	hover_active = true
-	label.text = stat_key  # show hover tooltip
+	label.text = stat_key # show hover tooltip
 
 
 func _on_mouse_exited() -> void:
 	hover_active = false
-	label.text = stat_label  # show number
+	label.text = stat_label # show number

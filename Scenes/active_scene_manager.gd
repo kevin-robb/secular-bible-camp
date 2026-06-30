@@ -1,4 +1,5 @@
 extends Node
+
 class_name MenuScenesManager
 
 @export var initial_menu: Control
@@ -23,9 +24,10 @@ const MAIN_GAME = preload("res://Scenes/main_game.tscn")
 @onready var level_transition_anim_player: AnimationPlayer = $LevelTransitionFade/AnimationPlayer
 
 ## Whether we are in a menu, so game is paused
-var game_paused : bool = true
+var game_paused: bool = true
 ## Whether the pause key can be pressed to pause the game
-var can_pause : bool = false
+var can_pause: bool = false
+
 
 func _ready() -> void:
 	var dev_skip_menu: bool = GlobalSettings.DEVELOPER_MODE and GlobalSettings.DEV_SKIP_MAIN_MENU
@@ -34,7 +36,7 @@ func _ready() -> void:
 		assert(c is MenuBase)
 		c.toggle_visible(c == initial_menu && !dev_skip_menu)
 	if !dev_skip_menu:
-		_toggle_pause(true, false)  # start paused, but don't show pause menu
+		_toggle_pause(true, false) # start paused, but don't show pause menu
 	switch_active_scene.connect(_switch_menu_scene)
 	set_game_paused.connect(_toggle_pause)
 	start_game.connect(_start_game)
@@ -45,11 +47,13 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if DisplayManager.console_is_open: return
+	if DisplayManager.console_is_open:
+		return
 	if event.is_action_pressed("pause") and can_pause:
 		set_game_paused.emit(not game_paused)
 	elif event.is_action_pressed("dev_force_quit") and GlobalSettings.DEVELOPER_MODE:
-		get_tree().quit()  # kill the game
+		get_tree().quit() # kill the game
+
 
 ## Pause or un-pause the game
 ## @param pause True to pause, False to unpause
@@ -70,6 +74,7 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 			if current_active_menu and current_active_menu != pause_menu:
 				current_active_menu.toggle_visible(false)
 			pause_menu.toggle_visible(false)
+
 
 ## Fade out, init the MainGame, fade in, start time
 ## @param cur_scene Current scene to fade out and disable first
@@ -95,10 +100,12 @@ func _start_game(cur_scene: MenuBase, skip_fade_out: bool = false) -> void:
 	var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 	set_game_paused.connect(player_hud.toggle_pause)
 
+
 ## Switch the active scene, handling visibility and process mode
 func _switch_menu_scene(cur_scene: MenuBase, new_scene: MenuBase) -> void:
 	cur_scene.toggle_visible(false)
 	new_scene.toggle_visible(true)
+
 
 ## Kill the MainGame and go back to the main menu
 ## @param cur_scene Previous scene to disable
@@ -108,7 +115,7 @@ func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
 	cur_scene.toggle_visible(false)
-	_toggle_pause(true, false)  # pause game, but don't show pause menu
+	_toggle_pause(true, false) # pause game, but don't show pause menu
 	if main_game:
 		main_game.queue_free()
 	# TODO stop all audio
@@ -121,8 +128,9 @@ func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
 		# exit the game
 		get_tree().quit()
 
+
 ## On death, call this to open the DeathScreen
 func _death_screen() -> void:
 	can_pause = false
-	_toggle_pause(true, false)  # pause game, but don't show pause menu
+	_toggle_pause(true, false) # pause game, but don't show pause menu
 	death_screen.toggle_visible(true)

@@ -18,23 +18,25 @@ var upgrade_image: Texture2D
 ## How long to show the popup before fading out [s]
 var fade_time: float = 1.0
 
+
 ## Initialization function
-func init(text:String, sprite:Texture2D, pos:Vector2) -> void:
+func init(text: String, sprite: Texture2D, pos: Vector2) -> void:
 	text_to_display = text
 	upgrade_image = sprite
 	global_position = pos
 	# Make popup duration longer the more text there is to read
 	fade_time = len(text) / 30.0
 
+
 ## Called when entering node tree; setup and trigger the popup
 func _ready() -> void:
 	assert(SFX_KEY in SoundManager.db.keys(), "Invalid speech sound effect key, see SoundManager.db")
 	assert(upgrade_image, "Must set upgrade sprite")
 	assert(text_to_display, "Must set upgrade text")
-	scale = Vector2.ZERO  # start out hidden, will grow on popup
+	scale = Vector2.ZERO # start out hidden, will grow on popup
 	label.text = text_to_display
 	item_sprite.texture = upgrade_image
-	
+
 	margin_container["theme_override_constants/margin_bottom"] = 8
 	await resized
 	custom_minimum_size.x = min(size.x, MAX_WIDTH)
@@ -48,11 +50,11 @@ func _ready() -> void:
 		custom_minimum_size.y = 64
 	global_position.x -= size.x / 2
 	global_position.y -= (size.y + 24)
-	
+
 	# popup animation from bottom center
 	pivot_offset = Vector2(size.x / 2, size.y)
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(self, "scale", Vector2(1,1), 0.15).set_trans(Tween.TRANS_BACK)
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.15).set_trans(Tween.TRANS_BACK)
 	# play the popup sound
 	await SoundManager.play_sound(SFX_KEY).finished
 	# set it up so text box will automatically close after a few seconds
@@ -62,7 +64,8 @@ func _ready() -> void:
 		auto_hide_timer.wait_time = fade_time
 		auto_hide_timer.timeout.connect(_on_message_auto_hide)
 		add_child(auto_hide_timer)
-	
+
+
 ## Called after auto-fade timeout; fade and free this node
 func _on_message_auto_hide() -> void:
 	if auto_hide_timer:

@@ -12,16 +12,17 @@ extends Resource
 
 enum TYPE {
 	COLLECTIBLE, # An item that can go into the inventory, be used for crafting, etc
-	UPGRADE,     # An upgrade that is instantly applied to the player on collection
+	UPGRADE, # An upgrade that is instantly applied to the player on collection
 }
 ## Type of "item" this is
-@export var type : TYPE = TYPE.COLLECTIBLE
+@export var type: TYPE = TYPE.COLLECTIBLE
 ## In-game display name for the item
-@export var item_name : String = ""
+@export var item_name: String = ""
 ## Displayed image for the ItemDrop for this Item
-@export var sprite : Texture2D = AtlasTexture.new()
+@export var sprite: Texture2D = AtlasTexture.new()
 ## Description to show with item on hover/popup
 @export_multiline var description: String = ""
+
 
 ## Determine popup text, which may need some text replacement to show current keybinds
 func prettyDescription() -> String:
@@ -39,7 +40,7 @@ func prettyDescription() -> String:
 
 @export_group("Upgrade-Only")
 ## Upgrade strategy to give player when collected
-@export var upgrade_strategy : BaseUpgradeStrategy
+@export var upgrade_strategy: BaseUpgradeStrategy
 
 
 func _to_string() -> String:

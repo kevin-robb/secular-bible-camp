@@ -1,9 +1,9 @@
 class_name SpeedBulletStrategy
 extends BaseBulletStrategy
 
-const upgrade_text : String = "Speed"
+const upgrade_text: String = "Speed"
 
-@export var speed_increase : float = 50.0
+@export var speed_increase: float = 50.0
 
 
 func apply_upgrade(bullet: Bullet) -> void:

@@ -1,4 +1,5 @@
 extends ProgressBar
+
 class_name HealthBar
 
 @onready var label: Label = $Label
@@ -9,7 +10,8 @@ class_name HealthBar
 
 @export var show_verbose_info: bool = false
 
-var max_health : float = 0.0
+var max_health: float = 0.0
+
 
 func _ready() -> void:
 	if health:
@@ -26,6 +28,7 @@ func _ready() -> void:
 	# initially invisible until taking damage
 	visible = false
 
+
 ## Called when this owner's HealthComponent changes the current hp
 func on_health_changed(new_health: float) -> void:
 	value = new_health / max_health
@@ -36,9 +39,11 @@ func on_health_changed(new_health: float) -> void:
 	if new_health < max_health:
 		visible = true
 
+
 ## Called when this owner's HealthComponent changes the max hp
 func on_max_health_changed(new_max_health: float) -> void:
 	self.max_health = new_max_health
+
 
 ## Called when this owner's HealthComponent reaches 0 hp
 func on_death() -> void:

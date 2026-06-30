@@ -8,16 +8,16 @@ extends Resource
 @export var texture: Texture2D
 
 ## Distinct types of weapons
-enum WEAPON_TYPE {GUN, MELEE}
+enum WEAPON_TYPE { GUN, MELEE }
 ## Fundamental type of weapon this is
-@export var type : WEAPON_TYPE = WEAPON_TYPE.GUN
+@export var type: WEAPON_TYPE = WEAPON_TYPE.GUN
 
 ## Whether this weapon is (initially) unlocked for the player to use
-@export var unlocked : bool = true
+@export var unlocked: bool = true
 ## Whether this weapon is unlocked only in developer mode
-@export var dev_only : bool = false
+@export var dev_only: bool = false
 
-enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
+enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 ## Special attributes can be applied by appending to this list
 @export var attributes: Array[BULLET_ATTRIBUTE] = []
 
@@ -30,19 +30,19 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 
 @export_group("General Stats")
 ## Delay between attacks, in seconds
-@export_range(0.01, 5.0, 0.01) var firing_cooldown : float = 0.5
+@export_range(0.01, 5.0, 0.01) var firing_cooldown: float = 0.5
 ## Damage dealt per hit
-@export var damage : float = 5.0
+@export var damage: float = 5.0
 ## Knockback applied to hit enemies, in px/sec
-@export var knockback : float = 1.0
+@export var knockback: float = 1.0
 ## Amount to shake the camera when attack triggers (amplitude, in px)
-@export_range(0.0, 50.0, 5.0) var camera_shake_amount : float = 15.0
+@export_range(0.0, 50.0, 5.0) var camera_shake_amount: float = 15.0
 ## Chance to critical hit
-@export_range(0.0, 1.0, 0.1) var crit_chance : float = 0.1
+@export_range(0.0, 1.0, 0.1) var crit_chance: float = 0.1
 ## Multiplier applied to damage if it crits
-@export var crit_damage_mult : float = 2.0
+@export var crit_damage_mult: float = 2.0
 ## Max lifetime of a bullet/collision area, in seconds
-@export_range(0.0, 10.0, 0.1) var lifetime : float = 1.0
+@export_range(0.0, 10.0, 0.1) var lifetime: float = 1.0
 ## Distance from player to spawn bullet/collision area, in pixels
 @export_range(0.0, 25.0, 5.0) var spawn_dist_from_player: float = 5.0
 
@@ -51,19 +51,20 @@ enum BULLET_ATTRIBUTE {NONE, CAN_BREAK_TREES}
 ## TODO make various seed packet upgrades, when obtained will add that vegetable to the machine gun clusterfuck
 @export var bullet_variants: Array[BulletStats]
 ## Whether the bullet will be destroyed on hitting something or just phase through
-@export var has_physics_collision : bool = false
+@export var has_physics_collision: bool = false
 ## How fast the bullet will travel
-@export_range(0.0, 1600.0, 50.0) var speed : float = 200.0
+@export_range(0.0, 1600.0, 50.0) var speed: float = 200.0
 ## Number of enemies a bullet can pass through before being destroyed
-@export_range(0, 9999, 1) var max_pierce : int = 1
+@export_range(0, 9999, 1) var max_pierce: int = 1
 ## Random variation, in degrees
-@export_range(0.0, 30.0, 5.0) var inaccuracy : float = 10.0
+@export_range(0.0, 30.0, 5.0) var inaccuracy: float = 10.0
 ## Scaled dampening coefficient. Closer to 0 = bullet persists longer / goes farther before speed is damped to 0
-@export_range(0.0, 0.1, 0.01) var dampening_ratio : float = 0.05
+@export_range(0.0, 0.1, 0.01) var dampening_ratio: float = 0.05
 ## Flat dampening coefficient. Only takes effect when speed is very low
-@export_range(0.0, 100.0, 10.0) var dampening : float = 50.0
+@export_range(0.0, 100.0, 10.0) var dampening: float = 50.0
 ## If nonzero, bullet will spiral at this speed instead of going in a straight line
-@export_range(0.0, 10.0, 1.0) var spiral_speed : float = 0.0
+@export_range(0.0, 10.0, 1.0) var spiral_speed: float = 0.0
+
 
 func _ready() -> void:
 	assert(display_name and !display_name.is_empty(), "Must set display_name")
@@ -75,6 +76,7 @@ func _ready() -> void:
 	for bs: BulletStats in bullet_variants:
 		assert(bs.key not in used_keys, "Bullet variants for " + display_name + " has repeated key " + bs.key)
 		used_keys.append(bs.key)
+
 
 ## Check if this weapon is currently usable
 ## @return bool

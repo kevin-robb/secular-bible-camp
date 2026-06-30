@@ -1,4 +1,5 @@
 extends Control
+
 ## Base class for all menus to give a simple interface for toggling them on/off
 class_name MenuBase
 
@@ -10,9 +11,11 @@ class_name MenuBase
 ## Reference to previous scene to go Back to
 var previous_menu: MenuBase
 
+
 func _ready() -> void:
 	assert(active_scene_manager, "Must drag active_scene_manager reference onto this menu node")
 	assert(canvas_layer, "Must drag CanvasLayer reference onto this menu node")
+
 
 ## Toggle this menu
 func toggle_visible(on: bool) -> void:
@@ -24,6 +27,7 @@ func toggle_visible(on: bool) -> void:
 		# save reference at highest level so we can properly close this menu in the
 		# case where pause -> options -> unpause w/o going back from options -> pause menu
 		active_scene_manager.current_active_menu = self
+
 
 ## When Back is pressed, switch to the previous menu
 func go_to_previous_menu() -> void:

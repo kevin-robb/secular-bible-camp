@@ -1,8 +1,8 @@
 extends EnemyState
 
-var wander_direction : Vector2
+var wander_direction: Vector2
 
-var wander_timer : Timer
+var wander_timer: Timer
 
 
 # Upon moving to this state, initialize the 
@@ -19,7 +19,7 @@ func enter() -> void:
 func physics_process_state(_delta: float) -> void:
 	enemy.velocity = wander_direction * enemy.stats.wander_speed
 	enemy.move_and_slide()
-	
+
 	try_chase()
 
 

@@ -1,12 +1,15 @@
 extends CanvasModulate
+
 ## Gradient defining color overlay wrt time. White = let normal colors go through
-@export var gradient_texture:GradientTexture1D
+@export var gradient_texture: GradientTexture1D
+
 
 func _ready() -> void:
 	TimeManager.time_tick.connect(update_color)
 
+
 ## Update the overlay color to reflect the current time of day
-func update_color(_sec_since_start: float, _day:int, hour:int, minute:int) -> void:
+func update_color(_sec_since_start: float, _day: int, hour: int, minute: int) -> void:
 	"""
 	Color will be chosen by sampling a gradient in range [0, 1].
 	The darkest color is value 0, and lightest is value 1.

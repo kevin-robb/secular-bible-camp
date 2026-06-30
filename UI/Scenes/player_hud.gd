@@ -1,4 +1,5 @@
 extends CanvasLayer
+
 ## HUD elements for the player, e.g., inventory, crafting, stats, upgrades, time, active weapon
 class_name PlayerHUD
 
@@ -8,9 +9,10 @@ class_name PlayerHUD
 @onready var stats_menu_display: StatsMenuDisplay = $FullScreenWidth/StatsMenuDisplay
 @onready var active_weapon_display: ActiveWeaponDisplay = $FullScreenWidth/ActiveWeaponDisplay
 
-var crafting : bool :
+var crafting: bool:
 	get():
 		return crafting_menu.crafting
+
 
 func _ready() -> void:
 	# link display to player's inventory
@@ -23,8 +25,10 @@ func _ready() -> void:
 	# setup crafting menu to close on player death, so it doesn't get in the way of death screen
 	player.player_death.connect(toggle_pause)
 
+
 func _process(_delta: float) -> void:
 	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
+
 
 ## Toggle the crafting menu
 ## @param toggle: true to toggle opposite to current state,
@@ -36,7 +40,9 @@ func toggle_crafting_menu(toggle: bool = false) -> void:
 		crafting_menu.hide_crafting()
 
 ## Flag to track the crafting status while game is paused, so it can be hidden and brought back
-var crafting_but_paused : bool = false
+var crafting_but_paused: bool = false
+
+
 ## Called when game is paused; if crafting menu is open,
 ## hide it and queue it to bring back when game is unpaused
 func toggle_pause(toggle_on: bool = true) -> void:

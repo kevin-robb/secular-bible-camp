@@ -1,12 +1,14 @@
 class_name Inventory
 
 signal updated
-const SIZE : int = 8
-var items : Array[ItemStack] = []
+const SIZE: int = 8
+var items: Array[ItemStack] = []
+
 
 func _init() -> void:
 	for slot: int in range(SIZE):
 		items.append(ItemStack.new(Items.EMPTY, 0))
+
 
 # Take in ItemStack, add in relevant slots, returns either adjusted ItemStack or Empty
 func add_item(new_stack: ItemStack) -> ItemStack:
@@ -53,7 +55,7 @@ func remove_item(item: Item, count: int) -> void:
 
 
 func has_count(item: Item, count: int) -> bool:
-	var total : int = 0
+	var total: int = 0
 	for stack: ItemStack in items:
 		if stack.item == item:
 			total += stack.count

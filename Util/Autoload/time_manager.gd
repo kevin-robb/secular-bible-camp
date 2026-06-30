@@ -2,14 +2,14 @@
 extends Node
 
 ## Signal that will be emitted when there is a new time
-signal time_tick(sec_since_start:float, day:int, hour:int, minute:int)
+signal time_tick(sec_since_start: float, day: int, hour: int, minute: int)
 ## Signal emitted when it becomes daytime
 signal day_start()
 ## Signal emitted when it becomes nighttime
 signal night_start()
 
 ## Possible time intervals to use for emission frequency
-enum TIME_PRECISION {MINUTE, TEN_MINUTE, HOUR}
+enum TIME_PRECISION { MINUTE, TEN_MINUTE, HOUR }
 ## New time will only be emitted when it is at least this different from the last emitted time
 @export var signal_precision: TIME_PRECISION = TIME_PRECISION.MINUTE
 
@@ -32,7 +32,7 @@ var INGAME_SECONDS_PER_REAL_SECOND: float = float(SECONDS_PER_DAY) / float(REAL_
 @export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE: float = 0.1
 
 ## Types of weather states
-enum WEATHER_STATE {CLEAR, RAIN}
+enum WEATHER_STATE { CLEAR, RAIN }
 ## Signal emitted when the weather changes 
 signal weather_change(state: WEATHER_STATE)
 ## Current weather state
@@ -60,10 +60,12 @@ var last_time_interval: int = -1
 ## Later in your code:
 #var elapsed_seconds = (Time.get_ticks_msec() - start_time) / 1000.0
 
+
 ## Set initial time and connect required signals
 func _ready() -> void:
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
+
 
 ## Function called when game starts
 func start_game_time() -> void:
@@ -75,12 +77,14 @@ func start_game_time() -> void:
 	else:
 		on_daytime_start()
 
+
 ## Advance time, called regularly
 ## @param delta - Time since last call, in real-life seconds
 func _process(delta: float) -> void:
 	real_seconds_since_game_start += delta
 	ingame_time_seconds += delta * INGAME_SECONDS_PER_REAL_SECOND
 	_recalculate_time()
+
 
 ## Based on current in-game time, check for transitions and emit signals if needed
 func _recalculate_time() -> void:
@@ -94,15 +98,18 @@ func _recalculate_time() -> void:
 	# Only emit a signal if the new time is more than the specified signal_precision
 	match signal_precision:
 		TIME_PRECISION.MINUTE:
-			if last_time_interval == minute: return
+			if last_time_interval == minute:
+				return
 			last_time_interval = minute
 		TIME_PRECISION.TEN_MINUTE:
 			minute -= (minute % 10)
-			if last_time_interval == minute: return
+			if last_time_interval == minute:
+				return
 			last_time_interval = minute
 		TIME_PRECISION.HOUR:
 			minute = 0
-			if last_time_interval == hour: return
+			if last_time_interval == hour:
+				return
 			last_time_interval = hour
 
 	time_tick.emit(ingame_time_seconds, day, hour, minute)
@@ -111,11 +118,13 @@ func _recalculate_time() -> void:
 	elif hour == NIGHT_HOUR and minute == 0:
 		night_start.emit()
 
+
 ## Get whether a particular hour is considered nighttime (true) or daytime (false)
 ## @param hour - Hour to check, in 24hr format
 func is_nighttime(hour: int) -> bool:
 	assert(hour >= 0 and hour < HOURS_PER_DAY)
 	return hour <= DAY_HOUR or hour >= NIGHT_HOUR
+
 
 ## Check whether the weather should change. Called on transitions between night/day.
 func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
@@ -130,11 +139,13 @@ func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
 			SoundManager.play_background_sound(0, "SoundscapeNight")
 	return WEATHER_STATE.CLEAR
 
+
 ## Do stuff when it becomes daytime
 func on_daytime_start() -> void:
 	SoundManager.play_sound("DayStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
+
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start() -> void:
@@ -142,12 +153,11 @@ func on_nighttime_start() -> void:
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 
-
 ####### Bullet time stuff that doesn't seem to actually work #######
 #var bullet_time_active : bool = false
 #var bullet_time_scale : float = 0.01
 #func _process(_delta) -> void:
-	#if Input.is_action_just_pressed("bullet_time"):
-		#bullet_time_active = not bullet_time_active
-		#Engine.time_scale = bullet_time_scale if bullet_time_active else 1.0
-		#AudioServer.playback_speed_scale = 2.0 - Engine.time_scale
+#if Input.is_action_just_pressed("bullet_time"):
+#bullet_time_active = not bullet_time_active
+#Engine.time_scale = bullet_time_scale if bullet_time_active else 1.0
+#AudioServer.playback_speed_scale = 2.0 - Engine.time_scale

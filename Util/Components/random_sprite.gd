@@ -1,7 +1,9 @@
 ## Wrapper for Sprite2D to randomly choose from available sprites on creation
-class_name RandomSprite2D extends Sprite2D
+class_name RandomSprite2D
+extends Sprite2D
 
 @export var sprites: Array[Texture2D]
+
 
 func _ready() -> void:
 	# if sprite list is set, choose a sprite from it

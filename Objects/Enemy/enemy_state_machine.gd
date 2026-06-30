@@ -6,10 +6,10 @@ extends Node
 # Code is clearer here though, better names
 #############################################
 
-@export var initial_state : EnemyState
+@export var initial_state: EnemyState
 
-var current_state : EnemyState
-var states : Dictionary = {}
+var current_state: EnemyState
+var states: Dictionary = { }
 
 
 func _ready() -> void:
@@ -17,7 +17,7 @@ func _ready() -> void:
 		if child is EnemyState:
 			states[child.name.to_lower()] = child
 			child.transitioned.connect(on_child_transition)
-	
+
 	if initial_state:
 		current_state = initial_state
 		current_state.enter()
@@ -37,15 +37,15 @@ func on_child_transition(state: EnemyState, new_state_name: String) -> void:
 	if state != current_state:
 		#assert(false, "Can't transition, likely already in desired state " + str(new_state_name))
 		return
-	
+
 	var new_state: EnemyState = states.get(new_state_name.to_lower())
 	if !new_state:
 		return
-	
+
 	# Clean up the previous state
 	if current_state:
 		current_state.exit()
-	
+
 	# Intialize the new state
 	new_state.setup_connections_on_enter()
 	new_state.enter()

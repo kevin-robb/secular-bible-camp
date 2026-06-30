@@ -1,7 +1,7 @@
 @tool
 extends HBoxContainer
 
-@export var refresh : bool
+@export var refresh: bool
 
 
 func _process(_delta: float) -> void:

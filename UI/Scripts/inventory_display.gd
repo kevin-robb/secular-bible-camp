@@ -1,11 +1,12 @@
 extends Control
+
 class_name InventoryDisplay
 
-@export var slot_parent : Control
+@export var slot_parent: Control
 
-var item_slots : Array[ItemSlot] = []
+var item_slots: Array[ItemSlot] = []
 
-var _inventory : Inventory
+var _inventory: Inventory
 
 
 func _ready() -> void:
@@ -25,5 +26,5 @@ func display_inventory(inventory: Inventory) -> void:
 
 func on_inventory_update() -> void:
 	for index: int in item_slots.size():
-		var stack : ItemStack = _inventory.items[index]
+		var stack: ItemStack = _inventory.items[index]
 		item_slots[index].stack = stack

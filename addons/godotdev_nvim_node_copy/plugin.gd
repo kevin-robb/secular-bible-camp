@@ -45,53 +45,65 @@ func _register_settings() -> void:
 	if not ProjectSettings.has_setting(SETTING_ENABLE_GDSCRIPT):
 		ProjectSettings.set_setting(SETTING_ENABLE_GDSCRIPT, true)
 		ProjectSettings.set_initial_value(SETTING_ENABLE_GDSCRIPT, true)
-		ProjectSettings.add_property_info({
-			"name": SETTING_ENABLE_GDSCRIPT,
-			"type": TYPE_BOOL,
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_ENABLE_GDSCRIPT,
+				"type": TYPE_BOOL,
+			},
+		)
 
 	if not ProjectSettings.has_setting(SETTING_ENABLE_CSHARP):
 		ProjectSettings.set_setting(SETTING_ENABLE_CSHARP, true)
 		ProjectSettings.set_initial_value(SETTING_ENABLE_CSHARP, true)
-		ProjectSettings.add_property_info({
-			"name": SETTING_ENABLE_CSHARP,
-			"type": TYPE_BOOL,
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_ENABLE_CSHARP,
+				"type": TYPE_BOOL,
+			},
+		)
 
 	if not ProjectSettings.has_setting(SETTING_OUTPUT_MODE):
 		ProjectSettings.set_setting(SETTING_OUTPUT_MODE, OUTPUT_MODE_CLIPBOARD)
 		ProjectSettings.set_initial_value(SETTING_OUTPUT_MODE, OUTPUT_MODE_CLIPBOARD)
-		ProjectSettings.add_property_info({
-			"name": SETTING_OUTPUT_MODE,
-			"type": TYPE_STRING,
-			"hint": PROPERTY_HINT_ENUM,
-			"hint_string": "clipboard,neovim_remote",
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_OUTPUT_MODE,
+				"type": TYPE_STRING,
+				"hint": PROPERTY_HINT_ENUM,
+				"hint_string": "clipboard,neovim_remote",
+			},
+		)
 
 	if not ProjectSettings.has_setting(SETTING_NEOVIM_EXECUTABLE):
 		ProjectSettings.set_setting(SETTING_NEOVIM_EXECUTABLE, "nvr")
 		ProjectSettings.set_initial_value(SETTING_NEOVIM_EXECUTABLE, "nvr")
-		ProjectSettings.add_property_info({
-			"name": SETTING_NEOVIM_EXECUTABLE,
-			"type": TYPE_STRING,
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_NEOVIM_EXECUTABLE,
+				"type": TYPE_STRING,
+			},
+		)
 
 	if not ProjectSettings.has_setting(SETTING_NEOVIM_SERVER_ADDRESS):
 		var default_server_address := _default_neovim_server_address()
 		ProjectSettings.set_setting(SETTING_NEOVIM_SERVER_ADDRESS, default_server_address)
 		ProjectSettings.set_initial_value(SETTING_NEOVIM_SERVER_ADDRESS, default_server_address)
-		ProjectSettings.add_property_info({
-			"name": SETTING_NEOVIM_SERVER_ADDRESS,
-			"type": TYPE_STRING,
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_NEOVIM_SERVER_ADDRESS,
+				"type": TYPE_STRING,
+			},
+		)
 
 	if not ProjectSettings.has_setting(SETTING_FALLBACK_TO_CLIPBOARD):
 		ProjectSettings.set_setting(SETTING_FALLBACK_TO_CLIPBOARD, true)
 		ProjectSettings.set_initial_value(SETTING_FALLBACK_TO_CLIPBOARD, true)
-		ProjectSettings.add_property_info({
-			"name": SETTING_FALLBACK_TO_CLIPBOARD,
-			"type": TYPE_BOOL,
-		})
+		ProjectSettings.add_property_info(
+			{
+				"name": SETTING_FALLBACK_TO_CLIPBOARD,
+				"type": TYPE_BOOL,
+			},
+		)
 
 
 func _gdscript_enabled() -> bool:
@@ -120,7 +132,7 @@ func _neovim_executable() -> String:
 
 func _neovim_server_address() -> String:
 	var address := String(
-		ProjectSettings.get_setting(SETTING_NEOVIM_SERVER_ADDRESS, _default_neovim_server_address())
+		ProjectSettings.get_setting(SETTING_NEOVIM_SERVER_ADDRESS, _default_neovim_server_address()),
 	).strip_edges()
 	if address.is_empty():
 		return _default_neovim_server_address()
@@ -154,38 +166,44 @@ func _remove_tool_menu_items() -> void:
 
 
 func _copy_node_path() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _relative_node_path(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _relative_node_path(selected)
 	)
 
 
 func _copy_dollar_reference() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _dollar_reference(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _dollar_reference(selected)
 	)
 
 
 func _copy_get_node_reference() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _get_node_reference(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _get_node_reference(selected)
 	)
 
 
 func _copy_onready_var() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _onready_var_snippet(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _onready_var_snippet(selected)
 	)
 
 
 func _copy_csharp_get_node_reference() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _csharp_get_node_reference(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _csharp_get_node_reference(selected)
 	)
 
 
 func _copy_csharp_property_snippet() -> void:
-	_copy_for_selected_node(func(selected: Node) -> String:
-		return _csharp_property_snippet(selected)
+	_copy_for_selected_node(
+		func(selected: Node) -> String:
+			return _csharp_property_snippet(selected)
 	)
 
 
@@ -356,19 +374,24 @@ func _insert_into_neovim(text: String) -> bool:
 
 	var output: Array = []
 	var command := _build_neovim_insert_command(temp_path)
-	var exit_code := OS.execute(_neovim_executable(), [
-		"--nostart",
-		"--servername",
-		_neovim_server_address(),
-		"-c",
-		command,
-	], output, true)
+	var exit_code := OS.execute(
+		_neovim_executable(),
+		[
+			"--nostart",
+			"--servername",
+			_neovim_server_address(),
+			"-c",
+			command,
+		],
+		output,
+		true,
+	)
 	DirAccess.remove_absolute(temp_path)
 
 	if exit_code != 0:
 		push_warning(
 			"godotdev.nvim-node-copy: failed to insert into Neovim server `%s` with `%s` (exit code %d)%s"
-			% [_neovim_server_address(), _neovim_executable(), exit_code, _joined_output_suffix(output)]
+			% [_neovim_server_address(), _neovim_executable(), exit_code, _joined_output_suffix(output)],
 		)
 		return false
 
@@ -379,21 +402,21 @@ func _insert_into_neovim(text: String) -> bool:
 func _build_neovim_insert_command(temp_path: String) -> String:
 	var path_literal := _lua_long_bracket_literal(temp_path)
 	return (
-		"lua "
-		+ "local text = table.concat(vim.fn.readfile("
-		+ path_literal
-		+ "), '\\n') .. '\\n'; "
-		+ "local lines = vim.split(text, '\\n', { plain = true }); "
-		+ "local line_count = #lines; "
-		+ "local win = vim.api.nvim_get_current_win(); "
-		+ "local buf = vim.api.nvim_win_get_buf(win); "
-		+ "local cursor = vim.api.nvim_win_get_cursor(win); "
-		+ "local row = cursor[1] - 1; "
-		+ "local col = cursor[2]; "
-		+ "vim.api.nvim_buf_set_text(buf, row, col, row, col, lines); "
-		+ "local last_line = lines[line_count]; "
-		+ "local target_col = (line_count == 1 and col or 0) + #last_line; "
-		+ "vim.api.nvim_win_set_cursor(win, { row + line_count, target_col })"
+			"lua "
+			+ "local text = table.concat(vim.fn.readfile("
+			+ path_literal
+			+ "), '\\n') .. '\\n'; "
+			+ "local lines = vim.split(text, '\\n', { plain = true }); "
+			+ "local line_count = #lines; "
+			+ "local win = vim.api.nvim_get_current_win(); "
+			+ "local buf = vim.api.nvim_win_get_buf(win); "
+			+ "local cursor = vim.api.nvim_win_get_cursor(win); "
+			+ "local row = cursor[1] - 1; "
+			+ "local col = cursor[2]; "
+			+ "vim.api.nvim_buf_set_text(buf, row, col, row, col, lines); "
+			+ "local last_line = lines[line_count]; "
+			+ "local target_col = (line_count == 1 and col or 0) + #last_line; "
+			+ "vim.api.nvim_win_set_cursor(win, { row + line_count, target_col })"
 	)
 
 
@@ -462,43 +485,55 @@ class SceneTreeContextMenuPlugin extends EditorContextMenuPlugin:
 
 	func _copy_node_path_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._relative_node_path(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._relative_node_path(selected)
 		)
 
 
 	func _copy_dollar_reference_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._dollar_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._dollar_reference(selected)
 		)
 
 
 	func _copy_get_node_reference_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._get_node_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._get_node_reference(selected)
 		)
 
 
 	func _copy_onready_var_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._onready_var_snippet(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._onready_var_snippet(selected)
 		)
 
 
 	func _copy_csharp_get_node_reference_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._csharp_get_node_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._csharp_get_node_reference(selected)
 		)
 
 
 	func _copy_csharp_property_snippet_context(_selection: Array) -> void:
 		var node: Node = (_plugin as EditorPlugin)._get_selected_node()
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._csharp_property_snippet(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._csharp_property_snippet(selected)
 		)
 
 
@@ -528,43 +563,55 @@ class CanvasItemContextMenuPlugin extends EditorContextMenuPlugin:
 
 	func _copy_node_path_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._relative_node_path(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._relative_node_path(selected)
 		)
 
 
 	func _copy_dollar_reference_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._dollar_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._dollar_reference(selected)
 		)
 
 
 	func _copy_get_node_reference_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._get_node_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._get_node_reference(selected)
 		)
 
 
 	func _copy_onready_var_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._onready_var_snippet(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._onready_var_snippet(selected)
 		)
 
 
 	func _copy_csharp_get_node_reference_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._csharp_get_node_reference(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._csharp_get_node_reference(selected)
 		)
 
 
 	func _copy_csharp_property_snippet_context(selection: Array) -> void:
 		var node: Node = _node_from_selection(selection)
-		(_plugin as EditorPlugin)._copy_for_node(node, func(selected: Node) -> String:
-			return (_plugin as EditorPlugin)._csharp_property_snippet(selected)
+		(_plugin as EditorPlugin)._copy_for_node(
+			node,
+			func(selected: Node) -> String:
+				return (_plugin as EditorPlugin)._csharp_property_snippet(selected)
 		)
 
 

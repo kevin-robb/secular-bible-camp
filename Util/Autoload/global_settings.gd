@@ -1,4 +1,5 @@
 extends Node
+
 #### Globally Available Settings ####
 ## Whether to allow dev keypresses and actions
 var DEVELOPER_MODE: bool = false
@@ -8,8 +9,6 @@ var DEV_SKIP_MAIN_MENU: bool = true
 var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
 var SCREENSHOTS_DIR: String = "user://screenshots"
-
-
 
 
 #### Common Util Functions ####
@@ -23,10 +22,12 @@ func datetime() -> String:
 			out += c
 	return out
 
+
 ## Get the keybinding for an action, sanitizing it for display in-game
 func get_keybind_text(action: String) -> String:
 	var events: Array[InputEvent] = InputMap.action_get_events(action)
 	return "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
+
 
 ## Search the provided text for pattern {action}, replacing with the current keybind for "action"
 func fill_keybind_action_text(message: String) -> String:
@@ -34,7 +35,7 @@ func fill_keybind_action_text(message: String) -> String:
 	var result: RegExMatch = regex.search(message)
 	if result:
 		var action: String = result.get_string()
-		action = action.substr(1, len(action)-2)  # remove {}
+		action = action.substr(1, len(action) - 2) # remove {}
 		var keybind: String = GlobalSettings.get_keybind_text(action)
 		assert(!keybind.is_empty())
 		message = regex.sub(message, keybind, true)
@@ -50,14 +51,19 @@ const SUPPORTED_WINDOW_MODES: Array[String] = [
 	"Windowed",
 	"Borderless Windowed",
 ]
+
+
 func set_window_mode(index: int) -> void:
 	assert(index >= 0 and index < GlobalSettings.SUPPORTED_WINDOW_MODES.size())
 	#var m: String = GlobalSettings.SUPPORTED_WINDOW_MODES[index]
 	var full: bool = index in [0, 1]
 	var borderless: bool = index in [1, 3]
-	if full: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	if full:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, borderless)
+
 
 ## Check the current active window mode and get its index
 func get_current_window_mode_index() -> int:
@@ -65,12 +71,16 @@ func get_current_window_mode_index() -> int:
 	var borderless: bool = DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS)
 	var index: int
 	match mode:
-		DisplayServer.WINDOW_MODE_FULLSCREEN: index = 0
-		DisplayServer.WINDOW_MODE_WINDOWED: index = 2
-		_: push_error("Unsupported window mode detected: ", mode)
-	if borderless: index += 1
+		DisplayServer.WINDOW_MODE_FULLSCREEN:
+			index = 0
+		DisplayServer.WINDOW_MODE_WINDOWED:
+			index = 2
+		_:
+			push_error("Unsupported window mode detected: ", mode)
+	if borderless:
+		index += 1
 	return index
-	
+
 ## Supported resolutions
 ## NOTE: For resizing to work, must disable Game -> Embedding Options -> Embed Game On Next Play
 ## Also change display/window/size/viewport_width and height, default 1280x720
@@ -81,6 +91,8 @@ const SUPPORTED_RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(240, 180),
 	Vector2i(1920, 1080),
 ]
+
+
 ## Set the game resolution and resize the window
 func set_resolution(index: int) -> void:
 	assert(index >= 0 and index < GlobalSettings.SUPPORTED_RESOLUTIONS.size())

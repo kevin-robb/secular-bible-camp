@@ -1,7 +1,7 @@
 class_name ItemDrop
 extends Node2D
 
-@export var randomize_color : bool = false
+@export var randomize_color: bool = false
 ## Target node (e.g., the player) to move towards
 var target: Node2D = null
 ## Speed used while being pulled into a target for collection.
@@ -15,11 +15,11 @@ var current_pickup_speed: float = -0.4
 @onready var overhead_label: Label = $OverheadLabel
 
 ## The particular item this is, as well as how many of it there are
-var stack : ItemStack
+var stack: ItemStack
 ## Speed vector of the item while being dropped by an enemy
-var velocity : Vector2
+var velocity: Vector2
 ## Tween to handle deceleration during drop
-var velocity_tween : Tween
+var velocity_tween: Tween
 
 
 func _ready() -> void:
@@ -53,7 +53,8 @@ func update_display() -> void:
 				overhead_label.text = stack.item.upgrade_strategy.upgrade_text
 
 	if randomize_color:
-		item_sprite.modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1))
+		item_sprite.modulate = Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1))
+
 
 func on_body_entered_detection_range(body: Node2D) -> void:
 	if body is Player:
@@ -61,12 +62,15 @@ func on_body_entered_detection_range(body: Node2D) -> void:
 		# if not, don't set the body. Would prevent flying to player just to not be collectable.
 		target = body
 
+
 func on_body_entered_collection_range(body: Node2D) -> void:
-	if body is not Player: return
+	if body is not Player:
+		return
 	match stack.item.type:
 		Item.TYPE.COLLECTIBLE:
 			stack = body.inventory.add_item(stack)
-			if stack.is_empty(): collect()
+			if stack.is_empty():
+				collect()
 			else:
 				update_display()
 				# some items are left, which cannot be picked up. 

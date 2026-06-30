@@ -24,49 +24,79 @@ var non_interruptable_anim_active: bool = false
 
 ## Discrete directions, for convenience in animation logic
 enum DIRECTION { NONE, UP, DOWN, RIGHT, LEFT }
+
+
 ## Get the string suffix representation
 func as_suffix(d1: DIRECTION) -> String:
-	if d1 == DIRECTION.UP: return "_up"
-	elif d1 == DIRECTION.DOWN: return "_down"
-	elif d1 == DIRECTION.LEFT: return "_left"
-	elif d1 == DIRECTION.RIGHT: return "_right"
-	else: return ""
+	if d1 == DIRECTION.UP:
+		return "_up"
+	elif d1 == DIRECTION.DOWN:
+		return "_down"
+	elif d1 == DIRECTION.LEFT:
+		return "_left"
+	elif d1 == DIRECTION.RIGHT:
+		return "_right"
+	else:
+		return ""
+
+
 ## Get the opposite direction, where NONE's opposite is itself
 func get_opposite(d1: DIRECTION) -> DIRECTION:
-	if d1 == DIRECTION.UP: return DIRECTION.DOWN
-	elif d1 == DIRECTION.DOWN: return DIRECTION.UP
-	elif d1 == DIRECTION.LEFT: return DIRECTION.RIGHT
-	elif d1 == DIRECTION.RIGHT: return DIRECTION.LEFT
-	else: return DIRECTION.NONE
+	if d1 == DIRECTION.UP:
+		return DIRECTION.DOWN
+	elif d1 == DIRECTION.DOWN:
+		return DIRECTION.UP
+	elif d1 == DIRECTION.LEFT:
+		return DIRECTION.RIGHT
+	elif d1 == DIRECTION.RIGHT:
+		return DIRECTION.LEFT
+	else:
+		return DIRECTION.NONE
+
+
 ## Check if two directions are opposite, always giving false if either is NONE
 func is_opposite(d1: DIRECTION, d2: DIRECTION) -> bool:
 	return d1 != DIRECTION.NONE and d2 == get_opposite(d1)
+
+
 ## Determine discrete direction a vector represents
 ## @param vec Vector to discretize [e.g., entity.velocity for motion direction]
 ## @return DIRECTION
 func get_discrete_direction(vec: Vector2) -> DIRECTION:
-	if !vec: return DIRECTION.NONE
+	if !vec:
+		return DIRECTION.NONE
 	# Convert vector to an angle [-pi,pi], transform to the range [0,1], multiply by 8, round to nearest int.
 	# This gives the direction as a discrete int, with 0 = left, increasing CW every 45 degrees.
 	# We do this in 8 parts so we can choose the priority for rounding diagonals.
 	var num: int = roundi(4 * (atan2(vec.y, vec.x) / PI + 1))
 	if prefer_up_down:
 		match num:
-			0, 8: return DIRECTION.LEFT
-			1, 2, 3: return DIRECTION.UP
-			4: return DIRECTION.RIGHT
-			5, 6, 7: return DIRECTION.DOWN
-			_: return DIRECTION.NONE
+			0, 8:
+				return DIRECTION.LEFT
+			1, 2, 3:
+				return DIRECTION.UP
+			4:
+				return DIRECTION.RIGHT
+			5, 6, 7:
+				return DIRECTION.DOWN
+			_:
+				return DIRECTION.NONE
 	else:
 		match num:
-			1, 0, 8, 7: return DIRECTION.LEFT
-			2: return DIRECTION.UP
-			3, 4, 5: return DIRECTION.RIGHT
-			6: return DIRECTION.DOWN
-			_: return DIRECTION.NONE
+			1, 0, 8, 7:
+				return DIRECTION.LEFT
+			2:
+				return DIRECTION.UP
+			3, 4, 5:
+				return DIRECTION.RIGHT
+			6:
+				return DIRECTION.DOWN
+			_:
+				return DIRECTION.NONE
 
 ## The direction the entity is facing
 var last_anim_direction: DIRECTION = DIRECTION.NONE
+
 
 func _ready() -> void:
 	assert(animated_sprite_2d, "Must set AnimatedSprite2D reference")
@@ -79,7 +109,7 @@ func _ready() -> void:
 		assert(player_camera, "Must set PlayerCamera reference")
 	else:
 		assert(false, "Unknown owner type for EntityAnimation")
-	
+
 	# Check all required animations are present.
 	anims = animated_sprite_2d.sprite_frames.get_animation_names()
 	assert("idle" in anims or "idle_down" in anims, "Missing 'idle' animation")
@@ -88,6 +118,7 @@ func _ready() -> void:
 	assert("walk_right" in anims, "Missing 'walk_right' animation")
 	default_facing_left = animated_sprite_2d.flip_h
 	prefer_up_down = "walk_up" in anims
+
 
 func _physics_process(_delta: float) -> void:
 	if !entity.alive:
@@ -107,29 +138,31 @@ func _physics_process(_delta: float) -> void:
 	var facing_direction: DIRECTION = get_discrete_direction(player_camera.aim_position - entity.global_position) if player_camera else DIRECTION.NONE
 	var moving_direction: DIRECTION = get_discrete_direction(entity.velocity)
 	var anim_speed_scale: float = 1
-	var anim_direction: DIRECTION  # directional animation to use overall
+	var anim_direction: DIRECTION # directional animation to use overall
 	## 1. [Player only] If clicking, face towards cursor
 	if player_camera and entity.using_action:
 		# if player is moving opposite to direction they're facing, play animation in reverse
 		if is_opposite(facing_direction, moving_direction):
-			anim_speed_scale *= -1  # play anim in reverse
+			anim_speed_scale *= -1 # play anim in reverse
 		anim_direction = facing_direction
 	elif moving_direction == DIRECTION.NONE:
 		## 2. [Player only] If not moving, face towards cursor
-		if facing_direction != DIRECTION.NONE: anim_direction = facing_direction
+		if facing_direction != DIRECTION.NONE:
+			anim_direction = facing_direction
 		## 3. If not moving, keep last facing direction
-		else: anim_direction = last_anim_direction
+		else:
+			anim_direction = last_anim_direction
 	## 4. If being knocked back (negative current speed), face opposite motion direction
 	elif entity.current_speed < 0:
 		anim_direction = get_opposite(moving_direction)
-		anim_speed_scale *= -1  # play anim in reverse
+		anim_speed_scale *= -1 # play anim in reverse
 	## 5. Face towards movement direction
 	else:
 		anim_direction = moving_direction
-	
+
 	## --------- Convert Directions to Animation Name ----------
-	var suffix: String = ""  # directional suffix
-	var anim_name: String  # final animation name
+	var suffix: String = "" # directional suffix
+	var anim_name: String # final animation name
 	# While player is firing/attacking, use that animation
 	if player_camera and entity.using_action and entity.current_action_anim:
 		anim_name = entity.current_action_anim
@@ -140,20 +173,24 @@ func _physics_process(_delta: float) -> void:
 		# forget the action, requiring it to be activated again to keep doing this animation
 		entity.using_action = false
 		anim_speed_scale *= 3
-		anim_speed_scale = abs(anim_speed_scale)  # actually in this case, don't play anim in reverse
+		anim_speed_scale = abs(anim_speed_scale) # actually in this case, don't play anim in reverse
 	elif moving_direction == DIRECTION.NONE:
 		# support directional idle animations if present
 		anim_name = "idle"
 		suffix = as_suffix(anim_direction)
 		if anim_name + suffix in anims:
 			anim_name += suffix
-	else:  # moving
+	else: # moving
 		if anim_direction == DIRECTION.UP:
-			if "walk_up" in anims: anim_name = "walk_up"
-			else: anim_direction = DIRECTION.RIGHT  # default
+			if "walk_up" in anims:
+				anim_name = "walk_up"
+			else:
+				anim_direction = DIRECTION.RIGHT # default
 		if anim_direction == DIRECTION.DOWN:
-			if "walk_down" in anims: anim_name = "walk_down"
-			else: anim_direction = DIRECTION.RIGHT  # default
+			if "walk_down" in anims:
+				anim_name = "walk_down"
+			else:
+				anim_direction = DIRECTION.RIGHT # default
 		if anim_direction == DIRECTION.RIGHT:
 			anim_name = "walk_right"
 			animated_sprite_2d.flip_h = default_facing_left
@@ -162,10 +199,10 @@ func _physics_process(_delta: float) -> void:
 				anim_name = "walk_left"
 				animated_sprite_2d.flip_h = default_facing_left
 			else:
-				anim_name = "walk_right"  # use _right and mirror it
+				anim_name = "walk_right" # use _right and mirror it
 				animated_sprite_2d.flip_h = not default_facing_left
 				anim_direction = DIRECTION.RIGHT
-	
+
 		# Advance walk to run if moving fast
 		var anim_base: String = "walk" if entity.velocity.length() <= 50 else "run"
 		suffix = as_suffix(anim_direction)
@@ -173,15 +210,18 @@ func _physics_process(_delta: float) -> void:
 		if anim_base == "run" and anim_base + suffix not in anims:
 			anim_base = "walk"
 			anim_speed_scale *= 2
-		
+
 		anim_name = anim_base + suffix
-	
+
 	assert(anim_name, "Failed to select an animation name")
-	assert(anim_name in anims, "Selected an invalid animation name: " 
-		+ anim_name + " with facing_direction: " + as_suffix(facing_direction) 
-		+ ", moving_direction: " + as_suffix(moving_direction) + ",www anim_direction: " + as_suffix(anim_direction))
+	assert(
+		anim_name in anims,
+		"Selected an invalid animation name: "
+		+ anim_name + " with facing_direction: " + as_suffix(facing_direction)
+		+ ", moving_direction: " + as_suffix(moving_direction) + ",www anim_direction: " + as_suffix(anim_direction),
+	)
 	# save direction for next frame
 	last_anim_direction = anim_direction
-	
+
 	animated_sprite_2d.speed_scale = anim_speed_scale
 	animated_sprite_2d.play(anim_name)

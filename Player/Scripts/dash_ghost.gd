@@ -1,6 +1,7 @@
 extends Sprite2D
 
-var fade_time : float = 1  # sec to fade out
+var fade_time: float = 1 # sec to fade out
+
 
 func _ready() -> void:
 	top_level = true

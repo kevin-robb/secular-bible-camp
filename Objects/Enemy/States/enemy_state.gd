@@ -1,5 +1,6 @@
 class_name EnemyState
 extends Node
+
 #####################################
 # This is the base enemy state
 # Each state will inherit from this
@@ -7,18 +8,20 @@ extends Node
 
 signal transitioned(state: EnemyState, new_state_name: String)
 
-@onready var enemy : Enemy = get_owner()
-var player : Player
+@onready var enemy: Enemy = get_owner()
+var player: Player
 
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	enemy.find_child("Hitbox").damaged.connect(on_damaged)
 
+
 ## Setup that must be done always on entering a new state
 func setup_connections_on_enter() -> void:
 	if enemy.stats.interactible and enemy.interaction_area:
 		enemy.interaction_area.interact = Callable(self, "on_interact")
+
 
 # This is called directly when transitioning to this state
 # Useful for setting up the state to be used
@@ -42,11 +45,11 @@ func physics_process_state(_delta: float) -> void:
 func exit() -> void:
 	pass
 
-
 ###############################################
 # Non FSM-specific methods. These are utility 
 # methods that may be used by multiple states. 
 ###############################################
+
 
 # Attempts to switch to chase state if it detects the player
 func try_chase() -> bool:
@@ -56,7 +59,7 @@ func try_chase() -> bool:
 	if get_distance_to_player() <= enemy.stats.detection_radius:
 		transitioned.emit(self, "chase")
 		return true
-	
+
 	return false
 
 
@@ -91,4 +94,3 @@ func on_damaged(attack: Attack) -> void:
 func on_interact() -> void:
 	if enemy.stats.interactible and not enemy.talking:
 		transitioned.emit(self, "talking")
-	

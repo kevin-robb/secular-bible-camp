@@ -12,7 +12,6 @@ extends Resource
 @export_range(0.0, 10.0, 1.0) var extra_damage: float = 0.0
 
 
-
 func _ready() -> void:
 	assert(key and !key.is_empty())
 	assert(texture)

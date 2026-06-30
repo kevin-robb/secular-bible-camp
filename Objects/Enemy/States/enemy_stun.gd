@@ -1,6 +1,7 @@
 extends EnemyState
 
-var timer : Timer
+var timer: Timer
+
 
 # Upon moving to this state, initialize timer and stun enemy
 func enter() -> void:
@@ -29,7 +30,7 @@ func exit() -> void:
 func on_timer_finished() -> void:
 	# stay in the stun state until velocity recovers to 0
 	#if enemy.current_speed < 0.0:
-		#timer.start()
-		#return
+	#timer.start()
+	#return
 	if !try_chase():
 		transitioned.emit(self, "chase")

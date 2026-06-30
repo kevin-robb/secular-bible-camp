@@ -1,7 +1,8 @@
 extends Node
 
 var active_timers: Array[SlowdownTimer] = []
-var current_slow_sources : Dictionary[Node, float] = {}
+var current_slow_sources: Dictionary[Node, float] = { }
+
 
 func add_slow_down(amount: float, source: Node) -> void:
 	current_slow_sources[source] = amount
@@ -30,13 +31,13 @@ func calc_slowdown() -> void:
 	var total: float = 1.0
 	for timer: SlowdownTimer in active_timers:
 		total *= timer.amount
-	
+
 	for source: Node in current_slow_sources.keys():
 		if source && is_instance_valid(source):
 			total *= current_slow_sources[source]
 		else:
 			current_slow_sources.erase(source)
-	
+
 	Engine.time_scale = total
 
 
@@ -47,19 +48,19 @@ func on_slowdown_timeout(timer: SlowdownTimer) -> void:
 
 class SlowdownTimer:
 	signal timeout(timer: SlowdownTimer)
-	
-	var time : float
-	var current_time : float
-	var amount : float
-	
-	
+
+	var time: float
+	var current_time: float
+	var amount: float
+
+
 	func _init(t: float, a: float) -> void:
 		self.time = t
 		self.amount = a
-	
-	
+
+
 	func tick(delta: float) -> void:
 		current_time += (delta / Engine.time_scale)
-		
+
 		if current_time >= time:
 			timeout.emit(self)

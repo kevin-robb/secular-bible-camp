@@ -1,8 +1,6 @@
 extends Node
 
-
-var noise : FastNoiseLite = preload("res://Resources/UI/camera_noise.tres")
-
+var noise: FastNoiseLite = preload("res://Resources/UI/camera_noise.tres")
 
 var shake_strength: float = 0.0
 var shake_speed: float = 30.0
@@ -26,5 +24,5 @@ func _process(delta: float) -> void:
 func get_offset() -> Vector2:
 	return Vector2(
 		noise.get_noise_2d(1, noise_index) * shake_strength,
-		noise.get_noise_2d(100, noise_index) * shake_strength
+		noise.get_noise_2d(100, noise_index) * shake_strength,
 	)

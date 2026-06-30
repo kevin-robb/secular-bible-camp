@@ -10,7 +10,7 @@ signal died()
 signal set_invincible(inv_time: float)
 
 ## Reference to owner's Hitbox
-@export var hitbox : Hitbox
+@export var hitbox: Hitbox
 ## Reference to owner's AnimatedSprite2D
 @export var animated_sprite_2d: AnimatedSprite2D
 
@@ -21,44 +21,45 @@ const FLASH_EFFECT_SHADER_MATERIAL: ShaderMaterial = preload("res://Objects/Shad
 var damage_numbers_position: Vector2
 
 ## Optional key for sound to play when hurt. See SoundManager.db for keys
-@export var hurt_sound_key : String
+@export var hurt_sound_key: String
 
 ## Invincibility time (sec) after taking any damage
 @export var invincibility_time: float = 0.0
-var invincible : bool = false
-var inv_timer : Timer
+var invincible: bool = false
+var inv_timer: Timer
 
-@export var max_health : float = 10.0 :
+@export var max_health: float = 10.0:
 	set(val):
 		max_health = val
 		max_health_changed.emit(max_health)
 		#health = max_health
-@onready var health : float = max_health:
+@onready var health: float = max_health:
 	set(val):
 		health = val
 		health_changed.emit(health)
+
 
 func _ready() -> void:
 	assert(animated_sprite_2d, "Must set animated_sprite_2d")
 	if "material" in animated_sprite_2d and not animated_sprite_2d.material:
 		animated_sprite_2d.material = FLASH_EFFECT_SHADER_MATERIAL.duplicate()
 	damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
-	
+
 	if "stats" in owner:
 		max_health = owner.stats.max_health
-	
+
 	health = max_health
 	if hitbox:
 		hitbox.damaged.connect(_on_hitbox_damaged)
 	died.connect(owner.on_death)
-	
+
 	max_health_changed.emit(max_health)
 	health_changed.emit(health)
-	
+
 	if owner is Player:
 		# signal emitted from upgrade_manager.gd when max health is upgraded
 		UpgradeManager.change_max_health.connect(on_max_health_change)
-	
+
 	# other nodes can emit a signal to start i-frames too
 	set_invincible.connect(on_start_invincibility)
 	inv_timer = Timer.new()
@@ -67,14 +68,15 @@ func _ready() -> void:
 	inv_timer.timeout.connect(on_inv_timer_timeout)
 	add_child(inv_timer)
 
+
 ## Triggered by Hitbox when it is damaged
 func _on_hitbox_damaged(attack: Attack) -> void:
 	if !owner.alive or invincible:
 		return
-	
+
 	health -= attack.damage
 	health = max(0, health)
-	
+
 	if damage_numbers_position:
 		@warning_ignore("narrowing_conversion")
 		DamageNumbers.display_number(attack.damage, owner.global_position + damage_numbers_position, attack.is_critical)
@@ -82,7 +84,6 @@ func _on_hitbox_damaged(attack: Attack) -> void:
 	if hurt_sound_key:
 		SoundManager.play_sound(hurt_sound_key)
 
-	
 	# Flash the sprite white using shader
 	if "material" in animated_sprite_2d and animated_sprite_2d.material:
 		var tween: Tween = get_tree().create_tween()
@@ -98,16 +99,18 @@ func _on_hitbox_damaged(attack: Attack) -> void:
 			#set_invincible.emit(invincibility_time)
 			on_start_invincibility(invincibility_time)
 
+
 func death() -> void:
 	died.emit()
-	if hitbox:  # don't need to detect collisions anymore
+	if hitbox: # don't need to detect collisions anymore
 		hitbox.set_deferred("disabled", true)
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 		animated_sprite_2d.play("death")
 
+
 ## Enter invincible state
 func on_start_invincibility(inv_time: float) -> void:
-	if invincible:  # i-frames are already active
+	if invincible: # i-frames are already active
 		if inv_timer.time_left >= inv_time:
 			# i-frames already in-progress are longer than the newly requested, so ignoring
 			return
@@ -122,19 +125,20 @@ func on_start_invincibility(inv_time: float) -> void:
 	if hitbox:
 		hitbox.set_deferred("disabled", true)
 
+
 ## Exit invincible state
 func on_inv_timer_timeout() -> void:
 	invincible = false
 	if hitbox:
 		hitbox.set_deferred("disabled", false)
 
+
 ## Use negative input to lower max health, positive input to increase it
 func on_max_health_change(max_health_increase: float) -> void:
 	max_health += max_health_increase
 	if max_health_increase > 0:
-		health += max_health_increase  # only ever increase current health
+		health += max_health_increase # only ever increase current health
 	if max_health <= 0:
 		death()
 	# bring current health down to max health if it's lower
 	health = min(health, max_health)
-	

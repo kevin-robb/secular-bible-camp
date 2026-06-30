@@ -1,4 +1,5 @@
 extends Resource
+
 class_name SoundEffectSettings
 
 ## Audio stream(s) associated with this sound effect. If multiple, a random one will be selected on use, and all settings are shared.
@@ -6,12 +7,15 @@ class_name SoundEffectSettings
 
 @export_range(0.0, 1.0, 0.1) var volume_linear: float = 1.0
 @export_range(0.0, 4.0, 0.5) var pitch_scale: float = 1.0
-@export_range(0.0, 1.0, 0.01) var pitch_range: float = 0.0  # was 0.1 for pitched
+@export_range(0.0, 1.0, 0.01) var pitch_range: float = 0.0 # was 0.1 for pitched
+
 
 ## Optional init with a stream
 func _init(stream: AudioStream = null) -> void:
-	if stream == null: return
+	if stream == null:
+		return
 	self.streams = [stream]
+
 
 ## Apply these settings to a given audio stream player
 ## @param player AudioStreamPlayer or AudioStreamPlayer2D
