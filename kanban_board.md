@@ -24,6 +24,8 @@ kanban-plugin: basic
 
 - [ ] [[Ammo Tracking]] <br>for Big Rock (use rock pickups)
 
+- [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" and tint the screen red
+
 - [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world
 
 - [ ] [[Axe can break fences]]
