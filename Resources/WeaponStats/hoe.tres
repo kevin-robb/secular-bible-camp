@@ -10,7 +10,6 @@
 [sub_resource type="Resource" id="Resource_a652a"]
 script = ExtResource("5_gidlj")
 aoe_stats = ExtResource("4_tkmam")
-metadata/_custom_type_script = "uid://coff4kxmuql7m"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eh1rs"]
 atlas = ExtResource("6_eh1rs")
