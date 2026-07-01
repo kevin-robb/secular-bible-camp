@@ -1,33 +1,28 @@
-## Stats for a player weapon
 class_name WeaponStats
 extends Resource
+## Stats for a player weapon
+
+## Distinct types of weapons
+enum WEAPON_TYPE { GUN, MELEE }
+enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 
 ## In-game name for this weapon
 @export var display_name: String
 ## In-game display icon for this weapon
 @export var texture: Texture2D
-
-## Distinct types of weapons
-enum WEAPON_TYPE { GUN, MELEE }
 ## Fundamental type of weapon this is
 @export var type: WEAPON_TYPE = WEAPON_TYPE.GUN
-
 ## Whether this weapon is (initially) unlocked for the player to use
 @export var unlocked: bool = true
 ## Whether this weapon is unlocked only in developer mode
 @export var dev_only: bool = false
-
-enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 ## Special attributes can be applied by appending to this list
 @export var attributes: Array[BULLET_ATTRIBUTE] = []
-
 ## [Optional] Name of player animation to play when using/firing this weapon
 @export var player_use_animation: String
-
 ## [Optional] Starting upgrades for this weapon.
 ## Basically a way to give a weapon some unique feature, implemented as an upgrade strategy.
 @export var starting_upgrades: Array[BaseUpgradeStrategy]
-
 @export_group("General Stats")
 ## Delay between attacks, in seconds
 @export_range(0.01, 5.0, 0.01) var firing_cooldown: float = 0.5
@@ -45,7 +40,6 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 @export_range(0.0, 10.0, 0.1) var lifetime: float = 1.0
 ## Distance from player to spawn bullet/collision area, in pixels
 @export_range(0.0, 25.0, 5.0) var spawn_dist_from_player: float = 5.0
-
 @export_group("Gun-Only Stats")
 ## At least one bullet variant must be specified. If more, one will be chosen at random when each bullet is spawned.
 ## TODO make various seed packet upgrades, when obtained will add that vegetable to the machine gun clusterfuck

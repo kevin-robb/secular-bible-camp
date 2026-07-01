@@ -1,21 +1,19 @@
-extends Node2D
-
 class_name Weapon
-
-var fire_button: String
-var stats: WeaponStats
-
-@onready var player: Player = get_tree().get_first_node_in_group("player")
+extends Node2D
 
 const BULLET_SCENE: PackedScene = preload("res://Objects/Weapon/bullet.tscn")
 const MELEE_WEAPON_AREA_SCENE: PackedScene = preload("res://Objects/Weapon/melee_weapon_area.tscn")
 
+var fire_button: String
+var stats: WeaponStats
 ## Whether the weapon has a (non-negligible) cooldown. Used to skip stopping/starting animation if there is no cooldown
 var has_cooldown: bool
 ## Whether the weapon cooldown is currently active
 var is_cooldown: bool = false
 ## Timer for tracking the weapon's cooldown between uses
 var cooldown_timer: Timer
+
+@onready var player: Player = get_tree().get_first_node_in_group("player")
 
 
 @warning_ignore("shadowed_variable")
