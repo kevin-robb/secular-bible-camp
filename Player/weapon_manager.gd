@@ -1,19 +1,13 @@
-extends Node
-
+## Member class of the Player that owns the list of WeaponStats for all weapons,
+## initializes them, switches active weapon, and handles weapon unlocks
 class_name WeaponManager
-##########################################################
-# This is the player's weapon manager.
-# It will own the list of WeaponStats for all weapons,
-# init all weapons, and switch which is active based
-# on key inputs from player.
-##########################################################
+extends Node
 
 ## List of all weapons. Each should be saved as a WeaponStats resource,
 ## and loaded into this list via the Inspector.
 @export var weapon_stats_list: Array[WeaponStats]
-
+## Reference to the Player
 @onready var player: Player = get_owner()
-@onready var label: Label
 ## Stats menu in PlayerHUD, should be assigned at init
 @onready var stats_menu: StatsMenuDisplay
 ## Weapon display in PlayerHUD, should be assigned at init
@@ -21,6 +15,7 @@ class_name WeaponManager
 
 ## Amount of currently-held ammo of each type
 var ammo_amounts: Dictionary[Item.AMMO_TYPE, int] = {
+	Item.AMMO_TYPE.NONE: -1,
 	Item.AMMO_TYPE.ROCK: 3,
 }
 
@@ -34,6 +29,7 @@ var weapons: Array[Weapon]
 var can_fire: bool = false
 
 
+## Disable/re-enable ability to use weapons (e.g., while in menus)
 func toggle_weapons_disabled(disable: bool) -> void:
 	can_fire = not disable
 	if can_fire:
@@ -75,10 +71,10 @@ func init(stats_menu_display: StatsMenuDisplay, active_weapon_display: ActiveWea
 
 
 ## Check for new keypresses to possibly change the active weapon
-func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("next_weapon"):
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("next_weapon"):
 		change_current_weapon(+1)
-	elif Input.is_action_just_pressed("previous_weapon"):
+	elif event.is_action_pressed("previous_weapon"):
 		change_current_weapon(-1)
 
 
@@ -108,6 +104,7 @@ func set_current_weapon() -> void:
 	current_weapon.visible = true
 	# update displayed weapon
 	active_weapon.stats = current_weapon.stats
+	active_weapon.ammo = ammo_amounts[current_weapon.stats.ammo_type]
 	# compute change to stats given previous and current stats
 	stats_menu.update_stat("Damage", current_weapon.stats.damage - (previous_stats.damage if previous_stats else 0.0))
 	stats_menu.update_stat("BulletSpeed", current_weapon.stats.speed - (previous_stats.speed if previous_stats else 0.0))
@@ -129,3 +126,23 @@ func _unlock_weapon(wpn_name: String) -> void:
 func _acquire_ammo(type: Item.AMMO_TYPE, amount: int) -> void:
 	assert(type != Item.AMMO_TYPE.NONE)
 	ammo_amounts[type] += amount
+	# if this is the active ammo type, update the display
+	if type == current_weapon.stats.ammo_type:
+		active_weapon.ammo = ammo_amounts[type]
+
+
+## Spend ammo of the given type, and return whether successful
+## @param type Ammo type; NONE for infinite-ammo weapons
+## @param amount (default 1) amount of ammo to deduct
+## @return false if not enough ammo of requested type, otherwise true
+func spend_ammo(type: Item.AMMO_TYPE, amount: int = 1) -> bool:
+	if type == Item.AMMO_TYPE.NONE:
+		return true # weapon does not need ammo, always pass
+	elif ammo_amounts[type] < amount:
+		return false # not enough ammo
+	else:
+		ammo_amounts[type] -= amount
+		assert(ammo_amounts[type] >= 0)
+		# this must be the active ammo type, so update the display
+		active_weapon.ammo = ammo_amounts[type]
+		return true

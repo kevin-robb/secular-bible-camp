@@ -4,7 +4,7 @@ extends Node2D
 const BULLET_SCENE: PackedScene = preload("res://Objects/Weapon/bullet.tscn")
 const MELEE_WEAPON_AREA_SCENE: PackedScene = preload("res://Objects/Weapon/melee_weapon_area.tscn")
 
-var fire_button: String
+## Stats for this weapon
 var stats: WeaponStats
 ## Whether the weapon has a (non-negligible) cooldown. Used to skip stopping/starting animation if there is no cooldown
 var has_cooldown: bool
@@ -12,14 +12,15 @@ var has_cooldown: bool
 var is_cooldown: bool = false
 ## Timer for tracking the weapon's cooldown between uses
 var cooldown_timer: Timer
-
+## Reference to the Player
 @onready var player: Player = get_tree().get_first_node_in_group("player")
+## Reference to the weapon manager, so we can check ammo amounts
+@onready var weapon_manager: WeaponManager
 
 
 @warning_ignore("shadowed_variable")
-func _init(stats: WeaponStats, fire_button: String = "primary_fire") -> void:
+func _init(stats: WeaponStats) -> void:
 	self.stats = stats
-	self.fire_button = fire_button
 	self.has_cooldown = stats.firing_cooldown > 0.01
 
 
@@ -30,6 +31,8 @@ func _ready() -> void:
 	cooldown_timer.wait_time = stats.firing_cooldown
 	cooldown_timer.timeout.connect(on_cooldown_timer_finished)
 	add_child(cooldown_timer)
+	weapon_manager = player.find_children("*", "WeaponManager") as Array[WeaponManager][0]
+	assert(weapon_manager)
 
 
 func _physics_process(_delta: float) -> void:
@@ -37,13 +40,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	# For a weapon with negligible cooldown time, constantly advertise when the action is pressed.
 	if !has_cooldown:
-		player.using_action = Input.is_action_pressed(fire_button)
+		player.using_action = Input.is_action_pressed("primary_fire")
 
-	if Input.is_action_pressed(fire_button) && !is_cooldown && stats.ammo != 0:
-		# If weapon has non-infinite-ammo (signified by -1), deduct one; action is skipped if no ammo left
-		if stats.ammo > 0:
-			stats.modify_ammo(-1)
-
+	# If weapon has non-infinite-ammo, deduct one; action is skipped if no ammo left
+	if Input.is_action_pressed("primary_fire") && !is_cooldown && weapon_manager.spend_ammo(stats.ammo_type):
 		# For a weapon with non-negligible cooldown, prevent telling other classes we're
 		# using an action when we press the button before it's off cooldown.
 		if has_cooldown:

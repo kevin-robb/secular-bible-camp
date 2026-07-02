@@ -11,5 +11,7 @@ region = Rect2(48, 80, 16, 16)
 script = ExtResource("1_ehx7d")
 name = &"rock"
 id = 103
+type = 2
 item_name = "Rock"
 sprite = SubResource("AtlasTexture_aleq4")
+ammo_type = 1

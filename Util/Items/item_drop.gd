@@ -68,7 +68,7 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 		return
 	match stack.item.type:
 		Item.TYPE.AMMO:
-			assert(stack.item.ammo_type != Item.AMMO_TYPE.NONE)
+			assert(stack.item.ammo_type != Item.AMMO_TYPE.NONE, "Item type set to AMMO, but you forgot to set the Ammo-Only AMMO_TYPE")
 			body.acquire_ammo.emit(stack.item.ammo_type, stack.count)
 			collect()
 		Item.TYPE.COLLECTIBLE:

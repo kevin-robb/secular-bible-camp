@@ -90,10 +90,10 @@ y_offset = -25.0
 
 [node name="Health" type="Node" parent="." unique_id=1698000823 node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("2_lfmf2")
-hurt_sound_key = "PlayerHurt"
-invincibility_time = 1.5
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
+hurt_sound_key = "PlayerHurt"
+invincibility_time = 1.5
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=801308831]
 collision_mask = 0
