@@ -19,7 +19,7 @@ region = Rect2(32, 32, 16, 16)
 
 [resource]
 script = ExtResource("4_5trrf")
-display_name = "Twig that looks like a gun"
+display_name = "Gun-like twig"
 texture = SubResource("AtlasTexture_x2p1y")
 dev_only = true
 firing_cooldown = 0.01

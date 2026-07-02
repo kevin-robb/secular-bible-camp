@@ -42,15 +42,15 @@ func _ready() -> void:
 func update_display() -> void:
 	item_sprite.texture = stack.item.sprite
 	match stack.item.type:
-		Item.TYPE.COLLECTIBLE:
-			count_label.text = str(stack.count) if stack.count != 1 else ""
-			overhead_label.text = ""
 		Item.TYPE.UPGRADE:
 			count_label.text = ""
 			if stack.item.item_name != "":
 				overhead_label.text = stack.item.item_name
 			else:
 				overhead_label.text = stack.item.upgrade_strategy.upgrade_text
+		_: # collectible, any ammo
+			count_label.text = str(stack.count) if stack.count != 1 else ""
+			overhead_label.text = ""
 
 	if randomize_color:
 		item_sprite.modulate = Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1))
@@ -67,13 +67,17 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 	if body is not Player:
 		return
 	match stack.item.type:
+		Item.TYPE.AMMO:
+			assert(stack.item.ammo_type != Item.AMMO_TYPE.NONE)
+			body.acquire_ammo.emit(stack.item.ammo_type, stack.count)
+			collect()
 		Item.TYPE.COLLECTIBLE:
 			stack = body.inventory.add_item(stack)
 			if stack.is_empty():
 				collect()
 			else:
 				update_display()
-				# some items are left, which cannot be picked up. 
+				# some items are left, which cannot be picked up.
 				# so purge the target so it stops following the player
 				target = null
 		Item.TYPE.UPGRADE:

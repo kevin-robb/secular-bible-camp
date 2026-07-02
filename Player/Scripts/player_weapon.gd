@@ -42,7 +42,6 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed(fire_button) && !is_cooldown && stats.ammo != 0:
 		# If weapon has non-infinite-ammo (signified by -1), deduct one; action is skipped if no ammo left
 		if stats.ammo > 0:
-			# stats.ammo -= 1
 			stats.modify_ammo(-1)
 
 		# For a weapon with non-negligible cooldown, prevent telling other classes we're

@@ -19,6 +19,11 @@ class_name WeaponManager
 ## Weapon display in PlayerHUD, should be assigned at init
 @onready var active_weapon: ActiveWeaponDisplay
 
+## Amount of currently-held ammo of each type
+var ammo_amounts: Dictionary[Item.AMMO_TYPE, int] = {
+	Item.AMMO_TYPE.ROCK: 3,
+}
+
 var current_weapon_index: int = -1
 var current_weapon: Weapon
 var weapons: Array[Weapon]
@@ -55,6 +60,7 @@ func _ready() -> void:
 	assert(current_weapon_index >= 0, "No initially unlocked weapon was found")
 	assert(player)
 	UpgradeManager.unlock_weapon.connect(_unlock_weapon)
+	player.acquire_ammo.connect(_acquire_ammo)
 
 
 ## Initialize by activating the starting weapon.
@@ -110,9 +116,16 @@ func set_current_weapon() -> void:
 	player.current_action_anim = current_weapon.stats.player_use_animation
 
 
+## Signal handler when unlocking a new weapon
 func _unlock_weapon(wpn_name: String) -> void:
 	for wp: Weapon in weapons:
 		if wp.stats.display_name == wpn_name:
 			wp.stats.unlocked = true
 			return
 	assert(false, "Failed to unlock weapon of name: " + wpn_name)
+
+
+## Signal handler when picking up ammo
+func _acquire_ammo(type: Item.AMMO_TYPE, amount: int) -> void:
+	assert(type != Item.AMMO_TYPE.NONE)
+	ammo_amounts[type] += amount

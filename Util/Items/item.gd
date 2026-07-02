@@ -13,6 +13,7 @@ extends Resource
 enum TYPE {
 	COLLECTIBLE, # An item that can go into the inventory, be used for crafting, etc
 	UPGRADE, # An upgrade that is instantly applied to the player on collection
+	AMMO, # A piece of AMMO for a weapon (must specify AMMO_TYPE)
 }
 ## Type of "item" this is
 @export var type: TYPE = TYPE.COLLECTIBLE
@@ -41,6 +42,14 @@ func prettyDescription() -> String:
 @export_group("Upgrade-Only")
 ## Upgrade strategy to give player when collected
 @export var upgrade_strategy: BaseUpgradeStrategy
+
+@export_group("Ammo-Only")
+enum AMMO_TYPE {
+	NONE, # invalid value, used as default to force me to set a type when making a new AMMO item
+	ROCK, # Ammo for weapon(s) that use rocks as ammo
+}
+## Type of ammo this is
+@export var ammo_type: AMMO_TYPE = AMMO_TYPE.NONE
 
 
 func _to_string() -> String:

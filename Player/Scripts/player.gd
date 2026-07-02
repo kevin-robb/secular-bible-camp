@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 ## Signal emitted on player death; used by high-level scene manager to open the DeathScreen
 signal player_death()
+## Signal emitted when acquiring ammo
+signal acquire_ammo(type: Item.AMMO_TYPE, amount: int)
 
 ## The player's inventory
 var inventory: Inventory = Inventory.new()

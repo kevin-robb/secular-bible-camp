@@ -78,10 +78,12 @@ func modify_ammo(delta: int) -> void:
 ## Get the label to show for the active weapon display
 ## @return text to display
 func get_display_label() -> String:
-	if ammo == -1:
+	if type == WEAPON_TYPE.MELEE:
 		return self.display_name
+	elif ammo == -1:
+		return self.display_name + " ⨯ 󰛤  "
 	else:
-		return self.display_name + " x" + str(self.ammo)
+		return self.display_name + " ⨯ " + str(self.ammo)
 
 
 func _ready() -> void:
