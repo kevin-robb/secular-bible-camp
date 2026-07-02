@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://g2xiu8gow55" path="res://Art/Bitlytic/bullet.png" id="2_x2p1y"]
 [ext_resource type="Script" uid="uid://by8nsds1ve6ox" path="res://Util/Classes/weapon_stats.gd" id="4_5trrf"]
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="5_fvvmb"]
-[ext_resource type="Texture2D" uid="uid://cc3gc3omoqf2i" path="res://Art/Bitlytic/crosshair.png" id="5_w885o"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="5_w885o"]
 
 [sub_resource type="Resource" id="Resource_3a1gj"]
 script = ExtResource("1_w885o")
@@ -13,10 +13,14 @@ texture = ExtResource("2_x2p1y")
 sprite_rotation_offset = 90.0
 metadata/_custom_type_script = "uid://cd616ekacjrlw"
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2p1y"]
+atlas = ExtResource("5_w885o")
+region = Rect2(32, 32, 16, 16)
+
 [resource]
 script = ExtResource("4_5trrf")
-display_name = "Gun"
-texture = ExtResource("5_w885o")
+display_name = "Twig that looks like a gun"
+texture = SubResource("AtlasTexture_x2p1y")
 dev_only = true
 firing_cooldown = 0.01
 damage = 50.0

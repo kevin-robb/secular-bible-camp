@@ -53,3 +53,4 @@ lifetime = 3.0
 bullet_variants = Array[ExtResource("1_anhq8")]([SubResource("Resource_4g1qi"), SubResource("Resource_hubwa"), SubResource("Resource_qf36p")])
 speed = 700.0
 inaccuracy = 15.0
+ammo = 3

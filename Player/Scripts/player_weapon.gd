@@ -39,7 +39,12 @@ func _physics_process(_delta: float) -> void:
 	if !has_cooldown:
 		player.using_action = Input.is_action_pressed(fire_button)
 
-	if Input.is_action_pressed(fire_button) && !is_cooldown:
+	if Input.is_action_pressed(fire_button) && !is_cooldown && stats.ammo != 0:
+		# If weapon has non-infinite-ammo (signified by -1), deduct one; action is skipped if no ammo left
+		if stats.ammo > 0:
+			# stats.ammo -= 1
+			stats.modify_ammo(-1)
+
 		# For a weapon with non-negligible cooldown, prevent telling other classes we're
 		# using an action when we press the button before it's off cooldown.
 		if has_cooldown:
@@ -47,7 +52,8 @@ func _physics_process(_delta: float) -> void:
 
 		# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
 		# The bullet will use this rotation to decide its direction.
-		var mouse_angle: float = (get_global_mouse_position() - player.global_position).angle() + deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
+		var mouse_angle: float = (get_global_mouse_position() - player.global_position).angle() \
+				+ deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 
 		@warning_ignore("untyped_declaration")
 		var spawned_bullet # might not actually be a bullet

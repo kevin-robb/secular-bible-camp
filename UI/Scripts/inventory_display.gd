@@ -18,7 +18,7 @@ func _ready() -> void:
 func display_inventory(inventory: Inventory) -> void:
 	if _inventory != inventory:
 		if _inventory != null:
-			inventory.updated.disconnect(on_inventory_update)
+			_inventory.updated.disconnect(on_inventory_update)
 		inventory.updated.connect(on_inventory_update)
 	_inventory = inventory
 	on_inventory_update()

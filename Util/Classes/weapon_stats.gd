@@ -58,6 +58,30 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 @export_range(0.0, 100.0, 10.0) var dampening: float = 50.0
 ## If nonzero, bullet will spiral at this speed instead of going in a straight line
 @export_range(0.0, 10.0, 1.0) var spiral_speed: float = 0.0
+## Available (starting) ammo; -1 for infinite.
+## Changes at runtime as weapon is used, or more ammo is acquired.
+@export_range(-1, 9999, 1) var ammo: int = -1
+
+## Signal emitted when ammo amount changes
+signal ammo_modified()
+
+
+## Function used to modify ammo
+## @param delta How much to change ammo (e.g., -1 to shoot, +N to acquire new ammo)
+func modify_ammo(delta: int) -> void:
+	if ammo == -1:
+		return # weapon has infinite ammo, so ignore
+	ammo = max(0, ammo + delta) # don't allow ammo to go below 0
+	ammo_modified.emit()
+
+
+## Get the label to show for the active weapon display
+## @return text to display
+func get_display_label() -> String:
+	if ammo == -1:
+		return self.display_name
+	else:
+		return self.display_name + " x" + str(self.ammo)
 
 
 func _ready() -> void:
