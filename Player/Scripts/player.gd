@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal player_death()
 ## Signal emitted when acquiring ammo
 signal acquire_ammo(type: Item.AMMO_TYPE, amount: int)
+## Signal emitted when using food to gain health
+signal gain_hp_from_food(type: Item.AMMO_TYPE, amount: int)
 
 ## The player's inventory
 var inventory: Inventory = Inventory.new()

@@ -3,7 +3,7 @@ extends Resource
 ## Stats for a player weapon
 
 ## Distinct types of weapons
-enum WEAPON_TYPE { GUN, MELEE }
+enum WEAPON_TYPE { GUN, MELEE, FOOD }
 enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 
 ## In-game name for this weapon
@@ -23,6 +23,7 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 ## [Optional] Starting upgrades for this weapon.
 ## Basically a way to give a weapon some unique feature, implemented as an upgrade strategy.
 @export var starting_upgrades: Array[BaseUpgradeStrategy]
+
 @export_group("General Stats")
 ## Delay between attacks, in seconds
 @export_range(0.01, 5.0, 0.01) var firing_cooldown: float = 0.5
@@ -40,6 +41,7 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 @export_range(0.0, 10.0, 0.1) var lifetime: float = 1.0
 ## Distance from player to spawn bullet/collision area, in pixels
 @export_range(0.0, 25.0, 5.0) var spawn_dist_from_player: float = 5.0
+
 @export_group("Gun-Only Stats")
 ## At least one bullet variant must be specified. If more, one will be chosen at random when each bullet is spawned.
 ## TODO make various seed packet upgrades, when obtained will add that vegetable to the machine gun clusterfuck
@@ -58,8 +60,14 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 @export_range(0.0, 100.0, 10.0) var dampening: float = 50.0
 ## If nonzero, bullet will spiral at this speed instead of going in a straight line
 @export_range(0.0, 10.0, 1.0) var spiral_speed: float = 0.0
+
+@export_group("Gun or Food Stats")
 ## Type of ammo required, if applicable
 @export var ammo_type: Item.AMMO_TYPE = Item.AMMO_TYPE.NONE
+
+@export_group("Food-Only Stats")
+## How much HP is recovered when eating this food
+@export_range(0, 50, 1) var hp_recovered: int = 0
 
 
 ## Get the label to show for the active weapon display

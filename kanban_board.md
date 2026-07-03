@@ -22,9 +22,9 @@ kanban-plugin: basic
 
 ## Features
 
-- [ ] [[Ammo Tracking]] <br>for Big Rock (use rock pickups)
-
 - [ ] [[hjkl to aim shooting]]
+
+- [ ] [[different firing sound per weapon]] <br>chomp sound for eating <br>swing sound for axe <br>etc
 
 - [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" and tint the screen red
 
@@ -54,10 +54,6 @@ kanban-plugin: basic
 
 - [ ] [[Dialogue improvements]] <br>more random and individual-based, not the same for all derived from same EnemyStats
 
-- [ ] [[Craftable watering can]]
-
-- [ ] [[Heal by eating oranges]]
-
 - [ ] [[Main menu sounds and music]]
 
 - [ ] [[Add Manifest Destiny]]
@@ -85,6 +81,12 @@ kanban-plugin: basic
 ## In Progress
 
 ## Done
+
+- [ ] [[Heal by eating oranges]]
+
+- [ ] [[Craftable watering can]]
+
+- [ ] [[Ammo Tracking]] <br>for Big Rock (use rock pickups)
 
 - [ ] [[Keybind preview]] <br>shows on popup put not on hover <br>e.g., [{dash}] instead of Shift when hovering on clock
 

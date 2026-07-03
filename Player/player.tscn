@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bamabai3lsn04" path="res://Resources/WeaponStats/old_gun.tres" id="17_755ss"]
 [ext_resource type="Resource" uid="uid://bajmrm5gjkmyx" path="res://Resources/WeaponStats/watering_can.tres" id="17_bbimk"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
+[ext_resource type="Resource" uid="uid://dwldr1lh8mrxh" path="res://Resources/WeaponStats/fruit_basket.tres" id="19_n471f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
@@ -126,7 +127,7 @@ physics_collision = NodePath("../../FloorCollision")
 
 [node name="WeaponManager" type="Node" parent="." unique_id=1856325291]
 script = ExtResource("10_n471f")
-weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtResource("12_o28un"), ExtResource("14_8viyr"), ExtResource("15_sm0op"), ExtResource("16_76lrf"), ExtResource("17_bbimk"), ExtResource("17_755ss")])
+weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtResource("12_o28un"), ExtResource("14_8viyr"), ExtResource("15_sm0op"), ExtResource("16_76lrf"), ExtResource("17_bbimk"), ExtResource("17_755ss"), ExtResource("19_n471f")])
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=859688348]
 zoom = Vector2(2, 2)

@@ -17,6 +17,7 @@ extends Node
 var ammo_amounts: Dictionary[Item.AMMO_TYPE, int] = {
 	Item.AMMO_TYPE.NONE: -1,
 	Item.AMMO_TYPE.ROCK: 3,
+	Item.AMMO_TYPE.ORANGE: 0,
 }
 
 var current_weapon_index: int = -1

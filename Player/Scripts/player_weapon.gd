@@ -49,37 +49,41 @@ func _physics_process(_delta: float) -> void:
 		if has_cooldown:
 			player.using_action = true
 
-		# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
-		# The bullet will use this rotation to decide its direction.
-		var mouse_angle: float = (get_global_mouse_position() - player.global_position).angle() \
-				+ deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
+		if stats.type == WeaponStats.WEAPON_TYPE.FOOD:
+			assert(stats.hp_recovered > 0, "Missing hp_recovered of FOOD weapon: " + stats.display_name)
+			player.gain_hp_from_food.emit(stats.hp_recovered)
+		else:
+			# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
+			# The bullet will use this rotation to decide its direction.
+			var mouse_angle: float = (get_global_mouse_position() - player.global_position).angle() \
+					+ deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 
-		@warning_ignore("untyped_declaration")
-		var spawned_bullet # might not actually be a bullet
-		match stats.type:
-			WeaponStats.WEAPON_TYPE.GUN:
-				spawned_bullet = BULLET_SCENE.instantiate()
-			WeaponStats.WEAPON_TYPE.MELEE:
-				spawned_bullet = MELEE_WEAPON_AREA_SCENE.instantiate()
-			_:
-				assert(false, "Unkown weapon type")
+			@warning_ignore("untyped_declaration")
+			var spawned_bullet # might not actually be a bullet
+			match stats.type:
+				WeaponStats.WEAPON_TYPE.GUN:
+					spawned_bullet = BULLET_SCENE.instantiate()
+				WeaponStats.WEAPON_TYPE.MELEE:
+					spawned_bullet = MELEE_WEAPON_AREA_SCENE.instantiate()
+				_:
+					assert(false, "Unkown weapon type")
 
-		# Assign attack information to bullet
-		spawned_bullet.stats = stats.duplicate()
-		# start at player; angle sprite & travel direction towards mouse
-		spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(mouse_angle)
-		spawned_bullet.rotation = mouse_angle
+			# Assign attack information to bullet
+			spawned_bullet.stats = stats.duplicate()
+			# start at player; angle sprite & travel direction towards mouse
+			spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(mouse_angle)
+			spawned_bullet.rotation = mouse_angle
 
-		# Apply all built-in weapon upgrades to the spawned bullet
-		for strategy: BaseBulletStrategy in stats.starting_upgrades:
-			strategy.apply_upgrade(spawned_bullet)
-
-		if spawned_bullet is Bullet:
-			# Apply all player-level upgrades to the spawned bullet
-			for strategy: BaseBulletStrategy in UpgradeManager.bullet_upgrades:
+			# Apply all built-in weapon upgrades to the spawned bullet
+			for strategy: BaseBulletStrategy in stats.starting_upgrades:
 				strategy.apply_upgrade(spawned_bullet)
 
-		get_tree().root.add_child(spawned_bullet)
+			if spawned_bullet is Bullet:
+				# Apply all player-level upgrades to the spawned bullet
+				for strategy: BaseBulletStrategy in UpgradeManager.bullet_upgrades:
+					strategy.apply_upgrade(spawned_bullet)
+
+			get_tree().root.add_child(spawned_bullet)
 
 		is_cooldown = true
 		cooldown_timer.wait_time = stats.firing_cooldown

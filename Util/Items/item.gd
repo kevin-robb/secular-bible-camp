@@ -47,6 +47,7 @@ func prettyDescription() -> String:
 enum AMMO_TYPE {
 	NONE, # invalid value, used as default to force me to set a type when making a new AMMO item
 	ROCK, # Ammo for weapon(s) that use rocks as ammo
+	ORANGE, # "Ammo" for Orange food "weapon"
 }
 ## Type of ammo this is
 @export var ammo_type: AMMO_TYPE = AMMO_TYPE.NONE

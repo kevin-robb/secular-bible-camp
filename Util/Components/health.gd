@@ -2,8 +2,11 @@
 class_name Health
 extends Node
 
+## Signal emitted when current health changes
 signal health_changed(health: float)
+## Signal emitted when max health changes
 signal max_health_changed(max_health: float)
+## Signal emitted when health reaches o
 signal died()
 
 ## Signal that anyone can emit to start invincibility for given time (seconds)
@@ -53,6 +56,9 @@ func _ready() -> void:
 		hitbox.damaged.connect(_on_hitbox_damaged)
 	died.connect(owner.on_death)
 
+	if "gain_hp_from_food" in owner:
+		owner.gain_hp_from_food.connect(_on_health_gained)
+
 	max_health_changed.emit(max_health)
 	health_changed.emit(health)
 
@@ -67,6 +73,14 @@ func _ready() -> void:
 	inv_timer.wait_time = invincibility_time
 	inv_timer.timeout.connect(on_inv_timer_timeout)
 	add_child(inv_timer)
+
+
+## Triggered when gaining HP from eating food
+func _on_health_gained(amount: int) -> void:
+	if !owner.alive:
+		return
+	health += amount
+	health = min(max_health, health)
 
 
 ## Triggered by Hitbox when it is damaged
