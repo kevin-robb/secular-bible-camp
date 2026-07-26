@@ -12,6 +12,7 @@ class_name OptionsMenu
 @onready var window_mode_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton
 @onready var resolution_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
 @onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
+@onready var input_scheme_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
 @onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
 
 
@@ -74,6 +75,16 @@ func _ready() -> void:
 		#r_ind = GlobalSettings.get_current_resolution_index()
 	resolution_option_button.select(r_ind)
 
+	# Init input scheme options
+	for s in GlobalSettings.INPUT_SCHEMES:
+		input_scheme_option_button.add_item(GlobalSettings.sanitize_action_name(GlobalSettings.INPUT_SCHEMES.keys()[s]))
+	# Init input scheme selection
+	var input_scheme_ind: int = 0
+	if ConfigFileHandler.setting_exists("input", "input_scheme"):
+		input_scheme_ind = ConfigFileHandler.load_setting("input", "input_scheme")
+	GlobalSettings.INPUT_SCHEME = input_scheme_ind as GlobalSettings.INPUT_SCHEMES
+	input_scheme_option_button.select(input_scheme_ind)
+
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -97,6 +108,12 @@ func _on_resolution_option_button_item_selected(index: int) -> void:
 func _on_window_mode_option_button_item_selected(index: int) -> void:
 	GlobalSettings.set_window_mode(index)
 	ConfigFileHandler.save_setting("video", "window_mode", index)
+
+
+## Callback when an Input Scheme is chosen
+func _on_input_scheme_option_button_item_selected(index: int) -> void:
+	GlobalSettings.INPUT_SCHEME = index as GlobalSettings.INPUT_SCHEMES
+	ConfigFileHandler.save_setting("input", "input_scheme", index)
 
 
 ## When Keybindings is pressed, go to keybindings scene

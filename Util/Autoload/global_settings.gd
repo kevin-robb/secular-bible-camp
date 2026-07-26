@@ -2,13 +2,18 @@ extends Node
 
 #### Globally Available Settings ####
 ## Whether to allow dev keypresses and actions
-var DEVELOPER_MODE: bool = false
+static var DEVELOPER_MODE: bool = false
 ## Whether to boot straight into the game when DEVELOPER_MODE is on
-var DEV_SKIP_MAIN_MENU: bool = true
+static var DEV_SKIP_MAIN_MENU: bool = true
 ## Whether the game will capture focus during gameplay
-var WIN_CAPTURE_FOCUS: bool = false
+static var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
-var SCREENSHOTS_DIR: String = "user://screenshots"
+static var SCREENSHOTS_DIR: String = "user://screenshots"
+
+## Supported input peripheral types
+enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, TOUCH_SCREEN }
+## Which type of input to expect
+static var INPUT_SCHEME: INPUT_SCHEMES = INPUT_SCHEMES.KEYBOARD_AND_MOUSE
 
 
 #### Common Util Functions ####
@@ -40,6 +45,24 @@ func fill_keybind_action_text(message: String) -> String:
 		assert(!keybind.is_empty())
 		message = regex.sub(message, keybind, true)
 	return message
+
+
+## Clean up the official input map's action_name into a more display-friendly version
+func sanitize_action_name(action: String) -> String:
+	var out: String = ""
+	var start_of_word: bool = true
+	for c in action:
+		if c == '_':
+			if not start_of_word:
+				out += ' '
+			start_of_word = true
+		else:
+			if start_of_word:
+				start_of_word = false
+				out += c.to_upper()
+			else:
+				out += c
+	return out
 
 #push_warning("this is a warning")
 #push_error("this is an error")

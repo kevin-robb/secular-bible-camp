@@ -99,6 +99,18 @@ layout_mode = 2
 text = "Developer Mode"
 icon = SubResource("AtlasTexture_vuglg")
 
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1731593505]
+layout_mode = 2
+
+[node name="InputSchemeLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1805243379]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution"
+
+[node name="InputSchemeOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1725362300]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
 [node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1629829399]
 layout_mode = 2
 text = "Change Keybindings"
@@ -111,4 +123,5 @@ text = "Back"
 [connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton" to="." method="_on_window_mode_option_button_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
 [connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
+[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton" to="." method="_on_input_scheme_option_button_item_selected"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]

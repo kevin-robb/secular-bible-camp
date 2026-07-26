@@ -26,7 +26,12 @@ func _ready() -> void:
 func _load_keybindings_from_settings() -> void:
 	var keybindings: Dictionary[StringName, InputEvent] = ConfigFileHandler.load_keybindings()
 	for action: String in keybindings.keys():
-		InputMap.action_erase_events(action)
+		if not GlobalSettings.DEVELOPER_MODE:
+			InputMap.action_erase_events(action)
+		else:
+			Console.print_warning("Not clearing existing in-editor keymaps while in DEVELOPER_MODE")
+			# TODO make keybindings config file use array for each to support multiple keymaps
+			# 	   (nice to have anyway but required for simultaneous keyboard + gamepad support)
 		InputMap.action_add_event(action, keybindings[action])
 		if action == "interact":
 			InteractionManager.set_base_text() # update in-game label for interact prompt
@@ -46,30 +51,12 @@ func _create_action_list() -> void:
 		var button: Button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
 		var action_label: Label = button.find_child("ActionLabel")
 		var input_label: Label = button.find_child("InputLabel")
-		action_label.text = _sanitize_action_name(action)
+		action_label.text = GlobalSettings.sanitize_action_name(action)
 		#var events = InputMap.action_get_events(action)
 		#input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 		input_label.text = GlobalSettings.get_keybind_text(action)
 		action_list.add_child(button)
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
-
-
-## Clean up the official input map's action_name into a more display-friendly version
-func _sanitize_action_name(action: String) -> String:
-	var out: String = ""
-	var start_of_word: bool = true
-	for c in action:
-		if c == '_':
-			if not start_of_word:
-				out += ' '
-			start_of_word = true
-		else:
-			if start_of_word:
-				start_of_word = false
-				out += c.to_upper()
-			else:
-				out += c
-	return out
 
 
 ## When an action-key button is pressed, begin listening for keypress to remap to

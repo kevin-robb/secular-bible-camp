@@ -1,7 +1,7 @@
 ## Autoload node to handle config file reading/writing, mainly for setup and while in menus
 extends Node
 
-const VERSION = "0.1.0"
+const VERSION = "0.1.1"
 const SETTINGS_FILE_PATH = "user://settings.ini"
 var config := ConfigFile.new()
 
@@ -16,6 +16,8 @@ const DEFAULT_OPTIONS = {
 	# video
 	"window_mode": 0, # saved as index
 	"resolution": 0, # saved as index
+	# input
+	"input_scheme": 0, # saved as index
 }
 
 
@@ -28,9 +30,10 @@ func _ready() -> void:
 		config.set_value("audio", "music_volume", DEFAULT_OPTIONS["music_volume"])
 		config.set_value("audio", "sfx_volume", DEFAULT_OPTIONS["sfx_volume"])
 		config.set_value("audio", "muted", DEFAULT_OPTIONS["muted"])
-		config.save(SETTINGS_FILE_PATH)
 		config.set_value("video", "window_mode", GlobalSettings.get_current_window_mode_index())
 		config.set_value("video", "resolution", DEFAULT_OPTIONS["resolution"])
+		config.set_value("input", "input_scheme", DEFAULT_OPTIONS["input_scheme"])
+		config.save(SETTINGS_FILE_PATH)
 		init_keybinding_config()
 		print("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
 	else:
