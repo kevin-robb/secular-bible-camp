@@ -61,7 +61,7 @@ func sanitize_action_name(action: String) -> String:
 				start_of_word = false
 				out += c.to_upper()
 			else:
-				out += c
+				out += c.to_lower()
 	return out
 
 #push_warning("this is a warning")

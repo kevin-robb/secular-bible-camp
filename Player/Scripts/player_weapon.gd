@@ -12,6 +12,8 @@ var has_cooldown: bool
 var is_cooldown: bool = false
 ## Timer for tracking the weapon's cooldown between uses
 var cooldown_timer: Timer
+## Last angle used for weapon attack direction
+var last_attack_angle: float = 0.0
 ## Reference to the Player
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 ## Reference to the weapon manager, so we can check ammo amounts
@@ -55,8 +57,31 @@ func _physics_process(_delta: float) -> void:
 		else:
 			# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
 			# The bullet will use this rotation to decide its direction.
-			var mouse_angle: float = (get_global_mouse_position() - player.global_position).angle() \
-					+ deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
+			var angle_to_cursor: float
+			match GlobalSettings.INPUT_SCHEME:
+				GlobalSettings.INPUT_SCHEMES.KEYBOARD_AND_MOUSE:
+					# For Mouse+Keyboard, cursor = mouse position
+					angle_to_cursor = (get_global_mouse_position() - player.global_position).angle()
+				GlobalSettings.INPUT_SCHEMES.GAMEPAD:
+					# For Controller, need to project direction based on Right-stick aiming
+					# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
+					var aim_vec: Vector2 = Input.get_vector("weapon_aim_left", "weapon_aim_right", "weapon_aim_up", "weapon_aim_down")
+					if aim_vec != Vector2.ZERO:
+						angle_to_cursor = aim_vec.angle()
+					else:
+						# Pressed fire button without holding right stick; use direction of motion instead
+						var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+						if move_vec != Vector2.ZERO:
+							angle_to_cursor = move_vec.angle()
+						else:
+							# Pressed fire button without holding left or right stick; use last known direction
+							angle_to_cursor = last_attack_angle
+				_:
+					assert(false, "Unsupported input scheme")
+			# Save the angle in case we need it next time
+			last_attack_angle = angle_to_cursor
+			# Apply angular innacuracy of weapon
+			angle_to_cursor += deg_to_rad(randf_range(-stats.inaccuracy, stats.inaccuracy))
 
 			@warning_ignore("untyped_declaration")
 			var spawned_bullet # might not actually be a bullet
@@ -71,8 +96,8 @@ func _physics_process(_delta: float) -> void:
 			# Assign attack information to bullet
 			spawned_bullet.stats = stats.duplicate()
 			# start at player; angle sprite & travel direction towards mouse
-			spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(mouse_angle)
-			spawned_bullet.rotation = mouse_angle
+			spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(angle_to_cursor)
+			spawned_bullet.rotation = angle_to_cursor
 
 			# Apply all built-in weapon upgrades to the spawned bullet
 			for strategy: BaseBulletStrategy in stats.starting_upgrades:

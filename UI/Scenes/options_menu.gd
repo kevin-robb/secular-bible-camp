@@ -76,8 +76,8 @@ func _ready() -> void:
 	resolution_option_button.select(r_ind)
 
 	# Init input scheme options
-	for s in GlobalSettings.INPUT_SCHEMES:
-		input_scheme_option_button.add_item(GlobalSettings.sanitize_action_name(GlobalSettings.INPUT_SCHEMES.keys()[s]))
+	for scheme_key in GlobalSettings.INPUT_SCHEMES.keys():
+		input_scheme_option_button.add_item(GlobalSettings.sanitize_action_name(scheme_key))
 	# Init input scheme selection
 	var input_scheme_ind: int = 0
 	if ConfigFileHandler.setting_exists("input", "input_scheme"):
