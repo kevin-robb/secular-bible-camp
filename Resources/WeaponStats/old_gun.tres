@@ -22,6 +22,7 @@ script = ExtResource("4_5trrf")
 display_name = "Gun-like twig"
 texture = SubResource("AtlasTexture_x2p1y")
 dev_only = true
+sound_effect = "WeaponSwing"
 firing_cooldown = 0.01
 damage = 50.0
 knockback = 10.0

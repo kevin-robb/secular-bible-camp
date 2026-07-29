@@ -34,10 +34,10 @@ func _ready() -> void:
 	UpgradeManager.player = self
 	InteractionManager.player = self
 	# Setup console commands
-	Console.add_command("give", console_give, ["itemID", "num"], 1, "Give an item to the player")
+	Console.add_command("give", console_give, ["itemID", "num"], 0, "Give an item to the player")
 	Console.add_command("noclip", toggle_noclip, [], 0, "Toggle player noclip")
 	Console.add_command("godmode", toggle_godmode, [], 0, "Toggle player godmode")
-	Console.add_command("speed", console_set_speed_mult, ["speed"], 1, "Set scale of player speed (default 1.0)")
+	Console.add_command("speed", console_set_speed_mult, ["speed"], 0, "Set scale of player speed (default 1.0)")
 
 
 ## Remove commands on node exit to prevent crash if called after game ends
@@ -67,6 +67,7 @@ func _input(event: InputEvent) -> void:
 func on_death() -> void:
 	alive = false
 	player_death.emit()
+	SoundManager.play_sound("PlayerDeath")
 
 
 ## DEV function to toggle noclip
@@ -83,8 +84,11 @@ func toggle_godmode() -> void:
 
 ## DEV function to set the player's speed multiplier
 func console_set_speed_mult(speed_param: String) -> void:
-	if not speed_param:
-		speed_param = "1.0"
+	# Check help
+	if speed_param in ["", "l", "list", "h", "help"]:
+		Console.print_line("Usage: speed {mult}")
+		Console.print_line("where {mult} is the player speed multiplier to set (default 1.0)")
+		return
 	if not speed_param.is_valid_float() or speed_param.to_float() <= 0:
 		Console.print_error("Invalid [speed] argument %s" % [speed_param])
 		return
@@ -95,7 +99,7 @@ func console_set_speed_mult(speed_param: String) -> void:
 ## DEV function to give upgrades to the player via console
 func console_give(item_id_param: String, num_param: String) -> void:
 	# Check help
-	if item_id_param in ["l", "list", "h", "help"]:
+	if item_id_param in ["", "l", "list", "h", "help"]:
 		Console.print_line("Usage: give {item name|id} [num]")
 		Console.print_line("where [num] is the number to give (default 1)")
 		Console.print_line("and {item name|id} can be any of the following:")
@@ -145,7 +149,10 @@ func console_give(item_id_param: String, num_param: String) -> void:
 		if item is not Item:
 			continue
 		if (item_id_param.is_valid_int() and item_id_param.to_int() == item.id) or \
-				(not item_id_param.is_valid_int() and item_id_param == item.name):
+				(not item_id_param.is_valid_int() and \
+								(item_id_param == item.name) or \
+								(item_id_param + "up" == item.name)
+				):
 			# Apply the upgrade to the player
 			assert(item.type == Item.TYPE.UPGRADE)
 			UpgradeManager.acquire_upgrade(item)

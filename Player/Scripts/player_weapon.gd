@@ -114,7 +114,7 @@ func _physics_process(_delta: float) -> void:
 		cooldown_timer.wait_time = stats.firing_cooldown
 		cooldown_timer.start()
 
-		SoundManager.play_sound("PlayerShoot")
+		SoundManager.play_sound(stats.sound_effect)
 		if stats.camera_shake_amount > 0.0:
 			CameraShake.add_trauma(stats.camera_shake_amount)
 

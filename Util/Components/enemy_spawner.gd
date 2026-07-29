@@ -61,12 +61,12 @@ func test_position(_pos: Vector2) -> bool:
 
 
 func _ready() -> void:
-	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 1, "Spawn an enemy")
+	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 0, "Spawn an enemy")
 
 
 func console_spawn(enemy_id_param: String, x_pos_param: String, y_pos_param: String) -> void:
 	# Check help
-	if enemy_id_param in ["l", "list", "h", "help"]:
+	if enemy_id_param in ["", "l", "list", "h", "help"]:
 		Console.print_line("Usage: spawn {enemy name|id} [x] [y]")
 		Console.print_line("where (x,y) are the coords to spawn at (default 0,0)")
 		Console.print_line("and {enemy name|id} can be any of the following:")

@@ -70,8 +70,6 @@ kanban-plugin: basic
 
 - [ ] [[Debug text overlay]] <br>global text window shown over hud that any class can send text to and update async, instead of using print statements
 
-- [ ] [[more commands]] <br>set time, speedup time, set rain, play specific songs
-
 ## Art
 
 - [ ] [[Player sprite]] <br>scarecrow? <br>hop to move <br>spin to attack?
@@ -82,9 +80,15 @@ kanban-plugin: basic
 
 ## In Progress
 
+- [ ] [[more commands]] <br>set time, speedup time, set rain, play specific songs
+
 - [ ] [[controller support]]
 
+- [ ] [[footstep sounds]] <br>different for grass vs water
+
 ## Done
+
+- [ ] [[chomp sound for eating]] <br>different sounds per weapon
 
 - [ ] [[Heal by eating oranges]]
 

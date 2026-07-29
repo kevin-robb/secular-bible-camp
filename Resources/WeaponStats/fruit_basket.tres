@@ -13,6 +13,7 @@ script = ExtResource("2_cgn13")
 display_name = "Fruit Basket"
 texture = SubResource("AtlasTexture_ukx6j")
 type = 2
+sound_effect = "EatFood"
 ammo_type = 2
 hp_recovered = 3
 metadata/_custom_type_script = "uid://by8nsds1ve6ox"

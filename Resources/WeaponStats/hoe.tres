@@ -23,6 +23,7 @@ type = 1
 unlocked = false
 player_use_animation = "hoe"
 starting_upgrades = Array[ExtResource("3_mrpea")]([SubResource("Resource_a652a")])
+sound_effect = "WeaponSwing"
 firing_cooldown = 1.0
 knockback = 10.0
 camera_shake_amount = 30.0
