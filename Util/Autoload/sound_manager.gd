@@ -124,3 +124,20 @@ func play_sound_2d(pos: Vector2, sound_key: String) -> AudioStreamPlayer2D:
 	player.global_position = pos
 	player.play()
 	return player
+
+
+## DEV function to play a specific sound
+func console_play_sound(sound_param: String) -> void:
+	# Check help
+	if sound_param in ["", "l", "list", "h", "help"]:
+		Console.print_line("Usage: play {sound}")
+		Console.print_line("where {sound} is a key in the SoundManager database:")
+		for k in db.keys():
+			Console.print_line("    %s" % k)
+		# Console.print_line("    %s" % str(db.keys()))
+		return
+	if sound_param not in db.keys():
+		Console.print_error("Invalid {sound} argument %s" % [sound_param])
+		return
+	SoundManager.play_sound(sound_param)
+	Console.print_line("Played sound: %s" % sound_param)

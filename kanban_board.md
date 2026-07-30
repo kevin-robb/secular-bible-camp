@@ -80,13 +80,13 @@ kanban-plugin: basic
 
 ## In Progress
 
-- [ ] [[more commands]] <br>set time, speedup time, set rain, play specific songs
-
 - [ ] [[controller support]]
 
 - [ ] [[footstep sounds]] <br>different for grass vs water
 
 ## Done
+
+- [ ] [[more commands]] <br>set time, speedup time, set rain, play specific songs
 
 - [ ] [[chomp sound for eating]] <br>different sounds per weapon
 

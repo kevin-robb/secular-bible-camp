@@ -26,14 +26,14 @@ const MINUTES_PER_SECOND: float = 1.0 / SECONDS_PER_MINUTE
 ## Configurable timescale to control ingame time advancement speed
 @export var REAL_SECONDS_PER_INGAME_DAY: int = 300
 ## Ingame-real timescale, reconfigured to an easier-to-use form
-var INGAME_SECONDS_PER_REAL_SECOND: float = float(SECONDS_PER_DAY) / float(REAL_SECONDS_PER_INGAME_DAY)
+var INGAME_SECONDS_PER_REAL_SECOND: float = 0
 
 ## Chance to rain on transition between day/night
 @export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE: float = 0.1
 
 ## Types of weather states
 enum WEATHER_STATE { CLEAR, RAIN }
-## Signal emitted when the weather changes 
+## Signal emitted when the weather changes
 signal weather_change(state: WEATHER_STATE)
 ## Current weather state
 var current_weather_state: WEATHER_STATE = WEATHER_STATE.CLEAR:
@@ -67,15 +67,28 @@ func _ready() -> void:
 	night_start.connect(on_nighttime_start)
 
 
-## Function called when game starts
-func start_game_time() -> void:
-	real_seconds_since_game_start = 0.0
-	ingame_time_seconds = INITIAL_HOUR * SECONDS_PER_HOUR
+## Set the game time to a specific HH:MM:SS
+func set_game_time(hour: int, minute: int = 0, second: int = 0) -> void:
+	ingame_time_seconds = hour * SECONDS_PER_HOUR + minute * SECONDS_PER_MINUTE + second
 	# begin the background audio track for the initial day/night state
 	if is_nighttime(INITIAL_HOUR):
 		on_nighttime_start()
 	else:
 		on_daytime_start()
+	Console.print_line("Game time set to %s:%s:%s" % [hour, minute, second])
+
+
+## Set the timescale for the ingame day-night cycle
+func set_game_timescale(timescale: float) -> void:
+	INGAME_SECONDS_PER_REAL_SECOND = timescale
+	Console.print_line("Set game speed to %s" % INGAME_SECONDS_PER_REAL_SECOND)
+
+
+## Function called when game starts
+func start_game_time() -> void:
+	real_seconds_since_game_start = 0.0
+	set_game_time(INITIAL_HOUR)
+	set_game_timescale(float(SECONDS_PER_DAY) / float(REAL_SECONDS_PER_INGAME_DAY))
 
 
 ## Advance time, called regularly
@@ -161,3 +174,43 @@ func on_nighttime_start() -> void:
 #bullet_time_active = not bullet_time_active
 #Engine.time_scale = bullet_time_scale if bullet_time_active else 1.0
 #AudioServer.playback_speed_scale = 2.0 - Engine.time_scale
+
+
+## DEV function to set a specific time
+func console_set_time(hour_param: String, minute_param: String, second_param: String) -> void:
+	# Check help
+	if hour_param in ["", "l", "list", "h", "help"]:
+		Console.print_line("Usage: time {hour} [minute] [second]")
+		Console.print_line("where {hour} ∈ [0,24], [minute] ∈ [0,60], and [second] ∈ [0,60]")
+		# TODO support semantic inputs like day, dawn, dusk, night, midnight
+		return
+	if not minute_param:
+		minute_param = "0"
+	if not second_param:
+		second_param = "0"
+	if not hour_param.is_valid_int() or hour_param.to_int() < 0 or hour_param.to_int() > 24:
+		Console.print_error("Invalid {hour} argument %s" % [hour_param])
+		return
+	if not minute_param.is_valid_int() or minute_param.to_int() < 0 or minute_param.to_int() > 60:
+		Console.print_error("Invalid [minute] argument %s" % [minute_param])
+		return
+	if not second_param.is_valid_int() or second_param.to_int() < 0 or second_param.to_int() > 60:
+		Console.print_error("Invalid [second] argument %s" % [second_param])
+		return
+	TimeManager.set_game_time(hour_param.to_int(), minute_param.to_int(), second_param.to_int())
+
+
+## DEV function to set speed of ingame day-night cycle
+func console_set_timescale(timescale_param: String) -> void:
+	# Check help
+	if timescale_param in ["", "l", "list", "h", "help"]:
+		Console.print_line("Usage: timescale {scale}")
+		Console.print_line("where {scale} ≥ 0 is how much faster the game's day-night cycle progresses")
+		Console.print_line("  than realtime (Current scale = %s)" % INGAME_SECONDS_PER_REAL_SECOND)
+		return
+	if not timescale_param.is_valid_float() or timescale_param.to_float() < 0:
+		Console.print_error("Invalid {scale} argument %s" % [timescale_param])
+		return
+	TimeManager.set_game_timescale(timescale_param.to_float())
+
+## TODO DEV function to set weather
