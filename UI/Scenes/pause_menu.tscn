@@ -67,6 +67,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Resume"
 
+[node name="AboutButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=818516366]
+layout_mode = 2
+text = "About the Game"
+
 [node name="OptionsButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=425764454]
 layout_mode = 2
 text = "Options"
@@ -80,6 +84,7 @@ layout_mode = 2
 text = "Quit"
 
 [connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/AboutButton" to="." method="_on_about_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

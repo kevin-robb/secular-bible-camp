@@ -13,7 +13,7 @@ font_color = Color(0.711636, 0, 0.0553008, 1)
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[node name="DeathScreen" type="Control" unique_id=381000500 node_paths=PackedStringArray("canvas_layer")]
+[node name="DeathScreen" type="Control" unique_id=381000500 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vrlv3")
 canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/MarginContainer/VBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/MainMenuButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1231173065]
 

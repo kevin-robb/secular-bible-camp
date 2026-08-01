@@ -3,6 +3,7 @@ extends CanvasLayer
 ## HUD elements for the player, e.g., inventory, crafting, stats, upgrades, time, active weapon
 class_name PlayerHUD
 
+@onready var day_night_cycle_ui: Control = $/FullScreenWidth/DayNightCycleUI
 @onready var inventory_display: InventoryDisplay = $FullScreenWidth/InventoryControl/InventoryDisplay
 @onready var crafting_menu: CraftingMenu = $CraftingMenu
 @onready var label_fps: Label = $FullScreenWidth/Label_FPS
@@ -54,3 +55,9 @@ func toggle_pause(toggle_on: bool = true) -> void:
 		crafting_but_paused = false
 		crafting_menu.visible = true
 		#crafting_menu.show_crafting()
+	# Also hide other HUD elements
+	inventory_display.visible = not toggle_on
+	stats_menu_display.visible = not toggle_on
+	active_weapon_display.visible = not toggle_on
+	label_fps.visible = not toggle_on
+	day_night_cycle_ui.visible = not toggle_on # TODO it stays visible

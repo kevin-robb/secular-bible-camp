@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://lji10d3d6dx1"]
+
+[ext_resource type="Script" uid="uid://crqb18d6o7lvt" path="res://UI/Scenes/about_menu.gd" id="1_pwhdy"]
+[ext_resource type="FontFile" uid="uid://b4gqv7ypbcs8v" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_1het5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cinmn"]
+font = ExtResource("2_1het5")
+font_size = 48
+
+[node name="AboutMenu" type="Control" unique_id=1103286173 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pwhdy")
+canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/MarginContainer/VBoxContainer/BackButton")
+metadata/_custom_type_script = "uid://b0npf4ayh0xwj"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=110705725]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1274560877]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.69803923)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1919335324]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=808453229]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1316768425]
+layout_mode = 2
+text = "About"
+label_settings = SubResource("LabelSettings_cinmn")
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=507651391]
+layout_mode = 2
+text = "Wow, thanks for visiting the About page! I'm Kevin, a robotics engineer by day, and the rest of the time I play games, make art, ride a bike, learn more VIM shortcuts, and develop games!
+
+This is a \"game\" I've been developing off and on during the past year. There has been very little planning and no real end goal, I've just had fun adding features and systems as I learn the Godot engine.
+
+My vague concept is \"Binding of Isaac x Stardew Valley\"; thanks to Jack and Chris for the working title that came out of this discussion :P
+
+Maybe one day this will turn out to be a real game! For now I just hope you have fun wandering and discovering what I've done so far!
+
+I also make pixel art, but I tend to get too caught up in perfectionism to make any progress with the programming and other development; so for now all the art in this project is from the Sprout Lands Asset Pack by Cup Nooble on itch.io
+
+Find more of me at kevinrobbdesigns.com and github.com/kevin-robb
+
+Cheers,
+Kevin Robb"
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1089007360]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
