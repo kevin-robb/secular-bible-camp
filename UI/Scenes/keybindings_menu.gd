@@ -25,7 +25,7 @@ func _ready() -> void:
 func _load_keybindings_from_settings() -> void:
 	var keybindings: Dictionary[StringName, InputEvent] = ConfigFileHandler.load_keybindings()
 	for action: String in keybindings.keys():
-		if not GlobalSettings.DEVELOPER_MODE:
+		if false and not GlobalSettings.DEVELOPER_MODE:
 			InputMap.action_erase_events(action)
 		else:
 			Console.print_warning("Not clearing existing in-editor keymaps while in DEVELOPER_MODE")
