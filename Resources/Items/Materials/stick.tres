@@ -13,3 +13,4 @@ name = &"stick"
 id = 104
 item_name = "Stick"
 sprite = SubResource("AtlasTexture_dxxx6")
+description = "This might be useful for crafting!"

@@ -11,6 +11,7 @@ var ITEM_RESOURCES: Array[Item] = [
 	load("res://Resources/Items/Materials/rock.tres"),
 	load("res://Resources/Items/Materials/stick.tres"),
 	load("res://Resources/Items/Materials/orange.tres"),
+	load("res://Resources/Items/Materials/flint.tres"),
 ]
 ## Registry of all possible upgrades
 var UPGRADE_RESOURCES: Array[Item] = [

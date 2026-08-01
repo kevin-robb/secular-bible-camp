@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://bwmj3qdbgmqcs"]
+
+[ext_resource type="Script" uid="uid://pqvp207h428t" path="res://Util/Items/crafting_ingredient.gd" id="1_jr56a"]
+[ext_resource type="Resource" uid="uid://b0idsfg87v102" path="res://Resources/Items/Materials/flint.tres" id="2_d2afj"]
+[ext_resource type="Script" uid="uid://b1rohgx4ue8p2" path="res://Util/Items/crafting_recipe.gd" id="2_smufw"]
+[ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="3_d2afj"]
+[ext_resource type="Resource" uid="uid://djmb1m14ys7k5" path="res://Resources/Items/Upgrades/get_dash.tres" id="4_bdlf1"]
+
+[sub_resource type="Resource" id="Resource_bdlf1"]
+script = ExtResource("1_jr56a")
+item = ExtResource("2_d2afj")
+count = 2
+metadata/_custom_type_script = "uid://pqvp207h428t"
+
+[sub_resource type="Resource" id="Resource_pq6df"]
+script = ExtResource("1_jr56a")
+item = ExtResource("3_d2afj")
+count = 5
+metadata/_custom_type_script = "uid://pqvp207h428t"
+
+[sub_resource type="Resource" id="Resource_3dqg6"]
+script = ExtResource("1_jr56a")
+item = ExtResource("4_bdlf1")
+count = 1
+metadata/_custom_type_script = "uid://pqvp207h428t"
+
+[resource]
+script = ExtResource("2_smufw")
+ingredients = Array[ExtResource("1_jr56a")]([SubResource("Resource_bdlf1"), SubResource("Resource_pq6df")])
+output = SubResource("Resource_3dqg6")
+metadata/_custom_type_script = "uid://b1rohgx4ue8p2"

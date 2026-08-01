@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0idsfg87v102"]
+
+[ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_axojo"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="2_6he3x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i63y"]
+atlas = ExtResource("2_6he3x")
+region = Rect2(48, 16, 16, 16)
+
+[resource]
+script = ExtResource("1_axojo")
+name = &"flint"
+id = 118
+item_name = "Flint"
+sprite = SubResource("AtlasTexture_2i63y")
+description = "This might be useful for crafting!"
+metadata/_custom_type_script = "uid://dg8gctn2d82bu"

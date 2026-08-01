@@ -5,6 +5,7 @@ static var recipes: Array[CraftingRecipe] = [
 	preload("res://Resources/Recipes/stone_axe_recipe.tres"),
 	preload("res://Resources/Recipes/stone_hoe_recipe.tres"),
 	preload("res://Resources/Recipes/watering_can_recipe.tres"),
+	preload("res://Resources/Recipes/clock_recipe.tres"),
 ]
 
 
