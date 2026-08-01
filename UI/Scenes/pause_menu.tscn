@@ -12,7 +12,7 @@ font_size = 64
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PauseMenu" type="Control" unique_id=2032101430 node_paths=PackedStringArray("canvas_layer")]
+[node name="PauseMenu" type="Control" unique_id=2032101430 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1do6l")
 canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=361184777]
 

@@ -132,7 +132,7 @@ func console_play_sound(sound_param: String) -> void:
 	if sound_param in ["", "l", "list", "h", "help"]:
 		Console.print_line("Usage: play {sound}")
 		Console.print_line("where {sound} is a key in the SoundManager database:")
-		for k in db.keys():
+		for k: String in db.keys():
 			Console.print_line("    %s" % k)
 		# Console.print_line("    %s" % str(db.keys()))
 		return

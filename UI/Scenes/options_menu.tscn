@@ -13,7 +13,7 @@ font_size = 48
 atlas = ExtResource("4_t7y7n")
 region = Rect2(16, 208, 16, 16)
 
-[node name="OptionsMenu" type="Control" unique_id=1170949940 node_paths=PackedStringArray("canvas_layer")]
+[node name="OptionsMenu" type="Control" unique_id=1170949940 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_acbx6")
 canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/MarginContainer/VBoxContainer/BackButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642126323]
 
@@ -105,7 +106,7 @@ layout_mode = 2
 [node name="InputSchemeLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1805243379]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Resolution"
+text = "Input Scheme"
 
 [node name="InputSchemeOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1725362300]
 custom_minimum_size = Vector2(200, 0)

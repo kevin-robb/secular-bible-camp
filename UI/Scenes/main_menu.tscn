@@ -22,7 +22,7 @@ font_size = 36
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[node name="MainMenu" type="Control" unique_id=2005566518 node_paths=PackedStringArray("canvas_layer")]
+[node name="MainMenu" type="Control" unique_id=2005566518 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2sit6")
 canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/PlayButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1234568846]
 

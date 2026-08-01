@@ -7,6 +7,9 @@ class_name MenuBase
 @export var active_scene_manager: MenuScenesManager
 ## CanvasLayer for this menu's inherited class
 @export var canvas_layer: CanvasLayer
+## Referennce to first menu element to have selected ("focused") when entering the scene
+## (Required for controller navigation support)
+@export var first_selected_button: Control
 
 ## Reference to previous scene to go Back to
 var previous_menu: MenuBase
@@ -27,6 +30,11 @@ func toggle_visible(on: bool) -> void:
 		# save reference at highest level so we can properly close this menu in the
 		# case where pause -> options -> unpause w/o going back from options -> pause menu
 		active_scene_manager.current_active_menu = self
+		# focus first button (for controller navigation support)
+		if first_selected_button:
+			first_selected_button.grab_focus.call_deferred()
+		else:
+			Console.print_warning("first_selected_button not specified! nothing will be focused")
 
 
 ## When Back is pressed, switch to the previous menu

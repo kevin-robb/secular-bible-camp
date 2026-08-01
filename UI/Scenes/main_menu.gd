@@ -5,9 +5,13 @@ class_name MainMenu
 ## Reference to options menu
 @export var options_menu: OptionsMenu
 
+@onready var play_button: Button = $CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/PlayButton
+
 
 func _ready() -> void:
 	assert(options_menu, "Must drag OptionsMenu reference onto MainMenu")
+	# # Start with play button selected (for controller navigation support)
+	# play_button.grab_focus.call_deferred()
 
 
 ## Called when the Play button inside the MainMenu is pressed.

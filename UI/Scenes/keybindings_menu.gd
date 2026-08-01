@@ -31,7 +31,7 @@ func _load_keybindings_from_settings() -> void:
 		else:
 			Console.print_warning("Not clearing existing in-editor keymaps while in DEVELOPER_MODE")
 			# TODO make keybindings config file use array for each to support multiple keymaps
-			# 	   (nice to have anyway but required for simultaneous keyboard + gamepad support)
+			#	   (nice to have anyway but required for simultaneous keyboard + gamepad support)
 		InputMap.action_add_event(action, keybindings[action])
 		if action == "interact":
 			InteractionManager.set_base_text() # update in-game label for interact prompt
