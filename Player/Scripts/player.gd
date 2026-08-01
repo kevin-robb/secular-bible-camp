@@ -17,7 +17,10 @@ var alive := true
 var stunned := false
 ## Whether currently has a dialog box [not yet implemented for Player]
 var talking := false
-## Whether currently firing toward mouse cursor (used to flip animations to walk backwards)
+## Whether fire button is currently held (used to slow movement speed)
+var fire_button_held := false
+## Whether currently firing toward mouse cursor (button held AND including cooldown)
+## (used to flip animations to walk backwards)
 var using_action := false
 ## [Optional] Animation to play while using the currently-selected action
 var current_action_anim: String

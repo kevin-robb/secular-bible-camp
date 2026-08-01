@@ -1,6 +1,5 @@
-extends Node
-
 class_name MenuScenesManager
+extends Node
 
 @export var initial_menu: Control
 signal switch_active_scene(cur_scene: MenuBase, new_scene: MenuBase)

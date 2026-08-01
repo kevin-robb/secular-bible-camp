@@ -1,7 +1,6 @@
-extends Control
-
 ## Base class for all menus to give a simple interface for toggling them on/off
 class_name MenuBase
+extends Control
 
 ## Reference to highest level Node that manages all menus
 @export var active_scene_manager: MenuScenesManager

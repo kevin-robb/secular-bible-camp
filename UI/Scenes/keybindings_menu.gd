@@ -1,6 +1,5 @@
-extends MenuBase
-
 class_name KeybindingsMenu
+extends MenuBase
 
 const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keybindings_menu_input_button.tscn")
 @onready var action_list: VBoxContainer = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList

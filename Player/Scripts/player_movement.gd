@@ -39,7 +39,7 @@ func _ready() -> void:
 func on_max_speed_change(max_speed_increase: float) -> void:
 	max_speed += max_speed_increase
 	if max_speed_increase < 0:
-		# don't let max speed become negative or zero (or so small it's basically zero) 
+		# don't let max speed become negative or zero (or so small it's basically zero)
 		max_speed = max(max_speed, 0.1)
 
 
@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		# TODO Do not allow changing direction during dash
 		target_speed *= dash_speed_mult
 	# Move slower while shooting
-	if Input.is_action_pressed("primary_fire"):
+	if player.fire_button_held:
 		target_speed *= 0.5
 	# Apply any changes to velocity (acceleration limit)
 	velocity = velocity.move_toward(input_direction * target_speed, (1.0 / acceleration_time) * delta * target_speed)

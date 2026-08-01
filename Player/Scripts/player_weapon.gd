@@ -37,15 +37,25 @@ func _ready() -> void:
 	assert(weapon_manager)
 
 
+# func _input(event: InputEvent) -> void:  # does not allow holding the button
 func _physics_process(_delta: float) -> void:
+	if DisplayManager.console_is_open:
+		return
 	if !player.alive: # || player.crafting:
 		return
+	# Check fire from any input scheme
+	# var fire_mouse = event.is_action_pressed("primary_fire_to_mouse_cursor")
+	# var fire_non_mouse = event.is_action_pressed("primary_fire_non_mouse")
+	var fire_mouse = Input.is_action_pressed("primary_fire_to_mouse_cursor")
+	var fire_non_mouse = Input.is_action_pressed("primary_fire_non_mouse")
+	player.fire_button_held = fire_mouse or fire_non_mouse
+
 	# For a weapon with negligible cooldown time, constantly advertise when the action is pressed.
 	if !has_cooldown:
-		player.using_action = Input.is_action_pressed("primary_fire")
+		player.using_action = player.fire_button_held
 
 	# If weapon has non-infinite-ammo, deduct one; action is skipped if no ammo left
-	if Input.is_action_pressed("primary_fire") && !is_cooldown && weapon_manager.spend_ammo(stats.ammo_type):
+	if player.fire_button_held && !is_cooldown && weapon_manager.spend_ammo(stats.ammo_type):
 		# For a weapon with non-negligible cooldown, prevent telling other classes we're
 		# using an action when we press the button before it's off cooldown.
 		if has_cooldown:
@@ -58,26 +68,25 @@ func _physics_process(_delta: float) -> void:
 			# Spawn a bullet and give it a rotation based on the angle between the firing position and the cursor's position.
 			# The bullet will use this rotation to decide its direction.
 			var angle_to_cursor: float
-			match GlobalSettings.INPUT_SCHEME:
-				GlobalSettings.INPUT_SCHEMES.KEYBOARD_AND_MOUSE:
-					# For Mouse+Keyboard, cursor = mouse position
-					angle_to_cursor = (get_global_mouse_position() - player.global_position).angle()
-				GlobalSettings.INPUT_SCHEMES.GAMEPAD:
-					# For Controller, need to project direction based on Right-stick aiming
-					# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
-					var aim_vec: Vector2 = Input.get_vector("weapon_aim_left", "weapon_aim_right", "weapon_aim_up", "weapon_aim_down")
-					if aim_vec != Vector2.ZERO:
-						angle_to_cursor = aim_vec.angle()
+			if fire_mouse:
+				# For Mouse+Keyboard, cursor = mouse position
+				angle_to_cursor = (get_global_mouse_position() - player.global_position).angle()
+			elif fire_non_mouse:
+				# For Controller, need to project direction based on Right-stick aiming
+				# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
+				var aim_vec: Vector2 = Input.get_vector("weapon_aim_left", "weapon_aim_right", "weapon_aim_up", "weapon_aim_down")
+				if aim_vec != Vector2.ZERO:
+					angle_to_cursor = aim_vec.angle()
+				else:
+					# Pressed fire button without holding right stick; use direction of motion instead
+					var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+					if move_vec != Vector2.ZERO:
+						angle_to_cursor = move_vec.angle()
 					else:
-						# Pressed fire button without holding right stick; use direction of motion instead
-						var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-						if move_vec != Vector2.ZERO:
-							angle_to_cursor = move_vec.angle()
-						else:
-							# Pressed fire button without holding left or right stick; use last known direction
-							angle_to_cursor = last_attack_angle
-				_:
-					assert(false, "Unsupported input scheme")
+						# Pressed fire button without holding left or right stick; use last known direction
+						angle_to_cursor = last_attack_angle
+				# _:
+				#	assert(false, "Unsupported input scheme")
 			# Save the angle in case we need it next time
 			last_attack_angle = angle_to_cursor
 			# Apply angular innacuracy of weapon

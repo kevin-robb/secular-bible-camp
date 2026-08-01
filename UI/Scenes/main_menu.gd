@@ -1,5 +1,5 @@
-extends MenuBase
 class_name MainMenu
+extends MenuBase
 
 ## Reference to options menu
 @export var options_menu: OptionsMenu

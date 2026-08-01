@@ -1,9 +1,8 @@
-extends CanvasLayer
-
 ## HUD elements for the player, e.g., inventory, crafting, stats, upgrades, time, active weapon
 class_name PlayerHUD
+extends CanvasLayer
 
-@onready var day_night_cycle_ui: Control = $/FullScreenWidth/DayNightCycleUI
+@onready var day_night_cycle_ui: Control = $FullScreenWidth/DayNightCycleUI
 @onready var inventory_display: InventoryDisplay = $FullScreenWidth/InventoryControl/InventoryDisplay
 @onready var crafting_menu: CraftingMenu = $CraftingMenu
 @onready var label_fps: Label = $FullScreenWidth/Label_FPS

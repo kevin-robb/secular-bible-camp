@@ -1,5 +1,5 @@
-extends MenuBase
 class_name OptionsMenu
+extends MenuBase
 
 ## Reference to keybindings menu
 @export var keybindings_menu: KeybindingsMenu

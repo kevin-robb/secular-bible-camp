@@ -1,6 +1,5 @@
-extends MenuBase
-
 class_name PauseMenu
+extends MenuBase
 
 ## Reference to options menu
 @export var options_menu: OptionsMenu
