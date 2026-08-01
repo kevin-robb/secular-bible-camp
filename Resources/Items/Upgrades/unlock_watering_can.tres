@@ -21,6 +21,6 @@ type = 1
 item_name = "Watering Can"
 sprite = SubResource("AtlasTexture_jvlvd")
 description = "New weapon unlocked!
-[{next_weapon}] to change active weapon"
+Scroll or D-Pad Up/Down to change active weapon"
 unique = true
 upgrade_strategy = SubResource("Resource_jdftr")

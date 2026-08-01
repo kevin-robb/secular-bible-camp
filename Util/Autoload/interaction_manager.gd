@@ -18,6 +18,8 @@ func set_base_text() -> void:
 	var events: Array = InputMap.action_get_events("interact")
 	var interact_key: String = "-" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
 	base_text = "[" + interact_key + "] "
+	# TODO fix dynamic text replacement later
+	base_text = "[E / A] "
 
 
 func register_area(area: InteractionArea) -> void:

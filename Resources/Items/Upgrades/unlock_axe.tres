@@ -21,6 +21,6 @@ type = 1
 item_name = "Axe"
 sprite = SubResource("AtlasTexture_45a7x")
 description = "New weapon unlocked!
-[{next_weapon}] to change active weapon"
+Scroll or D-Pad Up/Down to change active weapon"
 unique = true
 upgrade_strategy = SubResource("Resource_ixv1r")
