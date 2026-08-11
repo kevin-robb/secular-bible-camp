@@ -222,7 +222,7 @@ func _ready() -> void:
 			c.tile_set.set_physics_layer_collision_mask(0, 0)
 
 	player = get_tree().get_first_node_in_group("player")
-	canvas_modulate_day_night_cycle.visible = true
+	canvas_modulate_day_night_cycle.reset()
 	#main_game_node = get_tree().root.get_child(-1)
 	# get size of camera window in tiles
 	CAMERA_CENTER_PX = get_viewport().get_visible_rect().get_center()
@@ -253,6 +253,8 @@ func clear_and_generate_world() -> void:
 	# do the world resetting and regenerating
 	clear_world()
 	generate_world()
+	# reset the screen tint
+	canvas_modulate_day_night_cycle.reset()
 	# put the player back at 0,0
 	player.global_position = Vector2(0, 0)
 	# re-enable the player's processes

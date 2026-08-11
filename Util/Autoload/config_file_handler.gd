@@ -35,7 +35,7 @@ func _ready() -> void:
 		config.set_value("input", "input_scheme", DEFAULT_OPTIONS["input_scheme"])
 		config.save(SETTINGS_FILE_PATH)
 		init_keybinding_config()
-		print("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
+		Console.print_line("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
 	else:
 		config.load(SETTINGS_FILE_PATH)
 
