@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var label_fps: Label = $FullScreenWidth/Label_FPS
 @onready var stats_menu_display: StatsMenuDisplay = $FullScreenWidth/StatsMenuDisplay
 @onready var active_weapon_display: ActiveWeaponDisplay = $FullScreenWidth/ActiveWeaponDisplay
+@onready var upgrades_display: UpgradesDisplay = $FullScreenWidth/UpgradesDisplayControl
 
 var crafting: bool:
 	get():
@@ -59,4 +60,5 @@ func toggle_pause(toggle_on: bool = true) -> void:
 	stats_menu_display.visible = not toggle_on
 	active_weapon_display.visible = not toggle_on
 	label_fps.visible = not toggle_on
-	day_night_cycle_ui.visible = not toggle_on # TODO it stays visible
+	day_night_cycle_ui.visible = not toggle_on
+	upgrades_display.visible = not toggle_on

@@ -1,3 +1,4 @@
+class_name UpgradesDisplay
 extends Control
 
 ## Scene defining a single upgrade's display slot

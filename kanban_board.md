@@ -22,15 +22,11 @@ kanban-plugin: basic
 
 ## Features
 
-- [ ] [[hjkl to aim shooting]]
+- [ ] [[Axe break fences]]
 
-- [ ] [[different firing sound per weapon]] <br>chomp sound for eating <br>swing sound for axe <br>etc
-
-- [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" and tint the screen red
+- [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" or "rip and tear" and tint the screen red
 
 - [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world
-
-- [ ] [[Axe can break fences]]
 
 - [ ] [[Board boat, drive around]]
 
@@ -85,6 +81,10 @@ kanban-plugin: basic
 - [ ] [[footstep sounds]] <br>different for grass vs water
 
 ## Done
+
+- [ ] [[different firing sound per weapon]] <br>chomp sound for eating <br>swing sound for axe <br>etc
+
+- [ ] [[hjkl to aim shooting]]
 
 - [ ] [[more commands]] <br>set time, speedup time, set rain, play specific songs
 
