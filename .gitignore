@@ -19,6 +19,7 @@ mono_crash.*.json
 *.x86_64
 *.exe
 *.out
+bin/
 
 # Extra files created for scripts
 *.uid
