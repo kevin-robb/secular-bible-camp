@@ -108,12 +108,12 @@ func _physics_process(_delta: float) -> void:
 			spawned_bullet.global_position = player.global_position + Vector2(stats.spawn_dist_from_player, 0).rotated(angle_to_cursor)
 			spawned_bullet.rotation = angle_to_cursor
 
-			# Apply all built-in weapon upgrades to the spawned bullet
+			# Apply all built-in weapon effects to the spawned bullet/melee-area
 			for strategy: BaseBulletStrategy in stats.starting_upgrades:
 				strategy.apply_upgrade(spawned_bullet)
 
 			if spawned_bullet is Bullet:
-				# Apply all player-level upgrades to the spawned bullet
+				# Apply all currently-held upgrades to the spawned bullet
 				for strategy: BaseBulletStrategy in UpgradeManager.bullet_upgrades:
 					strategy.apply_upgrade(spawned_bullet)
 

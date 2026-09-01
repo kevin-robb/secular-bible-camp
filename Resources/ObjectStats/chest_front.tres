@@ -28,4 +28,3 @@ interactible = true
 interact_behavior = 1
 interaction_area = SubResource("CircleShape2D_eqg60")
 interact_loot_table = ExtResource("1_6q44b")
-metadata/_custom_type_script = "uid://bvyl0cxseohm"

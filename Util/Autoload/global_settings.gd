@@ -6,7 +6,7 @@ static var DEVELOPER_MODE: bool = false
 ## Whether to boot straight into the game when DEVELOPER_MODE is on
 static var DEV_SKIP_MAIN_MENU: bool = false
 ## Whether the game will capture focus during gameplay
-static var WIN_CAPTURE_FOCUS: bool = true
+static var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
 static var SCREENSHOTS_DIR: String = "user://screenshots"
 
