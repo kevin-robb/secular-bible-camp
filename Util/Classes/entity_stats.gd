@@ -66,7 +66,7 @@ enum INTERACT_BEHAVIOR {
 @export_range(1, 5, 1, "or_greater") var width_in_tiles: int = 1
 var size_in_tiles: Vector2i:
 	get:
-		return Vector2i(height_in_tiles, width_in_tiles)
+		return Vector2i(width_in_tiles, height_in_tiles)
 ## Whether the entity has floor physics collision
 @export var has_collision: bool = true
 ## Whether the entity blocks the player from moving through it (adds layer 8 / Walls)

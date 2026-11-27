@@ -42,6 +42,11 @@ var death_anim_offset: Vector2
 ## Flag set once interaction is done to prevent its loot table from triggering again
 var interact_loot_table_triggered: bool = false
 
+## Optional grid footprint assigned by WorldGeneration so occupancy updates on death
+var world_grid: WorldGrid
+var grid_cell: Vector2i = Vector2i.ZERO
+var grid_size: Vector2i = Vector2i.ZERO
+
 var _is_ready: bool = false
 var _stats_initialized: bool = false
 var _setup_done: bool = false
@@ -240,6 +245,9 @@ func on_death() -> void:
 		floor_collision.set_deferred("disabled", true)
 	if is_instance_valid(interaction_area):
 		interaction_area.queue_free()
+	if world_grid and grid_size != Vector2i.ZERO:
+		world_grid.free_area(grid_cell, grid_size)
+		grid_size = Vector2i.ZERO
 	if stats.death_loot_table:
 		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):

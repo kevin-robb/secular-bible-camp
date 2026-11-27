@@ -47,6 +47,13 @@ func get_distance_to_player() -> float:
 	return player.global_position.distance_to(entity.global_position)
 
 
+func get_world_grid() -> WorldGrid:
+	var world_gen: Node = get_tree().get_first_node_in_group("world_generation")
+	if world_gen:
+		return world_gen.get("world_grid") as WorldGrid
+	return null
+
+
 func on_damaged(attack: Attack) -> void:
 	if not entity.stats.can_move or not entity.alive:
 		return

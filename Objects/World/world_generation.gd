@@ -1,8 +1,6 @@
 class_name WorldGeneration
 extends Node
 
-#@onready var tile_map_layer_grass: TileMapLayer = $"../TileMapLayer_Grass"
-#@onready var tile_map_layer_fences: TileMapLayer = $"../TileMapLayer_Fences"
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../CanvasModulate_DayNightCycle"
 @onready var enemy_spawner: EnemySpawner = $"../EnemySpawner"
 var level_transition_anim_player: AnimationPlayer
@@ -10,6 +8,7 @@ var level_transition_anim_player: AnimationPlayer
 ##### TILE MAP LAYERS #####
 @onready var sprout_lands_tile_map: Node2D = $"../Background/SproutLandsTileMap"
 @onready var tile_map_layer_grass: TileMapLayer = $"../Background/SproutLandsTileMap/Grass"
+@onready var tile_map_layer_dark_grass: TileMapLayer = $"../Background/SproutLandsTileMap/DarkGrass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../Background/SproutLandsTileMap/Fence"
 @onready var tile_map_layer_stone: TileMapLayer = $"../Background/SproutLandsTileMap/Stone"
 @onready var tile_map_layer_water: TileMapLayer = $"../Background/SproutLandsTileMap/Water"
@@ -44,226 +43,123 @@ var player: Player
 
 ## Location of camera center, in pixel coordinates (i.e., half screen size)
 var CAMERA_CENTER_PX: Vector2i
-## Size of tileset tiles in pixels, e.g., 16
+## Size of tileset tiles in pixels, e.g., 16x16
 var TILESIZE_PX: Vector2i
 ## Location of camera center, in tiles
 var CAMERA_CENTER_TLS: Vector2i
-## Area visible at any one time, in tiles, which is smaller than CAMERA_CENTER_TLS
-var VISIBLE_AREA_TLS: Vector2i
+## Half-extents of the natural island landmass in tiles
+var ISLAND_RADIUS_TLS: Vector2i = Vector2i(28, 20)
 ## Larger area full of water on the outskirts
 var WATER_AREA_TLS: Vector2i
 
+## Unified world grid storing ground materials, object occupancy, biomes, and A* walkability
+var world_grid: WorldGrid
+## StaticBody2D holding shoreline water colliders so the player/entities cannot walk onto water
+var _water_collision_body: StaticBody2D
 
-## Wrapper class for more semantic Map access.
-class Map:
-	## Map is 2D, but is stretched to 1d for easier storage
-	var map_1d: Array[bool]
-	var rows: int
-	var cols: int
-	var half_rows: int
-	var half_cols: int
-	var possible_spawn_cells: Array[Vector2i] # precomputed list of all possible cells an object can spawn on
-
-
-	## Init map with all false. Cells will be set true to denote occupied.
-	func _init(size: Vector2i) -> void:
-		map_1d = []
-		rows = size.x
-		cols = size.y
-		@warning_ignore("integer_division")
-		half_rows = rows / 2
-		@warning_ignore("integer_division")
-		half_cols = cols / 2
-		map_1d.resize(rows * cols)
-		map_1d.fill(false)
-		# populate possible spawn cells
-		possible_spawn_cells = []
-		@warning_ignore("integer_division")
-		for r in range(-half_rows + 2, half_rows - 1):
-			@warning_ignore("integer_division")
-			for c in range(-half_cols + 2, half_cols - 1):
-				possible_spawn_cells.append(Vector2i(r, c))
-		# immediately mark area around the player's spawn as occupied so we don't end up spawning stuck in a tree
-		# TODO this still doesn't seem to work...
-		set_occ_in_area(Vector2i(-1, -1), Vector2i(3, 3))
-
-
-	## Reset map by setting all cells back to false.
-	func reset() -> void:
-		map_1d.fill(false)
-
-
-	## Access using shifted tile coords. where 0,0 is at the center, so
-	## r in [-rows/2, rows/2], and c in [-cols/2, cols/2]
-	## When checking if occupied, also return true if out of bounds
-	func occ_at(r: int, c: int) -> bool:
-		var r_trans: int = r + half_rows
-		var c_trans: int = c + half_cols
-		if r_trans < 0 or r_trans >= rows or c_trans < 0 or c_trans >= cols:
-			#print("out of bounds: ", r, ", ", c)
-			return true
-		return map_1d[r_trans * cols + c_trans]
-
-
-	## Set the value of a cell
-	func set_val(r: int, c: int, val: bool) -> void:
-		var r_trans: int = r + half_rows
-		var c_trans: int = c + half_cols
-		if r_trans < 0 or r_trans >= rows or c_trans < 0 or c_trans >= cols:
-			return
-		map_1d[r_trans * cols + c_trans] = val
-
-
-	## Set a cell as occupied
-	func set_occ(r: int, c: int) -> void:
-		set_val(r, c, true)
-
-
-	## Check if there are any occupied cells in a given area
-	## @param pos (r,c) to check
-	## @param size_tls (height,width) of area
-	## @note if size_tls > (1,1), pos is the top-left cell
-	func occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1, 1)) -> bool:
-		var r: int = pos.x
-		var c: int = pos.y
-		var h: int = size_tls.x
-		var w: int = size_tls.y
-		for dr in range(0, h):
-			for dc in range(0, w):
-				if occ_at(r + dr, c + dc):
-					return true
-		return false
-
-
-	## Stamp a region as occupied
-	## @param pos (r,c) to check
-	## @param size_tls (height,width) of area
-	## @note if size_tls > (1,1), pos is the top-left cell
-	func set_occ_in_area(pos: Vector2i, size_tls: Vector2i = Vector2i(1, 1)) -> void:
-		var r: int = pos.x
-		var c: int = pos.y
-		var h: int = size_tls.x
-		var w: int = size_tls.y
-		for dr in range(0, h):
-			for dc in range(0, w):
-				set_occ(r + dr, c + dc)
-
-
-	## Find a random region of free cells of the given size.
-	## size_tls: size of free area needed (default 1x1), to avoid overlap with other objects and map edges.
-	##           if size > (1,1), returned coord will be for top-left of area.
-	## mark_occ: whether to mark the area as occupied before returning.
-	## returns coords of chosen cell, or ZERO if failed.
-	## Note this assumes ZERO will never be a valid spawn location.
-	func get_random_free_cell(size_tls: Vector2i = Vector2i(1, 1), mark_occ: bool = true) -> Vector2i:
-		var pos_valid: bool = false
-		var attempts: int = 5
-		var pos_tls: Vector2i
-		# Try to generate a random valid position
-		while not pos_valid and attempts > 0:
-			pos_tls = possible_spawn_cells.pick_random()
-			# occupancy check will automatically handle necessary edge buffer
-			pos_valid = not occ_in_area(pos_tls, size_tls)
-			attempts -= 1
-		if not pos_valid:
-			#print("Reached max attempts trying to find random free cell, giving up")
-			return Vector2i.ZERO
-		if mark_occ:
-			# Mark the region occupied
-			set_occ_in_area(pos_tls, size_tls)
-		return pos_tls
-
-## Map is defined as 2D bool array, where true = occupied.
-## This allows disconnected spawners to still avoid overlap.
-var MAP_GRASS: Map
-var MAP_WATER: Map
-
-## Possible object keys and their chances to spawn at a random tile
-var OBJ_WEIGHTS: Dictionary[String, float] = {
-	"None": 0.0, # will be set to 1.0 - sum of other weights
-	"Tree": 0.1,
-	"OrangeTree": 0.01,
-	"RockPile": 0.01,
-	"Pebble": 0.02,
-	"SmallStump": 0.02,
-	"ChestFront": 0.001,
-	"ChestSide": 0.001,
-	#"PicnicBasket" : 0.001,  # only on blanket
-}
-var obj_keys: Array[String]
-var obj_weights: PackedFloat32Array
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
-## Spawn densities of non-interactive decoration sprites.
-## We will attempt to spawn decor on this ratio of total free cells of specified type.
-const GRASS_DECORATION_DENSITY: float = 0.1
-const WATER_DECORATION_DENSITY: float = 0.1
+## Spawn densities of non-interactive decoration sprites on remaining free cells
+const GRASS_DECORATION_DENSITY: float = 0.12
+const WATER_DECORATION_DENSITY: float = 0.08
 
-## Number of enemies to spawn on grass tiles
+## Number of enemies to spawn on walkable land tiles
 const NUM_ENEMIES_TO_SPAWN: int = 20
+
+## Biome-specific object weights (remaining probability up to 1.0 leaves cell empty)
+const BIOME_OBJECT_WEIGHTS: Dictionary = {
+	WorldGrid.Biome.FOREST: {
+		"Tree": 0.28,
+		"OrangeTree": 0.05,
+		"SmallStump": 0.04,
+		"Pebble": 0.01,
+		"ChestFront": 0.002,
+		"ChestSide": 0.002,
+	},
+	WorldGrid.Biome.MEADOW: {
+		"Tree": 0.012,
+		"OrangeTree": 0.006,
+		"SmallStump": 0.012,
+		"Pebble": 0.015,
+		"RockPile": 0.004,
+		"ChestFront": 0.001,
+		"ChestSide": 0.001,
+	},
+	WorldGrid.Biome.ROCKY: {
+		"RockPile": 0.14,
+		"Pebble": 0.14,
+		"Tree": 0.005,
+		"ChestFront": 0.003,
+		"ChestSide": 0.003,
+	},
+	WorldGrid.Biome.CLEARING: {
+		"SmallStump": 0.015,
+		"Pebble": 0.015,
+		"OrangeTree": 0.005,
+		"ChestFront": 0.002,
+	},
+}
 
 
 func _ready() -> void:
 	assert(level_transition_anim_player, "Must set MainGame.level_transition_anim_player before add_child")
-	var total_weight: float = 0.0
-	for w: float in OBJ_WEIGHTS.values():
-		total_weight += w
-	assert(total_weight <= 1.0, "Object spawn rates must sum to <= 1")
-	# assign remaining weight to None
-	OBJ_WEIGHTS["None"] = 1.0 - total_weight
-	# save final arrays to use for sampling
-	obj_keys = OBJ_WEIGHTS.keys()
-	obj_weights = (OBJ_WEIGHTS.values())
+	add_to_group("world_generation")
+	rng.randomize()
 
-	# set the physics collision for all layers
+	# Set physics collision layer 8 (Walls) for any tile layers that use physics
 	for c in sprout_lands_tile_map.get_children(true):
 		if c is TileMapLayer and c.tile_set.get_physics_layers_count() > 0:
 			c.tile_set.set_physics_layer_collision_layer(0, 128)
 			c.tile_set.set_physics_layer_collision_mask(0, 0)
 
+	# Keep water purely visual because grass shoreline tiles overlap water edges;
+	# _water_collision_body enforces physical shoreline boundaries on actual WATER cells.
+	tile_map_layer_water.collision_enabled = false
+
+	# Ensure ground overlay layers (DarkGrass, Soil, Stone) draw above base Grass and below Path
+	sprout_lands_tile_map.move_child(tile_map_layer_dark_grass, tile_map_layer_grass.get_index() + 1)
+	sprout_lands_tile_map.move_child(tile_map_layer_soil, tile_map_layer_grass.get_index() + 1)
+	sprout_lands_tile_map.move_child(tile_map_layer_stone, tile_map_layer_grass.get_index() + 1)
+
+	_water_collision_body = StaticBody2D.new()
+	_water_collision_body.name = "WaterCollision"
+	_water_collision_body.collision_layer = 128
+	_water_collision_body.collision_mask = 0
+	sprout_lands_tile_map.add_child(_water_collision_body)
+
 	player = get_tree().get_first_node_in_group("player")
 	canvas_modulate_day_night_cycle.reset()
-	#main_game_node = get_tree().root.get_child(-1)
-	# get size of camera window in tiles
+
 	CAMERA_CENTER_PX = get_viewport().get_visible_rect().get_center()
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
 	@warning_ignore("integer_division")
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
-	@warning_ignore("integer_division")
-	VISIBLE_AREA_TLS = CAMERA_CENTER_TLS / 2
 	WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
-	# init the world map
-	MAP_GRASS = Map.new(CAMERA_CENTER_TLS)
-	MAP_WATER = Map.new(WATER_AREA_TLS)
-	# clear anything done manually in the editor
+
+	@warning_ignore("integer_division")
+	var half_water: Vector2i = WATER_AREA_TLS / 2
+	var world_bounds := Rect2i(-half_water, WATER_AREA_TLS + Vector2i.ONE)
+	world_grid = WorldGrid.new(world_bounds, TILESIZE_PX)
+
 	clear_world()
-	# generate the initial world
 	generate_world()
-	# fade in from black
 	level_transition_anim_player.play_backwards("fade_out")
 
 
 ## Reset the world to a fresh random state
 func clear_and_generate_world() -> void:
-	# disable player's processes so enemies can't kill player while it fades to black
 	player.process_mode = Node.PROCESS_MODE_DISABLED
-	# fade to black, wait before doing anything
 	level_transition_anim_player.play("fade_out")
 	await level_transition_anim_player.animation_finished
-	# do the world resetting and regenerating
 	clear_world()
 	generate_world()
-	# reset the screen tint
 	canvas_modulate_day_night_cycle.reset()
-	# put the player back at 0,0
-	player.global_position = Vector2(0, 0)
-	# re-enable the player's processes
+	player.global_position = Vector2.ZERO
 	player.process_mode = Node.PROCESS_MODE_INHERIT
-	# fade back from black, don't wait
 	level_transition_anim_player.play_backwards("fade_out")
 
 
-## Reset all tile layers and clear the world
+## Reset all tile layers, world grid, water colliders, and spawned entities
 func clear_world() -> void:
 	for c in $"..".get_children(true):
 		if c is TileMapLayer:
@@ -271,163 +167,399 @@ func clear_world() -> void:
 	for c in sprout_lands_tile_map.get_children(true):
 		if c is TileMapLayer:
 			c.clear()
+	for c in _water_collision_body.get_children():
+		c.queue_free()
 	for c in main_game_node.get_children():
 		if c is Entity or c is ItemDrop:
 			c.call_deferred("queue_free")
 	for c in get_tree().root.get_children():
 		if c is AoEDamage:
 			c.call_deferred("queue_free")
-	MAP_GRASS.reset()
-	MAP_WATER.reset()
+	world_grid.reset()
 	enemy_spawner.reset(main_game_node)
 
-#var fence_cells: Array[Vector2i] = []
-#func _process(_delta: float) -> void:
-#if randf() < 0.01 and not fence_cells.is_empty():
-## remove a fence
-#var cell: Vector2i = fence_cells.pick_random()
-#tile_map_layer_fences.set_cell(cell, -1)
-## TODO this does remove it, but does not update the neighbors' connection sprites
-## TODO now how to detect when a particular tile was hit with the axe
 
-
-## Generate tiles for the world, and randomly place objects and level transition
+## Generate a natural landmass, pseudo-biomes, terrain tiles, non-overlapping objects, and enemies
 func generate_world() -> void:
-	###### TILES ######
-	var grass_cells: Array[Vector2i] = []
-	var fence_cells: Array[Vector2i] = []
-	var water_cells: Array[Vector2i] = []
+	_generate_landmass()
+	_assign_biomes()
+	_paint_terrain_layers()
+	_build_water_collision()
 
-	@warning_ignore("integer_division")
-	var HALF_WATER_AREA_TLS: Vector2i = WATER_AREA_TLS / 2
-	for r in range(-HALF_WATER_AREA_TLS.x, HALF_WATER_AREA_TLS.x + 1):
-		for c in range(-HALF_WATER_AREA_TLS.y, HALF_WATER_AREA_TLS.y + 1):
-			var cell: Vector2i = Vector2i(r, c)
-			water_cells.append(cell) # Water behind all cells
-			# On or inside border gets grass, otherwise water
-			if abs(r) <= VISIBLE_AREA_TLS.x and abs(c) <= VISIBLE_AREA_TLS.y:
-				grass_cells.append(cell)
-				# Border rows/cols get fence (on top of grass)
-				if abs(r) == VISIBLE_AREA_TLS.x or abs(c) == VISIBLE_AREA_TLS.y:
-					fence_cells.append(cell)
-				#elif randf() <= 0.01:  # random fence posts to look like tree stumps
-				## TODO also spawn one of these on a tree's location when it's chopped down?
-				#fence_cells.append(cell)
+	# Reserve a 3x3 area around player spawn (0, 0) as soft-occupied so objects never spawn on the player,
+	# while remaining walkable for pathfinding.
+	world_grid.occupy_area(Vector2i(-1, -1), Vector2i(3, 3), WorldGrid.OccupancyType.SOFT)
 
-	# assign cells and generate tilemap, including collision
-	# TODO MAP_GRASS.possible_spawn_cells is basically the same as grass_cells plus a border
-	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
-	tile_map_layer_grass.set_cells_terrain_connect(grass_cells, 0, 0)
-	tile_map_layer_fences.set_cells_terrain_connect(fence_cells, 0, 0)
+	###### LANDMARKS ######
+	_spawn_object_in_biomes("Well", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
+	if rng.randf() < 0.25:
+		_spawn_object_in_biomes("ChickenCoop", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
+	_spawn_object_in_biomes("PicnicBlanket", [WorldGrid.Biome.MEADOW], 1)
+	_spawn_object_in_biomes("Workbench", [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
+	_spawn_shoreline_boat()
 
-	###### OBJECTS ######
-	# spawn the level transition
-	spawn_obj_at_rand_pos("Well")
-	# maybe spawn a chicken coop
-	if randf() < 0.2:
-		spawn_obj_at_rand_pos("ChickenCoop")
-	if randf() < 1.0:
-		spawn_obj_at_rand_pos("PicnicBlanket")
-	if randf() < 1.0:
-		spawn_obj_at_rand_pos("Workbench")
+	###### BIOME OBJECTS ######
+	var shuffled_land: Array[Vector2i] = world_grid.land_cells.duplicate()
+	_shuffle_cells(shuffled_land)
+	for cell in shuffled_land:
+		_spawn_biome_object_at(cell)
 
-	# spawn docked boat on the south corner
-	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x + 2, VISIBLE_AREA_TLS.y + 1)
-	MAP_WATER.set_occ_in_area(boat_cell, OBJECT_STATS["Boat"].size_in_tiles) # block off this spot
-	var obj: Entity = ENTITY_SCENE.instantiate()
-	obj.stats = OBJECT_STATS["Boat"]
-	obj.global_position = boat_cell * TILESIZE_PX
-	main_game_node.add_child.call_deferred(obj)
-
-	# randomly spawn trees, chests, etc
-	for cell in MAP_GRASS.possible_spawn_cells:
-		spawn_rand_obj_at_pos(cell)
-
-	# decorations on land
-	@warning_ignore("narrowing_conversion")
-	var NUM_GRASS_DECORATIONS_TO_SPAWN: int = GRASS_DECORATION_DENSITY * MAP_GRASS.possible_spawn_cells.size()
-	#for pos_tls in MAP_GRASS.possible_spawn_cells:  # uncomment to fill all possible cells, for testing. (also disable previous spawn_obj_ calls above)
-	#if MAP_GRASS.occ_in_area(pos_tls): continue
-	for _i: int in range(NUM_GRASS_DECORATIONS_TO_SPAWN):
-		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
-		if pos_tls == Vector2i.ZERO:
-			continue # failed to find a valid cell
-		var atlas_coord := Vector2i(randi_range(0, 6), randi_range(0, 16))
-		tile_map_layer_objects.set_cell(pos_tls, 0, atlas_coord)
-
-	# decorations out on the water
-	@warning_ignore("integer_division")
-	MAP_WATER.set_occ_in_area(Vector2i.ZERO - CAMERA_CENTER_TLS / 2, CAMERA_CENTER_TLS + Vector2i(1, 1)) # block out middle area where there is not water
-	@warning_ignore("narrowing_conversion")
-	var NUM_WATER_DECORATIONS_TO_SPAWN: int = WATER_DECORATION_DENSITY * MAP_WATER.possible_spawn_cells.size()
-	#for pos_tls in MAP_WATER.possible_spawn_cells:  # uncomment to fill all possible cells, for testing.
-	#if MAP_WATER.occ_in_area(pos_tls): continue
-	for _i in range(NUM_WATER_DECORATIONS_TO_SPAWN):
-		var pos_tls: Vector2i = MAP_WATER.get_random_free_cell()
-		if pos_tls == Vector2i.ZERO:
-			continue # failed to find a valid cell
-		var atlas_coord := Vector2i(randi_range(0, 13), randi_range(0, 2))
-		tile_map_layer_objects.set_cell(pos_tls, 3, atlas_coord)
+	###### DECORATIONS ######
+	_spawn_land_decorations()
+	_spawn_water_decorations()
 
 	###### ENEMIES ######
-	# keep track of actual spawn locations to catch bugs for spawning enemies on top of each other
-	var spawned_enemy_positions: Array[Vector2i] = []
-	for _i in range(NUM_ENEMIES_TO_SPAWN):
-		# check occupied so we don't spawn 2 enemies on top of each other, the collision freaks out
-		var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell()
-		if pos_tls == Vector2i.ZERO:
-			continue # failed to find a valid cell
-		var pos_px: Vector2i = pos_tls * TILESIZE_PX
-		assert(pos_px not in spawned_enemy_positions, "Attempting to spawn on enemy on top of another")
-		spawned_enemy_positions.append(pos_px)
-		enemy_spawner.spawn_random_enemy(pos_px)
+	_spawn_enemies()
 
 
-## Spawn an object of the given type at the given location
-## @param obj_key: Key in OBJECT_STATS
-## @param pos_tls: Position as int coords on MAP_GRASS
-func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i) -> void:
+func _create_noise(frequency: float, octaves: int) -> FastNoiseLite:
+	var noise := FastNoiseLite.new()
+	noise.seed = rng.randi()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = frequency
+	noise.fractal_octaves = octaves
+	return noise
+
+
+## Build an organic connected landmass around (0, 0) using radial falloff + noise
+func _generate_landmass() -> void:
+	var island_noise: FastNoiseLite = _create_noise(0.055, 3)
+	var pad := Vector2i(8, 8)
+	var min_x: int = max(world_grid.bounds.position.x + 2, -ISLAND_RADIUS_TLS.x - pad.x)
+	var max_x: int = min(world_grid.bounds.end.x - 3, ISLAND_RADIUS_TLS.x + pad.x)
+	var min_y: int = max(world_grid.bounds.position.y + 2, -ISLAND_RADIUS_TLS.y - pad.y)
+	var max_y: int = min(world_grid.bounds.end.y - 3, ISLAND_RADIUS_TLS.y + pad.y)
+
+	var raw_land: Dictionary = {}
+	for y in range(min_y, max_y + 1):
+		for x in range(min_x, max_x + 1):
+			var nx: float = float(x) / float(ISLAND_RADIUS_TLS.x)
+			var ny: float = float(y) / float(ISLAND_RADIUS_TLS.y)
+			var radial_dist: float = sqrt(nx * nx + ny * ny)
+			var elevation: float = 1.0 - radial_dist + island_noise.get_noise_2d(x, y) * 0.45
+			if radial_dist < 0.25 or elevation > 0.0:
+				raw_land[Vector2i(x, y)] = true
+
+	# Smooth 1-tile jagged protrusions and tiny interior puddles for clean auto-tiling
+	var smoothed: Dictionary = raw_land.duplicate()
+	for cell: Vector2i in raw_land.keys():
+		if cell.length_squared() <= 4:
+			continue
+		if _count_ortho_neighbors(raw_land, cell) < 2:
+			smoothed.erase(cell)
+	for y in range(min_y, max_y + 1):
+		for x in range(min_x, max_x + 1):
+			var cell := Vector2i(x, y)
+			if not smoothed.has(cell) and _count_ortho_neighbors(smoothed, cell) >= 3:
+				smoothed[cell] = true
+
+	# Keep only the main island connected to (0, 0) via BFS
+	var visited: Dictionary = {}
+	var queue: Array[Vector2i] = [Vector2i.ZERO]
+	visited[Vector2i.ZERO] = true
+	var head: int = 0
+	while head < queue.size():
+		var cur: Vector2i = queue[head]
+		head += 1
+		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var nxt: Vector2i = cur + dir
+			if smoothed.has(nxt) and not visited.has(nxt):
+				visited[nxt] = true
+				queue.append(nxt)
+
+	for cell: Vector2i in visited.keys():
+		world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+		world_grid.land_cells.append(cell)
+
+	# Cache inland cells (all 8 neighbors are land) to keep biome overlays & large landmarks off the shoreline
+	for cell in world_grid.land_cells:
+		if _are_all_neighbors_land(visited, cell):
+			world_grid.inland_cells.append(cell)
+
+
+func _count_ortho_neighbors(cell_set: Dictionary, cell: Vector2i) -> int:
+	var count: int = 0
+	for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		if cell_set.has(cell + dir):
+			count += 1
+	return count
+
+
+func _are_all_neighbors_land(cell_set: Dictionary, cell: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if dx == 0 and dy == 0:
+				continue
+			if not cell_set.has(Vector2i(cell.x + dx, cell.y + dy)):
+				return false
+	return true
+
+
+## Assign pseudo-biomes and ground materials across land cells using 2D noise
+func _assign_biomes() -> void:
+	var moisture_noise: FastNoiseLite = _create_noise(0.075, 2)
+	var rock_noise: FastNoiseLite = _create_noise(0.09, 2)
+
+	var inland_lookup: Dictionary = {}
+	for cell in world_grid.inland_cells:
+		inland_lookup[cell] = true
+
+	for cell in world_grid.land_cells:
+		var dist_from_origin: float = Vector2(cell).length()
+		# Keep spawn hub and coastal rim as meadow grass
+		if dist_from_origin <= 3.5 or not inland_lookup.has(cell):
+			world_grid.set_biome(cell, WorldGrid.Biome.MEADOW)
+			world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+			continue
+
+		var m: float = moisture_noise.get_noise_2d(cell.x, cell.y)
+		var r: float = rock_noise.get_noise_2d(cell.x, cell.y)
+
+		if r > 0.22 and dist_from_origin > 5.0:
+			world_grid.set_biome(cell, WorldGrid.Biome.ROCKY)
+			if r > 0.28:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.STONE)
+			else:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+		elif m > 0.08:
+			world_grid.set_biome(cell, WorldGrid.Biome.FOREST)
+			if m > 0.14:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.DARK_GRASS)
+			else:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+		elif m < -0.22:
+			world_grid.set_biome(cell, WorldGrid.Biome.CLEARING)
+			if m < -0.28:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.SOIL)
+			else:
+				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+		else:
+			world_grid.set_biome(cell, WorldGrid.Biome.MEADOW)
+			world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+
+
+## Paint TileMapLayers from the underlying WorldGrid ground materials
+func _paint_terrain_layers() -> void:
+	var water_cells: Array[Vector2i] = []
+	var dark_grass_cells: Array[Vector2i] = []
+	var soil_cells: Array[Vector2i] = []
+	var stone_cells: Array[Vector2i] = []
+
+	for y in range(world_grid.bounds.position.y, world_grid.bounds.end.y):
+		for x in range(world_grid.bounds.position.x, world_grid.bounds.end.x):
+			var cell := Vector2i(x, y)
+			water_cells.append(cell)
+			match world_grid.get_ground(cell):
+				WorldGrid.GroundMaterial.DARK_GRASS:
+					dark_grass_cells.append(cell)
+				WorldGrid.GroundMaterial.SOIL:
+					soil_cells.append(cell)
+				WorldGrid.GroundMaterial.STONE:
+					stone_cells.append(cell)
+
+	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
+	if not world_grid.land_cells.is_empty():
+		tile_map_layer_grass.set_cells_terrain_connect(world_grid.land_cells, 0, 0)
+	if not dark_grass_cells.is_empty():
+		tile_map_layer_dark_grass.set_cells_terrain_connect(dark_grass_cells, 0, 1)
+	if not soil_cells.is_empty():
+		tile_map_layer_soil.set_cells_terrain_connect(soil_cells, 0, 1)
+	if not stone_cells.is_empty():
+		tile_map_layer_stone.set_cells_terrain_connect(stone_cells, 0, 1)
+
+
+## Build merged rectangle colliders for water cells near the shoreline (within 3 tiles of land)
+func _build_water_collision() -> void:
+	var near_water: Dictionary = {}
+	for land_cell in world_grid.land_cells:
+		for dy in range(-3, 4):
+			for dx in range(-3, 4):
+				var candidate := Vector2i(land_cell.x + dx, land_cell.y + dy)
+				if world_grid.is_in_bounds(candidate) and world_grid.is_water(candidate):
+					near_water[candidate] = true
+
+	var rows: Dictionary = {}
+	for cell: Vector2i in near_water.keys():
+		if not rows.has(cell.y):
+			rows[cell.y] = []
+		rows[cell.y].append(cell.x)
+
+	for y: int in rows.keys():
+		var xs: Array = rows[y]
+		xs.sort()
+		var run_start: int = xs[0]
+		var run_prev: int = xs[0]
+		for i in range(1, xs.size()):
+			if xs[i] == run_prev + 1:
+				run_prev = xs[i]
+			else:
+				_add_water_span_collider(run_start, run_prev, y)
+				run_start = xs[i]
+				run_prev = xs[i]
+		_add_water_span_collider(run_start, run_prev, y)
+
+
+func _add_water_span_collider(x_start: int, x_end: int, y: int) -> void:
+	var span_tiles: int = x_end - x_start + 1
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(span_tiles * TILESIZE_PX.x, TILESIZE_PX.y)
+	var col := CollisionShape2D.new()
+	col.shape = shape
+	col.position = Vector2(
+		(x_start + span_tiles * 0.5) * TILESIZE_PX.x,
+		(y + 0.5) * TILESIZE_PX.y,
+	)
+	_water_collision_body.add_child(col)
+
+
+## Spawn an object of the given type at top-left cell pos_tls, registering its occupancy in WorldGrid.
+func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bool = true) -> Entity:
 	assert(obj_key in OBJECT_STATS.keys())
 	if obj_key == "None":
-		return # spawn nothing
-	if pos_tls == Vector2i.ZERO:
-		return # failed to find a valid cell
+		return null
+	var stats: EntityStats = OBJECT_STATS[obj_key]
+	var size_tls: Vector2i = stats.size_in_tiles
+	var occ_type: WorldGrid.OccupancyType = WorldGrid.OccupancyType.SOLID if stats.has_collision else WorldGrid.OccupancyType.SOFT
+
+	if register_occupancy:
+		world_grid.occupy_area(pos_tls, size_tls, occ_type)
+
 	var obj: Entity = ENTITY_SCENE.instantiate()
-	obj.stats = OBJECT_STATS[obj_key]
-	# global position will be center of object, while pos_tls is the top-left. so, need to correct
-	@warning_ignore("integer_division")
-	var obj_center_tls: Vector2 = pos_tls + ((obj.stats.size_in_tiles - Vector2i(1, 1)) / 2)
-	obj.global_position = obj_center_tls * Vector2(TILESIZE_PX)
-	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5 # perturb position randomly
-	if obj_key == "PicnicBlanket":
-		spawn_obj_at_pos("PicnicBasket", obj_center_tls) # spawn a basket on it
+	obj.stats = stats
+	obj.global_position = world_grid.footprint_to_world_center(pos_tls, size_tls)
+	# Small visual jitter within the tile footprint for 1x1 objects so grid occupancy stays accurate
+	if size_tls == Vector2i.ONE:
+		obj.global_position += Vector2(rng.randf_range(-2.0, 2.0), rng.randf_range(-2.0, 2.0))
+	if occ_type == WorldGrid.OccupancyType.SOLID:
+		obj.world_grid = world_grid
+		obj.grid_cell = pos_tls
+		obj.grid_size = size_tls
+
 	if obj.stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_game_node.add_child.call_deferred(obj)
 
+	if obj_key == "PicnicBlanket":
+		@warning_ignore("integer_division")
+		var basket_cell: Vector2i = pos_tls + (size_tls - Vector2i.ONE) / 2
+		spawn_obj_at_pos("PicnicBasket", basket_cell, true)
 
-## Spawn an object of the given type randomly on the map.
-## @param obj_key: Key in OBJECT_STATS
-func spawn_obj_at_rand_pos(obj_key: String) -> void:
+	return obj
+
+
+## Spawn a landmark object in one of the preferred biomes with non-overlapping margin
+func _spawn_object_in_biomes(obj_key: String, preferred_biomes: Array[WorldGrid.Biome], margin: int = 0) -> void:
 	var size_tls: Vector2i = OBJECT_STATS[obj_key].size_in_tiles
-	var pos_tls: Vector2i = MAP_GRASS.get_random_free_cell(size_tls)
-	spawn_obj_at_pos(obj_key, pos_tls)
+	var pos_tls: Vector2i = world_grid.get_random_free_land_cell(size_tls, rng, preferred_biomes, margin)
+	if pos_tls == world_grid.invalid_cell():
+		pos_tls = world_grid.get_random_free_land_cell(size_tls, rng, [], 0)
+	if pos_tls != world_grid.invalid_cell():
+		spawn_obj_at_pos(obj_key, pos_tls)
 
 
-## Randomly sample an object (or more likely, nothing) on the given location
-## @param pos_tls: Position as int coords on MAP_GRASS. If already occupied, does nothing.
-## @return bool: whether an object was successfully spawned
-func spawn_rand_obj_at_pos(pos_tls: Vector2i) -> bool:
-	#if MAP_GRASS.occ_at(pos_tls.x, pos_tls.y): return false
-	# Randomly sample an object
-	var obj_key: String = obj_keys[rng.rand_weighted(obj_weights)]
-	if obj_key == "None":
-		return false # spawn nothing
-	# Check if position works for this object's size
-	if MAP_GRASS.occ_in_area(pos_tls, OBJECT_STATS[obj_key].size_in_tiles):
-		print("failed to spawn ", obj_key, " at ", pos_tls, " since map area is not free")
+## Dock the boat on a coastal water tile adjacent to land and place a wooden dock tile leading to it
+func _spawn_shoreline_boat() -> void:
+	var boat_size: Vector2i = OBJECT_STATS["Boat"].size_in_tiles
+	var best_water_cell: Vector2i = world_grid.invalid_cell()
+	var best_shore_cell: Vector2i = world_grid.invalid_cell()
+	var best_score: float = -1e9
+
+	for land_cell in world_grid.land_cells:
+		var water_cell := Vector2i(land_cell.x, land_cell.y + 1)
+		if not world_grid.can_place_area(water_cell, boat_size, false):
+			continue
+		# Prefer southern coastline near center-east for familiar placement
+		var score: float = float(land_cell.y) * 2.0 - abs(float(land_cell.x)) * 0.25 + rng.randf() * 2.0
+		if score > best_score:
+			best_score = score
+			best_water_cell = water_cell
+			best_shore_cell = land_cell
+
+	if best_water_cell == world_grid.invalid_cell():
+		return
+
+	spawn_obj_at_pos("Boat", best_water_cell)
+	if world_grid.is_land(best_shore_cell):
+		world_grid.set_ground(best_shore_cell, WorldGrid.GroundMaterial.PATH)
+		tile_map_layer_path.set_cells_terrain_connect([best_shore_cell], 0, 0)
+
+
+## Sample a biome-appropriate object at cell, guaranteeing zero overlap via WorldGrid
+func _spawn_biome_object_at(cell: Vector2i) -> bool:
+	if not world_grid.is_free(cell):
 		return false
-	spawn_obj_at_pos(obj_key, pos_tls)
-	# Mark the location as occupied
-	MAP_GRASS.set_occ_in_area(pos_tls, OBJECT_STATS[obj_key].size_in_tiles)
+	var biome: WorldGrid.Biome = world_grid.get_biome(cell)
+	var weights_dict: Dictionary = BIOME_OBJECT_WEIGHTS.get(biome, BIOME_OBJECT_WEIGHTS[WorldGrid.Biome.MEADOW])
+	var obj_key: String = _sample_weighted_object(weights_dict)
+	if obj_key == "None":
+		return false
+
+	var size_tls: Vector2i = OBJECT_STATS[obj_key].size_in_tiles
+	if not world_grid.can_place_area(cell, size_tls, true):
+		return false
+
+	spawn_obj_at_pos(obj_key, cell)
 	return true
+
+
+func _sample_weighted_object(weights_dict: Dictionary) -> String:
+	var roll: float = rng.randf()
+	var accum: float = 0.0
+	for key: String in weights_dict.keys():
+		accum += float(weights_dict[key])
+		if roll < accum:
+			return key
+	return "None"
+
+
+func _spawn_land_decorations() -> void:
+	@warning_ignore("narrowing_conversion")
+	var target_count: int = GRASS_DECORATION_DENSITY * world_grid.land_cells.size()
+	for _i in range(target_count):
+		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
+		if pos_tls == world_grid.invalid_cell():
+			continue
+		var ground := world_grid.get_ground(pos_tls)
+		# Skip stone/path tiles for grass flower decor
+		if ground == WorldGrid.GroundMaterial.STONE or ground == WorldGrid.GroundMaterial.PATH:
+			continue
+		world_grid.occupy_area(pos_tls, Vector2i.ONE, WorldGrid.OccupancyType.SOFT)
+		var atlas_coord := Vector2i(rng.randi_range(0, 6), rng.randi_range(0, 16))
+		tile_map_layer_objects.set_cell(pos_tls, 0, atlas_coord)
+
+
+func _spawn_water_decorations() -> void:
+	@warning_ignore("narrowing_conversion")
+	var target_count: int = WATER_DECORATION_DENSITY * world_grid.bounds.get_area() * 0.25
+	var attempts: int = 0
+	var spawned: int = 0
+	while spawned < target_count and attempts < target_count * 3:
+		attempts += 1
+		var x: int = rng.randi_range(world_grid.bounds.position.x + 2, world_grid.bounds.end.x - 3)
+		var y: int = rng.randi_range(world_grid.bounds.position.y + 2, world_grid.bounds.end.y - 3)
+		var pos_tls := Vector2i(x, y)
+		if not world_grid.can_place_area(pos_tls, Vector2i.ONE, false, 1):
+			continue
+		world_grid.occupy_area(pos_tls, Vector2i.ONE, WorldGrid.OccupancyType.SOFT)
+		var atlas_coord := Vector2i(rng.randi_range(0, 13), rng.randi_range(0, 2))
+		tile_map_layer_objects.set_cell(pos_tls, 3, atlas_coord)
+		spawned += 1
+
+
+func _spawn_enemies() -> void:
+	var spawned_enemy_cells: Dictionary = {}
+	for _i in range(NUM_ENEMIES_TO_SPAWN):
+		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
+		if pos_tls == world_grid.invalid_cell() or spawned_enemy_cells.has(pos_tls):
+			continue
+		spawned_enemy_cells[pos_tls] = true
+		var pos_px := Vector2i(world_grid.cell_to_world_center(pos_tls))
+		enemy_spawner.spawn_random_enemy(pos_px)
+
+
+func _shuffle_cells(arr: Array[Vector2i]) -> void:
+	for i in range(arr.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var tmp: Vector2i = arr[i]
+		arr[i] = arr[j]
+		arr[j] = tmp

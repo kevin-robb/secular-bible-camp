@@ -1,6 +1,18 @@
 extends EntityState
 
+const PATH_RECALC_INTERVAL: float = 0.2
+const WAYPOINT_REACHED_DIST: float = 6.0
+
 var direction: Vector2
+var _path: PackedVector2Array = PackedVector2Array()
+var _path_index: int = 0
+var _recalc_timer: float = 0.0
+
+
+func enter() -> void:
+	_path = PackedVector2Array()
+	_path_index = 0
+	_recalc_timer = 0.0
 
 
 func physics_process_state(delta: float) -> void:
@@ -10,13 +22,29 @@ func physics_process_state(delta: float) -> void:
 		transitioned.emit(self, "idle")
 		return
 
-	if !direction || entity.current_speed >= 0:
-		direction = player.global_position - entity.global_position
-
-	var distance: float = direction.length()
-	if distance > entity.stats.chase_radius:
+	var to_player: Vector2 = player.global_position - entity.global_position
+	var distance_to_player: float = to_player.length()
+	if distance_to_player > entity.stats.chase_radius:
 		transitioned.emit(self, "wander")
 		return
+
+	if !direction or entity.current_speed >= 0:
+		var target_pos: Vector2 = player.global_position
+		_recalc_timer -= delta
+		if _recalc_timer <= 0.0:
+			_recalc_timer = PATH_RECALC_INTERVAL
+			var world_grid: WorldGrid = get_world_grid()
+			if world_grid:
+				_path = world_grid.get_path_world(entity.global_position, player.global_position)
+				_path_index = 1 if _path.size() > 1 else 0
+
+		if not _path.is_empty() and distance_to_player > 20.0:
+			while _path_index < _path.size() - 1 and entity.global_position.distance_to(_path[_path_index]) <= WAYPOINT_REACHED_DIST:
+				_path_index += 1
+			if _path_index < _path.size() - 1:
+				target_pos = _path[_path_index]
+
+		direction = target_pos - entity.global_position
 
 	var accel_time: float = entity.stats.acceleration_time if entity.current_speed >= 0 else entity.stats.knockback_recovery_time
 	var acceleration_step: float = entity.stats.chase_speed * (1.0 / accel_time) * delta
@@ -26,9 +54,12 @@ func physics_process_state(delta: float) -> void:
 
 	entity.current_speed = move_toward(entity.current_speed, target_speed, acceleration_step)
 
-	entity.velocity = direction.normalized() * entity.current_speed
+	if direction.length_squared() > 0.0001:
+		entity.velocity = direction.normalized() * entity.current_speed
+	else:
+		entity.velocity = Vector2.ZERO
 
-	if distance <= entity.stats.follow_radius:
+	if distance_to_player <= entity.stats.follow_radius:
 		entity.velocity = Vector2.ZERO
 
 	entity.move_and_slide()
