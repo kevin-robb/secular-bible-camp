@@ -1,0 +1,302 @@
+@tool
+class_name Entity
+extends CharacterBody2D
+## Unified scene script for mobile creatures/enemies and static/interactive world objects.
+
+signal interaction_triggered()
+
+## The main stats for this entity.
+## Setter allows live editing of Entity instances in the editor.
+@export var stats: EntityStats:
+	set(value):
+		if stats and stats.changed.is_connected(update_from_stats):
+			stats.changed.disconnect(update_from_stats)
+		stats = value
+		if stats:
+			stats.changed.connect(update_from_stats)
+		if is_inside_tree() and _is_ready:
+			update_from_stats()
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hitbox: Hitbox = $Hitbox
+@onready var hitbox_collision: CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var health: Health = $Health
+@onready var health_bar: HealthBar = $HealthBar
+@onready var floor_collision: CollisionShape2D = $FloorCollision
+@onready var interaction_area: InteractionArea = $InteractionArea
+@onready var interaction_area_collision: CollisionShape2D = $InteractionArea/CollisionShape2D
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var entity_animation: EntityAnimation = $EntityAnimation
+@onready var state_machine: EntityStateMachine = $EntityStateMachine
+
+## Whether this entity is "alive"; set to false after killed, broken, or disappeared on interaction
+var alive: bool = true
+var stunned: bool = false
+var aggro: bool = false
+var talking: bool = false
+var current_speed: float = 0.0
+
+## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
+var death_anim_offset: Vector2
+## Flag set once interaction is done to prevent its loot table from triggering again
+var interact_loot_table_triggered: bool = false
+
+var _is_ready: bool = false
+var _stats_initialized: bool = false
+var _setup_done: bool = false
+
+
+func _enter_tree() -> void:
+	# Prepare per-instance stats and visual/audio fields before child _ready() runs
+	if not Engine.is_editor_hint() and stats and not _stats_initialized:
+		_initialize_runtime_stats()
+
+
+func _initialize_runtime_stats() -> void:
+	randomize()
+	var runtime_stats: EntityStats = stats.duplicate(true)
+	runtime_stats.setup()
+	stats = runtime_stats
+	_stats_initialized = true
+	var sprite := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if sprite and stats.sprite_frames:
+		sprite.sprite_frames = stats.sprite_frames
+	var health_node := get_node_or_null("Health") as Health
+	if health_node and stats.hurt_sound_key:
+		health_node.hurt_sound_key = stats.hurt_sound_key
+
+
+func _ready() -> void:
+	assert(stats or Engine.is_editor_hint(), "Must set EntityStats")
+	_is_ready = true
+	if stats:
+		update_from_stats()
+
+
+## Apply the current stats to this scene instance
+func update_from_stats() -> void:
+	if not stats:
+		return
+	if is_instance_valid(animated_sprite_2d) and stats.sprite_frames:
+		animated_sprite_2d.sprite_frames = stats.sprite_frames
+	if is_instance_valid(floor_collision):
+		floor_collision.shape = stats.floor_collision_area
+		floor_collision.position = stats.floor_collision_area_position
+	if is_instance_valid(hitbox_collision):
+		hitbox_collision.shape = stats.hitbox_area
+		hitbox_collision.position = stats.hitbox_area_position
+	if is_instance_valid(interaction_area_collision):
+		interaction_area_collision.shape = stats.interaction_area
+		interaction_area_collision.position = stats.interaction_area_position
+	if is_instance_valid(hurtbox_collision):
+		hurtbox_collision.shape = stats.hurtbox_area
+		hurtbox_collision.position = stats.hurtbox_area_position
+	if is_instance_valid(animated_sprite_2d):
+		animated_sprite_2d.position = stats.sprite_frames_position
+
+	if not Engine.is_editor_hint() and not _setup_done:
+		setup_from_stats()
+
+
+## Set fields in current EntityStats based on changes in this scene (editor only)
+func update_stats_from_editor() -> void:
+	if not stats:
+		return
+	if is_instance_valid(animated_sprite_2d):
+		stats.sprite_frames_position = animated_sprite_2d.position
+	if is_instance_valid(floor_collision):
+		stats.floor_collision_area_position = floor_collision.position
+	if is_instance_valid(hitbox_collision):
+		stats.hitbox_area_position = hitbox_collision.position
+	if is_instance_valid(interaction_area_collision):
+		stats.interaction_area_position = interaction_area_collision.position
+	if is_instance_valid(hurtbox_collision):
+		stats.hurtbox_area_position = hurtbox_collision.position
+
+
+func _process(_delta: float) -> void:
+	if stats and Engine.is_editor_hint():
+		update_stats_from_editor()
+
+
+## One-time runtime setup after setting stats, skipped in editor
+func setup_from_stats() -> void:
+	if _setup_done:
+		return
+	if not _stats_initialized:
+		_initialize_runtime_stats()
+	_setup_done = true
+
+	z_index = stats.z_index
+	collision_layer = 132 if stats.blocks_player else 4
+	death_anim_offset = stats.death_anim_offset
+
+	if stats.sprite_frames:
+		animated_sprite_2d.sprite_frames = stats.sprite_frames.duplicate(true)
+	animated_sprite_2d.modulate = Color("ffffff")
+	animated_sprite_2d.rotation = 0.0
+
+	if not stats.can_move and stats.flip_sprite_randomly and randf() < 0.5:
+		animated_sprite_2d.flip_h = true
+		animated_sprite_2d.offset.x *= -1
+		death_anim_offset.x *= -1
+
+	if is_instance_valid(hitbox_collision):
+		hitbox_collision.disabled = false
+
+	if stats.breakable:
+		if is_instance_valid(health_bar):
+			health_bar.self_modulate = Color(1.0, 0.0, 0.0) if stats.do_contact_damage else Color(0.0, 1.0, 0.0)
+	else:
+		if is_instance_valid(health):
+			health.queue_free()
+		if is_instance_valid(health_bar):
+			health_bar.queue_free()
+
+	if stats.respond_aggro_group != "None":
+		add_to_group(stats.respond_aggro_group)
+
+	aggro = stats.can_move and stats.do_contact_damage and stats.player_response == EntityStats.PLAYER_RESPONSE.CHASE
+
+	if stats.interactible:
+		interaction_area.interact = Callable(self, "_on_interact")
+		if stats.interact_text:
+			interaction_area.action_name = stats.interact_text
+		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
+			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
+			interaction_area.use_only_for_proximity = true
+	else:
+		interaction_area.queue_free()
+
+	if not stats.has_collision:
+		floor_collision.queue_free()
+
+	var can_aggro: bool = stats.aggro_on_hit or stats.respond_aggro_group != "None"
+	if stats.do_contact_damage:
+		stats.follow_radius = 0.0
+		hurtbox.disabled = false
+	elif can_aggro and stats.hurtbox_area != null:
+		hurtbox.disabled = true
+	else:
+		hurtbox.queue_free()
+
+	if not stats.can_move:
+		if is_instance_valid(entity_animation):
+			entity_animation.queue_free()
+		if stats.interact_behavior != EntityStats.INTERACT_BEHAVIOR.TALK and is_instance_valid(state_machine):
+			state_machine.queue_free()
+		if stats.pick_random_static_idle_frame and animated_sprite_2d.sprite_frames.has_animation("idle"):
+			while animated_sprite_2d.sprite_frames.get_frame_count("idle") > 1:
+				var rmv_frame: int = randi_range(0, animated_sprite_2d.sprite_frames.get_frame_count("idle") - 1)
+				animated_sprite_2d.sprite_frames.remove_frame("idle", rmv_frame)
+		animated_sprite_2d.play("idle")
+
+
+## Make this entity aggressive to the player, unless it is too far away from the originally damaged aggressor
+func enable_aggro(aggressor_position: Vector2) -> void:
+	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius:
+		return
+	aggro = true
+	stats.do_contact_damage = true
+	stats.player_response = EntityStats.PLAYER_RESPONSE.CHASE
+	if is_instance_valid(health_bar):
+		health_bar.self_modulate = health_bar.color
+	if is_instance_valid(hurtbox):
+		hurtbox.disabled = false
+	stats.follow_radius = 0.0
+	stats.chase_radius = 1.5 * stats.aggro_radius
+	stats.detection_radius = stats.aggro_radius
+
+
+## Called by Hitbox when damaged
+func on_damaged(_attack: Attack) -> void:
+	if stats.trigger_aggro_group != "None":
+		get_tree().call_group(stats.trigger_aggro_group, "enable_aggro", global_position)
+	elif stats.aggro_on_hit and (not stats.do_contact_damage or stats.player_response == EntityStats.PLAYER_RESPONSE.IGNORE):
+		enable_aggro(global_position)
+
+	if stats.interact_behavior in [
+		EntityStats.INTERACT_BEHAVIOR.NONE,
+		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT,
+		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR,
+	]:
+		_play_interact_anim()
+
+
+## Called by Health when hp reaches 0, OR on interact if set to disappear after interaction
+func on_death() -> void:
+	if not alive:
+		return
+	alive = false
+	if is_instance_valid(hurtbox):
+		hurtbox.disabled = true
+	if is_instance_valid(hitbox):
+		hitbox.set_deferred("disabled", true)
+	if is_instance_valid(hitbox_collision):
+		hitbox_collision.set_deferred("disabled", true)
+	if is_instance_valid(floor_collision):
+		floor_collision.set_deferred("disabled", true)
+	if is_instance_valid(interaction_area):
+		interaction_area.queue_free()
+	if stats.death_loot_table:
+		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.speed_scale = 1.0
+		animated_sprite_2d.offset += death_anim_offset
+		animated_sprite_2d.play("death")
+		await animated_sprite_2d.animation_finished
+	if not is_inside_tree():
+		return
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(queue_free)
+	tween.play()
+
+
+## Trigger a one-time drop from the interact_loot_table (if exists)
+func _trigger_interact_loot_table() -> void:
+	if stats.interact_loot_table and not interact_loot_table_triggered:
+		interact_loot_table_triggered = true
+		stats.interact_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+
+
+## Play "interact" animation, wait for it to finish, and play "interact_done" if present
+## @return whether "interact_done" was played at the end
+func _play_interact_anim() -> bool:
+	if animated_sprite_2d.animation == "interact_done":
+		return false
+	if is_instance_valid(interaction_area):
+		interaction_area.queue_free()
+	elif stats.interactible:
+		return false
+	_trigger_interact_loot_table()
+	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
+		animated_sprite_2d.play("interact")
+		await animated_sprite_2d.animation_finished
+		if animated_sprite_2d.sprite_frames.has_animation("interact_done"):
+			animated_sprite_2d.play("interact_done")
+			return true
+	return false
+
+
+func _on_interact() -> void:
+	match stats.interact_behavior:
+		EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
+			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
+			player_hud.toggle_crafting_menu(true)
+		EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+			interaction_triggered.emit()
+		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT:
+			_trigger_interact_loot_table()
+			await _play_interact_anim()
+		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:
+			_trigger_interact_loot_table()
+			await _play_interact_anim()
+			on_death()
+		EntityStats.INTERACT_BEHAVIOR.TALK:
+			if is_instance_valid(state_machine) and state_machine.current_state and not talking:
+				state_machine.current_state.on_interact()
+		_:
+			assert(false, "Unhandled interact_behavior: " + str(stats.interact_behavior))

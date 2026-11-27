@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://cfvo8scj05qub"]
+
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="1_xbw2s"]
+[ext_resource type="Texture2D" uid="uid://cpsoxxldgjufu" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
+size = Vector2(10.0002, 27.9999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypagi"]
+size = Vector2(30, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ru30"]
+radius = 22.65
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsflo"]
+atlas = ExtResource("2_ooa6w")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbd5k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsflo")
+}],
+"loop": true,
+"name": &"interact",
+"speed": 5.0
+}]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_xbw2s")
+sprite_frames = SubResource("SpriteFrames_pbd5k")
+sprite_frames_position = Vector2(0, -10)
+flip_sprite_randomly = true
+width_in_tiles = 2
+blocks_player = true
+floor_collision_area = SubResource("RectangleShape2D_6tbxr")
+floor_collision_area_position = Vector2(0, -1)
+hitbox_area = SubResource("RectangleShape2D_ypagi")
+hitbox_area_position = Vector2(0, -6)
+hurtbox_area_position = Vector2(0, -6)
+interactible = true
+interact_behavior = 5
+interaction_area = SubResource("CircleShape2D_6ru30")
+interact_text = "do some work?"
+metadata/_custom_type_script = "uid://b2ndid1c72ti5"

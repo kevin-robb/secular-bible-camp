@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 	@warning_ignore("unreachable_code")
 	var items = [player]
 	for node in get_tree().root.get_children():
-		if node is Enemy or node is BreakableObject:
+		if node is Entity:
 			node.z_index = 2
 			node.z_as_relative = false
 			node.y_sort_enabled = true

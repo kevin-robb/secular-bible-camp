@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://vsfga1tg7850"]
+
+[ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_6r883"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="4_jq70i"]
+[ext_resource type="Texture2D" uid="uid://cfedvomyjnebb" path="res://Art/sprout_lands_sprites_premium_pack/objects/boats.png" id="5_g0sfg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q5a2h"]
+radius = 2.0
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5a2h"]
+size = Vector2(28, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pailu"]
+size = Vector2(36, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmkd4"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jned"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7wtj"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(0, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r148l"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(48, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0ju4"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(0, 64, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwhee"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(48, 64, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n2sp"]
+atlas = ExtResource("5_g0sfg")
+region = Rect2(96, 64, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wtj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmkd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jned")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7wtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r148l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0ju4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwhee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n2sp")
+}],
+"loop": true,
+"name": &"interact",
+"speed": 1.0
+}]
+
+[resource]
+script = ExtResource("4_jq70i")
+sprite_frames = SubResource("SpriteFrames_s7wtj")
+sprite_frames_position = Vector2(0, -6)
+width_in_tiles = 2
+blocks_player = true
+floor_collision_area = SubResource("CapsuleShape2D_q5a2h")
+floor_collision_area_position = Vector2(-2, 1)
+hitbox_area = SubResource("RectangleShape2D_q5a2h")
+hitbox_area_position = Vector2(-1, -4)
+hurtbox_area_position = Vector2(0, -6)
+interactible = true
+interact_behavior = 2
+interaction_area = SubResource("RectangleShape2D_pailu")
+interaction_area_position = Vector2(-1, -3.5)
+interact_text = "board?"
+interact_loot_table = ExtResource("1_6r883")
+metadata/_custom_type_script = "uid://b2ndid1c72ti5"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://chtlku3uac0f5"]
+
+[ext_resource type="Texture2D" uid="uid://37w5jkd8vlr3" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_blue.png" id="1_xm1ne"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="2_deq7v"]
+[ext_resource type="Texture2D" uid="uid://irlw66dh0de2" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_brown.png" id="2_gv27a"]
+[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Resources/SpriteFrames/chicken.tres" id="3_m8xrb"]
+[ext_resource type="Texture2D" uid="uid://cnbplt8btwkxa" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_default.png" id="3_x0jq3"]
+[ext_resource type="Texture2D" uid="uid://blxyjvlaqdxen" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_green.png" id="4_f66os"]
+[ext_resource type="Texture2D" uid="uid://bpu84uxpjnrmi" path="res://Art/sprout_lands_sprites_premium_pack/animals/chicken/chicken_red.png" id="5_e23y4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_floor"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 8.0
+
+[resource]
+script = ExtResource("2_deq7v")
+name = &"chicken"
+id = 1
+sprite_frames = ExtResource("3_m8xrb")
+atlas_texture_variants = Array[Texture2D]([ExtResource("1_xm1ne"), ExtResource("2_gv27a"), ExtResource("3_x0jq3"), ExtResource("4_f66os"), ExtResource("5_e23y4")])
+floor_collision_area = SubResource("CapsuleShape2D_floor")
+floor_collision_area_position = Vector2(0, 8)
+hitbox_area = SubResource("CircleShape2D_hitbox")
+max_health = 5.0
+hurt_sound_key = "EnemyHurt"
+hurtbox_area = SubResource("CircleShape2D_hurtbox")
+hurtbox_area_position = Vector2(0, 3)
+crit_chance = 0.1
+can_move = true
+player_response = 1
+aggro_on_hit = true
+trigger_aggro_group = "Chickens"
+respond_aggro_group = "Chickens"
+chase_speed_mean = 90.0
+wander_speed_mean = 30.0
+wander_speed_variation = 10.0
+detection_radius = 50.0
+chase_radius = 100.0

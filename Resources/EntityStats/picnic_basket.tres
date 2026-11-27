@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://cjc5w08cq8v4a"]
+
+[ext_resource type="Script" uid="uid://cb2qot4knrd1" path="res://Util/Items/item_roll.gd" id="1_emb5i"]
+[ext_resource type="Resource" uid="uid://dh63n501xqc6x" path="res://Resources/Items/Materials/orange.tres" id="2_emb5i"]
+[ext_resource type="Resource" uid="uid://bkljb81eqonm4" path="res://Resources/Items/Upgrades/health_up.tres" id="2_yqc7v"]
+[ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="4_35ox8"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="5_sfrb5"]
+[ext_resource type="Texture2D" uid="uid://cj2px3x8ekonu" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_basket.png" id="6_xbe0e"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_emb5i"]
+radius = 3.0
+height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yqc7v"]
+radius = 7.0
+
+[sub_resource type="Resource" id="Resource_yqc7v"]
+script = ExtResource("1_emb5i")
+item = ExtResource("2_emb5i")
+weight = 0.3
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_hc1ct"]
+script = ExtResource("1_emb5i")
+item = ExtResource("2_yqc7v")
+weight = 0.7
+metadata/_custom_type_script = "uid://bay81awffhdv4"
+
+[sub_resource type="Resource" id="Resource_emb5i"]
+script = ExtResource("4_35ox8")
+item_rolls = Array[ExtResource("1_emb5i")]([SubResource("Resource_yqc7v"), SubResource("Resource_hc1ct")])
+metadata/_custom_type_script = "uid://woegck7rl0l3"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_emb5i"]
+radius = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8qtp"]
+atlas = ExtResource("6_xbe0e")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kxfji"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8qtp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("5_sfrb5")
+sprite_frames = SubResource("SpriteFrames_kxfji")
+sprite_frames_position = Vector2(0, -2)
+flip_sprite_randomly = true
+blocks_player = true
+floor_collision_area = SubResource("CapsuleShape2D_emb5i")
+hitbox_area = SubResource("CircleShape2D_yqc7v")
+hitbox_area_position = Vector2(0, -2)
+max_health = 5.0
+interactible = true
+interact_behavior = 2
+interaction_area = SubResource("CircleShape2D_emb5i")
+interaction_area_position = Vector2(0, -1)
+interact_text = "raid?"
+interact_loot_table = SubResource("Resource_emb5i")
+metadata/_custom_type_script = "uid://b2ndid1c72ti5"

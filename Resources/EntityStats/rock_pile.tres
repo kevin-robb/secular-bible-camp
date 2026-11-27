@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://bx67wqm045m5a"]
+
+[ext_resource type="Script" uid="uid://cb2qot4knrd1" path="res://Util/Items/item_roll.gd" id="1_a5sgb"]
+[ext_resource type="Resource" uid="uid://br1e6826mf6w2" path="res://Resources/Items/Materials/rock.tres" id="2_c0iih"]
+[ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="4_yamfp"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="5_vr3ho"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="6_uac5q"]
+
+[sub_resource type="Resource" id="Resource_qutyj"]
+script = ExtResource("1_a5sgb")
+item = ExtResource("2_c0iih")
+count_max = 4
+weight = 1.0
+
+[sub_resource type="Resource" id="Resource_a5sgb"]
+script = ExtResource("4_yamfp")
+item_rolls = Array[ExtResource("1_a5sgb")]([SubResource("Resource_qutyj")])
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a5sgb"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c0iih"]
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_c0iih"]
+script = ExtResource("1_a5sgb")
+item = ExtResource("2_c0iih")
+metadata/_custom_type_script = "uid://cb2qot4knrd1"
+
+[sub_resource type="Resource" id="Resource_hccox"]
+script = ExtResource("4_yamfp")
+item_rolls = Array[ExtResource("1_a5sgb")]([SubResource("Resource_c0iih")])
+metadata/_custom_type_script = "uid://cibkj4rrjfq2l"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tbxr"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(96, 16, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0yjj"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(128, 13, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5cuu"]
+atlas = ExtResource("6_uac5q")
+region = Rect2(160, 13, 32, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldfx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0yjj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0yjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tbxr")
+}],
+"loop": false,
+"name": &"interact_done",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5cuu")
+}],
+"loop": false,
+"name": &"moss",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("5_vr3ho")
+sprite_frames = SubResource("SpriteFrames_dldfx")
+sprite_frames_position = Vector2(0, -7)
+flip_sprite_randomly = true
+height_in_tiles = 2
+width_in_tiles = 2
+blocks_player = true
+floor_collision_area = SubResource("CapsuleShape2D_a5sgb")
+floor_collision_area_position = Vector2(0, -3)
+hitbox_area = SubResource("CircleShape2D_c0iih")
+hitbox_area_position = Vector2(1, -5)
+max_health = 20.0
+death_loot_table = SubResource("Resource_a5sgb")
+hurtbox_area_position = Vector2(0, -6)
+interact_loot_table = SubResource("Resource_hccox")

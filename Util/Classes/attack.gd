@@ -22,11 +22,11 @@ func roll_crit(crit_chance: float, crit_damage_mult: float) -> void:
 func _init(stats: Resource) -> void:
 	if not stats or stats == null:
 		damage = 1.0 # default
-	elif stats is EnemyStats or stats is WeaponStats:
+	elif stats is EntityStats or stats is WeaponStats:
 		damage = stats.damage
 		knockback = stats.knockback
 		roll_crit(stats.crit_chance, stats.crit_damage_mult)
-	elif stats is ObjectStats or stats is AoEStats:
+	elif stats is AoEStats:
 		damage = stats.damage
 		knockback = stats.knockback
 	else:

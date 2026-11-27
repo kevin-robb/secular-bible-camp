@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://b2yjergbr3ini"]
+
+[ext_resource type="Script" uid="uid://cb2qot4knrd1" path="res://Util/Items/item_roll.gd" id="1_hgwca"]
+[ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="2_hgwca"]
+[ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="3_x4quc"]
+[ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="4_uavnt"]
+[ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Art/sprout_lands_sprites_premium_pack/objects/item_shadow.png" id="5_n7c46"]
+[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Art/sprout_lands_sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="6_mfiof"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p56bc"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="Resource" id="Resource_668kw"]
+script = ExtResource("1_hgwca")
+item = ExtResource("2_hgwca")
+weight = 1.0
+metadata/_custom_type_script = "uid://cb2qot4knrd1"
+
+[sub_resource type="Resource" id="Resource_wsd5h"]
+script = ExtResource("3_x4quc")
+item_rolls = Array[ExtResource("1_hgwca")]([SubResource("Resource_668kw")])
+metadata/_custom_type_script = "uid://cibkj4rrjfq2l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1kme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
+atlas = ExtResource("5_n7c46")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8anqx"]
+atlas = ExtResource("6_mfiof")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia0c4"]
+atlas = ExtResource("6_mfiof")
+region = Rect2(16, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26fqv"]
+atlas = ExtResource("6_mfiof")
+region = Rect2(96, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u22t"]
+atlas = ExtResource("6_mfiof")
+region = Rect2(38, 96, 19, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dldfx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8anqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ia0c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26fqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u22t")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"interact_done",
+"speed": 10.0
+}]
+
+[resource]
+script = ExtResource("4_uavnt")
+sprite_frames = SubResource("SpriteFrames_dldfx")
+sprite_frames_position = Vector2(0, -7)
+flip_sprite_randomly = true
+pick_random_static_idle_frame = true
+blocks_player = true
+floor_collision_area = SubResource("CapsuleShape2D_p56bc")
+floor_collision_area_position = Vector2(0, -6)
+hitbox_area_position = Vector2(1, -5)
+hurtbox_area_position = Vector2(0, -6)
+interactible = true
+interact_behavior = 2
+interaction_area = SubResource("CircleShape2D_x1kme")
+interact_text = "Grab Log"
+interact_loot_table = SubResource("Resource_wsd5h")

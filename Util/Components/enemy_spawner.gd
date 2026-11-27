@@ -1,13 +1,13 @@
 class_name EnemySpawner
 extends Node
 
-const ENEMY_SCENE: PackedScene = preload("res://Objects/Enemy/enemy.tscn")
+const ENTITY_SCENE: PackedScene = preload("res://Objects/Entity/entity.tscn")
 
-var enemy_stats: Array[EnemyStats] = [
-	preload("res://Resources/Enemy/chicken.tres"),
-	preload("res://Resources/Enemy/chicken_baby.tres"),
-	preload("res://Resources/Enemy/cow.tres"),
-	preload("res://Resources/Enemy/cow_baby.tres"),
+var enemy_stats: Array[EntityStats] = [
+	preload("res://Resources/EntityStats/chicken.tres"),
+	preload("res://Resources/EntityStats/chicken_baby.tres"),
+	preload("res://Resources/EntityStats/cow.tres"),
+	preload("res://Resources/EntityStats/cow_baby.tres"),
 ]
 
 ## Enemies will be added to Main so y sort works
@@ -20,7 +20,7 @@ func reset(node: Node) -> void:
 	# clear all previously spawned enemies
 	if main_node:
 		for c in main_node.get_children():
-			if c is Enemy:
+			if c is Entity and c.stats and c.stats.can_move:
 				c.queue_free()
 	# assign the new parent node
 	main_node = node
@@ -37,9 +37,9 @@ func reset(node: Node) -> void:
 ## Spawn an enemy of the given type at the given position.
 ## @param stats Specific enemy to spawn
 ## @param pos Position [px] to spawn enemy at
-func spawn_enemy(stats: EnemyStats, pos: Vector2i) -> void:
-	assert(main_node, "WorldGeneration must first call EnemySpawner.reset() and provide the main_node to attach Enemy children to")
-	var spawned_enemy: Enemy = ENEMY_SCENE.instantiate()
+func spawn_enemy(stats: EntityStats, pos: Vector2i) -> void:
+	assert(main_node, "WorldGeneration must first call EnemySpawner.reset() and provide the main_node to attach Entity children to")
+	var spawned_enemy: Entity = ENTITY_SCENE.instantiate()
 	spawned_enemy.stats = stats
 	spawned_enemy.global_position = pos
 	main_node.add_child.call_deferred(spawned_enemy)

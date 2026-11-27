@@ -18,23 +18,23 @@ var level_transition_anim_player: AnimationPlayer
 @onready var tile_map_layer_bush: TileMapLayer = $"../Background/SproutLandsTileMap/Bush"
 @onready var tile_map_layer_objects: TileMapLayer = $"../Background/SproutLandsTileMap/Objects"
 
-## Main scene for an object
-const BREAKABLE_OBJECT = preload("res://Objects/Objects/breakable_object.tscn")
-## Object resources to use when instantiating a BreakableObject
+## Main scene for an entity
+const ENTITY_SCENE: PackedScene = preload("res://Objects/Entity/entity.tscn")
+## Entity resources to use when instantiating world objects
 const OBJECT_STATS: Dictionary = {
-	"Tree": preload("res://Resources/ObjectStats/tree.tres"),
-	"ChestFront": preload("res://Resources/ObjectStats/chest_front.tres"),
-	"ChestSide": preload("res://Resources/ObjectStats/chest_side.tres"),
-	"Well": preload("res://Resources/ObjectStats/well.tres"),
-	"ChickenCoop": preload("res://Resources/ObjectStats/chicken_coop.tres"),
-	"RockPile": preload("res://Resources/ObjectStats/rock_pile.tres"),
-	"Pebble": preload("res://Resources/ObjectStats/pebble.tres"),
-	"SmallStump": preload("res://Resources/ObjectStats/small_stump.tres"),
-	"Boat": preload("res://Resources/ObjectStats/boat.tres"),
-	"PicnicBlanket": preload("res://Resources/ObjectStats/picnic_blanket.tres"),
-	"PicnicBasket": preload("res://Resources/ObjectStats/picnic_basket.tres"),
-	"OrangeTree": preload("res://Resources/ObjectStats/orange_tree.tres"),
-	"Workbench": preload("res://Resources/ObjectStats/workbench.tres"),
+	"Tree": preload("res://Resources/EntityStats/tree.tres"),
+	"ChestFront": preload("res://Resources/EntityStats/chest_front.tres"),
+	"ChestSide": preload("res://Resources/EntityStats/chest_side.tres"),
+	"Well": preload("res://Resources/EntityStats/well.tres"),
+	"ChickenCoop": preload("res://Resources/EntityStats/chicken_coop.tres"),
+	"RockPile": preload("res://Resources/EntityStats/rock_pile.tres"),
+	"Pebble": preload("res://Resources/EntityStats/pebble.tres"),
+	"SmallStump": preload("res://Resources/EntityStats/small_stump.tres"),
+	"Boat": preload("res://Resources/EntityStats/boat.tres"),
+	"PicnicBlanket": preload("res://Resources/EntityStats/picnic_blanket.tres"),
+	"PicnicBasket": preload("res://Resources/EntityStats/picnic_basket.tres"),
+	"OrangeTree": preload("res://Resources/EntityStats/orange_tree.tres"),
+	"Workbench": preload("res://Resources/EntityStats/workbench.tres"),
 }
 
 ## Objects will be added to Main so y sort works
@@ -272,7 +272,7 @@ func clear_world() -> void:
 		if c is TileMapLayer:
 			c.clear()
 	for c in main_game_node.get_children():
-		if c is BreakableObject or c is Enemy or c is ItemDrop:
+		if c is Entity or c is ItemDrop:
 			c.call_deferred("queue_free")
 	for c in get_tree().root.get_children():
 		if c is AoEDamage:
@@ -334,7 +334,7 @@ func generate_world() -> void:
 	# spawn docked boat on the south corner
 	var boat_cell: Vector2i = Vector2i(VISIBLE_AREA_TLS.x + 2, VISIBLE_AREA_TLS.y + 1)
 	MAP_WATER.set_occ_in_area(boat_cell, OBJECT_STATS["Boat"].size_in_tiles) # block off this spot
-	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+	var obj: Entity = ENTITY_SCENE.instantiate()
 	obj.stats = OBJECT_STATS["Boat"]
 	obj.global_position = boat_cell * TILESIZE_PX
 	main_game_node.add_child.call_deferred(obj)
@@ -392,7 +392,7 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i) -> void:
 		return # spawn nothing
 	if pos_tls == Vector2i.ZERO:
 		return # failed to find a valid cell
-	var obj: BreakableObject = BREAKABLE_OBJECT.instantiate()
+	var obj: Entity = ENTITY_SCENE.instantiate()
 	obj.stats = OBJECT_STATS[obj_key]
 	# global position will be center of object, while pos_tls is the top-left. so, need to correct
 	@warning_ignore("integer_division")
@@ -401,7 +401,7 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i) -> void:
 	obj.global_position += TILESIZE_PX.x * Vector2(randf(), randf()) * 0.5 # perturb position randomly
 	if obj_key == "PicnicBlanket":
 		spawn_obj_at_pos("PicnicBasket", obj_center_tls) # spawn a basket on it
-	if obj.stats.interact_behavior == ObjectStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+	if obj.stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
 		obj.interaction_triggered.connect(clear_and_generate_world)
 	main_game_node.add_child.call_deferred(obj)
 

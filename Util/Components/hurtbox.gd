@@ -26,10 +26,10 @@ func on_area_entered(area: Area2D) -> void:
 	if area is Hitbox && valid:
 		# check if this is a bullet hitting something and it doesn't have the right attribute
 		var attack: Attack = Attack.new(owner.stats if "stats" in owner else null)
-		if area.owner is BreakableObject and owner is Bullet:
-			if area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.INDESTRUCTABLE:
+		if area.owner is Entity and owner is Bullet:
+			if area.owner.stats.category == EntityStats.CATEGORY.INDESTRUCTABLE:
 				attack.weapon_breaks = true
-			elif area.owner.stats.category == ObjectStats.OBJECT_CATEGORY.TREE and WeaponStats.BULLET_ATTRIBUTE.CAN_BREAK_TREES not in owner.stats.attributes:
+			elif area.owner.stats.category == EntityStats.CATEGORY.TREE and WeaponStats.BULLET_ATTRIBUTE.CAN_BREAK_TREES not in owner.stats.attributes:
 				# TODO only make specifically the axe weapon work, instead of all weapons if player has the attribute upgrade
 				attack.weapon_breaks = true
 				attack.damage = 1

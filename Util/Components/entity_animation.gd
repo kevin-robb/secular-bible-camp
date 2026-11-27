@@ -1,4 +1,4 @@
-## Class to perform basic animation via AnimatedSprite2D control for enemy or player
+## Class to perform basic animation via AnimatedSprite2D control for entity or player
 class_name EntityAnimation
 extends Node
 
@@ -6,7 +6,7 @@ extends Node
 @export var animated_sprite_2d: AnimatedSprite2D
 ## Reference to PlayerCamera, if this is the player. Leave unset for non-player
 @export var player_camera: Camera2D
-## Reference to our owner (enemy or player)
+## Reference to our owner (entity or player)
 var entity: CharacterBody2D
 ## List of all animation names
 var anims: PackedStringArray
@@ -100,9 +100,12 @@ var last_anim_direction: DIRECTION = DIRECTION.NONE
 
 func _ready() -> void:
 	assert(animated_sprite_2d, "Must set AnimatedSprite2D reference")
-	# Determine if this component is working for an Enemy or the Player
+	# Determine if this component is working for an Entity or the Player
 	entity = get_owner()
-	if entity is Enemy:
+	if entity is Entity:
+		if not entity.stats.can_move:
+			set_physics_process(false)
+			return
 		stunnable = entity.stats.stunnable
 		assert(!player_camera, "Unexpected PlayerCamera reference set in non-player entity")
 	elif entity is Player:
@@ -122,7 +125,8 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if !entity.alive:
-		animated_sprite_2d.play("death")
+		if animated_sprite_2d.animation != "death" and "death" in anims:
+			animated_sprite_2d.play("death")
 		return
 	if entity.stunned:
 		animated_sprite_2d.play("stunned")
