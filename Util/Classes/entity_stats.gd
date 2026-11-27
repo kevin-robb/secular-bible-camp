@@ -25,7 +25,11 @@ enum INTERACT_BEHAVIOR {
 ## [DEV] Internal name for this entity, used for spawning
 @export var name: StringName
 ## [DEV] Internal ID for this entity, used for spawning
+## TODO make a global "registry" file where all IDs are set, and change this to just grab that value keyed on name.
+## having the id set in each entity stats is not maintainable for adding new unique ids
 @export_range(0, 255, 1) var id: int
+## [DEV] Internal key phrase for logging with identifying information
+var log_key: String = "[Unset Entity]"
 ## Category for special hit/damage behaviors
 @export var category: CATEGORY = CATEGORY.BREAKABLE
 
@@ -84,7 +88,7 @@ var size_in_tiles: Vector2i:
 @export var hitbox_area: Shape2D
 @export var hitbox_area_position: Vector2 = Vector2.ZERO
 ## Total health (if breakable)
-@export_range(0.0, 100.0, 10.0, "or_greater") var max_health: float = 10.0
+@export_range(0.0, 100.0, 1.0, "or_greater") var max_health: float = 10.0
 ## Optional key for sound to play when hurt (see SoundManager.db)
 @export var hurt_sound_key: String = ""
 ## Pool of possible item drops on death
@@ -172,12 +176,40 @@ var wander_speed: float
 @export var distance_range: float = 50.0
 
 
+## Check if an animation is present in this entity's sprite_frames
+## AND has a specific loop mode
+func _require_anim(anim: String, loop_mode: bool) -> void:
+	if not sprite_frames.has_animation(anim):
+		Console.print_warning("%s missing required animation '%s'" % [log_key, anim])
+		return
+	var actual_lm = sprite_frames.get_animation_loop(anim)
+	if actual_lm != loop_mode:
+		Console.print_error("%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(actual_lm)])
+		# assert(false, "%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(actual_lm)])
+
+
+## Validate that this entity has animations provided for any required behaviors
+func _validate_animations() -> void:
+	_require_anim("idle", true)
+	if interactible:
+		_require_anim("interact", false)
+		_require_anim("interact_done", true)
+	if breakable:
+		_require_anim("death", false)
+	if stunnable:
+		_require_anim("stun", true)
+	if can_move:
+		_require_anim("walk_right", true)
+
+
 ## Initialize randomized per-instance values and texture variants.
 func setup() -> void:
+	log_key = "[" + str(id) + ":" + name + "]" # TODO add per-spawned-entity id too (like a local ID) to this too
 	chase_speed = chase_speed_mean + randf_range(-chase_speed_variation, chase_speed_variation)
 	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)
 	if atlas_texture_variants and not atlas_texture_variants.is_empty():
 		swap_textures(atlas_texture_variants.pick_random())
+	_validate_animations()
 
 
 ## Reuse single sprite frames with different main atlas textures.

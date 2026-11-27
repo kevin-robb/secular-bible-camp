@@ -26,7 +26,6 @@ metadata/_custom_type_script = "uid://bay81awffhdv4"
 [sub_resource type="Resource" id="Resource_ova8e"]
 script = ExtResource("3_tww1l")
 item_rolls = Array[ExtResource("1_tslo2")]([SubResource("Resource_tww1l")])
-metadata/_custom_type_script = "uid://woegck7rl0l3"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h15xx"]
 
@@ -244,6 +243,7 @@ animations = [{
 
 [resource]
 script = ExtResource("2_itlsj")
+name = &"orange_tree"
 category = 2
 sprite_frames = SubResource("SpriteFrames_7vtbl")
 sprite_frames_position = Vector2(0, -15)

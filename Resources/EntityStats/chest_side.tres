@@ -17,6 +17,7 @@ radius = 19.105
 
 [resource]
 script = ExtResource("2_dkphy")
+name = &"chest_side"
 category = 3
 sprite_frames = ExtResource("3_g30m4")
 sprite_frames_position = Vector2(3, -3)
@@ -25,6 +26,7 @@ blocks_player = true
 floor_collision_area = SubResource("CapsuleShape2D_cwwpb")
 hitbox_area = SubResource("CapsuleShape2D_dkphy")
 hitbox_area_position = Vector2(0, -5)
+max_health = 1.0
 interactible = true
 interact_behavior = 1
 interaction_area = SubResource("CircleShape2D_g30m4")

@@ -38,6 +38,7 @@ animations = [{
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_xbw2s")
+name = &"workbench"
 sprite_frames = SubResource("SpriteFrames_pbd5k")
 sprite_frames_position = Vector2(0, -10)
 flip_sprite_randomly = true

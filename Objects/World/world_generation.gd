@@ -230,7 +230,7 @@ func _generate_landmass() -> void:
 	var min_y: int = max(world_grid.bounds.position.y + 2, -ISLAND_RADIUS_TLS.y - pad.y)
 	var max_y: int = min(world_grid.bounds.end.y - 3, ISLAND_RADIUS_TLS.y + pad.y)
 
-	var raw_land: Dictionary = {}
+	var raw_land: Dictionary = { }
 	for y in range(min_y, max_y + 1):
 		for x in range(min_x, max_x + 1):
 			var nx: float = float(x) / float(ISLAND_RADIUS_TLS.x)
@@ -254,7 +254,7 @@ func _generate_landmass() -> void:
 				smoothed[cell] = true
 
 	# Keep only the main island connected to (0, 0) via BFS
-	var visited: Dictionary = {}
+	var visited: Dictionary = { }
 	var queue: Array[Vector2i] = [Vector2i.ZERO]
 	visited[Vector2i.ZERO] = true
 	var head: int = 0
@@ -300,7 +300,7 @@ func _assign_biomes() -> void:
 	var moisture_noise: FastNoiseLite = _create_noise(0.075, 2)
 	var rock_noise: FastNoiseLite = _create_noise(0.09, 2)
 
-	var inland_lookup: Dictionary = {}
+	var inland_lookup: Dictionary = { }
 	for cell in world_grid.inland_cells:
 		inland_lookup[cell] = true
 
@@ -370,7 +370,7 @@ func _paint_terrain_layers() -> void:
 
 ## Build merged rectangle colliders for water cells near the shoreline (within 3 tiles of land)
 func _build_water_collision() -> void:
-	var near_water: Dictionary = {}
+	var near_water: Dictionary = { }
 	for land_cell in world_grid.land_cells:
 		for dy in range(-3, 4):
 			for dx in range(-3, 4):
@@ -378,7 +378,7 @@ func _build_water_collision() -> void:
 				if world_grid.is_in_bounds(candidate) and world_grid.is_water(candidate):
 					near_water[candidate] = true
 
-	var rows: Dictionary = {}
+	var rows: Dictionary = { }
 	for cell: Vector2i in near_water.keys():
 		if not rows.has(cell.y):
 			rows[cell.y] = []
@@ -465,7 +465,7 @@ func _spawn_shoreline_boat() -> void:
 	var best_score: float = -1e9
 
 	for land_cell in world_grid.land_cells:
-		var water_cell := Vector2i(land_cell.x, land_cell.y + 1)
+		var water_cell := Vector2i(land_cell.x + 1, land_cell.y + 1)
 		if not world_grid.can_place_area(water_cell, boat_size, false):
 			continue
 		# Prefer southern coastline near center-east for familiar placement
@@ -547,7 +547,7 @@ func _spawn_water_decorations() -> void:
 
 
 func _spawn_enemies() -> void:
-	var spawned_enemy_cells: Dictionary = {}
+	var spawned_enemy_cells: Dictionary = { }
 	for _i in range(NUM_ENEMIES_TO_SPAWN):
 		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
 		if pos_tls == world_grid.invalid_cell() or spawned_enemy_cells.has(pos_tls):

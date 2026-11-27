@@ -29,7 +29,6 @@ metadata/_custom_type_script = "uid://bay81awffhdv4"
 [sub_resource type="Resource" id="Resource_emb5i"]
 script = ExtResource("4_35ox8")
 item_rolls = Array[ExtResource("1_emb5i")]([SubResource("Resource_yqc7v"), SubResource("Resource_hc1ct")])
-metadata/_custom_type_script = "uid://woegck7rl0l3"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_emb5i"]
 radius = 12.0
@@ -51,6 +50,7 @@ animations = [{
 
 [resource]
 script = ExtResource("5_sfrb5")
+name = &"picnic_basket"
 sprite_frames = SubResource("SpriteFrames_kxfji")
 sprite_frames_position = Vector2(0, -2)
 flip_sprite_randomly = true

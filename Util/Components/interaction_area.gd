@@ -5,7 +5,7 @@ class_name InteractionArea
 ## The text that will be shown above an interactible in-game
 @export var action_name: String = "interact"
 
-## The function that will be called when interacted with.
+## The function that will be called when interacted with
 var interact: Callable = func() -> void: pass
 
 ## Signal emitted to forward along the entered/exit status w/o unnecessary args.

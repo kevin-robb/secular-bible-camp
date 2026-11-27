@@ -255,12 +255,12 @@ func on_death() -> void:
 		animated_sprite_2d.offset += death_anim_offset
 		animated_sprite_2d.play("death")
 		await animated_sprite_2d.animation_finished
-	if not is_inside_tree():
-		return
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.5).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(queue_free)
 	tween.play()
+	if not is_inside_tree():
+		return
 
 
 ## Trigger a one-time drop from the interact_loot_table (if exists)
@@ -271,24 +271,26 @@ func _trigger_interact_loot_table() -> void:
 
 
 ## Play "interact" animation, wait for it to finish, and play "interact_done" if present
-## @return whether "interact_done" was played at the end
-func _play_interact_anim() -> bool:
+func _play_interact_anim() -> void:
 	if animated_sprite_2d.animation == "interact_done":
-		return false
+		return
 	if is_instance_valid(interaction_area):
 		interaction_area.queue_free()
 	elif stats.interactible:
-		return false
+		return
 	_trigger_interact_loot_table()
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("interact"):
 		animated_sprite_2d.play("interact")
-		await animated_sprite_2d.animation_finished
+		if (animated_sprite_2d.sprite_frames.get_animation_loop("interact")):
+			Console.print_warning("%s 'interact' animation has looping enabled; not waiting for it" % stats.log_key)
+		else:
+			await animated_sprite_2d.animation_finished
 		if animated_sprite_2d.sprite_frames.has_animation("interact_done"):
 			animated_sprite_2d.play("interact_done")
-			return true
-	return false
+	return
 
 
+## Callback for interaction by player
 func _on_interact() -> void:
 	match stats.interact_behavior:
 		EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
@@ -303,6 +305,7 @@ func _on_interact() -> void:
 			_trigger_interact_loot_table()
 			await _play_interact_anim()
 			on_death()
+			#queue_free()  # TODO ?
 		EntityStats.INTERACT_BEHAVIOR.TALK:
 			if is_instance_valid(state_machine) and state_machine.current_state and not talking:
 				state_machine.current_state.on_interact()

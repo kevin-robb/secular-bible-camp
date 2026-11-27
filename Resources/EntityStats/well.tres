@@ -27,6 +27,7 @@ animations = [{
 
 [resource]
 script = ExtResource("1_1jsd1")
+name = &"well"
 category = 1
 sprite_frames = SubResource("SpriteFrames_6ru30")
 sprite_frames_position = Vector2(0, -9)
