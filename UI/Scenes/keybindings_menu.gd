@@ -19,7 +19,7 @@ var action_to_remap: StringName
 ## If set, button to remap
 var remapping_button: Button
 
-var _tab_buttons: Array[Button] = []
+var _tab_buttons: Dictionary[InputManager.Device, Button] = { }
 var _hint_label: Label
 
 
@@ -56,7 +56,7 @@ func _build_tabs() -> void:
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.pressed.connect(_select_tab.bind(device))
 		tabs.add_child(tab)
-		_tab_buttons.append(tab)
+		_tab_buttons[device] = tab
 	v_box.add_child(tabs)
 	v_box.move_child(tabs, 0)
 
@@ -82,7 +82,7 @@ func _create_action_list() -> void:
 		button.add_theme_stylebox_override("focus", button.get_theme_stylebox("hover"))
 		var action_label: Label = button.find_child("ActionLabel")
 		var input_label: Label = button.find_child("InputLabel")
-		action_label.text = InputManager.get_action_display_name(action, shown_device)
+		action_label.text = InputManager.get_action_display_name(action)
 		input_label.text = InputManager.get_action_text(action, shown_device)
 		action_list.add_child(button)
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
@@ -100,26 +100,29 @@ func _on_input_button_pressed(button: Button, action: StringName) -> void:
 	is_remapping = true
 	action_to_remap = action
 	remapping_button = button
-	if shown_device == InputManager.Device.GAMEPAD:
-		button.find_child("InputLabel").text = "Press a button..."
-		_hint_label.text = "Press a controller button, trigger, or stick direction. Press any key to cancel."
-	else:
-		button.find_child("InputLabel").text = "Press a key..."
-		_hint_label.text = "Press a key or mouse button. Press any controller button to cancel."
+	match shown_device:
+		InputManager.Device.GAMEPAD:
+			button.find_child("InputLabel").text = "Press a button..."
+			_hint_label.text = "Press a controller button, trigger, or stick direction. Press any key to cancel."
+		InputManager.Device.KEYBOARD_ONLY:
+			button.find_child("InputLabel").text = "Press a key..."
+			_hint_label.text = "Press a key. Press a mouse or controller button to cancel."
+		_:
+			button.find_child("InputLabel").text = "Press a key..."
+			_hint_label.text = "Press a key or mouse button. Press any controller button to cancel."
 
 
 ## During remapping, capture the next deliberate input. Input from the other device cancels.
 func _input(event: InputEvent) -> void:
 	if not is_remapping:
 		return
-	var device: int = InputManager.get_event_device(event)
-	if device == -1 or event is InputEventMouseMotion:
+	if not InputManager.is_device_event(event) or event is InputEventMouseMotion:
 		return
 	# swallow everything (including releases) so it doesn't also navigate the menu or trigger actions
 	get_viewport().set_input_as_handled()
 	if not InputManager.is_deliberate_input(event):
 		return
-	if device != shown_device:
+	if not InputManager.event_belongs_to(event, shown_device):
 		_cancel_remap()
 		return
 	InputManager.rebind(action_to_remap, shown_device, event)
@@ -138,7 +141,7 @@ func _cancel_remap() -> void:
 		_finish_remap()
 
 
-## When Reset is pressed, revert all keybindings (both devices) to default
+## When Reset is pressed, revert all keybindings (all devices) to default
 func _on_reset_button_pressed() -> void:
 	_cancel_remap()
 	InputManager.reset_to_defaults()

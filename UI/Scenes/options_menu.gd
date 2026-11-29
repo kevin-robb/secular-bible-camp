@@ -75,9 +75,9 @@ func _ready() -> void:
 	resolution_option_button.select(r_ind)
 
 	# Init input device options (auto-detect, or lock prompts/cursor to one device)
-	for mode_name in InputManager.DEVICE_MODE_NAMES:
-		input_scheme_option_button.add_item(mode_name)
-	input_scheme_option_button.select(InputManager.device_mode)
+	for mode in InputManager.DEVICE_MODES:
+		input_scheme_option_button.add_item(InputManager.DEVICE_MODE_NAMES[mode], mode) # item id = saved mode value
+	input_scheme_option_button.select(input_scheme_option_button.get_item_index(InputManager.device_mode))
 
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -106,7 +106,7 @@ func _on_window_mode_option_button_item_selected(index: int) -> void:
 
 ## Callback when an Input Device mode is chosen
 func _on_input_scheme_option_button_item_selected(index: int) -> void:
-	InputManager.set_device_mode(index as InputManager.DeviceMode)
+	InputManager.set_device_mode(input_scheme_option_button.get_item_id(index) as InputManager.DeviceMode)
 
 
 ## When Keybindings is pressed, go to keybindings scene

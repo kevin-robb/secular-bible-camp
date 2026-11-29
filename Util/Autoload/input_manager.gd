@@ -1,24 +1,45 @@
 extends Node
 ## Autoload that owns player-facing input bindings and tracks which input device is in use.
 ##
-## - Each action has separate bindings for keyboard+mouse and for controller. Defaults come from
-##   Project Settings -> Input Map (split by event type); user rebinds are stored as overrides in
-##   settings.ini, so new actions/defaults added to the project are picked up automatically.
-## - The active device switches automatically when the player uses the other one (unless locked
-##   via device_mode), emitting device_changed so prompts/HUD can update.
+## - Each action has separate bindings for keyboard+mouse, keyboard-only, and controller. Defaults come
+##   from Project Settings -> Input Map (split by event type, minus DEVICE_EXCLUDED_ACTIONS); user
+##   rebinds are stored as overrides in settings.ini, so new actions/defaults are picked up automatically.
+## - All three binding sets are active in the InputMap at once (so switching device mid-action never
+##   leaves an action stuck); the active device only decides prompts, menu tab, and cursor visibility.
+## - The active device switches automatically when the player uses another one (unless locked via
+##   device_mode), emitting device_changed so prompts/HUD can update. Mouse use -> keyboard+mouse;
+##   a key bound only in the other keyboard set (e.g. aim keys) -> that keyboard set.
 ## - Provides display text for bindings of the active device (menus, HUD, interaction prompts).
 
 signal device_changed(device: Device)
 signal bindings_changed
 
-enum Device { KEYBOARD_AND_MOUSE = 0, GAMEPAD = 1 }
-enum DeviceMode { AUTO = 0, KEYBOARD_AND_MOUSE = 1, GAMEPAD = 2 }
+## Values match GlobalSettings.INPUT_SCHEMES
+enum Device { KEYBOARD_AND_MOUSE = 0, GAMEPAD = 1, KEYBOARD_ONLY = 2 }
+## Values are what's saved in settings.ini; append new ones to keep old configs valid
+enum DeviceMode { AUTO = 0, KEYBOARD_AND_MOUSE = 1, GAMEPAD = 2, KEYBOARD_ONLY = 3 }
 enum GamepadStyle { XBOX = 0, PLAYSTATION = 1, NINTENDO = 2 }
 
-const DEVICES: Array[Device] = [Device.KEYBOARD_AND_MOUSE, Device.GAMEPAD]
-const DEVICE_NAMES: Array[String] = ["Keyboard & Mouse", "Controller"]
-const DEVICE_MODE_NAMES: Array[String] = ["Auto-Detect", "Keyboard & Mouse", "Controller"]
-const CONFIG_SECTIONS: Array[String] = ["keybinding_kbm", "keybinding_gamepad"]
+## Devices in display order (menu tabs)
+const DEVICES: Array[Device] = [Device.KEYBOARD_AND_MOUSE, Device.KEYBOARD_ONLY, Device.GAMEPAD]
+## Indexed by Device value
+const DEVICE_NAMES: Array[String] = ["Keyboard & Mouse", "Controller", "Keyboard Only"]
+const CONFIG_SECTIONS: Array[String] = ["keybinding_kbm", "keybinding_gamepad", "keybinding_keyboard"]
+## Device modes in display order (options dropdown), with their names
+const DEVICE_MODES: Array[DeviceMode] = [DeviceMode.AUTO, DeviceMode.KEYBOARD_AND_MOUSE, DeviceMode.KEYBOARD_ONLY, DeviceMode.GAMEPAD]
+const DEVICE_MODE_NAMES: Dictionary[DeviceMode, String] = {
+	DeviceMode.AUTO: "Auto-Detect",
+	DeviceMode.KEYBOARD_AND_MOUSE: "Keyboard & Mouse",
+	DeviceMode.KEYBOARD_ONLY: "Keyboard Only",
+	DeviceMode.GAMEPAD: "Controller",
+}
+## Actions that don't make sense on a device: never bound, shown, or rebindable there.
+## Keyboard aiming belongs to keyboard-only; aiming at the cursor belongs to keyboard+mouse.
+const DEVICE_EXCLUDED_ACTIONS: Dictionary[Device, Array] = {
+	Device.KEYBOARD_AND_MOUSE: [&"primary_fire_non_mouse", &"weapon_aim_left", &"weapon_aim_right", &"weapon_aim_up", &"weapon_aim_down"],
+	Device.KEYBOARD_ONLY: [&"primary_fire_to_mouse_cursor"],
+	Device.GAMEPAD: [&"primary_fire_to_mouse_cursor"],
+}
 ## Pre-overhaul config section (single keyboard/mouse binding per action); migrated on load
 const LEGACY_CONFIG_SECTION: String = "keybinding"
 
@@ -28,18 +49,15 @@ const JOY_AXIS_THRESHOLD: float = 0.5
 const MOUSE_MOTION_THRESHOLD: float = 3.0
 
 ## Friendlier names for actions whose InputMap names don't read well
+## (each fire action only appears on the devices it applies to, so both are just "Fire")
 const ACTION_DISPLAY_NAMES: Dictionary[String, String] = {
-	"primary_fire_to_mouse_cursor": "Fire (Aim at Cursor)",
-	"primary_fire_non_mouse": "Fire (Aim with Keys)",
+	"primary_fire_to_mouse_cursor": "Fire",
+	"primary_fire_non_mouse": "Fire",
 	"secondary_fire": "Secondary Fire",
 	"weapon_aim_left": "Aim Left",
 	"weapon_aim_right": "Aim Right",
 	"weapon_aim_up": "Aim Up",
 	"weapon_aim_down": "Aim Down",
-}
-## Per-controller overrides of ACTION_DISPLAY_NAMES
-const GAMEPAD_ACTION_DISPLAY_NAMES: Dictionary[String, String] = {
-	"primary_fire_non_mouse": "Fire",
 }
 
 var active_device: Device = Device.KEYBOARD_AND_MOUSE
@@ -51,6 +69,10 @@ var _defaults: Dictionary[StringName, Dictionary] = { }
 var _overrides: Dictionary[StringName, Dictionary] = { }
 ## Most recently used controller, for choosing button names (Xbox/PlayStation/Nintendo)
 var _last_joy_device: int = 0
+## Most recently active keyboard set, used when switching back from controller via a key press
+var _last_keyboard_device: Device = Device.KEYBOARD_AND_MOUSE
+## Config-string forms of every bound event, per device, for fast lookup during device detection
+var _bound_event_strings: Dictionary[Device, Dictionary] = { }
 
 
 func _ready() -> void:
@@ -63,6 +85,8 @@ func _ready() -> void:
 		device_mode = int(ConfigFileHandler.load_setting("input", "device_mode")) as DeviceMode
 	if device_mode != DeviceMode.AUTO:
 		active_device = _device_for_mode(device_mode)
+		if active_device != Device.GAMEPAD:
+			_last_keyboard_device = active_device
 	GlobalSettings.INPUT_SCHEME = active_device as GlobalSettings.INPUT_SCHEMES
 	_apply_mouse_mode()
 
@@ -77,13 +101,24 @@ func _input(event: InputEvent) -> void:
 
 #### Device detection ####
 
-## Which device an event came from, or -1 for events that don't belong to either.
-func get_event_device(event: InputEvent) -> int:
-	if event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
-		return Device.KEYBOARD_AND_MOUSE
-	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
-		return Device.GAMEPAD
-	return -1
+## Whether an event comes from a keyboard, mouse, or controller at all.
+func is_device_event(event: InputEvent) -> bool:
+	return (
+			event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion
+			or event is InputEventJoypadButton or event is InputEventJoypadMotion
+	)
+
+
+## Whether an event can be used on a device: keys -> both keyboard sets, mouse -> keyboard+mouse only.
+func event_belongs_to(event: InputEvent, device: Device) -> bool:
+	match device:
+		Device.KEYBOARD_AND_MOUSE:
+			return event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion
+		Device.KEYBOARD_ONLY:
+			return event is InputEventKey
+		Device.GAMEPAD:
+			return event is InputEventJoypadButton or event is InputEventJoypadMotion
+	return false
 
 
 ## Whether the event is a deliberate press/deflection (not a release, echo, drift, or tiny mouse nudge).
@@ -103,19 +138,43 @@ func is_deliberate_input(event: InputEvent) -> bool:
 
 
 func _detect_device(event: InputEvent) -> void:
-	var device: int = get_event_device(event)
-	if device == -1 or not is_deliberate_input(event):
+	if not is_device_event(event) or not is_deliberate_input(event):
 		return
-	if device == Device.GAMEPAD:
+	var device: Device
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_last_joy_device = event.device
+		device = Device.GAMEPAD
+	elif event is InputEventKey:
+		device = _keyboard_device_for_key(event as InputEventKey)
+	else:
+		device = Device.KEYBOARD_AND_MOUSE # any real mouse use
 	if device_mode == DeviceMode.AUTO:
-		set_active_device(device as Device)
+		set_active_device(device)
+
+
+## Stay on the current (or last) keyboard set, unless the key is only bound in the other one.
+func _keyboard_device_for_key(key: InputEventKey) -> Device:
+	var current: Device = active_device if active_device != Device.GAMEPAD else _last_keyboard_device
+	var other: Device = Device.KEYBOARD_ONLY if current == Device.KEYBOARD_AND_MOUSE else Device.KEYBOARD_AND_MOUSE
+	if not _is_key_bound(key, current) and _is_key_bound(key, other):
+		return other
+	return current
+
+
+func _is_key_bound(key: InputEventKey, device: Device) -> bool:
+	var bound: Dictionary = _bound_event_strings.get(device, { })
+	return (
+			bound.has("key:" + OS.get_keycode_string(key.physical_keycode))
+			or bound.has("keycode:" + OS.get_keycode_string(key.keycode))
+	)
 
 
 func set_active_device(device: Device) -> void:
 	if device == active_device:
 		return
 	active_device = device
+	if device != Device.GAMEPAD:
+		_last_keyboard_device = device
 	GlobalSettings.INPUT_SCHEME = device as GlobalSettings.INPUT_SCHEMES
 	_apply_mouse_mode()
 	device_changed.emit(device)
@@ -130,12 +189,17 @@ func set_device_mode(mode: DeviceMode) -> void:
 
 
 func _device_for_mode(mode: DeviceMode) -> Device:
-	return Device.GAMEPAD if mode == DeviceMode.GAMEPAD else Device.KEYBOARD_AND_MOUSE
+	match mode:
+		DeviceMode.GAMEPAD:
+			return Device.GAMEPAD
+		DeviceMode.KEYBOARD_ONLY:
+			return Device.KEYBOARD_ONLY
+	return Device.KEYBOARD_AND_MOUSE
 
 
-## Hide the mouse cursor while playing with a controller.
+## Hide the mouse cursor unless playing with keyboard+mouse.
 func _apply_mouse_mode() -> void:
-	if active_device == Device.GAMEPAD:
+	if active_device != Device.KEYBOARD_AND_MOUSE:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN if GlobalSettings.WIN_CAPTURE_FOCUS else Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED if GlobalSettings.WIN_CAPTURE_FOCUS else Input.MOUSE_MODE_VISIBLE
@@ -144,11 +208,14 @@ func _apply_mouse_mode() -> void:
 #### Bindings ####
 
 ## Actions that can be shown/rebound for a device, in InputMap order.
-## Hides dev_ actions outside DEVELOPER_MODE, and actions with nothing bound for this device by default.
+## Hides dev_ actions outside DEVELOPER_MODE, actions excluded from this device,
+## and actions with nothing bound for this device by default.
 func get_rebindable_actions(device: Device) -> Array[StringName]:
 	var out: Array[StringName] = []
 	for action: StringName in _defaults.keys():
 		if action.begins_with("dev_") and not GlobalSettings.DEVELOPER_MODE:
+			continue
+		if _is_excluded(action, device):
 			continue
 		var has_default: bool = not (_defaults[action][device] as Array).is_empty()
 		var has_override: bool = _overrides.has(action) and _overrides[action].has(device)
@@ -170,7 +237,8 @@ func get_events(action: StringName, device: Device) -> Array[InputEvent]:
 ## Replace an action's bindings for one device with a single event, apply it, and save it.
 func rebind(action: StringName, device: Device, event: InputEvent) -> void:
 	assert(_defaults.has(action), "Unknown rebindable action: " + action)
-	assert(get_event_device(event) == device, "Event does not belong to device %s" % DEVICE_NAMES[device])
+	assert(event_belongs_to(event, device), "Event does not belong to device %s" % DEVICE_NAMES[device])
+	assert(not _is_excluded(action, device), "%s can't be bound on %s" % [action, DEVICE_NAMES[device]])
 	var events: Array[InputEvent] = [_sanitize_event(event)]
 	if not _overrides.has(action):
 		_overrides[action] = { }
@@ -180,7 +248,7 @@ func rebind(action: StringName, device: Device, event: InputEvent) -> void:
 	bindings_changed.emit()
 
 
-## Drop all user overrides for both devices, reverting to Project Settings defaults.
+## Drop all user overrides for all devices, reverting to Project Settings defaults.
 func reset_to_defaults() -> void:
 	_overrides.clear()
 	for section in CONFIG_SECTIONS:
@@ -197,10 +265,14 @@ func _capture_defaults() -> void:
 		for device in DEVICES:
 			per_device[device] = [] as Array[InputEvent]
 		for event: InputEvent in InputMap.action_get_events(action):
-			var device: int = get_event_device(event)
-			if device != -1:
-				(per_device[device] as Array[InputEvent]).append(event.duplicate())
+			for device in DEVICES:
+				if event_belongs_to(event, device) and not _is_excluded(action, device):
+					(per_device[device] as Array[InputEvent]).append(event.duplicate())
 		_defaults[action] = per_device
+
+
+func _is_excluded(action: StringName, device: Device) -> bool:
+	return DEVICE_EXCLUDED_ACTIONS.has(device) and action in DEVICE_EXCLUDED_ACTIONS[device]
 
 
 func _load_overrides() -> void:
@@ -210,8 +282,8 @@ func _load_overrides() -> void:
 		if not config.has_section(section):
 			continue
 		for action: String in config.get_section_keys(section):
-			if not _defaults.has(StringName(action)):
-				continue # stale action no longer in the project
+			if not _defaults.has(StringName(action)) or _is_excluded(StringName(action), device):
+				continue # stale action no longer in the project / not valid on this device
 			var events: Array[InputEvent] = []
 			for s: String in config.get_value(section, action, PackedStringArray()):
 				var event: InputEvent = string_to_event(s)
@@ -229,7 +301,6 @@ func _migrate_legacy_config() -> void:
 	var config: ConfigFile = ConfigFileHandler.config
 	if not config.has_section(LEGACY_CONFIG_SECTION):
 		return
-	var device := Device.KEYBOARD_AND_MOUSE
 	for action: String in config.get_section_keys(LEGACY_CONFIG_SECTION):
 		var value: String = str(config.get_value(LEGACY_CONFIG_SECTION, action, "unset"))
 		if not _defaults.has(StringName(action)) or value == "unset":
@@ -240,6 +311,12 @@ func _migrate_legacy_config() -> void:
 		else:
 			event = string_to_event("key:" + value)
 		if not event:
+			continue
+		# keyboard-aim actions now live in the keyboard-only set
+		var device := Device.KEYBOARD_AND_MOUSE
+		if _is_excluded(StringName(action), device):
+			device = Device.KEYBOARD_ONLY
+		if not event_belongs_to(event, device):
 			continue
 		var matches_default: bool = false
 		for default_event: InputEvent in _defaults[StringName(action)][device]:
@@ -258,14 +335,32 @@ func _migrate_legacy_config() -> void:
 
 func _apply_all() -> void:
 	for action: StringName in _defaults.keys():
-		_apply_action(action)
+		_apply_action(action, false)
+	_rebuild_bound_event_strings()
 
 
-func _apply_action(action: StringName) -> void:
+## Put the union of every device's bindings for an action into the InputMap
+## (keyboard+mouse and keyboard-only usually share keys like WASD; those are added once).
+func _apply_action(action: StringName, rebuild_lookup: bool = true) -> void:
 	InputMap.action_erase_events(action)
+	var added: Dictionary[String, bool] = { }
 	for device in DEVICES:
 		for event in get_events(action, device):
-			InputMap.action_add_event(action, event)
+			var key: String = event_to_string(event)
+			if not added.has(key):
+				added[key] = true
+				InputMap.action_add_event(action, event)
+	if rebuild_lookup:
+		_rebuild_bound_event_strings()
+
+
+func _rebuild_bound_event_strings() -> void:
+	for device in DEVICES:
+		var bound: Dictionary = { }
+		for action: StringName in _defaults.keys():
+			for event in get_events(action, device):
+				bound[event_to_string(event)] = true
+		_bound_event_strings[device] = bound
 
 
 ## Normalize an event captured from the player into a clean binding.
@@ -366,9 +461,7 @@ func _events_to_strings(events: Array[InputEvent]) -> PackedStringArray:
 
 #### Display text ####
 
-func get_action_display_name(action: StringName, device: Device = active_device) -> String:
-	if device == Device.GAMEPAD and GAMEPAD_ACTION_DISPLAY_NAMES.has(action):
-		return GAMEPAD_ACTION_DISPLAY_NAMES[action]
+func get_action_display_name(action: StringName) -> String:
 	if ACTION_DISPLAY_NAMES.has(action):
 		return ACTION_DISPLAY_NAMES[action]
 	return GlobalSettings.sanitize_action_name(action)

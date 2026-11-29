@@ -11,7 +11,7 @@ static var WIN_CAPTURE_FOCUS: bool = false
 static var SCREENSHOTS_DIR: String = "user://screenshots"
 
 ## Supported input peripheral types
-enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, TOUCH_SCREEN }
+enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, KEYBOARD_ONLY, TOUCH_SCREEN } # first three match InputManager.Device
 ## Which type of input is currently in use; kept in sync automatically by InputManager
 static var INPUT_SCHEME: INPUT_SCHEMES = INPUT_SCHEMES.KEYBOARD_AND_MOUSE
 

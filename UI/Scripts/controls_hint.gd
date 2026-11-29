@@ -51,13 +51,13 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	var device: InputManager.Device = InputManager.active_device
-	var is_gamepad: bool = device == InputManager.Device.GAMEPAD
+	var uses_mouse: bool = device == InputManager.Device.KEYBOARD_AND_MOUSE
 	_title.text = InputManager.DEVICE_NAMES[device]
 
 	var rows: Array[Array] = [
 		["Move", InputManager.get_directional_text([&"move_up", &"move_left", &"move_down", &"move_right"], device)],
-		["Aim", InputManager.get_directional_text([&"weapon_aim_up", &"weapon_aim_left", &"weapon_aim_down", &"weapon_aim_right"], device) if is_gamepad else "Mouse"],
-		["Fire", InputManager.get_action_text(&"primary_fire_non_mouse" if is_gamepad else &"primary_fire_to_mouse_cursor", device)],
+		["Aim", "Mouse" if uses_mouse else InputManager.get_directional_text([&"weapon_aim_up", &"weapon_aim_left", &"weapon_aim_down", &"weapon_aim_right"], device)],
+		["Fire", InputManager.get_action_text(&"primary_fire_to_mouse_cursor" if uses_mouse else &"primary_fire_non_mouse", device)],
 		["Alt Fire", InputManager.get_action_text(&"secondary_fire", device)],
 		["Dash", InputManager.get_action_text(&"dash", device)],
 		["Interact", InputManager.get_action_text(&"interact", device)],
