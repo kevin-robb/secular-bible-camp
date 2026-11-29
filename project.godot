@@ -31,6 +31,7 @@ UpgradeManager="*res://Util/Autoload/upgrade_manager.gd"
 GlobalSettings="*res://Util/Autoload/global_settings.gd"
 ConfigFileHandler="*res://Util/Autoload/config_file_handler.gd"
 Console="*uid://ouiu5xh1cs8n"
+InputManager="*res://Util/Autoload/input_manager.gd"
 
 [debug]
 

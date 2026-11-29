@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var stats_menu_display: StatsMenuDisplay = $FullScreenWidth/StatsMenuDisplay
 @onready var active_weapon_display: ActiveWeaponDisplay = $FullScreenWidth/ActiveWeaponDisplay
 @onready var upgrades_display: UpgradesDisplay = $FullScreenWidth/UpgradesDisplayControl
+var controls_hint: ControlsHint
 
 var crafting: bool:
 	get():
@@ -16,6 +17,8 @@ var crafting: bool:
 
 
 func _ready() -> void:
+	controls_hint = ControlsHint.new()
+	add_child(controls_hint)
 	# link display to player's inventory
 	var player: Player = get_tree().get_first_node_in_group("player")
 	inventory_display.display_inventory(player.inventory)
@@ -62,3 +65,4 @@ func toggle_pause(toggle_on: bool = true) -> void:
 	label_fps.visible = not toggle_on
 	day_night_cycle_ui.visible = not toggle_on
 	upgrades_display.visible = not toggle_on
+	controls_hint.visible = not toggle_on

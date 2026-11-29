@@ -74,15 +74,10 @@ func _ready() -> void:
 		#r_ind = GlobalSettings.get_current_resolution_index()
 	resolution_option_button.select(r_ind)
 
-	# Init input scheme options
-	for scheme_key: String in GlobalSettings.INPUT_SCHEMES.keys():
-		input_scheme_option_button.add_item(GlobalSettings.sanitize_action_name(scheme_key))
-	# Init input scheme selection
-	var input_scheme_ind: int = 0
-	if ConfigFileHandler.setting_exists("input", "input_scheme"):
-		input_scheme_ind = ConfigFileHandler.load_setting("input", "input_scheme")
-	GlobalSettings.INPUT_SCHEME = input_scheme_ind as GlobalSettings.INPUT_SCHEMES
-	input_scheme_option_button.select(input_scheme_ind)
+	# Init input device options (auto-detect, or lock prompts/cursor to one device)
+	for mode_name in InputManager.DEVICE_MODE_NAMES:
+		input_scheme_option_button.add_item(mode_name)
+	input_scheme_option_button.select(InputManager.device_mode)
 
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -109,10 +104,9 @@ func _on_window_mode_option_button_item_selected(index: int) -> void:
 	ConfigFileHandler.save_setting("video", "window_mode", index)
 
 
-## Callback when an Input Scheme is chosen
+## Callback when an Input Device mode is chosen
 func _on_input_scheme_option_button_item_selected(index: int) -> void:
-	GlobalSettings.INPUT_SCHEME = index as GlobalSettings.INPUT_SCHEMES
-	ConfigFileHandler.save_setting("input", "input_scheme", index)
+	InputManager.set_device_mode(index as InputManager.DeviceMode)
 
 
 ## When Keybindings is pressed, go to keybindings scene

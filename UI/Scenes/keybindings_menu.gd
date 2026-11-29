@@ -1,103 +1,145 @@
 class_name KeybindingsMenu
 extends MenuBase
+## Rebinding menu with separate tabs for Keyboard & Mouse and Controller bindings.
+## Bindings themselves are owned by the InputManager autoload.
 
 const KEYBINDINGS_MENU_INPUT_BUTTON: PackedScene = preload("res://UI/Scenes/keybindings_menu_input_button.tscn")
+const HINT_DEFAULT: String = "Select an action to rebind it."
+@onready var v_box: VBoxContainer = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer
+@onready var scroll_container: ScrollContainer = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer
 @onready var action_list: VBoxContainer = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList
 @onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
 
+## Device whose bindings are currently listed
+var shown_device: InputManager.Device = InputManager.Device.KEYBOARD_AND_MOUSE
 ## Whether currently remapping a key
 var is_remapping: bool = false
 ## If set, action being remapped
-var action_to_remap: String
+var action_to_remap: StringName
 ## If set, button to remap
 var remapping_button: Button
+
+var _tab_buttons: Array[Button] = []
+var _hint_label: Label
 
 
 func _ready() -> void:
 	back_button.pressed.connect(go_to_previous_menu)
-	InputMap.load_from_project_settings()
-	_load_keybindings_from_settings()
-	_create_action_list()
+	scroll_container.follow_focus = true # keep the focused row visible during controller navigation
+	_build_tabs()
+	_hint_label = Label.new()
+	_hint_label.text = HINT_DEFAULT
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v_box.add_child(_hint_label)
+	v_box.move_child(_hint_label, 1)
+	_select_tab(InputManager.active_device)
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 
-## Read keybindings from config file, delete current bindings, and set them to the ones from file
-func _load_keybindings_from_settings() -> void:
-	var keybindings: Dictionary[StringName, InputEvent] = ConfigFileHandler.load_keybindings()
-	for action: String in keybindings.keys():
-		if false and not GlobalSettings.DEVELOPER_MODE:
-			InputMap.action_erase_events(action)
-		else:
-			Console.print_warning("Not clearing existing in-editor keymaps while in DEVELOPER_MODE")
-			# TODO make keybindings config file use array for each to support multiple keymaps
-			#	   (nice to have anyway but required for simultaneous keyboard + gamepad support)
-		InputMap.action_add_event(action, keybindings[action])
-		if action == "interact":
-			InteractionManager.set_base_text() # update in-game label for interact prompt
+## Open on the tab for whichever device the player is using.
+func toggle_visible(on: bool) -> void:
+	if on:
+		_cancel_remap()
+		_select_tab(InputManager.active_device)
+	super(on)
 
 
-## Generate the list of action-key buttons for the menu
+func _build_tabs() -> void:
+	var tabs := HBoxContainer.new()
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	var group := ButtonGroup.new()
+	for device in InputManager.DEVICES:
+		var tab := Button.new()
+		tab.text = InputManager.DEVICE_NAMES[device]
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.pressed.connect(_select_tab.bind(device))
+		tabs.add_child(tab)
+		_tab_buttons.append(tab)
+	v_box.add_child(tabs)
+	v_box.move_child(tabs, 0)
+
+
+func _select_tab(device: InputManager.Device) -> void:
+	_cancel_remap()
+	shown_device = device
+	_tab_buttons[device].set_pressed_no_signal(true)
+	_create_action_list()
+
+
+## Generate the list of action-key buttons for the shown device
 func _create_action_list() -> void:
-	#InputMap.load_from_project_settings()
 	for c in action_list.get_children():
+		action_list.remove_child(c)
 		c.queue_free()
 
-	for action in InputMap.get_actions():
-		if action.substr(0, 3) == "ui_":
-			continue # skip built-in
-		if action.substr(0, 4) == "dev_" and not GlobalSettings.DEVELOPER_MODE:
-			continue
+	var first_row: Button
+	for action in InputManager.get_rebindable_actions(shown_device):
 		var button: Button = KEYBINDINGS_MENU_INPUT_BUTTON.instantiate()
+		# make rows reachable (and visibly highlighted) with controller/keyboard navigation
+		button.focus_mode = Control.FOCUS_ALL
+		button.add_theme_stylebox_override("focus", button.get_theme_stylebox("hover"))
 		var action_label: Label = button.find_child("ActionLabel")
 		var input_label: Label = button.find_child("InputLabel")
-		action_label.text = GlobalSettings.sanitize_action_name(action)
-		#var events = InputMap.action_get_events(action)
-		#input_label.text = "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
-		input_label.text = GlobalSettings.get_keybind_text(action)
+		action_label.text = InputManager.get_action_display_name(action, shown_device)
+		input_label.text = InputManager.get_action_text(action, shown_device)
 		action_list.add_child(button)
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
+		if not first_row:
+			first_row = button
+	first_selected_button = first_row if first_row else back_button
+	if visible:
+		first_selected_button.grab_focus.call_deferred()
 
 
-## When an action-key button is pressed, begin listening for keypress to remap to
-func _on_input_button_pressed(button: Button, action: String) -> void:
+## When an action-key button is pressed, begin listening for an input to remap to
+func _on_input_button_pressed(button: Button, action: StringName) -> void:
 	if is_remapping:
 		return
 	is_remapping = true
 	action_to_remap = action
 	remapping_button = button
-	button.find_child("InputLabel").text = "Press key to bind..."
+	if shown_device == InputManager.Device.GAMEPAD:
+		button.find_child("InputLabel").text = "Press a button..."
+		_hint_label.text = "Press a controller button, trigger, or stick direction. Press any key to cancel."
+	else:
+		button.find_child("InputLabel").text = "Press a key..."
+		_hint_label.text = "Press a key or mouse button. Press any controller button to cancel."
 
 
-## During keymapping, listen for keypress event to complete the keybind
+## During remapping, capture the next deliberate input. Input from the other device cancels.
 func _input(event: InputEvent) -> void:
 	if not is_remapping:
 		return
-	if (
-			event is InputEventKey or
-			(event is InputEventMouseButton and event.pressed)
-	):
-		# turn double-click into single-click
-		if event is InputEventMouseButton and event.double_click:
-			event.double_click = false
-
-		InputMap.action_erase_events(action_to_remap)
-		InputMap.action_add_event(action_to_remap, event)
-		ConfigFileHandler.save_keybinding(action_to_remap, event)
-		_update_action_list(remapping_button, event)
-		is_remapping = false
-
-		if action_to_remap == "interact":
-			InteractionManager.set_base_text() # update in-game label for interact prompt
-
-		accept_event() # stop the event propagating further up the tree
+	var device: int = InputManager.get_event_device(event)
+	if device == -1 or event is InputEventMouseMotion:
+		return
+	# swallow everything (including releases) so it doesn't also navigate the menu or trigger actions
+	get_viewport().set_input_as_handled()
+	if not InputManager.is_deliberate_input(event):
+		return
+	if device != shown_device:
+		_cancel_remap()
+		return
+	InputManager.rebind(action_to_remap, shown_device, event)
+	_finish_remap()
 
 
-## When a rebind is complete, call this to update its text to the new key
-func _update_action_list(button: Button, event: InputEvent) -> void:
-	button.find_child("InputLabel").text = event.as_text().trim_suffix(" (Physical)")
+func _finish_remap() -> void:
+	is_remapping = false
+	_hint_label.text = HINT_DEFAULT
+	if is_instance_valid(remapping_button):
+		remapping_button.find_child("InputLabel").text = InputManager.get_action_text(action_to_remap, shown_device)
 
 
-## When Reset is pressed, revert all keybindings to default
+func _cancel_remap() -> void:
+	if is_remapping:
+		_finish_remap()
+
+
+## When Reset is pressed, revert all keybindings (both devices) to default
 func _on_reset_button_pressed() -> void:
-	ConfigFileHandler.init_keybinding_config()
+	_cancel_remap()
+	InputManager.reset_to_defaults()
 	_create_action_list()

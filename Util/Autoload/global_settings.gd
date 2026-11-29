@@ -12,7 +12,7 @@ static var SCREENSHOTS_DIR: String = "user://screenshots"
 
 ## Supported input peripheral types
 enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, TOUCH_SCREEN }
-## Which type of input to expect
+## Which type of input is currently in use; kept in sync automatically by InputManager
 static var INPUT_SCHEME: INPUT_SCHEMES = INPUT_SCHEMES.KEYBOARD_AND_MOUSE
 
 
@@ -28,23 +28,14 @@ func datetime() -> String:
 	return out
 
 
-## Get the keybinding for an action, sanitizing it for display in-game
+## Get the keybinding for an action on the active input device, for display in-game
 func get_keybind_text(action: String) -> String:
-	var events: Array[InputEvent] = InputMap.action_get_events(action)
-	return "" if events.is_empty() else events[0].as_text().trim_suffix(" (Physical)")
+	return InputManager.get_action_text(action)
 
 
-## Search the provided text for pattern {action}, replacing with the current keybind for "action"
+## Replace every {action} in the text with the active input device's keybind for "action"
 func fill_keybind_action_text(message: String) -> String:
-	var regex: RegEx = RegEx.create_from_string("[{](.)+[}]")
-	var result: RegExMatch = regex.search(message)
-	if result:
-		var action: String = result.get_string()
-		action = action.substr(1, len(action) - 2) # remove {}
-		var keybind: String = GlobalSettings.get_keybind_text(action)
-		assert(!keybind.is_empty())
-		message = regex.sub(message, keybind, true)
-	return message
+	return InputManager.fill_keybind_action_text(message)
 
 
 ## Clean up the official input map's action_name into a more display-friendly version
