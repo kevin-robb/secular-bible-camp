@@ -13,6 +13,7 @@ extends MenuBase
 @onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
 @onready var input_scheme_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
 @onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
+@onready var controls_hud_check_box: CheckBox = $CanvasLayer/MarginContainer/VBoxContainer/ControlsHudCheckBox
 
 
 ## Read current options from config, assign them across the codebase, then disable self until activated
@@ -80,6 +81,11 @@ func _ready() -> void:
 		GlobalSettings.set_window_mode(w_ind) # also applies the resolution when windowed
 		_refresh_window_options()
 
+	# Init controls HUD toggle
+	GlobalSettings.show_controls_hud = ConfigFileHandler.load_setting("interface", "show_controls_hud", true)
+	controls_hud_check_box.set_pressed_no_signal(GlobalSettings.show_controls_hud)
+	controls_hud_check_box.toggled.connect(_on_controls_hud_check_box_toggled)
+
 	# Init input device options (auto-detect, or lock prompts/cursor to one device)
 	for mode in InputManager.DEVICE_MODES:
 		input_scheme_option_button.add_item(InputManager.DEVICE_MODE_NAMES[mode], mode) # item id = saved mode value
@@ -99,10 +105,18 @@ func _on_mute_check_box_toggled(toggled_on: bool) -> void:
 
 
 ## Refresh selections when shown, since the window mode can also change via the fullscreen key
+## and the controls HUD via the dev console
 func toggle_visible(on: bool) -> void:
-	if on and not GlobalSettings.is_window_embedded():
-		_refresh_window_options()
+	if on:
+		if not GlobalSettings.is_window_embedded():
+			_refresh_window_options()
+		controls_hud_check_box.set_pressed_no_signal(GlobalSettings.show_controls_hud)
 	super(on)
+
+
+## Callback when the "Show controls on screen" checkbox is clicked (saved by GlobalSettings)
+func _on_controls_hud_check_box_toggled(toggled_on: bool) -> void:
+	GlobalSettings.show_controls_hud = toggled_on
 
 
 ## Show the actual window mode, and only allow picking a resolution in windowed modes
@@ -146,4 +160,6 @@ func _on_keybindings_button_pressed() -> void:
 ## When Developer Mode checkbox is clicked
 func _on_dev_mode_check_button_toggled(toggled_on: bool) -> void:
 	GlobalSettings.DEVELOPER_MODE = toggled_on
+	if not toggled_on:
+		get_tree().call_group(WorldGridVisualizer.GROUP, "set_enabled", false) # hide dev-only overlay
 	ConfigFileHandler.save_setting("metadata", "developer_mode", toggled_on)

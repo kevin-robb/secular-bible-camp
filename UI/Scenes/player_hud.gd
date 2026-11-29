@@ -65,4 +65,4 @@ func toggle_pause(toggle_on: bool = true) -> void:
 	label_fps.visible = not toggle_on
 	day_night_cycle_ui.visible = not toggle_on
 	upgrades_display.visible = not toggle_on
-	controls_hint.visible = not toggle_on
+	controls_hint.set_hud_hidden(toggle_on)

@@ -10,6 +10,16 @@ static var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
 static var SCREENSHOTS_DIR: String = "user://screenshots"
 
+## Emitted when show_controls_hud changes (options menu checkbox or dev console)
+signal show_controls_hud_changed(on: bool)
+## Whether the on-screen controls hint panel is shown. Setting it saves to settings.ini.
+## Loaded from config by OptionsMenu at startup.
+var show_controls_hud: bool = true:
+	set(value):
+		show_controls_hud = value
+		ConfigFileHandler.save_setting("interface", "show_controls_hud", value)
+		show_controls_hud_changed.emit(value)
+
 ## Supported input peripheral types
 enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, KEYBOARD_ONLY, TOUCH_SCREEN } # first three match InputManager.Device
 ## Which type of input is currently in use; kept in sync automatically by InputManager
@@ -36,6 +46,20 @@ func get_keybind_text(action: String) -> String:
 ## Replace every {action} in the text with the active input device's keybind for "action"
 func fill_keybind_action_text(message: String) -> String:
 	return InputManager.fill_keybind_action_text(message)
+
+
+## Parse a dev console on/off argument: "" toggles, on/1/true/yes and off/0/false/no set explicitly.
+## Returns the new state, or -1 (after printing usage) if the argument is invalid.
+func parse_console_toggle(param: String, current: bool, usage: String) -> int:
+	match param.to_lower():
+		"":
+			return int(not current)
+		"on", "1", "true", "yes", "show":
+			return 1
+		"off", "0", "false", "no", "hide":
+			return 0
+	Console.print_error("Invalid argument '%s'. Usage: %s" % [param, usage])
+	return -1
 
 
 ## Clean up the official input map's action_name into a more display-friendly version

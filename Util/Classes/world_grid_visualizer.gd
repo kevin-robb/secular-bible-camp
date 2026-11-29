@@ -1,7 +1,8 @@
 class_name WorldGridVisualizer
 extends CanvasLayer
 ## Debug overlay for a WorldGrid: draws cell occupancy and any active entity paths.
-## Toggle with the "dev_toggle_world_grid" action (requires GlobalSettings.DEVELOPER_MODE).
+## Toggle with the "dev_toggle_world_grid" action (requires GlobalSettings.DEVELOPER_MODE),
+## or the "worldviz [on|off]" dev console command.
 ## Lives on its own CanvasLayer (following the viewport) so CanvasModulate day/night tinting doesn't affect it.
 
 ## Group that path-following states join while they have an active path.
@@ -9,6 +10,9 @@ extends CanvasLayer
 ## Optional: `get_debug_path_color() -> Color` (defaults to COLOR_PATH), and
 ## `get_debug_probe_cells() -> Array[Vector2i]` to outline cells being tested (e.g. wander lookahead).
 const PATH_SOURCE_GROUP: StringName = &"world_grid_path_source"
+## Group the visualizer itself joins, e.g. so the options menu can hide it when developer mode is turned off
+const GROUP: StringName = &"world_grid_visualizer"
+const CONSOLE_USAGE: String = "worldviz [on|off]"
 
 const COLOR_FREE := Color(0.1, 0.9, 0.2, 0.25)
 const COLOR_SOFT := Color(1.0, 0.55, 0.0, 0.35) # occupied, but walkable
@@ -40,22 +44,37 @@ func _input(event: InputEvent) -> void:
 	if not GlobalSettings.DEVELOPER_MODE or DisplayManager.console_is_open:
 		return
 	if event.is_action_pressed("dev_toggle_world_grid"):
-		visible = not visible
-		set_process(visible)
-		_canvas.queue_redraw()
-		Console.print_line("World Grid Debug Draw: " + str(visible))
+		set_enabled(not visible)
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	set_process(visible)
+	Console.add_command("worldviz", console_worldviz, ["state"], 0, "Toggle the world grid / path debug overlay (same as the V key)")
+
+
+func _exit_tree() -> void:
+	Console.remove_command("worldviz")
+
+
+func set_enabled(on: bool) -> void:
+	visible = on
+	set_process(on)
+	_canvas.queue_redraw()
+	Console.print_line("World Grid Debug Draw: " + str(on))
+
+
+## Console command: "worldviz" toggles, "worldviz on|off" sets it
+func console_worldviz(state_param: String) -> void:
+	if state_param in ["h", "help"]:
+		Console.print_line("Usage: " + CONSOLE_USAGE)
+		return
+	var state: int = GlobalSettings.parse_console_toggle(state_param, visible, CONSOLE_USAGE)
+	if state != -1:
+		set_enabled(state == 1)
 
 
 func _process(_delta: float) -> void:
-	if not GlobalSettings.DEVELOPER_MODE:
-		# developer mode was turned off in the options menu while the overlay was showing
-		visible = false
-		set_process(false)
-		return
 	_canvas.queue_redraw()
 
 

@@ -112,6 +112,10 @@ text = "Input Device"
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
+[node name="ControlsHudCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1287761464]
+layout_mode = 2
+text = "Show controls on screen"
+
 [node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1629829399]
 layout_mode = 2
 text = "Change Keybindings"

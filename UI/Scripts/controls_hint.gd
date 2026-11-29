@@ -2,10 +2,18 @@ class_name ControlsHint
 extends PanelContainer
 ## HUD panel listing the main controls for the active input device.
 ## Updates live when the player switches between keyboard+mouse and controller, or rebinds.
+## Shown according to GlobalSettings.show_controls_hud (options menu checkbox, saved to settings.ini),
+## which the "controlshud [on|off]" dev console command also sets.
 
 const MAIN_THEME: Theme = preload("res://UI/Theme/main_theme.tres")
 const FONT_SIZE: int = 12
 const SCREEN_MARGIN: float = 16.0
+const CONSOLE_USAGE: String = "controlshud [on|off]"
+
+## Whether the panel is turned on (mirrors GlobalSettings.show_controls_hud);
+## it's also hidden while the whole HUD is hidden (paused)
+var enabled: bool = true
+var _hud_hidden: bool = false
 
 var _title: Label
 var _grid: GridContainer
@@ -47,6 +55,40 @@ func _ready() -> void:
 	InputManager.device_changed.connect(_refresh.unbind(1))
 	InputManager.bindings_changed.connect(_refresh)
 	_refresh()
+	GlobalSettings.show_controls_hud_changed.connect(_apply_enabled)
+	_apply_enabled(GlobalSettings.show_controls_hud)
+	Console.add_command("controlshud", console_controlshud, ["state"], 0, "Toggle the on-screen controls hint panel")
+
+
+func _exit_tree() -> void:
+	Console.remove_command("controlshud")
+
+
+## Turn the panel on/off and save the choice (same as the options menu checkbox)
+func set_enabled(on: bool) -> void:
+	GlobalSettings.show_controls_hud = on # applied via show_controls_hud_changed
+	Console.print_line("Controls HUD: " + str(on))
+
+
+func _apply_enabled(on: bool) -> void:
+	enabled = on
+	visible = enabled and not _hud_hidden
+
+
+## Called by PlayerHUD when the whole HUD is hidden/shown (e.g. pause), without changing `enabled`
+func set_hud_hidden(hidden: bool) -> void:
+	_hud_hidden = hidden
+	visible = enabled and not _hud_hidden
+
+
+## Console command: "controlshud" toggles, "controlshud on|off" sets it
+func console_controlshud(state_param: String) -> void:
+	if state_param in ["h", "help"]:
+		Console.print_line("Usage: " + CONSOLE_USAGE)
+		return
+	var state: int = GlobalSettings.parse_console_toggle(state_param, enabled, CONSOLE_USAGE)
+	if state != -1:
+		set_enabled(state == 1)
 
 
 func _refresh() -> void:
