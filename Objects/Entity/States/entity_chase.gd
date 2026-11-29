@@ -13,6 +13,21 @@ func enter() -> void:
 	_path = PackedVector2Array()
 	_path_index = 0
 	_recalc_timer = 0.0
+	add_to_group(WorldGridVisualizer.PATH_SOURCE_GROUP)
+
+
+func exit() -> void:
+	_path = PackedVector2Array()
+	remove_from_group(WorldGridVisualizer.PATH_SOURCE_GROUP)
+
+
+## Remaining planned path (entity position -> next waypoint -> ... -> goal), for WorldGridVisualizer.
+func get_debug_path() -> PackedVector2Array:
+	if not entity.alive or _path.is_empty():
+		return PackedVector2Array()
+	var out := PackedVector2Array([entity.global_position])
+	out.append_array(_path.slice(_path_index))
+	return out
 
 
 func physics_process_state(delta: float) -> void:

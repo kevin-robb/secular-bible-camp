@@ -142,6 +142,7 @@ func _ready() -> void:
 	var half_water: Vector2i = WATER_AREA_TLS / 2
 	var world_bounds := Rect2i(-half_water, WATER_AREA_TLS + Vector2i.ONE)
 	world_grid = WorldGrid.new(world_bounds, TILESIZE_PX)
+	add_child(WorldGridVisualizer.new(world_grid))
 
 	clear_world()
 	generate_world()
