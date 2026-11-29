@@ -17,6 +17,7 @@ var crafting: bool:
 
 
 func _ready() -> void:
+	layer = GlobalSettings.CANVAS_LAYER_HUD # above debug overlays, below menus
 	controls_hint = ControlsHint.new()
 	add_child(controls_hint)
 	# link display to player's inventory

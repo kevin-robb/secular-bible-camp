@@ -4,16 +4,16 @@ extends MenuBase
 ## Reference to keybindings menu
 @export var keybindings_menu: KeybindingsMenu
 
-@onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MasterVolume
-@onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/MusicVolume
-@onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/MarginContainer/VBoxContainer/SfxVolume
-@onready var mute_check_box: CheckBox = $CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox
-@onready var window_mode_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton
-@onready var resolution_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
-@onready var dev_mode_check_button: CheckButton = $CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton
-@onready var input_scheme_option_button: OptionButton = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
-@onready var back_button: Button = $CanvasLayer/MarginContainer/VBoxContainer/BackButton
-@onready var controls_hud_check_box: CheckBox = $CanvasLayer/MarginContainer/VBoxContainer/ControlsHudCheckBox
+@onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MasterVolume
+@onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MusicVolume
+@onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/SfxVolume
+@onready var mute_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MuteCheckBox
+@onready var window_mode_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton
+@onready var resolution_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
+@onready var dev_mode_check_button: CheckButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/DevModeCheckButton
+@onready var input_scheme_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
+@onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
+@onready var controls_hud_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ControlsHudCheckBox
 
 
 ## Read current options from config, assign them across the codebase, then disable self until activated

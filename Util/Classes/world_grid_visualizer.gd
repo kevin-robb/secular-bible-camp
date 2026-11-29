@@ -31,7 +31,7 @@ var _canvas: Node2D
 func _init(p_world_grid: WorldGrid = null) -> void:
 	world_grid = p_world_grid
 	name = "WorldGridVisualizer"
-	layer = 1
+	layer = GlobalSettings.CANVAS_LAYER_DEBUG_OVERLAY # below the HUD and menus
 	follow_viewport_enabled = true
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS # keep drawing (and toggleable) while paused

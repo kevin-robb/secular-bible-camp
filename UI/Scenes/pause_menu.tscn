@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1do6l")
 canvas_layer = NodePath("CanvasLayer")
-first_selected_button = NodePath("CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton")
+first_selected_button = NodePath("CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=361184777]
 
@@ -33,58 +33,63 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="PauseMenuMarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=805563659]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1849290990]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 200
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 200
-theme_override_constants/margin_bottom = 50
 
-[node name="PauseMenuVBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenuMarginContainer" unique_id=596961102]
+[node name="PauseMenuMarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=805563659]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PauseMenuVBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer" unique_id=596961102]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=135412211]
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=135412211]
 layout_mode = 2
 text = "Paused"
 label_settings = SubResource("LabelSettings_u42pe")
 horizontal_alignment = 1
 
-[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=1901836458]
+[node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=1901836458]
 layout_mode = 2
 alignment = 1
 
-[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer" unique_id=470615685]
+[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer" unique_id=470615685]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="ResumeButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=2135565422]
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=2135565422]
 layout_mode = 2
 text = "Resume"
 
-[node name="AboutButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=818516366]
+[node name="AboutButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=818516366]
 layout_mode = 2
 text = "About the Game"
 
-[node name="OptionsButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=425764454]
+[node name="OptionsButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=425764454]
 layout_mode = 2
 text = "Options"
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=759602312]
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=759602312]
 layout_mode = 2
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=658638757]
+[node name="QuitButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=658638757]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/AboutButton" to="." method="_on_about_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/AboutButton" to="." method="_on_about_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

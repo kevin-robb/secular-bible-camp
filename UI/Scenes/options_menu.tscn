@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_acbx6")
 canvas_layer = NodePath("CanvasLayer")
-first_selected_button = NodePath("CanvasLayer/MarginContainer/VBoxContainer/BackButton")
+first_selected_button = NodePath("CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642126323]
 
@@ -34,99 +34,104 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1194750955]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=666373333]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 300
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 300
-theme_override_constants/margin_bottom = 60
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=189755570]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=1194750955]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=189755570]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1652702422]
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1652702422]
 layout_mode = 2
 text = "Options"
 label_settings = SubResource("LabelSettings_qdp0k")
 horizontal_alignment = 1
 
-[node name="MasterVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=936195719 instance=ExtResource("3_qdp0k")]
+[node name="MasterVolume" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=936195719 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 
-[node name="MusicVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1894144500 instance=ExtResource("3_qdp0k")]
+[node name="MusicVolume" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1894144500 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "music"
 
-[node name="SfxVolume" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1641964685 instance=ExtResource("3_qdp0k")]
+[node name="SfxVolume" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1641964685 instance=ExtResource("3_qdp0k")]
 layout_mode = 2
 volume_type = "sfx"
 
-[node name="MuteCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=2096509739]
+[node name="MuteCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2096509739]
 layout_mode = 2
 text = "Mute all audio"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1942471274]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1942471274]
 layout_mode = 2
 
-[node name="WindowModeLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2051437880]
+[node name="WindowModeLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2051437880]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Window Mode"
 
-[node name="WindowModeOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2109719105]
+[node name="WindowModeOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2109719105]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=885956474]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=885956474]
 layout_mode = 2
 
-[node name="ResolutionLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=583783060]
+[node name="ResolutionLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=583783060]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Resolution"
 
-[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1085400409]
+[node name="ResolutionOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1085400409]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="DevModeCheckButton" type="CheckButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=731856386]
+[node name="DevModeCheckButton" type="CheckButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=731856386]
 layout_mode = 2
 text = "Developer Mode"
 icon = SubResource("AtlasTexture_vuglg")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1731593505]
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1731593505]
 layout_mode = 2
 
-[node name="InputSchemeLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1805243379]
+[node name="InputSchemeLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1805243379]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Input Device"
 
-[node name="InputSchemeOptionButton" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1725362300]
+[node name="InputSchemeOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1725362300]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="ControlsHudCheckBox" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1287761464]
+[node name="ControlsHudCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1287761464]
 layout_mode = 2
 text = "Show controls on screen"
 
-[node name="KeybindingsButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1629829399]
+[node name="KeybindingsButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1629829399]
 layout_mode = 2
 text = "Change Keybindings"
 
-[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1204827592]
+[node name="BackButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1204827592]
 layout_mode = 2
 text = "Back"
 
-[connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
-[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton" to="." method="_on_window_mode_option_button_item_selected"]
-[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
-[connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
-[connection signal="item_selected" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton" to="." method="_on_input_scheme_option_button_item_selected"]
-[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
+[connection signal="toggled" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]
+[connection signal="item_selected" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton" to="." method="_on_window_mode_option_button_item_selected"]
+[connection signal="item_selected" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_option_button_item_selected"]
+[connection signal="toggled" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
+[connection signal="item_selected" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton" to="." method="_on_input_scheme_option_button_item_selected"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]

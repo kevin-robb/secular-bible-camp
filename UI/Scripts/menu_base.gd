@@ -23,6 +23,7 @@ func _ready() -> void:
 func toggle_visible(on: bool) -> void:
 	visible = on
 	if canvas_layer:
+		canvas_layer.layer = GlobalSettings.CANVAS_LAYER_MENUS # draw over the HUD and debug overlays
 		canvas_layer.visible = on
 	process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
 	if on:

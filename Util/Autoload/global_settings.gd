@@ -10,6 +10,13 @@ static var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
 static var SCREENSHOTS_DIR: String = "user://screenshots"
 
+## Canvas layers, bottom to top (the world itself is the default canvas, layer 0).
+## The dev console is above all of these (console/canvas_layer in project.godot), and the
+## level transition fade is layer 100.
+const CANVAS_LAYER_DEBUG_OVERLAY: int = 1
+const CANVAS_LAYER_HUD: int = 2
+const CANVAS_LAYER_MENUS: int = 3
+
 ## Emitted when show_controls_hud changes (options menu checkbox or dev console)
 signal show_controls_hud_changed(on: bool)
 ## Whether the on-screen controls hint panel is shown. Setting it saves to settings.ini.
