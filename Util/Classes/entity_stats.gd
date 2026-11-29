@@ -182,7 +182,7 @@ func _require_anim(anim: String, loop_mode: bool) -> void:
 	if not sprite_frames.has_animation(anim):
 		Console.print_warning("%s missing required animation '%s'" % [log_key, anim])
 		return
-	var actual_lm = sprite_frames.get_animation_loop(anim)
+	var actual_lm: bool = sprite_frames.get_animation_loop(anim)
 	if actual_lm != loop_mode:
 		Console.print_error("%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(actual_lm)])
 		# assert(false, "%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(actual_lm)])

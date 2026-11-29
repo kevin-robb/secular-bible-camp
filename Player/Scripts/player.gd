@@ -4,8 +4,10 @@ extends CharacterBody2D
 ## Signal emitted on player death; used by high-level scene manager to open the DeathScreen
 signal player_death()
 ## Signal emitted when acquiring ammo
+@warning_ignore("unused_signal")
 signal acquire_ammo(type: Item.AMMO_TYPE, amount: int)
 ## Signal emitted when using food to gain health
+@warning_ignore("unused_signal")
 signal gain_hp_from_food(type: Item.AMMO_TYPE, amount: int)
 
 ## The player's inventory

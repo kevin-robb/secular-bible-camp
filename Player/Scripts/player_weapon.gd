@@ -46,8 +46,8 @@ func _physics_process(_delta: float) -> void:
 	# Check fire from any input scheme
 	# var fire_mouse = event.is_action_pressed("primary_fire_to_mouse_cursor")
 	# var fire_non_mouse = event.is_action_pressed("primary_fire_non_mouse")
-	var fire_mouse = Input.is_action_pressed("primary_fire_to_mouse_cursor")
-	var fire_non_mouse = Input.is_action_pressed("primary_fire_non_mouse")
+	var fire_mouse: bool = Input.is_action_pressed("primary_fire_to_mouse_cursor")
+	var fire_non_mouse: bool = Input.is_action_pressed("primary_fire_non_mouse")
 	player.fire_button_held = fire_mouse or fire_non_mouse
 
 	# For a weapon with negligible cooldown time, constantly advertise when the action is pressed.

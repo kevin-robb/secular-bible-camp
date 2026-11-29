@@ -48,9 +48,9 @@ var TILESIZE_PX: Vector2i
 ## Location of camera center, in tiles
 var CAMERA_CENTER_TLS: Vector2i
 ## Half-extents of the natural island landmass in tiles
-var ISLAND_RADIUS_TLS: Vector2i = Vector2i(28, 20)
-## Larger area full of water on the outskirts
-var WATER_AREA_TLS: Vector2i
+const ISLAND_RADIUS_TLS: Vector2i = Vector2i(38, 30)
+## Overall max map size (rectangle of water); expected size at least 4 * camera viewport size
+const WATER_AREA_TLS: Vector2i = Vector2i(160, 140)
 
 ## Unified world grid storing ground materials, object occupancy, biomes, and A* walkability
 var world_grid: WorldGrid
@@ -134,7 +134,9 @@ func _ready() -> void:
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
 	@warning_ignore("integer_division")
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
-	WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
+	#WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
+	if WATER_AREA_TLS < CAMERA_CENTER_TLS * 4:
+		Console.print_warning("Total map size %s < 4x camera size %s" % [WATER_AREA_TLS, CAMERA_CENTER_TLS])
 
 	@warning_ignore("integer_division")
 	var half_water: Vector2i = WATER_AREA_TLS / 2
@@ -261,7 +263,7 @@ func _generate_landmass() -> void:
 	while head < queue.size():
 		var cur: Vector2i = queue[head]
 		head += 1
-		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		for dir: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			var nxt: Vector2i = cur + dir
 			if smoothed.has(nxt) and not visited.has(nxt):
 				visited[nxt] = true
@@ -279,7 +281,7 @@ func _generate_landmass() -> void:
 
 func _count_ortho_neighbors(cell_set: Dictionary, cell: Vector2i) -> int:
 	var count: int = 0
-	for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+	for dir: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		if cell_set.has(cell + dir):
 			count += 1
 	return count
