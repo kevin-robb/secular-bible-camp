@@ -68,9 +68,13 @@ var _defaults: Dictionary[StringName, Dictionary] = { }
 ## User overrides, same shape, only containing (action, device) pairs that were rebound
 var _overrides: Dictionary[StringName, Dictionary] = { }
 ## Most recently used controller, for choosing button names (Xbox/PlayStation/Nintendo)
-var _last_joy_device: int = 0
+var _last_joy_device: int = -1
 ## Most recently active keyboard set, used when switching back from controller via a key press
 var _last_keyboard_device: Device = Device.KEYBOARD_AND_MOUSE
+## Last event seen by _detect_device, so the window_input and _input hooks don't both handle it
+var _last_detected_event: InputEvent
+## When true (console: "joypads watch"), print every deliberate controller input to the console
+var _watch_joypads: bool = false
 ## Config-string forms of every bound event, per device, for fast lookup during device detection
 var _bound_event_strings: Dictionary[Device, Dictionary] = { }
 
@@ -93,6 +97,9 @@ func _ready() -> void:
 	# window_input fires before the event propagates through the tree, so nodes that
 	# consume input (e.g. menus) can't stop device detection; _input is a fallback.
 	get_tree().root.window_input.connect(_detect_device)
+
+	Console.add_command("joypads", console_joypads, ["watch"], 0, "List connected controllers; 'joypads watch' toggles logging controller input")
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
 
 func _input(event: InputEvent) -> void:
@@ -138,12 +145,17 @@ func is_deliberate_input(event: InputEvent) -> bool:
 
 
 func _detect_device(event: InputEvent) -> void:
+	if event == _last_detected_event:
+		return
+	_last_detected_event = event
 	if not is_device_event(event) or not is_deliberate_input(event):
 		return
 	var device: Device
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_last_joy_device = event.device
 		device = Device.GAMEPAD
+		if _watch_joypads:
+			Console.print_line("[joypad %d] %s" % [event.device, get_event_text(event)])
 	elif event is InputEventKey:
 		device = _keyboard_device_for_key(event as InputEventKey)
 	else:
@@ -586,3 +598,41 @@ func _gamepad_style() -> GamepadStyle:
 		if joy_name.contains(hint):
 			return GamepadStyle.NINTENDO
 	return GamepadStyle.XBOX
+
+
+#### Dev console ####
+
+## Console command: list controllers Godot can see, or toggle logging of controller input.
+func console_joypads(watch_param: String) -> void:
+	if watch_param in ["l", "list", "h", "help"]:
+		Console.print_line("Usage: joypads [watch]")
+		Console.print_line("  joypads        list connected controllers and the active input device")
+		Console.print_line("  joypads watch  toggle printing every controller button/stick/trigger press")
+		return
+	if watch_param == "watch":
+		_watch_joypads = not _watch_joypads
+		Console.print_line("Controller input logging: " + ("on" if _watch_joypads else "off"))
+		return
+	if not watch_param.is_empty():
+		Console.print_error("Unknown argument '%s'. Usage: joypads [watch]" % watch_param)
+		return
+
+	Console.print_line("Active input device: %s (mode: %s)" % [DEVICE_NAMES[active_device], DEVICE_MODE_NAMES[device_mode]])
+	var joypads: Array[int] = Input.get_connected_joypads()
+	if joypads.is_empty():
+		Console.print_line("No controllers detected.")
+	for id in joypads:
+		var mapping: String = "mapped" if Input.is_joy_known(id) else "UNMAPPED (raw buttons/axes only)"
+		var last_used: String = "  <- last used" if id == _last_joy_device else ""
+		Console.print_line("  [%d] %s | %s | guid %s%s" % [id, Input.get_joy_name(id), mapping, Input.get_joy_guid(id), last_used])
+	# Steam's virtual gamepads are hidden from games Steam didn't launch (see SDL hint below)
+	if OS.get_environment("SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD").is_empty():
+		Console.print_line("Note: not launched via Steam, so Steam Virtual Gamepads are hidden; a Steam Input controller will")
+		Console.print_line("      act as mouse/keyboard (Desktop Layout). Launch via Steam (e.g. add as a Non-Steam Game).")
+
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if connected:
+		Console.print_line("Controller connected: [%d] %s" % [device, Input.get_joy_name(device)])
+	else:
+		Console.print_line("Controller disconnected: [%d]" % device)
