@@ -6,6 +6,8 @@ extends CanvasLayer
 
 ## Group that path-following states join while they have an active path.
 ## Members must implement `get_debug_path() -> PackedVector2Array` (world-space, starting at the entity).
+## Optional: `get_debug_path_color() -> Color` (defaults to COLOR_PATH), and
+## `get_debug_probe_cells() -> Array[Vector2i]` to outline cells being tested (e.g. wander lookahead).
 const PATH_SOURCE_GROUP: StringName = &"world_grid_path_source"
 
 const COLOR_FREE := Color(0.1, 0.9, 0.2, 0.25)
@@ -15,6 +17,7 @@ const COLOR_WATER := Color(0.2, 0.4, 1.0, 0.15) # not occupied, but not walkable
 const COLOR_GRID_LINE := Color(0, 0, 0, 0.15)
 const COLOR_PATH := Color(0.0, 1.0, 1.0, 0.9)
 const COLOR_PATH_TARGET := Color(1.0, 1.0, 0.0, 0.9)
+const COLOR_WANDER := Color(1.0, 0.3, 1.0, 0.9)
 const PATH_WIDTH: float = 1.5
 
 var world_grid: WorldGrid
@@ -83,15 +86,24 @@ func _draw_cells() -> void:
 
 
 func _draw_paths() -> void:
+	var ts := Vector2(world_grid.tile_size)
 	for source: Node in get_tree().get_nodes_in_group(PATH_SOURCE_GROUP):
 		if not source.has_method("get_debug_path"):
 			continue
+		var color: Color = source.call("get_debug_path_color") if source.has_method("get_debug_path_color") else COLOR_PATH
+
+		if source.has_method("get_debug_probe_cells"):
+			var cells: Array[Vector2i] = source.call("get_debug_probe_cells")
+			for cell in cells:
+				var probe_color: Color = color if world_grid.is_walkable(cell) else COLOR_SOLID
+				_canvas.draw_rect(Rect2(Vector2(cell) * ts, ts), probe_color, false, 1.0)
+
 		var path: PackedVector2Array = source.call("get_debug_path")
 		if path.size() < 2:
 			continue
-		_canvas.draw_polyline(path, COLOR_PATH, PATH_WIDTH)
+		_canvas.draw_polyline(path, color, PATH_WIDTH)
 		for i in range(1, path.size() - 1):
-			_canvas.draw_circle(path[i], 1.5, COLOR_PATH)
+			_canvas.draw_circle(path[i], 1.5, color)
 		_canvas.draw_circle(path[path.size() - 1], 3.0, COLOR_PATH_TARGET)
 
 
