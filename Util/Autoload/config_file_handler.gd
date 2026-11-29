@@ -9,13 +9,10 @@ var config := ConfigFile.new()
 ## Keybinds use godot's ProjectSettings->InputMap as defaults; only rebinds are saved (see InputManager)
 const DEFAULT_OPTIONS = {
 	# audio
-	"master_volume": 0.5,
-	"music_volume": 0.5,
-	"sfx_volume": 0.5,
+	# (volumes default in VolumeLabelWithSlider, resolution in OptionsMenu)
 	"muted": false,
 	# video
 	"window_mode": 0, # saved as index
-	"resolution": 0, # saved as index
 	# input
 	"device_mode": 0, # InputManager.DeviceMode, saved as index
 }
@@ -26,12 +23,8 @@ func _ready() -> void:
 		# example settings to create the file with default values
 		config.set_value("metadata", "version", VERSION)
 		config.set_value("metadata", "developer_mode", GlobalSettings.DEVELOPER_MODE)
-		config.set_value("audio", "master_volume", DEFAULT_OPTIONS["master_volume"])
-		config.set_value("audio", "music_volume", DEFAULT_OPTIONS["music_volume"])
-		config.set_value("audio", "sfx_volume", DEFAULT_OPTIONS["sfx_volume"])
 		config.set_value("audio", "muted", DEFAULT_OPTIONS["muted"])
 		config.set_value("video", "window_mode", GlobalSettings.get_current_window_mode_index())
-		config.set_value("video", "resolution", DEFAULT_OPTIONS["resolution"])
 		config.set_value("input", "device_mode", DEFAULT_OPTIONS["device_mode"])
 		config.save(SETTINGS_FILE_PATH)
 		Console.print_line("Created settings.ini file on disk. On linux, this is at ~/.local/share/godot/app_userdata/Secular Bible Camp/settings.ini")
@@ -50,9 +43,16 @@ func save_setting(section: StringName, key: StringName, value: Variant) -> void:
 	config.save(SETTINGS_FILE_PATH)
 
 
-## Read the value for a specific section-key pair
-func load_setting(section: StringName, key: StringName) -> Variant:
-	return config.get_value(section, key)
+## Remove a single section-key pair from the config file (e.g. after migrating it)
+func erase_setting(section: StringName, key: StringName) -> void:
+	if config.has_section_key(section, key):
+		config.erase_section_key(section, key)
+		config.save(SETTINGS_FILE_PATH)
+
+
+## Read the value for a specific section-key pair (or default if it isn't saved)
+func load_setting(section: StringName, key: StringName, default: Variant = null) -> Variant:
+	return config.get_value(section, key, default)
 
 
 ## Read all configs for given section into a dictionary

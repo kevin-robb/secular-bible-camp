@@ -51,6 +51,11 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not GlobalSettings.DEVELOPER_MODE:
+		# developer mode was turned off in the options menu while the overlay was showing
+		visible = false
+		set_process(false)
+		return
 	_canvas.queue_redraw()
 
 

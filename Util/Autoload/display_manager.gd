@@ -22,11 +22,13 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_fullscreen"):
-		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		else:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	if event.is_action_pressed("toggle_fullscreen") and not GlobalSettings.is_window_embedded():
+		# toggle between windowed and full-screen, keeping the choice in sync with the options menu
+		var index: int = GlobalSettings.WINDOW_MODES.FULLSCREEN
+		if GlobalSettings.is_fullscreen_window_mode(GlobalSettings.get_current_window_mode_index()):
+			index = GlobalSettings.WINDOW_MODES.WINDOWED
+		GlobalSettings.set_window_mode(index)
+		ConfigFileHandler.save_setting("video", "window_mode", index)
 	elif not console_is_open and event.is_action_pressed("dev_toggle_visible_collisions") and GlobalSettings.DEVELOPER_MODE:
 		## (this keybind disabled while typing in the dev console)
 		toggle_2d_collision_shape_visibility()

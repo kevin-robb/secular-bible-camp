@@ -38,6 +38,10 @@ var NORMAL_AUDIO: AudioChannelMultiplexer
 var SPATIAL_AUDIO: AudioChannelMultiplexer
 var BACKGROUND_AUDIO: AudioChannelMultiplexer
 
+## Audio buses (see default_bus_layout.tres); volumes are set per bus in the options menu
+const SFX_BUS: StringName = &"SFX"
+const MUSIC_BUS: StringName = &"Music"
+
 ## Whether to fade background channel changes in/out
 const FADE_BACKGROUND_TRANSITIONS: bool = false
 ## Seconds to fade in/out background audio
@@ -48,16 +52,19 @@ func _ready() -> void:
 	NORMAL_AUDIO = AudioChannelMultiplexer.new()
 	NORMAL_AUDIO.setup(AudioStreamPlayer, 10)
 	for p: Node in NORMAL_AUDIO.audio_players:
+		p.set("bus", SFX_BUS)
 		add_child(p)
 
 	SPATIAL_AUDIO = AudioChannelMultiplexer.new()
 	SPATIAL_AUDIO.setup(AudioStreamPlayer2D, 10)
 	for p: Node in SPATIAL_AUDIO.audio_players:
+		p.set("bus", SFX_BUS)
 		add_child(p)
 
 	BACKGROUND_AUDIO = AudioChannelMultiplexer.new()
 	BACKGROUND_AUDIO.setup(AudioStreamPlayer, 3)
 	for p: Node in BACKGROUND_AUDIO.audio_players:
+		p.set("bus", MUSIC_BUS) # background soundscapes/weather (and future music)
 		add_child(p)
 
 
@@ -89,12 +96,12 @@ func play_background_sound(channel: int, sound_key: String) -> AudioStreamPlayer
 	if not FADE_BACKGROUND_TRANSITIONS:
 		player.play()
 		return
-	# start silenced and fade in
+	# start playing silenced, then fade in
 	var desired_vol: float = player.volume_db
 	player.volume_db = linear_to_db(0.001)
+	player.play()
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(player, "volume_db", desired_vol, BACKGROUND_AUDIO_FADE_DURATION).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
-	tween.tween_callback(player.play)
 	tween.play()
 	await tween.finished
 	return player

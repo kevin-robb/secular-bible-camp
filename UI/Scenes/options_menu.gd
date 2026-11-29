@@ -18,11 +18,11 @@ extends MenuBase
 ## Read current options from config, assign them across the codebase, then disable self until activated
 func _ready() -> void:
 	back_button.pressed.connect(go_to_previous_menu)
-	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted") # will trigger callback immediately
+	mute_check_box.button_pressed = ConfigFileHandler.load_setting("audio", "muted", false) # will trigger callback immediately
 
 	if OS.is_debug_build():
 		# in a debug build, load developer_mode from settings.
-		dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode")
+		dev_mode_check_button.button_pressed = ConfigFileHandler.load_setting("metadata", "developer_mode", false)
 	else:
 		# in a release build, force developer_mode to false and hide the option to enable it.
 		GlobalSettings.DEVELOPER_MODE = false
@@ -48,31 +48,37 @@ func _ready() -> void:
 	#func _exit_tree() -> void:
 	#Console.remove_command("spawn")
 
-	# Init window mode options
+	# Init window mode options, and apply the saved mode
 	for m in GlobalSettings.SUPPORTED_WINDOW_MODES:
 		window_mode_option_button.add_item(m)
-	# Init selection to current window mode
-	var w_ind: int
+	var w_ind: int = GlobalSettings.get_current_window_mode_index()
 	if ConfigFileHandler.setting_exists("video", "window_mode"):
-		w_ind = ConfigFileHandler.load_setting("video", "window_mode")
-		GlobalSettings.set_window_mode(w_ind)
-	else:
-		w_ind = GlobalSettings.get_current_window_mode_index()
-	window_mode_option_button.select(w_ind)
+		w_ind = clampi(int(ConfigFileHandler.load_setting("video", "window_mode")), 0, GlobalSettings.SUPPORTED_WINDOW_MODES.size() - 1)
 
-	# Init resolution options
-	for r in GlobalSettings.SUPPORTED_RESOLUTIONS:
-		resolution_option_button.add_item(str(r.x) + "x" + str(r.y))
-	# Init selection to current resolution
-	var r_ind: int
+	# Init resolution options (only sizes that fit this screen), and pick the saved one
+	var resolutions: Array[Vector2i] = GlobalSettings.get_supported_resolutions()
+	for r in resolutions:
+		resolution_option_button.add_item(GlobalSettings.resolution_to_string(r))
+	var res: Vector2i = Vector2i.ZERO
 	if ConfigFileHandler.setting_exists("video", "resolution"):
-		r_ind = ConfigFileHandler.load_setting("video", "resolution")
-		GlobalSettings.set_resolution(r_ind)
+		res = GlobalSettings.parse_resolution(ConfigFileHandler.load_setting("video", "resolution"))
+	if res not in resolutions:
+		# nothing saved, an old/invalid value, or too big for this screen: use the largest size that fits
+		res = resolutions[resolutions.size() - 1]
+	ConfigFileHandler.save_setting("video", "resolution", GlobalSettings.resolution_to_string(res))
+	resolution_option_button.select(resolutions.find(res))
+
+	if GlobalSettings.is_window_embedded():
+		# the editor's embedded Game tab owns the window; changing it would do nothing
+		for button: OptionButton in [window_mode_option_button, resolution_option_button]:
+			button.disabled = true
+			button.tooltip_text = "Unavailable while running embedded in the editor (disable Embed Game On Next Play)"
+		window_mode_option_button.select(w_ind)
+		GlobalSettings.resolution = res
 	else:
-		r_ind = 0
-		# TODO load current res if I care about having default be the one in the godot settings instead of just the first in list
-		#r_ind = GlobalSettings.get_current_resolution_index()
-	resolution_option_button.select(r_ind)
+		GlobalSettings.resolution = res
+		GlobalSettings.set_window_mode(w_ind) # also applies the resolution when windowed
+		_refresh_window_options()
 
 	# Init input device options (auto-detect, or lock prompts/cursor to one device)
 	for mode in InputManager.DEVICE_MODES:
@@ -92,16 +98,43 @@ func _on_mute_check_box_toggled(toggled_on: bool) -> void:
 	ConfigFileHandler.save_setting("audio", "muted", toggled_on)
 
 
+## Refresh selections when shown, since the window mode can also change via the fullscreen key
+func toggle_visible(on: bool) -> void:
+	if on and not GlobalSettings.is_window_embedded():
+		_refresh_window_options()
+	super(on)
+
+
+## Show the actual window mode, and only allow picking a resolution in windowed modes
+func _refresh_window_options() -> void:
+	var w_ind: int = GlobalSettings.get_current_window_mode_index()
+	window_mode_option_button.select(w_ind)
+	var fullscreen: bool = GlobalSettings.is_fullscreen_window_mode(w_ind)
+	resolution_option_button.disabled = fullscreen
+	resolution_option_button.tooltip_text = "Full-screen uses the screen's resolution; switch to a windowed mode to change it" if fullscreen else ""
+
+
 ## Callback when a Resolution is chosen
 func _on_resolution_option_button_item_selected(index: int) -> void:
-	GlobalSettings.set_resolution(index)
-	ConfigFileHandler.save_setting("video", "resolution", index)
+	var r: Vector2i = GlobalSettings.parse_resolution(resolution_option_button.get_item_text(index))
+	ConfigFileHandler.save_setting("video", "resolution", GlobalSettings.resolution_to_string(r))
+	await _wait_for_dropdown_to_close()
+	GlobalSettings.set_resolution(r)
 
 
 ## Callback when a Window Mode is chosen
 func _on_window_mode_option_button_item_selected(index: int) -> void:
-	GlobalSettings.set_window_mode(index)
 	ConfigFileHandler.save_setting("video", "window_mode", index)
+	await _wait_for_dropdown_to_close()
+	GlobalSettings.set_window_mode(index)
+	_refresh_window_options()
+
+
+## An OptionButton emits item_selected *before* its popup closes. Resizing the window while the
+## popup is still open confuses Godot's popup bookkeeping ("Signal 'focus_entered' is already
+## connected..." errors on root), so let it close first.
+func _wait_for_dropdown_to_close() -> void:
+	await get_tree().process_frame
 
 
 ## Callback when an Input Device mode is chosen
