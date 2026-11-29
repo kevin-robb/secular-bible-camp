@@ -115,26 +115,20 @@ func _refresh_window_options() -> void:
 
 
 ## Callback when a Resolution is chosen
+## NOTE: in release exports, selecting any OptionButton item logs harmless "Attempt to disconnect a
+## nonexistent connection ... 'focus_entered' / 'tree_exited'" errors on root. That's a Godot engine
+## bug with release templates (godotengine/godot#89657, fixed for 4.8), not caused by this code.
 func _on_resolution_option_button_item_selected(index: int) -> void:
 	var r: Vector2i = GlobalSettings.parse_resolution(resolution_option_button.get_item_text(index))
-	ConfigFileHandler.save_setting("video", "resolution", GlobalSettings.resolution_to_string(r))
-	await _wait_for_dropdown_to_close()
 	GlobalSettings.set_resolution(r)
+	ConfigFileHandler.save_setting("video", "resolution", GlobalSettings.resolution_to_string(r))
 
 
 ## Callback when a Window Mode is chosen
 func _on_window_mode_option_button_item_selected(index: int) -> void:
-	ConfigFileHandler.save_setting("video", "window_mode", index)
-	await _wait_for_dropdown_to_close()
 	GlobalSettings.set_window_mode(index)
+	ConfigFileHandler.save_setting("video", "window_mode", index)
 	_refresh_window_options()
-
-
-## An OptionButton emits item_selected *before* its popup closes. Resizing the window while the
-## popup is still open confuses Godot's popup bookkeeping ("Signal 'focus_entered' is already
-## connected..." errors on root), so let it close first.
-func _wait_for_dropdown_to_close() -> void:
-	await get_tree().process_frame
 
 
 ## Callback when an Input Device mode is chosen
