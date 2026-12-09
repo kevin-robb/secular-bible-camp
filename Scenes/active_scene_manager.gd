@@ -16,9 +16,12 @@ signal end_game(cur_scene: MenuBase, go_to_main_menu: bool)
 ## Reference to currently active menu
 var current_active_menu: MenuBase
 
-## Once created, stores the main game scene
+## Once created, stores the main game scene (a MainGame; left untyped so the menu doesn't load game scripts)
 var main_game: Node2D
-const MAIN_GAME = preload("res://Scenes/main_game.tscn")
+## Loaded on demand when a game starts, rather than preloaded with the menu. Don't preload()/type-hint
+## game scenes/classes in this script or the menus, or they (and everything they reference) get loaded
+## at launch and stay in memory while in the menus.
+const MAIN_GAME_PATH: String = "res://Scenes/main_game.tscn"
 
 @onready var level_transition_anim_player: AnimationPlayer = $LevelTransitionFade/AnimationPlayer
 
@@ -85,24 +88,26 @@ func _toggle_pause(paused: bool, show_pause_menu: bool = true) -> void:
 ## @param skip_fade_out (optional) skip fading out first (e.g., for dev
 ##                      testing to boot straight into the game)
 func _start_game(cur_scene: MenuBase, skip_fade_out: bool = false) -> void:
+	# load the game scene on a background thread while the screen fades out
+	ResourceLoader.load_threaded_request(MAIN_GAME_PATH, "PackedScene")
 	if not skip_fade_out:
 		level_transition_anim_player.play("fade_out")
 		await level_transition_anim_player.animation_finished
 	main_menu_background.visible = false
 	cur_scene.toggle_visible(false)
-	main_game = MAIN_GAME.instantiate()
-	var world_gen: WorldGeneration = main_game.find_child("WorldGeneration")
-	world_gen.level_transition_anim_player = level_transition_anim_player
-	self.add_child(main_game)
+	var main_game_scene: PackedScene = ResourceLoader.load_threaded_get(MAIN_GAME_PATH)
+	main_game = main_game_scene.instantiate()
+	main_game.set("transition_anim_player", level_transition_anim_player)
+	self.add_child(main_game) # builds the first level, then fades in
 	_toggle_pause(false)
 	TimeManager.start_game_time()
 	# once the game instance has started, we can get the player and connect its death signal
-	var player: Player = get_tree().get_first_node_in_group("player")
-	player.player_death.connect(_death_screen)
+	var player: Node = get_tree().get_first_node_in_group("player")
+	player.connect("player_death", _death_screen)
 	can_pause = true
 	# connect the pause signal to the player hud / crafting menu
-	var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
-	set_game_paused.connect(player_hud.toggle_pause)
+	var player_hud: Node = get_tree().get_first_node_in_group("player_hud")
+	set_game_paused.connect(Callable(player_hud, "toggle_pause"))
 
 
 ## Switch the active scene, handling visibility and process mode
@@ -121,8 +126,15 @@ func _end_game(cur_scene: MenuBase, go_to_main_menu: bool = false) -> void:
 	cur_scene.toggle_visible(false)
 	_toggle_pause(true, false) # pause game, but don't show pause menu
 	if main_game:
+		# free the whole session (player, HUD, current level); its scenes/resources unload once unreferenced
 		main_game.queue_free()
-	# TODO stop all audio
+		main_game = null
+	# clear session state held by autoloads, so nothing carries over into the next game
+	SoundManager.stop_all()
+	UpgradeManager.reset()
+	DialogManager.end_dialog()
+	InteractionManager.clear_areas()
+	InteractionManager.player = null
 	if go_to_main_menu:
 		# switch back to main menu
 		main_menu_background.visible = true

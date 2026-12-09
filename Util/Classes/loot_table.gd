@@ -35,7 +35,7 @@ func roll_loot() -> Array[ItemStack]:
 
 
 ## Roll loot, and spawn drops at the given position.
-## Parent scene node must be provided, e.g., get_tree().current_scene
+## Parent node must be provided, e.g., Level.get_object_parent(get_tree()) so drops are freed with the level
 func roll_and_spawn_loot(position: Vector2, parent_scene: Node) -> void:
 	for stack: ItemStack in self.roll_loot():
 		var spawned_item: ItemDrop = ITEM_DROP.instantiate()

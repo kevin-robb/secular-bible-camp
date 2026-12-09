@@ -30,6 +30,10 @@ enum INTERACT_BEHAVIOR {
 @export_range(0, 255, 1) var id: int
 ## [DEV] Internal key phrase for logging with identifying information
 var log_key: String = "[Unset Entity]"
+## log_keys of entity types whose animations have already been validated (see setup()).
+## Validating once per type keeps the dev console from filling up (and growing memory) with the same
+## warning for every tree/rock in every generated world.
+static var _validated_log_keys: Dictionary[String, bool] = { }
 ## Category for special hit/damage behaviors
 @export var category: CATEGORY = CATEGORY.BREAKABLE
 
@@ -129,6 +133,9 @@ var size_in_tiles: Vector2i:
 @export var interaction_area_position: Vector2 = Vector2.ZERO
 ## (optional) Interaction prompt override
 @export var interact_text: String
+## For TRIGGER_LEVEL_TRANSITION: level to take the player to (a scene in res://Levels/, which is only
+## loaded when the player goes there). Leave empty to regenerate the current world instead.
+@export_file("*.tscn") var transition_target_level: String
 ## Loot to drop when interacted with
 @export var interact_loot_table: LootTable
 ## Dialog lines when interacted with (for TALK behavior)
@@ -209,7 +216,9 @@ func setup() -> void:
 	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)
 	if atlas_texture_variants and not atlas_texture_variants.is_empty():
 		swap_textures(atlas_texture_variants.pick_random())
-	_validate_animations()
+	if not _validated_log_keys.has(log_key):
+		_validated_log_keys[log_key] = true
+		_validate_animations()
 
 
 ## Reuse single sprite frames with different main atlas textures.

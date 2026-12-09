@@ -117,7 +117,7 @@ func _physics_process(_delta: float) -> void:
 				for strategy: BaseBulletStrategy in UpgradeManager.bullet_upgrades:
 					strategy.apply_upgrade(spawned_bullet)
 
-			get_tree().root.add_child(spawned_bullet)
+			Level.get_object_parent(get_tree()).add_child(spawned_bullet) # freed with the level
 
 		is_cooldown = true
 		cooldown_timer.wait_time = stats.firing_cooldown

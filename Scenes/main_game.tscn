@@ -1,36 +1,14 @@
 [gd_scene format=3 uid="uid://c1mibcolpj6l1"]
 
-[ext_resource type="Script" uid="uid://dog3fbft4wvpq" path="res://UI/Scenes/day_night_cycle.gd" id="1_bb2iq"]
-[ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/UI/daynight_cycle_gradient.tres" id="2_18r40"]
-[ext_resource type="Script" uid="uid://bywcvhffnl1i2" path="res://Objects/World/world_generation.gd" id="3_6y7pd"]
-[ext_resource type="Script" uid="uid://hr0utdgaoyuh" path="res://Util/Components/enemy_spawner.gd" id="4_73nn6"]
-[ext_resource type="PackedScene" uid="uid://csv8m50kp3gk4" path="res://addons/sprout_lands_premium_tilesets/base/scenes/sprout_lands_tile_map.tscn" id="5_r0mdn"]
+[ext_resource type="Script" path="res://Scenes/main_game.gd" id="1_main"]
 [ext_resource type="PackedScene" uid="uid://dl7eyk012o1hp" path="res://Player/player.tscn" id="6_0xqxu"]
 [ext_resource type="PackedScene" uid="uid://b2nhcmd6sys5a" path="res://UI/Scenes/player_hud.tscn" id="7_18r40"]
 
 [node name="MainGame" type="Node2D" unique_id=785730758]
 z_as_relative = false
 y_sort_enabled = true
-
-[node name="CanvasModulate_DayNightCycle" type="CanvasModulate" parent="." unique_id=1442460163]
-visible = false
-color = Color(0.0953729, 0.131926, 0.343293, 1)
-script = ExtResource("1_bb2iq")
-gradient_texture = ExtResource("2_18r40")
-
-[node name="WorldGeneration" type="Node" parent="." unique_id=872349523]
-script = ExtResource("3_6y7pd")
-
-[node name="EnemySpawner" type="Node" parent="." unique_id=2109893632]
-script = ExtResource("4_73nn6")
-
-[node name="Background" type="Node2D" parent="." unique_id=1485039704]
-z_index = -2
-
-[node name="SproutLandsTileMap" parent="Background" unique_id=108838191 instance=ExtResource("5_r0mdn")]
+script = ExtResource("1_main")
 
 [node name="Player" parent="." unique_id=2131226858 instance=ExtResource("6_0xqxu")]
 
 [node name="PlayerHUD" parent="." unique_id=554707481 instance=ExtResource("7_18r40")]
-
-[editable path="Background/SproutLandsTileMap"]

@@ -10,11 +10,11 @@ var last_aoe_spawn_pos: Vector2
 
 func _ready() -> void:
 	top_level = true
-	# Here, we reparent the node to the root but store the parent as our follow target
+	# Here, we reparent the node to the level (not the bullet) but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
 	finished.connect(on_finished)
-	call_deferred("reparent", get_tree().root)
+	call_deferred("reparent", Level.get_object_parent(get_tree()))
 
 
 func spawn_aoe_damage() -> void:
@@ -28,7 +28,7 @@ func spawn_aoe_damage() -> void:
 	aoe.stats = aoe_stats
 	aoe.global_position = global_position
 	last_aoe_spawn_pos = aoe.global_position
-	get_tree().root.add_child(aoe)
+	Level.get_object_parent(get_tree()).add_child(aoe)
 
 
 func _physics_process(_delta: float) -> void:

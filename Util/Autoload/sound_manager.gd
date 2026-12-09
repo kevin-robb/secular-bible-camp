@@ -68,6 +68,13 @@ func _ready() -> void:
 		add_child(p)
 
 
+## Stop every sound immediately (e.g. when leaving the game for the main menu)
+func stop_all() -> void:
+	for mux: AudioChannelMultiplexer in [NORMAL_AUDIO, SPATIAL_AUDIO, BACKGROUND_AUDIO]:
+		for p: Node in mux.audio_players:
+			p.call("stop")
+
+
 ## Stop the track playing in specified background channel.
 func stop_background_channel(channel: int) -> void:
 	var player: AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)

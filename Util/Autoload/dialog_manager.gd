@@ -76,6 +76,21 @@ func _advance_dialog_or_finish() -> void:
 	_show_text_box()
 
 
+## Close any dialog immediately, without the interrupted-dialog fade (e.g. when its level is unloaded)
+func end_dialog() -> void:
+	if not is_dialog_active:
+		return
+	if is_instance_valid(auto_hide_timer):
+		auto_hide_timer.queue_free()
+	auto_hide_timer = null
+	if is_instance_valid(text_box):
+		text_box.queue_free()
+	need_to_interrupt = false
+	is_dialog_active = false
+	current_line_index = 0
+	dialog_finished.emit()
+
+
 ## Interrupt the dialog immediately; e.g., when the speaker is shot or killed
 func interrupt_dialog(cause: INTERRUPT_CAUSE = INTERRUPT_CAUSE.NONE) -> void:
 	assert(cause != INTERRUPT_CAUSE.NONE, "Cannot interrupt w/o cause")

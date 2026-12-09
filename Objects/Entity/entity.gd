@@ -249,7 +249,7 @@ func on_death() -> void:
 		world_grid.free_area(grid_cell, grid_size)
 		grid_size = Vector2i.ZERO
 	if stats.death_loot_table:
-		stats.death_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+		stats.death_loot_table.roll_and_spawn_loot(global_position, Level.get_object_parent(get_tree()))
 	if animated_sprite_2d and animated_sprite_2d.sprite_frames.has_animation("death"):
 		animated_sprite_2d.speed_scale = 1.0
 		animated_sprite_2d.offset += death_anim_offset
@@ -267,7 +267,7 @@ func on_death() -> void:
 func _trigger_interact_loot_table() -> void:
 	if stats.interact_loot_table and not interact_loot_table_triggered:
 		interact_loot_table_triggered = true
-		stats.interact_loot_table.roll_and_spawn_loot(global_position, get_tree().current_scene)
+		stats.interact_loot_table.roll_and_spawn_loot(global_position, Level.get_object_parent(get_tree()))
 
 
 ## Play "interact" animation, wait for it to finish, and play "interact_done" if present
@@ -297,7 +297,11 @@ func _on_interact() -> void:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			player_hud.toggle_crafting_menu(true)
 		EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-			interaction_triggered.emit()
+			if stats.transition_target_level:
+				var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
+				await main_game.change_level(stats.transition_target_level)
+			else:
+				interaction_triggered.emit()
 		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT:
 			_trigger_interact_loot_table()
 			await _play_interact_anim()

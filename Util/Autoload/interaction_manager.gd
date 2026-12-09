@@ -28,6 +28,14 @@ func unregister_area(area: InteractionArea) -> void:
 	mtx.unlock()
 
 
+## Forget all registered areas (e.g. when the level they belong to is unloaded)
+func clear_areas() -> void:
+	mtx.lock()
+	active_areas.clear()
+	mtx.unlock()
+	label.hide()
+
+
 func _process(_delta: float) -> void:
 	if not player:
 		return # wait for the game to be active

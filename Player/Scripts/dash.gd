@@ -18,7 +18,7 @@ func spawn_ghost() -> void:
 	var ghost: Sprite2D = DASH_GHOST.instantiate()
 	ghost.global_position = player.global_position
 	# TODO get current texture of player from PlayerAnimation node, use that for ghost texture. also get stuff like flip_h
-	get_tree().root.add_child(ghost)
+	Level.get_object_parent(get_tree()).add_child(ghost)
 	# if we are still dashing (or just out of it), start the timer again
 	if state == DASH_STATE.DASHING or state == DASH_STATE.RECOVERY:
 		ghost_timer.start()

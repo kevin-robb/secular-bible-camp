@@ -7,11 +7,11 @@ var target: Node2D
 
 
 func _ready() -> void:
-	# Here, we reparent the node to the root but store the parent as our follow target
+	# Here, we reparent the node to the level (not the bullet) but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
 	finished.connect(on_finished)
-	call_deferred("reparent", get_tree().root)
+	call_deferred("reparent", Level.get_object_parent(get_tree()))
 
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(self, "scale", Vector2.ZERO, shrink_time).set_delay(delay_before_shrink)

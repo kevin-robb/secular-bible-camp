@@ -9,10 +9,10 @@ const AOE_DAMAGE: PackedScene = preload("res://Objects/Weapon/aoe_damage.tscn")
 
 func _ready() -> void:
 	top_level = true
-	# Here, we reparent the node to the root but store the parent as our follow target
+	# Here, we reparent the node to the level (not the bullet) but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
-	call_deferred("reparent", get_tree().root)
+	call_deferred("reparent", Level.get_object_parent(get_tree()))
 
 	# this behavior doesn't do anything until the bullet dies, so wait until then
 	one_shot = true
@@ -27,7 +27,7 @@ func spawn_aoe_damage() -> void:
 	var aoe: AoEDamage = AOE_DAMAGE.instantiate()
 	aoe.stats = aoe_stats
 	aoe.global_position = global_position
-	get_tree().root.call_deferred("add_child", aoe)
+	Level.get_object_parent(get_tree()).call_deferred("add_child", aoe)
 
 
 ## Called when bullet expires, so we can run one shot splash effect

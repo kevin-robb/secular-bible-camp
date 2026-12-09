@@ -22,6 +22,12 @@ var bullet_upgrades: Array[BaseBulletStrategy] = []
 var player: Player
 
 
+## Forget all upgrades from the previous play session (called when a game ends)
+func reset() -> void:
+	bullet_upgrades.clear()
+	player = null
+
+
 func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 	if upgrade_strategy is BaseBulletStrategy:
 		# add to list of upgrades applied to each bullet when fired
