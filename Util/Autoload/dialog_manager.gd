@@ -1,6 +1,7 @@
 extends Node
 
-const TEXT_BOX = preload("res://UI/Scenes/text_box.tscn")
+## Loaded on first use rather than preload()ed with this autoload at launch
+const TEXT_BOX_PATH: String = "res://UI/Scenes/text_box.tscn"
 
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
@@ -35,7 +36,7 @@ func start_dialog(position: Vector2, lines: Array[String], speech_sfx_key: Strin
 
 
 func _show_text_box() -> void:
-	text_box = TEXT_BOX.instantiate()
+	text_box = (load(TEXT_BOX_PATH) as PackedScene).instantiate()
 	text_box.finished_displaying.connect(_on_text_box_finished_displaying)
 	get_tree().root.add_child(text_box)
 	text_box.global_position = text_box_position

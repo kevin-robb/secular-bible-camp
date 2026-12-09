@@ -1,6 +1,7 @@
 extends Node2D
 
-@onready var player: Player
+## (Typed Node2D, not Player, so this autoload doesn't load the player scripts at launch)
+var player: Node2D
 @onready var label: Label = $Label
 
 ## All interaction areas will register themselves with the manager

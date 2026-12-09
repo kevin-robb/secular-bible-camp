@@ -16,6 +16,8 @@ var current_pickup_speed: float = -0.4
 
 ## The particular item this is, as well as how many of it there are
 var stack: ItemStack
+## Whether to fling the item out from where it spawned; off for loot restored where it was left
+var fling_on_spawn: bool = true
 ## Speed vector of the item while being dropped by an enemy
 var velocity: Vector2
 ## Tween to handle deceleration during drop
@@ -30,6 +32,8 @@ func _ready() -> void:
 	detection_hitbox.body_entered.connect(on_body_entered_detection_range)
 	collection_hitbox.body_entered.connect(on_body_entered_collection_range)
 	update_display()
+	if not fling_on_spawn:
+		return
 	# Fling the item out randomly from the spawn point
 	var speed: float = randf_range(75, 100)
 	velocity = Vector2.RIGHT.rotated(deg_to_rad(randf_range(0.0, 360.0))) * speed

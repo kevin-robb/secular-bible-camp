@@ -46,6 +46,14 @@ var interact_loot_table_triggered: bool = false
 var world_grid: WorldGrid
 var grid_cell: Vector2i = Vector2i.ZERO
 var grid_size: Vector2i = Vector2i.ZERO
+## Id assigned by WorldGeneration to objects it spawns (-1 otherwise), used to remember player changes
+## (broken, emptied) when the level is unloaded and rebuilt
+var world_object_id: int = -1
+## Set by WorldGeneration before spawning: this object's one-time interaction already happened
+## on an earlier visit (e.g. chest already opened), so start in that state without dropping loot again
+var restore_interacted: bool = false
+## For TRIGGER_LEVEL_TRANSITION: level to go to, overriding stats.transition_target_level (set by WorldGeneration)
+var transition_target_level: String = ""
 
 var _is_ready: bool = false
 var _stats_initialized: bool = false
@@ -168,6 +176,8 @@ func setup_from_stats() -> void:
 		interaction_area.interact = Callable(self, "_on_interact")
 		if stats.interact_text:
 			interaction_area.action_name = stats.interact_text
+		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION and get_transition_target():
+			interaction_area.action_name = "Go to " + Level.get_display_name(get_transition_target())
 		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
@@ -197,6 +207,23 @@ func setup_from_stats() -> void:
 				var rmv_frame: int = randi_range(0, animated_sprite_2d.sprite_frames.get_frame_count("idle") - 1)
 				animated_sprite_2d.sprite_frames.remove_frame("idle", rmv_frame)
 		animated_sprite_2d.play("idle")
+
+	if restore_interacted:
+		_restore_interacted_state()
+
+
+## Level this entity leads to (TRIGGER_LEVEL_TRANSITION), or "" to regenerate the current world instead
+func get_transition_target() -> String:
+	return transition_target_level if transition_target_level else stats.transition_target_level
+
+
+## Skip straight to the end state of the one-time interaction (see restore_interacted)
+func _restore_interacted_state() -> void:
+	interact_loot_table_triggered = true
+	if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.DROP_LOOT and is_instance_valid(interaction_area):
+		interaction_area.queue_free()
+	if animated_sprite_2d.sprite_frames.has_animation("interact_done"):
+		animated_sprite_2d.play("interact_done")
 
 
 ## Make this entity aggressive to the player, unless it is too far away from the originally damaged aggressor
@@ -297,9 +324,9 @@ func _on_interact() -> void:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			player_hud.toggle_crafting_menu(true)
 		EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-			if stats.transition_target_level:
+			if get_transition_target():
 				var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
-				await main_game.change_level(stats.transition_target_level)
+				await main_game.change_level(get_transition_target())
 			else:
 				interaction_triggered.emit()
 		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT:

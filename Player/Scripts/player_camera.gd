@@ -10,8 +10,12 @@ var aim_position: Vector2 = Vector2(1, 0)
 
 func _ready() -> void:
 	TimeManager.weather_change.connect(on_weather_change)
+	# rain only shows in outdoor levels, so re-check when the level changes
+	var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
+	if main_game:
+		main_game.level_changed.connect(_on_level_changed)
 	# Set initial state, which was set before signal could be connected.
-	rain.emitting = TimeManager.current_weather_state == TimeManager.WEATHER_STATE.RAIN
+	on_weather_change(TimeManager.current_weather_state)
 
 
 func _physics_process(_delta: float) -> void:
@@ -26,8 +30,8 @@ func apply_movement() -> void:
 
 
 func on_weather_change(state: TimeManager.WEATHER_STATE) -> void:
-	match state:
-		TimeManager.WEATHER_STATE.CLEAR:
-			rain.emitting = false
-		TimeManager.WEATHER_STATE.RAIN:
-			rain.emitting = true
+	rain.emitting = state == TimeManager.WEATHER_STATE.RAIN and Level.is_outdoors(get_tree())
+
+
+func _on_level_changed(_level: Level) -> void:
+	on_weather_change(TimeManager.current_weather_state)

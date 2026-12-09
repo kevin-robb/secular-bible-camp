@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Levels/overworld.gd" id="1_level"]
+[ext_resource type="Script" path="res://Levels/generated_level.gd" id="1_level"]
 [ext_resource type="Script" uid="uid://dog3fbft4wvpq" path="res://UI/Scenes/day_night_cycle.gd" id="1_bb2iq"]
 [ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/UI/daynight_cycle_gradient.tres" id="2_18r40"]
 [ext_resource type="Script" uid="uid://bywcvhffnl1i2" path="res://Objects/World/world_generation.gd" id="3_6y7pd"]
@@ -19,6 +19,9 @@ gradient_texture = ExtResource("2_18r40")
 
 [node name="WorldGeneration" type="Node" parent="."]
 script = ExtResource("3_6y7pd")
+transition_targets = Dictionary[String, String]({
+"Well": "caves"
+})
 
 [node name="EnemySpawner" type="Node" parent="."]
 script = ExtResource("4_73nn6")

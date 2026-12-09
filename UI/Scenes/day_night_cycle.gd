@@ -2,6 +2,8 @@ extends CanvasModulate
 
 ## Gradient defining color overlay wrt time. White = let normal colors go through
 @export var gradient_texture: GradientTexture1D
+## Always use the darkest (midnight) color instead of following the time of day, e.g. underground
+@export var always_night: bool = false
 ## Whether to update the color following day/night gradient as time progresses;
 ## disable to instead set the color manually or externally
 var update_color_with_time: bool = true
@@ -17,8 +19,11 @@ func _ready() -> void:
 
 ## Reset the node to its default state
 func reset() -> void:
-	update_color_with_time = true
 	visible = true
+	if always_night:
+		set_overlay_color(gradient_texture.gradient.sample(0.0))
+	else:
+		update_color_with_time = true
 
 
 ## Update the overlay color to reflect the current time of day

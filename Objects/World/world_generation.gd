@@ -1,5 +1,27 @@
 class_name WorldGeneration
 extends Node
+## Procedurally generates a level (island landmass, biomes, terrain, objects, enemies) from a seed.
+## Used by GeneratedLevel scenes (overworld, caves); the exported settings below make each level different.
+##
+## Changes the player makes (broken/emptied objects, loot left on the ground) are recorded in
+## get_saved_state() and re-applied when the level is rebuilt from the same seed.
+
+@export_group("Level Settings")
+## If not empty, every land cell gets one of these biomes (e.g. the caves only use ROCKY);
+## empty = the natural mix of meadow, forest, rocky and clearing
+@export var allowed_biomes: Array[WorldGrid.Biome] = []
+## Object keys (see object_stats) never spawned as biome objects, e.g. "Tree" in the caves
+@export var excluded_objects: Array[String] = []
+## Whether to place the surface landmarks: chicken coop, picnic blanket, workbench, and boat
+@export var spawn_surface_landmarks: bool = true
+## Level each object leads to, by object key, e.g. {"Well": "caves"} (a level name or scene path).
+## Overrides EntityStats.transition_target_level for objects spawned in this level.
+@export var transition_targets: Dictionary[String, String] = { }
+## Number of enemies to spawn on walkable land tiles
+@export var num_enemies: int = 20
+## Fraction of free land cells that get a decoration sprite (flowers, grass tufts)
+@export_range(0.0, 1.0, 0.01) var land_decoration_density: float = 0.12
+@export_group("")
 
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../CanvasModulate_DayNightCycle"
 @onready var enemy_spawner: EnemySpawner = $"../EnemySpawner"
@@ -66,12 +88,23 @@ var world_seed: int = 0
 ## so the player arrives next to it when coming back from that level
 var transition_points: Dictionary[String, Vector2] = { }
 
-## Spawn densities of non-interactive decoration sprites on remaining free cells
-const GRASS_DECORATION_DENSITY: float = 0.12
+## Spawn density of non-interactive water decoration sprites on remaining free water cells
 const WATER_DECORATION_DENSITY: float = 0.08
 
-## Number of enemies to spawn on walkable land tiles
-const NUM_ENEMIES_TO_SPAWN: int = 20
+## ItemDrop scene, for re-spawning loot that was left on the ground
+var item_drop_scene: PackedScene = load("res://Util/Items/item_drop.tscn")
+
+## Each object spawned by spawn_obj_at_pos() gets the next id. Generation is deterministic for a seed,
+## so the same object gets the same id every time the level is rebuilt.
+var _next_object_id: int = 0
+## Ids of objects the player has removed (broken, harvested); not re-spawned when rebuilding
+var _removed_object_ids: Dictionary[int, bool] = { }
+## Ids of objects whose one-time interaction has happened (chest opened, tree shaken)
+var _interacted_object_ids: Dictionary[int, bool] = { }
+## Loot left on the ground when the level was last unloaded: [{item, count, position}]
+var _saved_loot: Array[Dictionary] = []
+## Footprints of removed solid objects, freed in the grid once generation is done
+var _removed_footprints: Array[Rect2i] = []
 
 ## Biome-specific object weights (remaining probability up to 1.0 leaves cell empty)
 const BIOME_OBJECT_WEIGHTS: Dictionary = {
@@ -152,6 +185,7 @@ func _ready() -> void:
 	clear_world()
 	_seed_rng(world_seed)
 	generate_world()
+	_apply_saved_changes()
 	# (MainGame handles fading the screen back in once the level is ready)
 
 
@@ -161,6 +195,7 @@ func clear_and_generate_world() -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	await main_game.fade_out()
 	clear_world()
+	clear_saved_changes() # a brand new world
 	_seed_rng(0)
 	generate_world()
 	canvas_modulate_day_night_cycle.reset()
@@ -175,6 +210,63 @@ func _seed_rng(p_seed: int) -> void:
 		p_seed = randi() # global RNG is randomized at startup
 	world_seed = p_seed
 	rng.seed = p_seed # resets the sequence, so the same seed always builds the same world
+
+
+## Everything needed to rebuild this level as the player left it: its seed and the player's changes
+func get_saved_state() -> Dictionary:
+	var alive_ids: Dictionary[int, bool] = { }
+	var interacted: Dictionary[int, bool] = _interacted_object_ids.duplicate()
+	var loot: Array[Dictionary] = []
+	for c in main_game_node.get_children():
+		if c is Entity and c.world_object_id >= 0:
+			if c.alive and not c.is_queued_for_deletion():
+				alive_ids[c.world_object_id] = true
+			if c.interact_loot_table_triggered:
+				interacted[c.world_object_id] = true
+		elif c is ItemDrop and c.stack and not c.is_queued_for_deletion():
+			loot.append({ "item": c.stack.item, "count": c.stack.count, "position": c.global_position })
+	# anything spawned that's no longer alive was removed by the player (or was already removed)
+	var removed: Dictionary[int, bool] = { }
+	for id in range(_next_object_id):
+		if not alive_ids.has(id):
+			removed[id] = true
+	return {
+		"world_seed": world_seed,
+		"removed_objects": removed,
+		"interacted_objects": interacted,
+		"loot": loot,
+	}
+
+
+## Restore a get_saved_state() result. Call before _ready (see GeneratedLevel.restore_state).
+func restore_saved_state(state: Dictionary) -> void:
+	world_seed = state.get("world_seed", 0)
+	_removed_object_ids.assign(state.get("removed_objects", { }))
+	_interacted_object_ids.assign(state.get("interacted_objects", { }))
+	_saved_loot.assign(state.get("loot", []))
+
+
+## Forget all recorded player changes
+func clear_saved_changes() -> void:
+	_removed_object_ids.clear()
+	_interacted_object_ids.clear()
+	_saved_loot.clear()
+
+
+## After (re)generating from the saved seed: free the grid cells of removed objects and put loot back.
+## Removed objects still reserve their cells *during* generation, so later random placement
+## (decorations, enemies) comes out exactly the same as the first time.
+func _apply_saved_changes() -> void:
+	for r in _removed_footprints:
+		world_grid.free_area(r.position, r.size)
+	_removed_footprints.clear()
+	for entry in _saved_loot:
+		var drop: ItemDrop = item_drop_scene.instantiate()
+		drop.stack = ItemStack.new(entry["item"], entry["count"])
+		drop.global_position = entry["position"]
+		drop.fling_on_spawn = false # it's already where it landed
+		main_game_node.add_child.call_deferred(drop)
+	_saved_loot.clear()
 
 
 ## Where the player should appear when arriving from another level: the nearest walkable cell
@@ -209,6 +301,8 @@ func clear_world() -> void:
 		if c is Entity or c is ItemDrop or c is AoEDamage:
 			c.call_deferred("queue_free")
 	transition_points.clear()
+	_next_object_id = 0
+	_removed_footprints.clear()
 	world_grid.reset()
 	enemy_spawner.reset(main_game_node)
 
@@ -226,11 +320,12 @@ func generate_world() -> void:
 
 	###### LANDMARKS ######
 	_spawn_object_in_biomes("Well", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-	if rng.randf() < 0.25:
-		_spawn_object_in_biomes("ChickenCoop", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-	_spawn_object_in_biomes("PicnicBlanket", [WorldGrid.Biome.MEADOW], 1)
-	_spawn_object_in_biomes("Workbench", [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
-	_spawn_shoreline_boat()
+	if spawn_surface_landmarks:
+		if rng.randf() < 0.25:
+			_spawn_object_in_biomes("ChickenCoop", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
+		_spawn_object_in_biomes("PicnicBlanket", [WorldGrid.Biome.MEADOW], 1)
+		_spawn_object_in_biomes("Workbench", [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
+		_spawn_shoreline_boat()
 
 	###### BIOME OBJECTS ######
 	var shuffled_land: Array[Vector2i] = world_grid.land_cells.duplicate()
@@ -340,36 +435,45 @@ func _assign_biomes() -> void:
 
 	for cell in world_grid.land_cells:
 		var dist_from_origin: float = Vector2(cell).length()
-		# Keep spawn hub and coastal rim as meadow grass
-		if dist_from_origin <= 3.5 or not inland_lookup.has(cell):
-			world_grid.set_biome(cell, WorldGrid.Biome.MEADOW)
-			world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
-			continue
-
 		var m: float = moisture_noise.get_noise_2d(cell.x, cell.y)
 		var r: float = rock_noise.get_noise_2d(cell.x, cell.y)
-
-		if r > 0.22 and dist_from_origin > 5.0:
-			world_grid.set_biome(cell, WorldGrid.Biome.ROCKY)
+		var biome: WorldGrid.Biome = WorldGrid.Biome.MEADOW
+		var ground: WorldGrid.GroundMaterial = WorldGrid.GroundMaterial.GRASS
+		if dist_from_origin <= 3.5 or not inland_lookup.has(cell):
+			pass # keep spawn hub and coastal rim as meadow grass
+		elif r > 0.22 and dist_from_origin > 5.0:
+			biome = WorldGrid.Biome.ROCKY
 			if r > 0.28:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.STONE)
-			else:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+				ground = WorldGrid.GroundMaterial.STONE
 		elif m > 0.08:
-			world_grid.set_biome(cell, WorldGrid.Biome.FOREST)
+			biome = WorldGrid.Biome.FOREST
 			if m > 0.14:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.DARK_GRASS)
-			else:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+				ground = WorldGrid.GroundMaterial.DARK_GRASS
 		elif m < -0.22:
-			world_grid.set_biome(cell, WorldGrid.Biome.CLEARING)
+			biome = WorldGrid.Biome.CLEARING
 			if m < -0.28:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.SOIL)
-			else:
-				world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
-		else:
-			world_grid.set_biome(cell, WorldGrid.Biome.MEADOW)
-			world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+				ground = WorldGrid.GroundMaterial.SOIL
+
+		if not allowed_biomes.is_empty() and biome not in allowed_biomes:
+			biome = allowed_biomes[0]
+			ground = _forced_biome_ground(biome, m, r, inland_lookup.has(cell))
+		world_grid.set_biome(cell, biome)
+		world_grid.set_ground(cell, ground)
+
+
+## Ground material for a cell forced into a biome by allowed_biomes. Covers more of the ground than the
+## natural mix does, since the whole level is that biome (e.g. caves are mostly stone).
+func _forced_biome_ground(biome: WorldGrid.Biome, moisture: float, rockiness: float, inland: bool) -> WorldGrid.GroundMaterial:
+	if not inland:
+		return WorldGrid.GroundMaterial.GRASS # overlay terrains need a grass rim at the shoreline
+	match biome:
+		WorldGrid.Biome.ROCKY:
+			return WorldGrid.GroundMaterial.STONE if rockiness > -0.15 else WorldGrid.GroundMaterial.GRASS
+		WorldGrid.Biome.FOREST:
+			return WorldGrid.GroundMaterial.DARK_GRASS if moisture > 0.0 else WorldGrid.GroundMaterial.GRASS
+		WorldGrid.Biome.CLEARING:
+			return WorldGrid.GroundMaterial.SOIL if moisture < 0.0 else WorldGrid.GroundMaterial.GRASS
+	return WorldGrid.GroundMaterial.GRASS
 
 
 ## Paint TileMapLayers from the underlying WorldGrid ground materials
@@ -458,31 +562,52 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bo
 	if register_occupancy:
 		world_grid.occupy_area(pos_tls, size_tls, occ_type)
 
+	var object_id: int = _next_object_id
+	_next_object_id += 1
+	var pos_px: Vector2 = world_grid.footprint_to_world_center(pos_tls, size_tls)
+	# Small visual jitter within the tile footprint for 1x1 objects so grid occupancy stays accurate
+	# (always rolled, even for removed objects, so the rest of the generation stays the same)
+	if size_tls == Vector2i.ONE:
+		pos_px += Vector2(rng.randf_range(-2.0, 2.0), rng.randf_range(-2.0, 2.0))
+
+	if _removed_object_ids.has(object_id):
+		# the player removed this one on a previous visit; its cells are freed after generation
+		if register_occupancy and occ_type == WorldGrid.OccupancyType.SOLID:
+			_removed_footprints.append(Rect2i(pos_tls, size_tls))
+		if obj_key == "PicnicBlanket":
+			_spawn_picnic_basket(pos_tls, size_tls)
+		return null
+
 	var obj: Entity = entity_scene.instantiate()
 	obj.stats = stats
-	obj.global_position = world_grid.footprint_to_world_center(pos_tls, size_tls)
-	# Small visual jitter within the tile footprint for 1x1 objects so grid occupancy stays accurate
-	if size_tls == Vector2i.ONE:
-		obj.global_position += Vector2(rng.randf_range(-2.0, 2.0), rng.randf_range(-2.0, 2.0))
+	obj.world_object_id = object_id
+	obj.restore_interacted = _interacted_object_ids.has(object_id)
+	obj.global_position = pos_px
 	if occ_type == WorldGrid.OccupancyType.SOLID:
 		obj.world_grid = world_grid
 		obj.grid_cell = pos_tls
 		obj.grid_size = size_tls
 
 	if obj.stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-		if stats.transition_target_level:
+		obj.transition_target_level = transition_targets.get(obj_key, "")
+		var target: String = obj.get_transition_target()
+		if target:
 			# the entity itself asks MainGame to change level; remember where it is for the way back
-			transition_points[Level.resolve_path(stats.transition_target_level)] = obj.global_position
+			transition_points[Level.resolve_path(target)] = obj.global_position
 		else:
 			obj.interaction_triggered.connect(clear_and_generate_world)
 	main_game_node.add_child.call_deferred(obj)
 
 	if obj_key == "PicnicBlanket":
-		@warning_ignore("integer_division")
-		var basket_cell: Vector2i = pos_tls + (size_tls - Vector2i.ONE) / 2
-		spawn_obj_at_pos("PicnicBasket", basket_cell, true)
+		_spawn_picnic_basket(pos_tls, size_tls)
 
 	return obj
+
+
+func _spawn_picnic_basket(blanket_pos_tls: Vector2i, blanket_size_tls: Vector2i) -> void:
+	@warning_ignore("integer_division")
+	var basket_cell: Vector2i = blanket_pos_tls + (blanket_size_tls - Vector2i.ONE) / 2
+	spawn_obj_at_pos("PicnicBasket", basket_cell, true)
 
 
 ## Spawn a landmark object in one of the preferred biomes with non-overlapping margin
@@ -529,7 +654,7 @@ func _spawn_biome_object_at(cell: Vector2i) -> bool:
 	var biome: WorldGrid.Biome = world_grid.get_biome(cell)
 	var weights_dict: Dictionary = BIOME_OBJECT_WEIGHTS.get(biome, BIOME_OBJECT_WEIGHTS[WorldGrid.Biome.MEADOW])
 	var obj_key: String = _sample_weighted_object(weights_dict)
-	if obj_key == "None":
+	if obj_key == "None" or obj_key in excluded_objects:
 		return false
 
 	var size_tls: Vector2i = object_stats[obj_key].size_in_tiles
@@ -552,7 +677,7 @@ func _sample_weighted_object(weights_dict: Dictionary) -> String:
 
 func _spawn_land_decorations() -> void:
 	@warning_ignore("narrowing_conversion")
-	var target_count: int = GRASS_DECORATION_DENSITY * world_grid.land_cells.size()
+	var target_count: int = land_decoration_density * world_grid.land_cells.size()
 	for _i in range(target_count):
 		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
 		if pos_tls == world_grid.invalid_cell():
@@ -586,7 +711,7 @@ func _spawn_water_decorations() -> void:
 
 func _spawn_enemies() -> void:
 	var spawned_enemy_cells: Dictionary = { }
-	for _i in range(NUM_ENEMIES_TO_SPAWN):
+	for _i in range(num_enemies):
 		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
 		if pos_tls == world_grid.invalid_cell() or spawned_enemy_cells.has(pos_tls):
 			continue

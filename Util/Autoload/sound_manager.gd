@@ -1,7 +1,8 @@
 ## Singleton to globally manage all audio
 extends Node
 
-## Database of all sound effects with their settings
+## Database of all sound effects with their settings. Entries only reference sound files;
+## each file is loaded when first played (see SoundEffectSettings.apply_settings).
 @export var db: Dictionary[String, SoundEffectSettings]
 
 
@@ -42,6 +43,9 @@ var BACKGROUND_AUDIO: AudioChannelMultiplexer
 const SFX_BUS: StringName = &"SFX"
 const MUSIC_BUS: StringName = &"Music"
 
+## db key currently playing on each background channel
+var _background_keys: Dictionary[int, String] = { }
+
 ## Whether to fade background channel changes in/out
 const FADE_BACKGROUND_TRANSITIONS: bool = false
 ## Seconds to fade in/out background audio
@@ -69,40 +73,52 @@ func _ready() -> void:
 
 
 ## Stop every sound immediately (e.g. when leaving the game for the main menu)
+## and release the loaded sound files
 func stop_all() -> void:
 	for mux: AudioChannelMultiplexer in [NORMAL_AUDIO, SPATIAL_AUDIO, BACKGROUND_AUDIO]:
 		for p: Node in mux.audio_players:
 			p.call("stop")
+			p.set("stream", null)
+	_background_keys.clear()
 
 
 ## Stop the track playing in specified background channel.
+## Background tracks are large, so the stream is released once stopped (it's re-loaded if played again).
 func stop_background_channel(channel: int) -> void:
+	_background_keys.erase(channel)
 	var player: AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
 	if not player.is_playing():
+		player.stream = null
 		return
 	if not FADE_BACKGROUND_TRANSITIONS:
 		player.stop()
+		player.stream = null
 		return
 	# use a tween to fade the audio out, then stop it
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(player, "volume_db", linear_to_db(0.001), BACKGROUND_AUDIO_FADE_DURATION).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 	tween.tween_callback(player.stop)
+	tween.tween_callback(player.set.bind(&"stream", null))
 	tween.play()
 	await tween.finished
 
 
 ## Play a sound on the specified background channel.
 ## If something is already playing on this channel, fade it out and fade in the new track.
+## If the same sound is already playing on that channel, it just keeps playing.
 func play_background_sound(channel: int, sound_key: String) -> AudioStreamPlayer:
 	assert(sound_key in db.keys(), "Unknown key " + sound_key + " not found in sounds database")
 	var settings: SoundEffectSettings = db[sound_key]
-	await stop_background_channel(channel)
 	var player: AudioStreamPlayer = BACKGROUND_AUDIO.get_audio_player(channel)
+	if _background_keys.get(channel, "") == sound_key and player.is_playing():
+		return player
+	await stop_background_channel(channel)
 	if not settings.apply_settings(player):
 		return
+	_background_keys[channel] = sound_key
 	if not FADE_BACKGROUND_TRANSITIONS:
 		player.play()
-		return
+		return player
 	# start playing silenced, then fade in
 	var desired_vol: float = player.volume_db
 	player.volume_db = linear_to_db(0.001)

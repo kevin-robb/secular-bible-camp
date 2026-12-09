@@ -29,9 +29,12 @@ var _level_states: Dictionary[String, Dictionary] = { }
 @onready var player: Player = $Player
 
 
+func _enter_tree() -> void:
+	add_to_group(GROUP) # before children's _ready, so e.g. the player's camera can find us
+
+
 func _ready() -> void:
 	assert(transition_anim_player, "Must set MainGame.transition_anim_player before add_child")
-	add_to_group(GROUP)
 	Console.add_command("level", console_level, ["level"], 0, "Go to a level (name in res://Levels/ or scene path)")
 	# screen is already faded out by ActiveSceneManager, so build the first level straight away
 	change_level(START_LEVEL, true)
@@ -89,6 +92,7 @@ func change_level(level: String, skip_fade_out: bool = false) -> void:
 	player.global_position = new_level.get_spawn_position(from_path)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	Console.print_line("Entered level %s" % path)
+	TimeManager.refresh_ambience() # outdoor soundscape/weather only plays in outdoor levels
 	level_changed.emit(new_level)
 	is_changing_level = false
 	fade_in()

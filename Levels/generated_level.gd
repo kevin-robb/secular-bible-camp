@@ -1,0 +1,22 @@
+class_name GeneratedLevel
+extends Level
+## A level built procedurally by its WorldGeneration child (the overworld island, the caves, ...).
+## While the player is elsewhere, the level is freed; its seed and the player's changes
+## (broken/emptied objects, loot left on the ground) are kept so it's rebuilt the way they left it.
+## Enemies are re-spawned fresh each visit.
+
+@onready var world_generation: WorldGeneration = $WorldGeneration
+
+
+func save_state() -> Dictionary:
+	return world_generation.get_saved_state()
+
+
+func restore_state(state: Dictionary) -> void:
+	# called before _ready, so set it on the node directly (before it generates the world)
+	($WorldGeneration as WorldGeneration).restore_saved_state(state)
+
+
+## Arrive next to whatever leads to the level we came from (e.g. the well), else at the spawn clearing
+func get_spawn_position(from_level: String) -> Vector2:
+	return world_generation.get_arrival_position(from_level)

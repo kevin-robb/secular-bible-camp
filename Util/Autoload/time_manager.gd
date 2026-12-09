@@ -140,29 +140,43 @@ func is_nighttime(hour: int) -> bool:
 
 
 ## Check whether the weather should change. Called on transitions between night/day.
-func check_weather_change(going_to_day: bool) -> WEATHER_STATE:
-	if randf() < DAILY_RAIN_CHANCE:
-		current_weather_state = WEATHER_STATE.RAIN
+func check_weather_change(_going_to_day: bool) -> WEATHER_STATE:
+	current_weather_state = WEATHER_STATE.RAIN if randf() < DAILY_RAIN_CHANCE else WEATHER_STATE.CLEAR
+	refresh_ambience()
+	return current_weather_state
+
+
+## Current in-game hour (24hr format)
+func get_current_hour() -> int:
+	@warning_ignore("integer_division")
+	return (int(ingame_time_seconds) % SECONDS_PER_DAY) / SECONDS_PER_HOUR
+
+
+## Play the background soundscape for the current weather and time of day, or silence it
+## when the player is indoors (e.g. in the caves). Called when the time of day/weather or the level changes.
+func refresh_ambience() -> void:
+	if not Level.is_outdoors(get_tree()):
+		SoundManager.stop_background_channel(0)
+	elif current_weather_state == WEATHER_STATE.RAIN:
 		SoundManager.play_background_sound(0, "WeatherRain")
+	elif is_nighttime(get_current_hour()):
+		SoundManager.play_background_sound(0, "SoundscapeNight")
 	else:
-		current_weather_state = WEATHER_STATE.CLEAR
-		if going_to_day:
-			SoundManager.play_background_sound(0, "SoundscapeDay")
-		elif not going_to_day:
-			SoundManager.play_background_sound(0, "SoundscapeNight")
-	return WEATHER_STATE.CLEAR
+		SoundManager.play_background_sound(0, "SoundscapeDay")
 
 
 ## Do stuff when it becomes daytime
 func on_daytime_start() -> void:
-	SoundManager.play_sound("DayStart")
+	if Level.is_outdoors(get_tree()):
+		SoundManager.play_sound("DayStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start() -> void:
-	SoundManager.play_sound("NightStart")
+	if Level.is_outdoors(get_tree()):
+		SoundManager.play_sound("NightStart")
 	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 

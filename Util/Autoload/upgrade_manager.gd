@@ -14,12 +14,15 @@ signal update_stat_menu_entry(key: String, val: float)
 ## Signal emitted to upgrades_display.gd to add the upgrade to display (at top of screen)
 signal add_upgrade_display(upgrade: Item)
 
-const POPUP_MESSAGE: PackedScene = preload("res://UI/Scenes/popup_message.tscn")
+## Loaded on first use rather than preload()ed with this autoload at launch
+const POPUP_MESSAGE_PATH: String = "res://UI/Scenes/popup_message.tscn"
 
 ## All player-level bullet upgrade Strategies obtained so far
 var bullet_upgrades: Array[BaseBulletStrategy] = []
-## Reference to player, set by player when ready; needed to get position to show popups
-var player: Player
+## Reference to player, set by player when ready; needed to get position to show popups.
+## (Typed Node2D, not Player: a class type hint in an autoload loads that script and everything
+## it preloads at launch.)
+var player: Node2D
 
 
 ## Forget all upgrades from the previous play session (called when a game ends)
@@ -57,7 +60,7 @@ func show_upgrade_popup(upgrade: Item) -> void:
 	if !player:
 		print("WARNING: Cannot show upgrade popup, since player reference is null!")
 		return
-	var popup: PopupMessage = POPUP_MESSAGE.instantiate()
+	var popup: PopupMessage = (load(POPUP_MESSAGE_PATH) as PackedScene).instantiate()
 	popup.init(upgrade.prettyDescription(), upgrade.sprite, player.global_position)
 	get_tree().root.add_child(popup)
 

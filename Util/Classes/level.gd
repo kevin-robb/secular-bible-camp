@@ -16,6 +16,10 @@ const GROUP: StringName = &"active_level"
 ## Directory level scenes live in; lets levels be referenced by short name (e.g. "overworld")
 const LEVELS_DIR: String = "res://Levels/"
 
+## Whether this level is outside: weather (rain) and the outdoor ambience (birds, crickets, rain sounds)
+## only happen in outdoor levels
+@export var outdoors: bool = true
+
 
 func _enter_tree() -> void:
 	add_to_group(GROUP)
@@ -47,6 +51,17 @@ func restore_state(_state: Dictionary) -> void:
 static func get_object_parent(tree: SceneTree) -> Node:
 	var level: Node = tree.get_first_node_in_group(GROUP)
 	return level if level else tree.current_scene
+
+
+## Whether the active level is outdoors (true when not in a level, e.g. in menus)
+static func is_outdoors(tree: SceneTree) -> bool:
+	var level := tree.get_first_node_in_group(GROUP) as Level
+	return level.outdoors if level else true
+
+
+## Player-facing name of a level from its name/path, e.g. "res://Levels/caves.tscn" -> "Caves"
+static func get_display_name(name_or_path: String) -> String:
+	return resolve_path(name_or_path).get_file().get_basename().capitalize()
 
 
 ## Resolve a level name ("caves") or path ("res://Levels/caves.tscn") to a scene path
