@@ -16,8 +16,6 @@ kanban-plugin: basic
 
 - [ ] [[z-order for orange trees]] <br>player showing in front too high
 
-- [ ] [[Volume sliders don't work]] <br>need to actually implement music_volume and sfx_volume
-
 - [ ] [[cant type Q in dev console]]
 
 ## Features
@@ -25,8 +23,6 @@ kanban-plugin: basic
 - [ ] [[Axe break fences]]
 
 - [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" or "rip and tear" and tint the screen red
-
-- [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world
 
 - [ ] [[Board boat, drive around]]
 
@@ -76,11 +72,15 @@ kanban-plugin: basic
 
 ## In Progress
 
-- [ ] [[controller support]]
-
 - [ ] [[footstep sounds]] <br>different for grass vs water
 
 ## Done
+
+- [ ] [[World Generation]] <br>(wave function collapse?) <br>need better programmatic representation of the world
+
+- [ ] [[controller support]]
+
+- [ ] [[Volume sliders don't work]] <br>need to actually implement music_volume and sfx_volume
 
 - [ ] [[different firing sound per weapon]] <br>chomp sound for eating <br>swing sound for axe <br>etc
 
