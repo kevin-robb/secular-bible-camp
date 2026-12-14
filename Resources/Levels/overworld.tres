@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelStats" format=3 uid="uid://chji7iitqrdwa"]
 
-[ext_resource type="Script" path="res://Util/Classes/level_stats.gd" id="1_stats"]
-[ext_resource type="Script" path="res://Util/Classes/level_transition.gd" id="2_trans"]
+[ext_resource type="Script" uid="uid://bbif4rpcim4x2" path="res://Util/Classes/level_stats.gd" id="1_stats"]
+[ext_resource type="Script" uid="uid://bnay72cxn15x3" path="res://Util/Classes/level_transition.gd" id="2_trans"]
 
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
@@ -16,3 +16,4 @@ action = 1
 [resource]
 script = ExtResource("1_stats")
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well"), SubResource("Resource_boat")])
+excluded_objects = Array[String](["RockPile"])

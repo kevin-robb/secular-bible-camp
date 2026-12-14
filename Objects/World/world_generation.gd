@@ -433,7 +433,7 @@ func _forced_biome_ground(biome: WorldGrid.Biome, moisture: float, rockiness: fl
 		return WorldGrid.GroundMaterial.GRASS # overlay terrains need a grass rim at the shoreline
 	match biome:
 		WorldGrid.Biome.ROCKY:
-			return WorldGrid.GroundMaterial.STONE if rockiness > -0.15 else WorldGrid.GroundMaterial.GRASS
+			return WorldGrid.GroundMaterial.STONE if rockiness > -0.15 else WorldGrid.GroundMaterial.SOIL
 		WorldGrid.Biome.FOREST:
 			return WorldGrid.GroundMaterial.DARK_GRASS if moisture > 0.0 else WorldGrid.GroundMaterial.GRASS
 		WorldGrid.Biome.CLEARING:
