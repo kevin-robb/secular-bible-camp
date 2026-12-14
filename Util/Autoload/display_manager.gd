@@ -4,12 +4,52 @@ extends Node
 var console_is_open: bool = false
 
 
+## Typing keys taken out of ui_* actions while the console is open: [[action, event], ...]
+var _suspended_ui_key_events: Array[Array] = []
+
+
 func on_console_opened() -> void:
 	console_is_open = true
+	_suspend_ui_typing_keys()
 
 
 func on_console_closed() -> void:
 	console_is_open = false
+	_restore_ui_typing_keys()
+
+
+## Text fields react to the built-in ui_* actions (e.g. LineEdit stops editing on ui_cancel), so a
+## typing key bound to one (like Q for ui_cancel) can't be typed into the console: it loses focus and
+## the character is dropped. While the console is open, take such keys out of the ui_* actions.
+func _suspend_ui_typing_keys() -> void:
+	_restore_ui_typing_keys()
+	for action: StringName in InputMap.get_actions():
+		if not String(action).begins_with("ui_"):
+			continue
+		for event in InputMap.action_get_events(action):
+			if _is_typing_key(event):
+				InputMap.action_erase_event(action, event)
+				_suspended_ui_key_events.append([action, event])
+
+
+func _restore_ui_typing_keys() -> void:
+	for entry in _suspended_ui_key_events:
+		if InputMap.has_action(entry[0]) and not InputMap.action_has_event(entry[0], entry[1]):
+			InputMap.action_add_event(entry[0], entry[1])
+	_suspended_ui_key_events.clear()
+
+
+## A key that types a character (letter, digit, symbol, space) without Ctrl/Alt/Meta
+func _is_typing_key(event: InputEvent) -> bool:
+	var key := event as InputEventKey
+	if not key or key.ctrl_pressed or key.alt_pressed or key.meta_pressed:
+		return false
+	var code: Key = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
+	return code >= KEY_SPACE and code <= KEY_ASCIITILDE
+
+
+func _exit_tree() -> void:
+	_restore_ui_typing_keys() # don't leave the input map changed (e.g. if keybindings are saved on quit)
 
 
 func _ready() -> void:
