@@ -2,6 +2,57 @@
 
 [ext_resource type="Script" uid="uid://bbif4rpcim4x2" path="res://Util/Classes/level_stats.gd" id="1_stats"]
 [ext_resource type="Script" uid="uid://bnay72cxn15x3" path="res://Util/Classes/level_transition.gd" id="2_trans"]
+[ext_resource type="Script" uid="uid://dv283pnwjx2af" path="res://Util/Classes/level_biome.gd" id="3_lbiome"]
+[ext_resource type="Script" uid="uid://ypwv6qeoahu3" path="res://Util/Classes/landmark_spawn.gd" id="4_landmark"]
+[ext_resource type="Script" uid="uid://di5eqmaa475bf" path="res://Util/Classes/biome_stats.gd" id="5_biome"]
+[ext_resource type="Resource" uid="uid://bpxb3ukc3d6oa" path="res://Resources/Biomes/meadow.tres" id="6_meadow"]
+[ext_resource type="Resource" uid="uid://bw4y7tjfopkvs" path="res://Resources/Biomes/forest.tres" id="7_forest"]
+[ext_resource type="Resource" uid="uid://cp3syuxlw272q" path="res://Resources/Biomes/rocky.tres" id="8_rocky"]
+[ext_resource type="Resource" uid="uid://dw3138vbyt46w" path="res://Resources/Biomes/clearing.tres" id="9_clearing"]
+[ext_resource type="Resource" uid="uid://bofvhgc523qkq" path="res://Resources/Biomes/chicken_zone.tres" id="10_chicken"]
+
+[sub_resource type="Resource" id="LevelBiome_meadow"]
+script = ExtResource("3_lbiome")
+biome = ExtResource("6_meadow")
+weight = 4.0
+
+[sub_resource type="Resource" id="LevelBiome_forest"]
+script = ExtResource("3_lbiome")
+biome = ExtResource("7_forest")
+weight = 3.5
+
+[sub_resource type="Resource" id="LevelBiome_rocky"]
+script = ExtResource("3_lbiome")
+biome = ExtResource("8_rocky")
+weight = 1.5
+
+[sub_resource type="Resource" id="LevelBiome_clearing"]
+script = ExtResource("3_lbiome")
+biome = ExtResource("9_clearing")
+
+[sub_resource type="Resource" id="LevelBiome_chicken"]
+script = ExtResource("3_lbiome")
+biome = ExtResource("10_chicken")
+max_regions = 1
+
+[sub_resource type="Resource" id="Landmark_well"]
+script = ExtResource("4_landmark")
+biomes = Array[ExtResource("5_biome")]([ExtResource("6_meadow"), ExtResource("9_clearing")])
+
+[sub_resource type="Resource" id="Landmark_picnic"]
+script = ExtResource("4_landmark")
+object = 14
+biomes = Array[ExtResource("5_biome")]([ExtResource("6_meadow")])
+
+[sub_resource type="Resource" id="Landmark_workbench"]
+script = ExtResource("4_landmark")
+object = 16
+biomes = Array[ExtResource("5_biome")]([ExtResource("9_clearing"), ExtResource("6_meadow")])
+
+[sub_resource type="Resource" id="Landmark_boat"]
+script = ExtResource("4_landmark")
+object = 13
+location = 1
 
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
@@ -14,6 +65,7 @@ action = 1
 
 [resource]
 script = ExtResource("1_stats")
-display_name = "Overworld"
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well"), SubResource("Resource_boat")])
-excluded_objects = Array[int]([7])
+biomes = Array[ExtResource("3_lbiome")]([SubResource("LevelBiome_meadow"), SubResource("LevelBiome_forest"), SubResource("LevelBiome_rocky"), SubResource("LevelBiome_clearing"), SubResource("LevelBiome_chicken")])
+start_biome = ExtResource("6_meadow")
+landmarks = Array[ExtResource("4_landmark")]([SubResource("Landmark_well"), SubResource("Landmark_picnic"), SubResource("Landmark_workbench"), SubResource("Landmark_boat")])

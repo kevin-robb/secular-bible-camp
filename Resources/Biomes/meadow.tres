@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BiomeStats" format=3 uid="uid://bpxb3ukc3d6oa"]
+
+[ext_resource type="Script" uid="uid://di5eqmaa475bf" path="res://Util/Classes/biome_stats.gd" id="1_biome"]
+
+[resource]
+script = ExtResource("1_biome")
+objects = Dictionary[int, float]({
+4: 0.012,
+5: 0.006,
+6: 0.012,
+8: 0.015,
+9: 0.001,
+10: 0.001
+})
+enemies = Dictionary[int, float]({
+0: 0.001,
+1: 0.0005,
+2: 0.004,
+3: 0.002
+})
+decoration_density = 0.12

@@ -12,13 +12,9 @@ enum GroundMaterial {
 	PATH = 5,
 }
 
-enum Biome {
-	WATER = 0,
-	MEADOW = 1,
-	FOREST = 2,
-	ROCKY = 3,
-	CLEARING = 4,
-}
+## Biomes are stored per cell as an index into the generating level's list of biomes
+## (see WorldGeneration.get_biome_stats()); this one means no biome (water)
+const NO_BIOME: int = 0
 
 enum OccupancyType {
 	FREE = 0,
@@ -63,7 +59,7 @@ func _init(p_bounds: Rect2i, p_tile_size: Vector2i = Vector2i(16, 16)) -> void:
 ## Reset all cells back to WATER / FREE and clear cached cell lists.
 func reset() -> void:
 	_ground.fill(GroundMaterial.WATER)
-	_biome.fill(Biome.WATER)
+	_biome.fill(NO_BIOME)
 	_occupancy.fill(OccupancyType.FREE)
 	land_cells.clear()
 	inland_cells.clear()
@@ -91,13 +87,14 @@ func set_ground(cell: Vector2i, material: GroundMaterial) -> void:
 	_sync_astar_cell(cell)
 
 
-func get_biome(cell: Vector2i) -> Biome:
+## Biome index of a cell (NO_BIOME for water / out of bounds)
+func get_biome(cell: Vector2i) -> int:
 	if not is_in_bounds(cell):
-		return Biome.WATER
-	return _biome[_cell_index(cell)] as Biome
+		return NO_BIOME
+	return _biome[_cell_index(cell)]
 
 
-func set_biome(cell: Vector2i, biome: Biome) -> void:
+func set_biome(cell: Vector2i, biome: int) -> void:
 	if not is_in_bounds(cell):
 		return
 	_biome[_cell_index(cell)] = biome
@@ -179,7 +176,7 @@ func free_area(top_left: Vector2i, size: Vector2i = Vector2i.ONE) -> void:
 
 
 ## Find a random free land cell/rect. Returns bounds.position - Vector2i.ONE on failure.
-func get_random_free_land_cell(size: Vector2i = Vector2i.ONE, rng: RandomNumberGenerator = null, preferred_biomes: Array[Biome] = [], margin: int = 0) -> Vector2i:
+func get_random_free_land_cell(size: Vector2i = Vector2i.ONE, rng: RandomNumberGenerator = null, preferred_biomes: Array[int] = [], margin: int = 0) -> Vector2i:
 	if land_cells.is_empty():
 		return bounds.position - Vector2i.ONE
 	var candidates: Array[Vector2i] = land_cells

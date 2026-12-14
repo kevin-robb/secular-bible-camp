@@ -37,18 +37,24 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 ## Overall map size (rectangle of water around the island), in tiles;
 ## expected to be at least 4x the camera viewport size
 @export var water_area_tls: Vector2i = Vector2i(160, 140)
-## If not empty, every land cell gets one of these biomes (e.g. the caves only use ROCKY);
-## empty = the natural mix of meadow, forest, rocky and clearing
-@export var allowed_biomes: Array[WorldGrid.Biome] = []
-## Objects never spawned as biome objects, e.g. TREE in the caves
-@export var excluded_objects: Array[Registry.EntityID] = []
-## Whether to place the surface landmarks: chicken coop, picnic blanket, workbench, and boat
-## (the well is always placed)
-@export var spawn_surface_landmarks: bool = true
-## Number of enemies to spawn on walkable land tiles
-@export var num_enemies: int = 20
-## Fraction of free land cells that get a decoration sprite (flowers, grass tufts)
-@export_range(0.0, 1.0, 0.01) var land_decoration_density: float = 0.12
+
+@export_subgroup("Biomes")
+## Biomes this level can have, and how often. The land is divided into regions (around randomly
+## scattered centers), and each region gets one of these biomes.
+@export var biomes: Array[LevelBiome] = []
+## Biome of the region at the spawn point (the center of the level); empty = the first in biomes
+@export var start_biome: BiomeStats
+## Typical distance between region centers, in tiles (bigger = fewer, larger regions)
+@export_range(4, 64, 1) var biome_region_size: int = 14
+## How wavy the borders between regions are, in tiles (0 = straight-edged regions)
+@export_range(0.0, 16.0, 0.5) var biome_edge_noise: float = 3.0
+
+@export_subgroup("Spawns")
+## Objects to place once *per level*, e.g. the well and the boat
+## (*per-biome* ones are in BiomeStats.landmarks)
+@export var landmarks: Array[LandmarkSpawn] = []
+## Multiplier for every biome's enemy spawn chances (0 = no enemies)
+@export_range(0.0, 5.0, 0.05, "or_greater") var enemy_spawn_multiplier: float = 1.0
 ## Density of decoration sprites (lily pads, ...) on free water cells
 @export_range(0.0, 1.0, 0.01) var water_decoration_density: float = 0.08
 

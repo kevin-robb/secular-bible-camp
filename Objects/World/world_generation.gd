@@ -75,39 +75,13 @@ var _saved_loot: Array[Dictionary] = []
 ## Footprints of removed solid objects, freed in the grid once generation is done
 var _removed_footprints: Array[Rect2i] = []
 
-## Biome-specific object weights (remaining probability up to 1.0 leaves cell empty)
-const BIOME_OBJECT_WEIGHTS: Dictionary = {
-	WorldGrid.Biome.FOREST: {
-		ID.TREE: 0.28,
-		ID.ORANGE_TREE: 0.05,
-		ID.SMALL_STUMP: 0.04,
-		ID.PEBBLE: 0.01,
-		ID.CHEST_FRONT: 0.002,
-		ID.CHEST_SIDE: 0.002,
-	},
-	WorldGrid.Biome.MEADOW: {
-		ID.TREE: 0.012,
-		ID.ORANGE_TREE: 0.006,
-		ID.SMALL_STUMP: 0.012,
-		ID.PEBBLE: 0.015,
-		ID.ROCK_PILE: 0.004,
-		ID.CHEST_FRONT: 0.001,
-		ID.CHEST_SIDE: 0.001,
-	},
-	WorldGrid.Biome.ROCKY: {
-		ID.ROCK_PILE: 0.14,
-		ID.PEBBLE: 0.14,
-		ID.TREE: 0.005,
-		ID.CHEST_FRONT: 0.003,
-		ID.CHEST_SIDE: 0.003,
-	},
-	WorldGrid.Biome.CLEARING: {
-		ID.SMALL_STUMP: 0.015,
-		ID.PEBBLE: 0.015,
-		ID.ORANGE_TREE: 0.005,
-		ID.CHEST_FRONT: 0.002,
-	},
-}
+## Biomes in this level, indexed by the biome index stored in the WorldGrid (index 0 = WorldGrid.NO_BIOME)
+var _biomes: Array[BiomeStats] = [null]
+## Center cell of each biome region, and the biome index of each region
+var _region_centers: Array[Vector2i] = []
+var _region_biomes: Array[int] = []
+## Region index of each land cell
+var _cell_regions: Dictionary[Vector2i, int] = { }
 
 
 func _ready() -> void:
@@ -267,13 +241,8 @@ func generate_world() -> void:
 	world_grid.occupy_area(Vector2i(-1, -1), Vector2i(3, 3), WorldGrid.OccupancyType.SOFT)
 
 	###### LANDMARKS ######
-	_spawn_object_in_biomes(ID.WELL, [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-	if level_stats.spawn_surface_landmarks:
-		if rng.randf() < 0.25:
-			_spawn_object_in_biomes(ID.CHICKEN_COOP, [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-		_spawn_object_in_biomes(ID.PICNIC_BLANKET, [WorldGrid.Biome.MEADOW], 1)
-		_spawn_object_in_biomes(ID.WORKBENCH, [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
-		_spawn_shoreline_boat()
+	_spawn_region_landmarks()
+	_spawn_level_landmarks()
 
 	###### BIOME OBJECTS ######
 	var shuffled_land: Array[Vector2i] = world_grid.land_cells.duplicate()
@@ -373,57 +342,174 @@ func _are_all_neighbors_land(cell_set: Dictionary, cell: Vector2i) -> bool:
 	return true
 
 
-## Assign pseudo-biomes and ground materials across land cells using 2D noise
+## Divide the land into biome regions and set each cell's biome and ground material (see LevelStats.biomes).
+## Regions are grown around randomly scattered centers (a noise-warped Voronoi diagram); the region at
+## the spawn point gets the level's start biome, and the others are picked by weight.
 func _assign_biomes() -> void:
-	var moisture_noise: FastNoiseLite = _create_noise(0.075, 2)
-	var rock_noise: FastNoiseLite = _create_noise(0.09, 2)
+	_setup_level_biomes()
+	_place_region_centers()
+	_pick_region_biomes()
 
-	var inland_lookup: Dictionary = { }
+	var warp_x: FastNoiseLite = _create_noise(0.06, 2)
+	var warp_y: FastNoiseLite = _create_noise(0.06, 2)
+	var ground_noise: FastNoiseLite = _create_noise(0.09, 2)
+	var warp: float = level_stats.biome_edge_noise * 2.0 # noise is mostly within -0.5..0.5
+
+	var inland_lookup: Dictionary[Vector2i, bool] = { }
 	for cell in world_grid.inland_cells:
 		inland_lookup[cell] = true
 
-	var allowed_biomes: Array[WorldGrid.Biome] = level_stats.allowed_biomes
+	# distance of each cell to the edge of its biome (where it meets a different biome)
+	var edge_dists: Dictionary[Vector2i, float] = { }
+	_cell_regions.clear()
 	for cell in world_grid.land_cells:
-		var dist_from_origin: float = Vector2(cell).length()
-		var m: float = moisture_noise.get_noise_2d(cell.x, cell.y)
-		var r: float = rock_noise.get_noise_2d(cell.x, cell.y)
-		var biome: WorldGrid.Biome = WorldGrid.Biome.MEADOW
-		var ground: WorldGrid.GroundMaterial = WorldGrid.GroundMaterial.GRASS
-		if dist_from_origin <= 3.5 or not inland_lookup.has(cell):
-			pass # keep spawn hub and coastal rim as meadow grass
-		elif r > 0.22 and dist_from_origin > 5.0:
-			biome = WorldGrid.Biome.ROCKY
-			if r > 0.28:
-				ground = WorldGrid.GroundMaterial.STONE
-		elif m > 0.08:
-			biome = WorldGrid.Biome.FOREST
-			if m > 0.14:
-				ground = WorldGrid.GroundMaterial.DARK_GRASS
-		elif m < -0.22:
-			biome = WorldGrid.Biome.CLEARING
-			if m < -0.28:
-				ground = WorldGrid.GroundMaterial.SOIL
-
-		if not allowed_biomes.is_empty() and biome not in allowed_biomes:
-			biome = allowed_biomes[0]
-			ground = _forced_biome_ground(biome, m, r, inland_lookup.has(cell))
+		var p := Vector2(cell) + Vector2(warp_x.get_noise_2dv(Vector2(cell)), warp_y.get_noise_2dv(Vector2(cell))) * warp
+		var region: int = 0
+		var best: float = INF
+		for r in _region_centers.size():
+			var d: float = p.distance_to(_region_centers[r]) / _region_scale(r)
+			if d < best:
+				best = d
+				region = r
+		if Vector2(cell).length() <= 3.5:
+			region = 0 # keep the spawn point in the start biome
+		var biome: int = _region_biomes[region]
+		var other: float = INF
+		for r in _region_centers.size():
+			if _region_biomes[r] != biome:
+				other = minf(other, p.distance_to(_region_centers[r]) / _region_scale(r))
+		_cell_regions[cell] = region
 		world_grid.set_biome(cell, biome)
-		world_grid.set_ground(cell, ground)
+		edge_dists[cell] = (other - best) * 0.5 * _region_scale(region)
+
+	# ground: the shoreline rim stays grass (the overlay terrains need a grass edge); the main ground goes
+	# on the cells with the highest noise, outside the biome's border strip, until it covers the
+	# ground_coverage fraction of the biome (or all of the biome's interior, if that's less)
+	var interior_cells: Dictionary[int, Array] = { }
+	var inland_counts: Dictionary[int, int] = { }
+	for cell in world_grid.land_cells:
+		var biome: int = world_grid.get_biome(cell)
+		var stats: BiomeStats = _biomes[biome]
+		if not inland_lookup.has(cell):
+			world_grid.set_ground(cell, WorldGrid.GroundMaterial.GRASS)
+			continue
+		world_grid.set_ground(cell, _land_ground(stats.secondary_ground))
+		inland_counts[biome] = inland_counts.get(biome, 0) + 1
+		if edge_dists[cell] >= stats.ground_border:
+			if not interior_cells.has(biome):
+				interior_cells[biome] = []
+			interior_cells[biome].append(cell)
+	for biome: int in interior_cells:
+		var stats: BiomeStats = _biomes[biome]
+		var cells: Array = interior_cells[biome]
+		var values: Array[float] = []
+		for cell: Vector2i in cells:
+			values.append(ground_noise.get_noise_2dv(Vector2(cell)))
+		var sorted_values: Array[float] = values.duplicate()
+		sorted_values.sort()
+		var covered: int = mini(int(round(stats.ground_coverage * inland_counts[biome])), sorted_values.size())
+		var cut_index: int = sorted_values.size() - covered
+		if covered <= 0:
+			continue # no coverage
+		var threshold: float = sorted_values[cut_index]
+		for i in cells.size():
+			if values[i] >= threshold:
+				world_grid.set_ground(cells[i], _land_ground(stats.ground))
 
 
-## Ground material for a cell forced into a biome by allowed_biomes. Covers more of the ground than the
-## natural mix does, since the whole level is that biome (e.g. caves are mostly stone).
-func _forced_biome_ground(biome: WorldGrid.Biome, moisture: float, rockiness: float, inland: bool) -> WorldGrid.GroundMaterial:
-	if not inland:
-		return WorldGrid.GroundMaterial.GRASS # overlay terrains need a grass rim at the shoreline
-	match biome:
-		WorldGrid.Biome.ROCKY:
-			return WorldGrid.GroundMaterial.STONE if rockiness > -0.15 else WorldGrid.GroundMaterial.SOIL
-		WorldGrid.Biome.FOREST:
-			return WorldGrid.GroundMaterial.DARK_GRASS if moisture > 0.0 else WorldGrid.GroundMaterial.GRASS
-		WorldGrid.Biome.CLEARING:
-			return WorldGrid.GroundMaterial.SOIL if moisture < 0.0 else WorldGrid.GroundMaterial.GRASS
-	return WorldGrid.GroundMaterial.GRASS
+## Fill _biomes with the level's biomes (index 0 is reserved for "no biome")
+func _setup_level_biomes() -> void:
+	_biomes = [null]
+	for entry in level_stats.biomes:
+		if entry and entry.biome and entry.biome not in _biomes:
+			_biomes.append(entry.biome)
+	if level_stats.start_biome and level_stats.start_biome not in _biomes:
+		_biomes.append(level_stats.start_biome)
+	if _biomes.size() == 1:
+		push_warning("Level %s has no biomes; using plain grass" % level_stats.resource_path)
+		_biomes.append(BiomeStats.new())
+
+
+## Biome index of a BiomeStats in this level (NO_BIOME if the level doesn't have it)
+func _biome_index(stats: BiomeStats) -> int:
+	var i: int = _biomes.find(stats)
+	return i if i > 0 else WorldGrid.NO_BIOME
+
+
+## The biome of a cell, or null for water
+func get_biome_stats(cell: Vector2i) -> BiomeStats:
+	return _biomes[world_grid.get_biome(cell)]
+
+
+## Scatter region centers over the inland cells, about biome_region_size apart; the first is the spawn point
+func _place_region_centers() -> void:
+	_region_centers = [Vector2i.ZERO]
+	var spacing_sq: float = pow(float(level_stats.biome_region_size), 2)
+	var candidates: Array[Vector2i] = world_grid.inland_cells.duplicate()
+	_shuffle_cells(candidates)
+	for cell in candidates:
+		var ok: bool = true
+		for c in _region_centers:
+			if Vector2(cell).distance_squared_to(c) < spacing_sq:
+				ok = false
+				break
+		if ok:
+			_region_centers.append(cell)
+
+
+## Give each region a biome: the start biome at the spawn point, then each biome's min_regions,
+## then the rest at random by weight (respecting max_regions)
+func _pick_region_biomes() -> void:
+	var entries: Array[LevelBiome] = []
+	for entry in level_stats.biomes:
+		if entry and entry.biome:
+			entries.append(entry)
+	var counts: Dictionary[BiomeStats, int] = { }
+	var start: BiomeStats = level_stats.start_biome if level_stats.start_biome else _biomes[1]
+	_region_biomes = [_biome_index(start)]
+	counts[start] = 1
+
+	for entry in entries:
+		while counts.get(entry.biome, 0) < entry.min_regions and _region_biomes.size() < _region_centers.size():
+			_region_biomes.append(_biome_index(entry.biome))
+			counts[entry.biome] = counts.get(entry.biome, 0) + 1
+
+	while _region_biomes.size() < _region_centers.size():
+		var total: float = 0.0
+		var available: Array[LevelBiome] = []
+		for entry in entries:
+			if entry.weight > 0.0 and (entry.max_regions < 0 or counts.get(entry.biome, 0) < entry.max_regions):
+				available.append(entry)
+				total += entry.weight
+		var picked: BiomeStats = start
+		var roll: float = rng.randf() * total
+		for entry in available:
+			roll -= entry.weight
+			if roll < 0.0:
+				picked = entry.biome
+				break
+		_region_biomes.append(_biome_index(picked))
+		counts[picked] = counts.get(picked, 0) + 1
+	# min_regions took the first centers after the spawn point; they're in random order, so mix them in
+	var order: Array[int] = []
+	for r in range(1, _region_biomes.size()):
+		order.append(r)
+	for i in range(order.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var tmp: int = _region_biomes[order[i]]
+		_region_biomes[order[i]] = _region_biomes[order[j]]
+		_region_biomes[order[j]] = tmp
+
+
+func _region_scale(region: int) -> float:
+	return maxf(_biomes[_region_biomes[region]].region_size_scale, 0.05)
+
+
+## Ground materials that can be painted on land (WATER/PATH aren't biome ground)
+func _land_ground(material: WorldGrid.GroundMaterial) -> WorldGrid.GroundMaterial:
+	if material == WorldGrid.GroundMaterial.WATER or material == WorldGrid.GroundMaterial.PATH:
+		return WorldGrid.GroundMaterial.GRASS
+	return material
 
 
 ## Paint TileMapLayers from the underlying WorldGrid ground materials
@@ -562,8 +648,51 @@ func _spawn_picnic_basket(blanket_pos_tls: Vector2i, blanket_size_tls: Vector2i)
 	spawn_obj_at_pos(ID.PICNIC_BASKET, basket_cell, true)
 
 
-## Spawn a landmark object in one of the preferred biomes with non-overlapping margin
-func _spawn_object_in_biomes(obj_key: Registry.EntityID, preferred_biomes: Array[WorldGrid.Biome], margin: int = 0) -> void:
+## Place each region's biome landmarks (e.g. the chicken coop) as close to the region's center as possible
+func _spawn_region_landmarks() -> void:
+	for region in _region_centers.size():
+		var stats: BiomeStats = _biomes[_region_biomes[region]]
+		for obj_key in stats.landmarks:
+			var size_tls: Vector2i = _get_stats(obj_key).size_in_tiles
+			var pos_tls: Vector2i = _find_free_cell_near(_region_centers[region], size_tls, region, 1)
+			if pos_tls != world_grid.invalid_cell():
+				spawn_obj_at_pos(obj_key, pos_tls)
+
+
+## Nearest cell (searching outward in rings) in the region where an object of this size fits
+func _find_free_cell_near(center: Vector2i, size_tls: Vector2i, region: int, margin: int) -> Vector2i:
+	for radius in range(0, level_stats.biome_region_size):
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var cell: Vector2i = center + Vector2i(dx, dy)
+				if _cell_regions.get(cell, -1) == region and world_grid.can_place_area(cell, size_tls, true, margin):
+					return cell
+	return world_grid.invalid_cell()
+
+
+## Place the level's one-off landmarks (LevelStats.landmarks), e.g. the well and the boat
+func _spawn_level_landmarks() -> void:
+	for landmark in level_stats.landmarks:
+		if not landmark:
+			continue
+		for _i in landmark.count:
+			if landmark.chance < 1.0 and rng.randf() >= landmark.chance:
+				continue
+			match landmark.location:
+				LandmarkSpawn.Location.LAND:
+					var preferred: Array[int] = []
+					for b in landmark.biomes:
+						if _biome_index(b) != WorldGrid.NO_BIOME:
+							preferred.append(_biome_index(b))
+					_spawn_object_in_biomes(landmark.object, preferred, landmark.margin)
+				LandmarkSpawn.Location.SHORELINE:
+					_spawn_on_shoreline(landmark.object)
+
+
+## Spawn a landmark object in one of the preferred biomes (biome indices) with non-overlapping margin
+func _spawn_object_in_biomes(obj_key: Registry.EntityID, preferred_biomes: Array[int], margin: int = 0) -> void:
 	var size_tls: Vector2i = _get_stats(obj_key).size_in_tiles
 	var pos_tls: Vector2i = world_grid.get_random_free_land_cell(size_tls, rng, preferred_biomes, margin)
 	if pos_tls == world_grid.invalid_cell():
@@ -572,16 +701,16 @@ func _spawn_object_in_biomes(obj_key: Registry.EntityID, preferred_biomes: Array
 		spawn_obj_at_pos(obj_key, pos_tls)
 
 
-## Dock the boat on a coastal water tile adjacent to land and place a wooden dock tile leading to it
-func _spawn_shoreline_boat() -> void:
-	var boat_size: Vector2i = _get_stats(ID.BOAT).size_in_tiles
+## Put an object (e.g. the boat) on a coastal water tile next to land, with a wooden dock tile leading to it
+func _spawn_on_shoreline(obj_key: Registry.EntityID) -> void:
+	var obj_size: Vector2i = _get_stats(obj_key).size_in_tiles
 	var best_water_cell: Vector2i = world_grid.invalid_cell()
 	var best_shore_cell: Vector2i = world_grid.invalid_cell()
 	var best_score: float = -1e9
 
 	for land_cell in world_grid.land_cells:
 		var water_cell := Vector2i(land_cell.x + 1, land_cell.y + 1)
-		if not world_grid.can_place_area(water_cell, boat_size, false):
+		if not world_grid.can_place_area(water_cell, obj_size, false):
 			continue
 		# Prefer southern coastline near center-east for familiar placement
 		var score: float = float(land_cell.y) * 2.0 - abs(float(land_cell.x)) * 0.25 + rng.randf() * 2.0
@@ -593,7 +722,7 @@ func _spawn_shoreline_boat() -> void:
 	if best_water_cell == world_grid.invalid_cell():
 		return
 
-	spawn_obj_at_pos(ID.BOAT, best_water_cell)
+	spawn_obj_at_pos(obj_key, best_water_cell)
 	if world_grid.is_land(best_shore_cell):
 		world_grid.set_ground(best_shore_cell, WorldGrid.GroundMaterial.PATH)
 		tile_map_layer_path.set_cells_terrain_connect([best_shore_cell], 0, 0)
@@ -603,10 +732,11 @@ func _spawn_shoreline_boat() -> void:
 func _spawn_biome_object_at(cell: Vector2i) -> bool:
 	if not world_grid.is_free(cell):
 		return false
-	var biome: WorldGrid.Biome = world_grid.get_biome(cell)
-	var weights_dict: Dictionary = BIOME_OBJECT_WEIGHTS.get(biome, BIOME_OBJECT_WEIGHTS[WorldGrid.Biome.MEADOW])
-	var obj_key: int = _sample_weighted_object(weights_dict)
-	if obj_key == NONE or obj_key in level_stats.excluded_objects:
+	var stats: BiomeStats = get_biome_stats(cell)
+	if not stats:
+		return false
+	var obj_key: int = _sample_weighted_object(stats.objects)
+	if obj_key == NONE:
 		return false
 
 	var size_tls: Vector2i = _get_stats(obj_key).size_in_tiles
@@ -617,22 +747,26 @@ func _spawn_biome_object_at(cell: Vector2i) -> bool:
 	return true
 
 
-func _sample_weighted_object(weights_dict: Dictionary) -> int:
+## Pick one of the keys by chance (the values; the remaining chance up to 1.0 gives NONE)
+func _sample_weighted_object(weights_dict: Dictionary, multiplier: float = 1.0) -> int:
 	var roll: float = rng.randf()
 	var accum: float = 0.0
 	for key: int in weights_dict.keys():
-		accum += float(weights_dict[key])
+		accum += float(weights_dict[key]) * multiplier
 		if roll < accum:
 			return key
 	return NONE
 
 
+## Decoration sprites (flowers, grass tufts) on free land cells, by each biome's decoration_density
 func _spawn_land_decorations() -> void:
-	@warning_ignore("narrowing_conversion")
-	var target_count: int = level_stats.land_decoration_density * world_grid.land_cells.size()
-	for _i in range(target_count):
-		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
-		if pos_tls == world_grid.invalid_cell():
+	var cells: Array[Vector2i] = world_grid.land_cells.duplicate()
+	_shuffle_cells(cells)
+	for pos_tls in cells:
+		var stats: BiomeStats = get_biome_stats(pos_tls)
+		if not stats or stats.decoration_density <= 0.0 or rng.randf() >= stats.decoration_density:
+			continue
+		if not world_grid.can_place_area(pos_tls, Vector2i.ONE, true):
 			continue
 		var ground := world_grid.get_ground(pos_tls)
 		# Skip stone/path tiles for grass flower decor
@@ -661,15 +795,20 @@ func _spawn_water_decorations() -> void:
 		spawned += 1
 
 
+## Enemies on free land cells, by each biome's enemy chances (times LevelStats.enemy_spawn_multiplier)
 func _spawn_enemies() -> void:
-	var spawned_enemy_cells: Dictionary = { }
-	for _i in range(level_stats.num_enemies):
-		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
-		if pos_tls == world_grid.invalid_cell() or spawned_enemy_cells.has(pos_tls):
+	var multiplier: float = level_stats.enemy_spawn_multiplier
+	if multiplier <= 0.0:
+		return
+	var cells: Array[Vector2i] = world_grid.land_cells.duplicate()
+	_shuffle_cells(cells)
+	for pos_tls in cells:
+		var stats: BiomeStats = get_biome_stats(pos_tls)
+		if not stats or stats.enemies.is_empty() or not world_grid.is_free(pos_tls):
 			continue
-		spawned_enemy_cells[pos_tls] = true
-		var pos_px := Vector2i(world_grid.cell_to_world_center(pos_tls))
-		enemy_spawner.spawn_random_enemy(pos_px)
+		var enemy: int = _sample_weighted_object(stats.enemies, multiplier)
+		if enemy != NONE:
+			enemy_spawner.spawn_enemy(_get_stats(enemy), world_grid.cell_to_world_center(pos_tls))
 
 
 func _shuffle_cells(arr: Array[Vector2i]) -> void:
