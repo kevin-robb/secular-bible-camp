@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
-object_key = "Well"
+object = 11
 target_level = "uid://chji7iitqrdwa"
 
 [resource]
@@ -14,7 +14,7 @@ outdoors = false
 always_night = true
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
 allowed_biomes = Array[int]([3])
-excluded_objects = Array[String](["Tree"])
+excluded_objects = Array[int]([4])
 spawn_surface_landmarks = false
 num_enemies = 0
 land_decoration_density = 0.0

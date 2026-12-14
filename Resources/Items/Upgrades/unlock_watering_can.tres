@@ -15,8 +15,6 @@ weapon_to_unlock = ExtResource("4_fkccx")
 
 [resource]
 script = ExtResource("1_5uiww")
-name = &"waterup"
-id = 117
 type = 1
 item_name = "Watering Can"
 sprite = SubResource("AtlasTexture_jvlvd")

@@ -243,7 +243,6 @@ animations = [{
 
 [resource]
 script = ExtResource("2_itlsj")
-name = &"orange_tree"
 category = 2
 sprite_frames = SubResource("SpriteFrames_7vtbl")
 sprite_frames_position = Vector2(0, -15)

@@ -14,8 +14,6 @@ speed_increase = 50.0
 
 [resource]
 script = ExtResource("1_lpwy5")
-name = &"spdup"
-id = 114
 type = 1
 item_name = "Red Mushroom"
 sprite = SubResource("AtlasTexture_ra1qa")

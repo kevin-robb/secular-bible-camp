@@ -2,15 +2,15 @@
 class_name LevelTransition
 extends Resource
 ## Makes a kind of world object (e.g. the Well) take the player somewhere when interacted with.
-## Listed in LevelStats.transitions; applies to every object with object_key spawned in that level.
+## Listed in LevelStats.transitions; applies to every object of that kind spawned in that level.
 
 enum Action {
 	GO_TO_LEVEL, ## Move the player to target_level
 	RESET_LEVEL, ## Rebuild the current level from a new random seed (forgetting the player's changes)
 }
 
-## Which object this applies to (a key of WorldGeneration.OBJECT_STATS_PATHS, e.g. "Well", "Boat")
-@export var object_key: String = ""
+## Which kind of object this applies to (e.g. WELL, BOAT)
+@export var object: Registry.EntityID = Registry.EntityID.WELL
 @export var action: Action = Action.GO_TO_LEVEL:
 	set(value):
 		action = value
@@ -24,9 +24,6 @@ enum Action {
 
 func _validate_property(property: Dictionary) -> void:
 	match property.name:
-		"object_key":
-			property.hint = PROPERTY_HINT_ENUM_SUGGESTION
-			property.hint_string = ",".join(WorldGeneration.OBJECT_STATS_PATHS.keys())
 		"target_level":
 			if action != Action.GO_TO_LEVEL:
 				property.usage = PROPERTY_USAGE_NO_EDITOR

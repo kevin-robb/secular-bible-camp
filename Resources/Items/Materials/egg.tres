@@ -9,8 +9,6 @@ region = Rect2(48, 176, 16, 16)
 
 [resource]
 script = ExtResource("1_t7rbg")
-name = &"egg"
-id = 100
 item_name = "Egg"
 sprite = SubResource("AtlasTexture_uxnqe")
 max_stack_size = 10

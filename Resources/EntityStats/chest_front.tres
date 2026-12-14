@@ -17,7 +17,6 @@ radius = 17.0
 
 [resource]
 script = ExtResource("2_5xwok")
-name = &"chest_front"
 category = 3
 sprite_frames = ExtResource("3_eqg60")
 sprite_frames_position = Vector2(0, -5)

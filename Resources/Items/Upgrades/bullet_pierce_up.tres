@@ -14,8 +14,6 @@ color = Color(0.77711, 0.330379, 0.111174, 1)
 
 [resource]
 script = ExtResource("1_2j3r0")
-name = &"bpierceup"
-id = 107
 type = 1
 item_name = "Carrot"
 sprite = SubResource("AtlasTexture_tv74u")

@@ -5,15 +5,15 @@
 
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
-object_key = "Well"
+object = 11
 target_level = "uid://3t7agypnww1b"
 
 [sub_resource type="Resource" id="Resource_boat"]
 script = ExtResource("2_trans")
-object_key = "Boat"
+object = 13
 action = 1
 
 [resource]
 script = ExtResource("1_stats")
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well"), SubResource("Resource_boat")])
-excluded_objects = Array[String](["RockPile"])
+excluded_objects = Array[int]([7])

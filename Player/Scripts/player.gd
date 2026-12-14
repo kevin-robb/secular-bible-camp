@@ -39,7 +39,9 @@ func _ready() -> void:
 	UpgradeManager.player = self
 	InteractionManager.player = self
 	# Setup console commands
-	Console.add_command("give", console_give, ["itemID", "num"], 0, "Give an item to the player")
+	Console.add_command("give", console_give, ["item", "num"], 0,
+			"Give an item/upgrade to the player: " + ", ".join(Registry.names_of(Registry.ItemID)))
+	Console.add_command_autocomplete_list("give", Registry.names_of(Registry.ItemID))
 	Console.add_command("noclip", toggle_noclip, [], 0, "Toggle player noclip")
 	Console.add_command("godmode", toggle_godmode, [], 0, "Toggle player godmode")
 	Console.add_command("speed", console_set_speed_mult, ["speed"], 0, "Set scale of player speed (default 1.0)")
@@ -101,24 +103,27 @@ func console_set_speed_mult(speed_param: String) -> void:
 	Console.print_line("Set player speed to %sx" % player_movement.max_speed_mult)
 
 
-## DEV function to give upgrades to the player via console
+## Usage/list of valid items for the "give" console command, generated from the Registry
+func _give_help_lines() -> PackedStringArray:
+	var lines := PackedStringArray([
+		"Usage: give {item name|id} [num]",
+		"where [num] is the number to give (default 1)",
+		"and {item name|id} can be any of the following:",
+		"    -1    random    (random upgrade)",
+	])
+	for id: int in Registry.ItemID.values():
+		var item: Item = Registry.get_item(id)
+		var kind: String = "(upgrade)" if item and item.type == Item.TYPE.UPGRADE else ""
+		lines.append("    %s    %s    %s" % [id, Registry.get_item_name(id), kind])
+	return lines
+
+
+## DEV function to give items/upgrades to the player via console
 func console_give(item_id_param: String, num_param: String) -> void:
 	# Check help
 	if item_id_param in ["", "l", "list", "h", "help"]:
-		Console.print_line("Usage: give {item name|id} [num]")
-		Console.print_line("where [num] is the number to give (default 1)")
-		Console.print_line("and {item name|id} can be any of the following:")
-		Console.print_line("Upgrades:")
-		Console.print_line("    -1    random    (random upgrade)")
-		for item: Item in Items.UPGRADE_RESOURCES:
-			if item is not Item:
-				continue
-			Console.print_line("    %s    %s    %s" % [item.id, item.name, item.item_name])
-		Console.print_line("Items:")
-		for item: Item in Items.ITEM_RESOURCES:
-			if item is not Item:
-				continue
-			Console.print_line("    %s    %s    %s" % [item.id, item.name, item.item_name])
+		for line in _give_help_lines():
+			Console.print_line(line)
 		return
 	# Apply defaults
 	if not num_param:
@@ -130,38 +135,25 @@ func console_give(item_id_param: String, num_param: String) -> void:
 	var num: int = num_param.to_int()
 	# Check random
 	if item_id_param in ["-1", "rand", "random", "any"]:
-		if Items.UPGRADE_RESOURCES.size() == 0:
+		var upgrades: Array[Item] = Items.get_items_of_type(Item.TYPE.UPGRADE)
+		if upgrades.is_empty():
 			Console.print_error("No available upgrades to give")
 			return
-		# Pick random upgrade to give
-		var item: Item = Items.UPGRADE_RESOURCES.pick_random()
-		UpgradeManager.acquire_upgrade(item)
-		Console.print_line("Gave random upgrade to player")
+		var upgrade: Item = upgrades.pick_random()
+		UpgradeManager.acquire_upgrade(upgrade)
+		Console.print_line("Gave random upgrade %s to player" % upgrade.name)
 		return
-	# Search all registries for requested item
-	for item: Item in Items.ITEM_RESOURCES:
-		if item is not Item:
-			continue
-		if (item_id_param.is_valid_int() and item_id_param.to_int() == item.id) or \
-				(not item_id_param.is_valid_int() and item_id_param == item.name):
-			# Give the item quantity to the player
-			assert(item.type == Item.TYPE.COLLECTIBLE)
-			var stack: ItemStack = ItemStack.new(item, num)
-			inventory.add_item(stack)
-			Console.print_line("Gave %s x%s to player" % [item.name, num])
-			return
-	for item: Item in Items.UPGRADE_RESOURCES:
-		if item is not Item:
-			continue
-		if (item_id_param.is_valid_int() and item_id_param.to_int() == item.id) or \
-				(not item_id_param.is_valid_int() and \
-								(item_id_param == item.name) or \
-								(item_id_param + "up" == item.name)
-				):
-			# Apply the upgrade to the player
-			assert(item.type == Item.TYPE.UPGRADE)
-			UpgradeManager.acquire_upgrade(item)
-			Console.print_line("Gave upgrade %s to player" % [item.name])
-			return
-	# Search failed
-	Console.print_error("Unknown item name or id %s" % item_id_param)
+	# Find requested item in the registry
+	var id: int = Registry.find_item(item_id_param)
+	if id < 0:
+		Console.print_error("Unknown item name or id %s (see \"give list\")" % item_id_param)
+		return
+	var item: Item = Registry.get_item(id)
+	if item.type == Item.TYPE.UPGRADE:
+		# Apply the upgrade to the player
+		UpgradeManager.acquire_upgrade(item)
+		Console.print_line("Gave upgrade %s to player" % item.name)
+	else:
+		# Give the item quantity to the player
+		inventory.add_item(ItemStack.new(item, num))
+		Console.print_line("Gave %s x%s to player" % [item.name, num])

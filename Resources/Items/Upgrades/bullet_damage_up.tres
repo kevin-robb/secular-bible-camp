@@ -13,8 +13,6 @@ script = ExtResource("3_3jkqs")
 
 [resource]
 script = ExtResource("1_lifgn")
-name = &"bdmgup"
-id = 105
 type = 1
 item_name = "Death Shroom"
 sprite = SubResource("AtlasTexture_jf174")

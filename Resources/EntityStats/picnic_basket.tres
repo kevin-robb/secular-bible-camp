@@ -50,7 +50,6 @@ animations = [{
 
 [resource]
 script = ExtResource("5_sfrb5")
-name = &"picnic_basket"
 sprite_frames = SubResource("SpriteFrames_kxfji")
 sprite_frames_position = Vector2(0, -2)
 flip_sprite_randomly = true

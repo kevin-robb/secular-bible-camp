@@ -15,8 +15,6 @@ weapon_to_unlock = ExtResource("4_mskxr")
 
 [resource]
 script = ExtResource("1_mskxr")
-name = &"axeup"
-id = 115
 type = 1
 item_name = "Axe"
 sprite = SubResource("AtlasTexture_45a7x")

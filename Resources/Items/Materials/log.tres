@@ -9,7 +9,5 @@ region = Rect2(32, 48, 16, 16)
 
 [resource]
 script = ExtResource("2_4s6at")
-name = &"log"
-id = 101
 item_name = "Log"
 sprite = SubResource("AtlasTexture_4aq6x")

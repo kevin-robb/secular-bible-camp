@@ -78,7 +78,6 @@ animations = [{
 
 [resource]
 script = ExtResource("4_jq70i")
-name = &"boat"
 sprite_frames = SubResource("SpriteFrames_s7wtj")
 sprite_frames_position = Vector2(0, -6)
 width_in_tiles = 2

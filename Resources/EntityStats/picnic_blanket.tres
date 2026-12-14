@@ -20,7 +20,6 @@ animations = [{
 
 [resource]
 script = ExtResource("1_qfx3y")
-name = &"picnic_blanket"
 category = 1
 sprite_frames = SubResource("SpriteFrames_yrpfk")
 flip_sprite_randomly = true

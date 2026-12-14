@@ -9,8 +9,6 @@ region = Rect2(48, 80, 16, 16)
 
 [resource]
 script = ExtResource("1_ehx7d")
-name = &"rock"
-id = 103
 type = 2
 item_name = "Rock"
 sprite = SubResource("AtlasTexture_aleq4")

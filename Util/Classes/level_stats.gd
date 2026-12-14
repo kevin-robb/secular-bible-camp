@@ -40,8 +40,8 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 ## If not empty, every land cell gets one of these biomes (e.g. the caves only use ROCKY);
 ## empty = the natural mix of meadow, forest, rocky and clearing
 @export var allowed_biomes: Array[WorldGrid.Biome] = []
-## Object keys (see WorldGeneration.OBJECT_STATS_PATHS) never spawned as biome objects, e.g. "Tree" in the caves
-@export var excluded_objects: Array[String] = []
+## Objects never spawned as biome objects, e.g. TREE in the caves
+@export var excluded_objects: Array[Registry.EntityID] = []
 ## Whether to place the surface landmarks: chicken coop, picnic blanket, workbench, and boat
 ## (the well is always placed)
 @export var spawn_surface_landmarks: bool = true
@@ -53,10 +53,10 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 @export_range(0.0, 1.0, 0.01) var water_decoration_density: float = 0.08
 
 
-## The transition for objects with this key (e.g. "Well") in this level, or null if they aren't one
-func get_transition(object_key: String) -> LevelTransition:
+## The transition for this kind of object (e.g. WELL) in this level, or null if it isn't one here
+func get_transition(object: Registry.EntityID) -> LevelTransition:
 	for t in transitions:
-		if t and t.object_key == object_key:
+		if t and t.object == object:
 			return t
 	return null
 

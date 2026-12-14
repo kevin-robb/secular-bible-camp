@@ -13,8 +13,6 @@ script = ExtResource("3_8uf4t")
 
 [resource]
 script = ExtResource("1_qkmkh")
-name = &"hpup"
-id = 111
 type = 1
 item_name = "Apple"
 sprite = SubResource("AtlasTexture_8uf4t")

@@ -14,8 +14,6 @@ script = ExtResource("3_yf0ev")
 
 [resource]
 script = ExtResource("1_3cgnl")
-name = &"rsplashup"
-id = 113
 type = 1
 item_name = "Milk"
 sprite = SubResource("AtlasTexture_mngyv")

@@ -68,6 +68,7 @@ func _enter_tree() -> void:
 func _initialize_runtime_stats() -> void:
 	randomize()
 	var runtime_stats: EntityStats = stats.duplicate(true)
+	runtime_stats.id = stats.id # the copy has no resource_path to look it up from
 	runtime_stats.setup()
 	stats = runtime_stats
 	_apply_level_transition()

@@ -17,7 +17,6 @@ radius = 19.105
 
 [resource]
 script = ExtResource("2_dkphy")
-name = &"chest_side"
 category = 3
 sprite_frames = ExtResource("3_g30m4")
 sprite_frames_position = Vector2(3, -3)

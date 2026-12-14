@@ -14,7 +14,6 @@ height = 28.0
 
 [resource]
 script = ExtResource("2_qgpbl")
-name = &"tree"
 category = 2
 sprite_frames = ExtResource("3_hqoom")
 sprite_frames_position = Vector2(0, -10)

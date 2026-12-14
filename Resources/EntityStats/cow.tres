@@ -23,8 +23,6 @@ radius = 27.0
 
 [resource]
 script = ExtResource("2_lvrnb")
-name = &"cow"
-id = 3
 sprite_frames = ExtResource("3_lvrnb")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_uw7ja"), ExtResource("2_8v3d1"), ExtResource("3_e0y8r"), ExtResource("4_8qdp7"), ExtResource("5_3k071")])
 floor_collision_area = SubResource("CapsuleShape2D_floor")

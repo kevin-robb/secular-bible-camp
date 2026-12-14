@@ -22,12 +22,17 @@ enum INTERACT_BEHAVIOR {
 	OPEN_CRAFTING_MENU,
 }
 
-## [DEV] Internal name for this entity, used for spawning
-@export var name: StringName
-## [DEV] Internal ID for this entity, used for spawning
-## TODO make a global "registry" file where all IDs are set, and change this to just grab that value keyed on name.
-## having the id set in each entity stats is not maintainable for adding new unique ids
-@export_range(0, 255, 1) var id: int
+## [DEV] Global ID of this entity: its Registry.EntityID (-1 if not registered). Set automatically
+## (copied over when an Entity makes its own copy of the stats).
+var id: int = -1:
+	get:
+		if id < 0 and not resource_path.is_empty():
+			id = Registry.get_entity_id(self)
+		return id
+## [DEV] Internal name of this entity, e.g. "chicken_baby" (from Registry.EntityID), used for logging and spawning
+var name: StringName:
+	get:
+		return Registry.get_entity_name(id)
 ## [DEV] Internal key phrase for logging with identifying information
 var log_key: String = "[Unset Entity]"
 ## log_keys of entity types whose animations have already been validated (see setup()).

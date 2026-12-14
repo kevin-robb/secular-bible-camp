@@ -9,8 +9,6 @@ region = Rect2(48, 16, 16, 16)
 
 [resource]
 script = ExtResource("1_axojo")
-name = &"flint"
-id = 118
 item_name = "Flint"
 sprite = SubResource("AtlasTexture_2i63y")
 description = "This might be useful for crafting!"

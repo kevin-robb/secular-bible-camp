@@ -103,7 +103,6 @@ animations = [{
 
 [resource]
 script = ExtResource("4_8ulfc")
-name = &"coop"
 sprite_frames = SubResource("SpriteFrames_brima")
 sprite_frames_position = Vector2(0, -19)
 flip_sprite_randomly = true

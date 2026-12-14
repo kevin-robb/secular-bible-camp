@@ -9,8 +9,6 @@ region = Rect2(32, 112, 16, 16)
 
 [resource]
 script = ExtResource("1_ikopg")
-name = &"orange"
-id = 102
 type = 2
 item_name = "Orange"
 sprite = SubResource("AtlasTexture_uxnqe")

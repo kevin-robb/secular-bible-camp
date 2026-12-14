@@ -1,14 +1,15 @@
 class_name EnemySpawner
 extends Node
 
-## load()ed per instance (not preload()ed) so they are released along with the level
+## load()ed per instance (not preload()ed) so it's released along with the level
 var entity_scene: PackedScene = load("res://Objects/Entity/entity.tscn")
 
-var enemy_stats: Array[EntityStats] = [
-	load("res://Resources/EntityStats/chicken.tres"),
-	load("res://Resources/EntityStats/chicken_baby.tres"),
-	load("res://Resources/EntityStats/cow.tres"),
-	load("res://Resources/EntityStats/cow_baby.tres"),
+## Enemies that spawn_random_enemy() picks from
+@export var enemies: Array[Registry.EntityID] = [
+	Registry.EntityID.CHICKEN,
+	Registry.EntityID.CHICKEN_BABY,
+	Registry.EntityID.COW,
+	Registry.EntityID.COW_BABY,
 ]
 
 ## Enemies will be added to Main so y sort works
@@ -27,18 +28,18 @@ func reset(node: Node) -> void:
 	main_node = node
 
 	#func _physics_process(_delta: float) -> void:
-	#for i in enemy_stats.size():
+	#for i in enemies.size():
 	#if Input.is_action_just_pressed("spawn_" + str(i+1)):
-	#spawn_enemy(enemy_stats[i], get_global_mouse_position())
+	#spawn_enemy(enemies[i], get_global_mouse_position())
 	#
 	#if Input.is_action_just_pressed("spawn_enemy"):
-	#spawn_enemy(enemy_stats.pick_random(), get_global_mouse_position())
+	#spawn_enemy(enemies.pick_random(), get_global_mouse_position())
 
 
 ## Spawn an enemy of the given type at the given position.
 ## @param stats Specific enemy to spawn
 ## @param pos Position [px] to spawn enemy at
-func spawn_enemy(stats: EntityStats, pos: Vector2i) -> void:
+func spawn_enemy(stats: EntityStats, pos: Vector2) -> void:
 	assert(main_node, "WorldGeneration must first call EnemySpawner.reset() and provide the main_node to attach Entity children to")
 	var spawned_enemy: Entity = entity_scene.instantiate()
 	spawned_enemy.stats = stats
@@ -46,10 +47,11 @@ func spawn_enemy(stats: EntityStats, pos: Vector2i) -> void:
 	main_node.add_child.call_deferred(spawned_enemy)
 
 
-## Randomly choose an enemy from enemy_stats to spawn
+## Randomly choose an enemy from enemies to spawn
 ## @param pos Position [px] to spawn the enemy at
 func spawn_random_enemy(pos: Vector2) -> void:
-	spawn_enemy(enemy_stats.pick_random(), pos)
+	if not enemies.is_empty():
+		spawn_enemy(Registry.get_entity_stats(enemies.pick_random()), pos)
 
 
 ## Test whether the given position is valid for spawning an enemy.
@@ -62,43 +64,44 @@ func test_position(_pos: Vector2) -> bool:
 
 
 func _ready() -> void:
-	Console.add_command("spawn", console_spawn, ["enemyID", "x", "y"], 0, "Spawn an enemy")
+	var names: PackedStringArray = Registry.names_of(Registry.EntityID)
+	Console.add_command("spawn", console_spawn, ["entity", "x", "y"], 0,
+			"Spawn an entity (at the player, or at x y): random, " + ", ".join(names))
+	Console.add_command_autocomplete_list("spawn", names)
 
 
-func console_spawn(enemy_id_param: String, x_pos_param: String, y_pos_param: String) -> void:
+func console_spawn(entity_param: String, x_pos_param: String, y_pos_param: String) -> void:
 	# Check help
-	if enemy_id_param in ["", "l", "list", "h", "help"]:
-		Console.print_line("Usage: spawn {enemy name|id} [x] [y]")
-		Console.print_line("where (x,y) are the coords to spawn at (default 0,0)")
-		Console.print_line("and {enemy name|id} can be any of the following:")
-		Console.print_line("    -1    random")
-		for e in enemy_stats:
-			Console.print_line("    %s    %s" % [e.id, e.name])
+	if entity_param in ["", "l", "list", "h", "help"]:
+		Console.print_line("Usage: spawn {entity name|id} [x y]")
+		Console.print_line("where (x,y) are the coords to spawn at (default: the player's position)")
+		Console.print_line("and {entity name|id} can be any of the following:")
+		Console.print_line("    -1    random    (random enemy)")
+		for id: int in Registry.EntityID.values():
+			Console.print_line("    %s    %s" % [id, Registry.get_entity_name(id)])
 		return
-	# Apply defaults
-	if not x_pos_param:
-		x_pos_param = "0"
-	if not y_pos_param:
-		y_pos_param = "0"
-	# Set position
-	if not x_pos_param.is_valid_int() or not y_pos_param.is_valid_int():
-		Console.print_error("Invalid position %s, %s" % [x_pos_param, y_pos_param])
-		return
-	var pos: Vector2 = Vector2(x_pos_param.to_float(), y_pos_param.to_float())
+	# Position: given, else the player's
+	var pos: Vector2
+	if x_pos_param or y_pos_param:
+		if not x_pos_param.is_valid_float() or not y_pos_param.is_valid_float():
+			Console.print_error("Invalid position %s, %s (give both x and y)" % [x_pos_param, y_pos_param])
+			return
+		pos = Vector2(x_pos_param.to_float(), y_pos_param.to_float())
+	else:
+		var player: Node2D = get_tree().get_first_node_in_group("player")
+		pos = player.global_position if player else Vector2.ZERO
 	# Check random
-	if enemy_id_param in ["-1", "rand", "random", "any"]:
+	if entity_param in ["-1", "rand", "random", "any"]:
 		spawn_random_enemy(pos)
 		Console.print_line("Spawned random enemy at %s" % pos)
 		return
-	# Find requested enemy
-	for e in enemy_stats:
-		if (enemy_id_param.is_valid_int() and enemy_id_param.to_int() == e.id) or \
-				(not enemy_id_param.is_valid_int() and enemy_id_param == e.name):
-			spawn_enemy(e, pos)
-			Console.print_line("Spawned %s at %s" % [e.name, pos])
-			return
-	# Search failed
-	Console.print_error("Unknown enemy or id %s" % enemy_id_param)
+	# Find requested entity in the registry
+	var id: int = Registry.find_entity(entity_param)
+	if id < 0:
+		Console.print_error("Unknown entity name or id %s (see \"spawn list\")" % entity_param)
+		return
+	spawn_enemy(Registry.get_entity_stats(id), pos)
+	Console.print_line("Spawned %s at %s" % [Registry.get_entity_name(id), pos])
 
 
 ## Remove command on node exit to prevent crash if called after game ends

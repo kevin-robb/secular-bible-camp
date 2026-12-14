@@ -13,8 +13,6 @@ script = ExtResource("2_ffdr6")
 
 [resource]
 script = ExtResource("1_ogfid")
-name = &"btrailup"
-id = 109
 type = 1
 item_name = "Grapes"
 sprite = SubResource("AtlasTexture_uogm0")

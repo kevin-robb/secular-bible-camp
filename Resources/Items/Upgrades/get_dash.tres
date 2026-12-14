@@ -13,8 +13,6 @@ script = ExtResource("3_fjklq")
 
 [resource]
 script = ExtResource("1_ykc8e")
-name = &"dashup"
-id = 110
 type = 1
 item_name = "Old Clock"
 sprite = SubResource("AtlasTexture_ra1qa")

@@ -1,14 +1,19 @@
 ## Item dropped by enemies (or otherwise placed in the world) and picked up by player
 class_name Item
 extends Resource
-## Any new item must also be added to the item_registry
-## list in items.gd, and can then be added to an
-## enemy loot table.
+## Any new item must also be added to the Registry (Util/Registry/registry.gd),
+## and can then be added to an enemy loot table.
 
-## [DEV] Internal name for this item, used for spawning
-@export var name: StringName
-## [DEV] Internal ID for this item, used for spawning
-@export_range(0, 255, 1) var id: int
+## [DEV] Global ID of this item: its Registry.ItemID (-1 if not registered). Set automatically.
+var id: int = -1:
+	get:
+		if id < 0 and not resource_path.is_empty():
+			id = Registry.get_item_id(self)
+		return id
+## [DEV] Internal name of this item, e.g. "health_up" (from Registry.ItemID), used by the dev console
+var name: StringName:
+	get:
+		return Registry.get_item_name(id)
 
 enum TYPE {
 	COLLECTIBLE, # An item that can go into the inventory, be used for crafting, etc

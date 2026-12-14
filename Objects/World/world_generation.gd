@@ -25,30 +25,17 @@ var level_stats: LevelStats
 @onready var tile_map_layer_bush: TileMapLayer = $"../Background/SproutLandsTileMap/Bush"
 @onready var tile_map_layer_objects: TileMapLayer = $"../Background/SproutLandsTileMap/Objects"
 
-## Entity resources for world objects, by object key (used in LevelStats.excluded_objects and
-## LevelTransition.object_key)
-const OBJECT_STATS_PATHS: Dictionary[String, String] = {
-	"Tree": "res://Resources/EntityStats/tree.tres",
-	"ChestFront": "res://Resources/EntityStats/chest_front.tres",
-	"ChestSide": "res://Resources/EntityStats/chest_side.tres",
-	"Well": "res://Resources/EntityStats/well.tres",
-	"ChickenCoop": "res://Resources/EntityStats/chicken_coop.tres",
-	"RockPile": "res://Resources/EntityStats/rock_pile.tres",
-	"Pebble": "res://Resources/EntityStats/pebble.tres",
-	"SmallStump": "res://Resources/EntityStats/small_stump.tres",
-	"Boat": "res://Resources/EntityStats/boat.tres",
-	"PicnicBlanket": "res://Resources/EntityStats/picnic_blanket.tres",
-	"PicnicBasket": "res://Resources/EntityStats/picnic_basket.tres",
-	"OrangeTree": "res://Resources/EntityStats/orange_tree.tres",
-	"Workbench": "res://Resources/EntityStats/workbench.tres",
-}
+## Shorthand for the registry's entity IDs
+const ID := Registry.EntityID
+## No object (e.g. an empty roll in _sample_weighted_object)
+const NONE: int = -1
 
 ## World content is load()ed per instance rather than preload()ed: a preload() lives as long as the script
 ## stays cached, which can outlast the level, whereas these are released when the level is freed.
 ## Main scene for an entity
 var entity_scene: PackedScene = load("res://Objects/Entity/entity.tscn")
-## Loaded OBJECT_STATS_PATHS
-var object_stats: Dictionary[String, EntityStats] = { }
+## EntityStats of the objects spawned so far, by Registry.EntityID (see _get_stats())
+var object_stats: Dictionary[int, EntityStats] = { }
 
 ## Objects are added to the level root (y-sorted together with the Player), so they're freed with the level
 @onready var main_game_node: Node2D = $".."
@@ -91,34 +78,34 @@ var _removed_footprints: Array[Rect2i] = []
 ## Biome-specific object weights (remaining probability up to 1.0 leaves cell empty)
 const BIOME_OBJECT_WEIGHTS: Dictionary = {
 	WorldGrid.Biome.FOREST: {
-		"Tree": 0.28,
-		"OrangeTree": 0.05,
-		"SmallStump": 0.04,
-		"Pebble": 0.01,
-		"ChestFront": 0.002,
-		"ChestSide": 0.002,
+		ID.TREE: 0.28,
+		ID.ORANGE_TREE: 0.05,
+		ID.SMALL_STUMP: 0.04,
+		ID.PEBBLE: 0.01,
+		ID.CHEST_FRONT: 0.002,
+		ID.CHEST_SIDE: 0.002,
 	},
 	WorldGrid.Biome.MEADOW: {
-		"Tree": 0.012,
-		"OrangeTree": 0.006,
-		"SmallStump": 0.012,
-		"Pebble": 0.015,
-		"RockPile": 0.004,
-		"ChestFront": 0.001,
-		"ChestSide": 0.001,
+		ID.TREE: 0.012,
+		ID.ORANGE_TREE: 0.006,
+		ID.SMALL_STUMP: 0.012,
+		ID.PEBBLE: 0.015,
+		ID.ROCK_PILE: 0.004,
+		ID.CHEST_FRONT: 0.001,
+		ID.CHEST_SIDE: 0.001,
 	},
 	WorldGrid.Biome.ROCKY: {
-		"RockPile": 0.14,
-		"Pebble": 0.14,
-		"Tree": 0.005,
-		"ChestFront": 0.003,
-		"ChestSide": 0.003,
+		ID.ROCK_PILE: 0.14,
+		ID.PEBBLE: 0.14,
+		ID.TREE: 0.005,
+		ID.CHEST_FRONT: 0.003,
+		ID.CHEST_SIDE: 0.003,
 	},
 	WorldGrid.Biome.CLEARING: {
-		"SmallStump": 0.015,
-		"Pebble": 0.015,
-		"OrangeTree": 0.005,
-		"ChestFront": 0.002,
+		ID.SMALL_STUMP: 0.015,
+		ID.PEBBLE: 0.015,
+		ID.ORANGE_TREE: 0.005,
+		ID.CHEST_FRONT: 0.002,
 	},
 }
 
@@ -127,8 +114,6 @@ func _ready() -> void:
 	add_to_group("world_generation")
 	if not level_stats:
 		level_stats = LevelStats.new()
-	for key in OBJECT_STATS_PATHS:
-		object_stats[key] = load(OBJECT_STATS_PATHS[key])
 
 	# Set physics collision layer 8 (Walls) for any tile layers that use physics
 	for c in sprout_lands_tile_map.get_children(true):
@@ -282,12 +267,12 @@ func generate_world() -> void:
 	world_grid.occupy_area(Vector2i(-1, -1), Vector2i(3, 3), WorldGrid.OccupancyType.SOFT)
 
 	###### LANDMARKS ######
-	_spawn_object_in_biomes("Well", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
+	_spawn_object_in_biomes(ID.WELL, [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
 	if level_stats.spawn_surface_landmarks:
 		if rng.randf() < 0.25:
-			_spawn_object_in_biomes("ChickenCoop", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-		_spawn_object_in_biomes("PicnicBlanket", [WorldGrid.Biome.MEADOW], 1)
-		_spawn_object_in_biomes("Workbench", [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
+			_spawn_object_in_biomes(ID.CHICKEN_COOP, [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
+		_spawn_object_in_biomes(ID.PICNIC_BLANKET, [WorldGrid.Biome.MEADOW], 1)
+		_spawn_object_in_biomes(ID.WORKBENCH, [WorldGrid.Biome.CLEARING, WorldGrid.Biome.MEADOW], 1)
 		_spawn_shoreline_boat()
 
 	###### BIOME OBJECTS ######
@@ -516,11 +501,8 @@ func _add_water_span_collider(x_start: int, x_end: int, y: int) -> void:
 
 
 ## Spawn an object of the given type at top-left cell pos_tls, registering its occupancy in WorldGrid.
-func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bool = true) -> Entity:
-	assert(obj_key in object_stats.keys())
-	if obj_key == "None":
-		return null
-	var stats: EntityStats = object_stats[obj_key]
+func spawn_obj_at_pos(obj_key: Registry.EntityID, pos_tls: Vector2i, register_occupancy: bool = true) -> Entity:
+	var stats: EntityStats = _get_stats(obj_key)
 	var size_tls: Vector2i = stats.size_in_tiles
 	var occ_type: WorldGrid.OccupancyType = WorldGrid.OccupancyType.SOLID if stats.has_collision else WorldGrid.OccupancyType.SOFT
 
@@ -539,7 +521,7 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bo
 		# the player removed this one on a previous visit; its cells are freed after generation
 		if register_occupancy and occ_type == WorldGrid.OccupancyType.SOLID:
 			_removed_footprints.append(Rect2i(pos_tls, size_tls))
-		if obj_key == "PicnicBlanket":
+		if obj_key == ID.PICNIC_BLANKET:
 			_spawn_picnic_basket(pos_tls, size_tls)
 		return null
 
@@ -561,21 +543,28 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bo
 			transition_points[LevelStats.resolve_path(transition.target_level)] = obj.global_position
 	main_game_node.add_child.call_deferred(obj)
 
-	if obj_key == "PicnicBlanket":
+	if obj_key == ID.PICNIC_BLANKET:
 		_spawn_picnic_basket(pos_tls, size_tls)
 
 	return obj
 
 
+## EntityStats for an object, loaded from the Registry on first use
+func _get_stats(id: Registry.EntityID) -> EntityStats:
+	if not object_stats.has(id):
+		object_stats[id] = Registry.get_entity_stats(id)
+	return object_stats[id]
+
+
 func _spawn_picnic_basket(blanket_pos_tls: Vector2i, blanket_size_tls: Vector2i) -> void:
 	@warning_ignore("integer_division")
 	var basket_cell: Vector2i = blanket_pos_tls + (blanket_size_tls - Vector2i.ONE) / 2
-	spawn_obj_at_pos("PicnicBasket", basket_cell, true)
+	spawn_obj_at_pos(ID.PICNIC_BASKET, basket_cell, true)
 
 
 ## Spawn a landmark object in one of the preferred biomes with non-overlapping margin
-func _spawn_object_in_biomes(obj_key: String, preferred_biomes: Array[WorldGrid.Biome], margin: int = 0) -> void:
-	var size_tls: Vector2i = object_stats[obj_key].size_in_tiles
+func _spawn_object_in_biomes(obj_key: Registry.EntityID, preferred_biomes: Array[WorldGrid.Biome], margin: int = 0) -> void:
+	var size_tls: Vector2i = _get_stats(obj_key).size_in_tiles
 	var pos_tls: Vector2i = world_grid.get_random_free_land_cell(size_tls, rng, preferred_biomes, margin)
 	if pos_tls == world_grid.invalid_cell():
 		pos_tls = world_grid.get_random_free_land_cell(size_tls, rng, [], 0)
@@ -585,7 +574,7 @@ func _spawn_object_in_biomes(obj_key: String, preferred_biomes: Array[WorldGrid.
 
 ## Dock the boat on a coastal water tile adjacent to land and place a wooden dock tile leading to it
 func _spawn_shoreline_boat() -> void:
-	var boat_size: Vector2i = object_stats["Boat"].size_in_tiles
+	var boat_size: Vector2i = _get_stats(ID.BOAT).size_in_tiles
 	var best_water_cell: Vector2i = world_grid.invalid_cell()
 	var best_shore_cell: Vector2i = world_grid.invalid_cell()
 	var best_score: float = -1e9
@@ -604,7 +593,7 @@ func _spawn_shoreline_boat() -> void:
 	if best_water_cell == world_grid.invalid_cell():
 		return
 
-	spawn_obj_at_pos("Boat", best_water_cell)
+	spawn_obj_at_pos(ID.BOAT, best_water_cell)
 	if world_grid.is_land(best_shore_cell):
 		world_grid.set_ground(best_shore_cell, WorldGrid.GroundMaterial.PATH)
 		tile_map_layer_path.set_cells_terrain_connect([best_shore_cell], 0, 0)
@@ -616,11 +605,11 @@ func _spawn_biome_object_at(cell: Vector2i) -> bool:
 		return false
 	var biome: WorldGrid.Biome = world_grid.get_biome(cell)
 	var weights_dict: Dictionary = BIOME_OBJECT_WEIGHTS.get(biome, BIOME_OBJECT_WEIGHTS[WorldGrid.Biome.MEADOW])
-	var obj_key: String = _sample_weighted_object(weights_dict)
-	if obj_key == "None" or obj_key in level_stats.excluded_objects:
+	var obj_key: int = _sample_weighted_object(weights_dict)
+	if obj_key == NONE or obj_key in level_stats.excluded_objects:
 		return false
 
-	var size_tls: Vector2i = object_stats[obj_key].size_in_tiles
+	var size_tls: Vector2i = _get_stats(obj_key).size_in_tiles
 	if not world_grid.can_place_area(cell, size_tls, true):
 		return false
 
@@ -628,14 +617,14 @@ func _spawn_biome_object_at(cell: Vector2i) -> bool:
 	return true
 
 
-func _sample_weighted_object(weights_dict: Dictionary) -> String:
+func _sample_weighted_object(weights_dict: Dictionary) -> int:
 	var roll: float = rng.randf()
 	var accum: float = 0.0
-	for key: String in weights_dict.keys():
+	for key: int in weights_dict.keys():
 		accum += float(weights_dict[key])
 		if roll < accum:
 			return key
-	return "None"
+	return NONE
 
 
 func _spawn_land_decorations() -> void:
