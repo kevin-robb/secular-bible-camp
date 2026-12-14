@@ -1,7 +1,7 @@
 class_name LevelStats
 extends Resource
 ## Everything that defines a level (overworld, caves, ...). Each level is one of these resources in
-## res://Levels/; all generated levels share the generic scene below, so a new level only needs a new
+## res://Resources/Levels/; all generated levels share the generic scene below, so a new level only needs a new
 ## LevelStats .tres (no scene to copy).
 ##
 ## Levels are referenced by the path of their LevelStats (or just its file name, e.g. "caves").
@@ -9,7 +9,7 @@ extends Resource
 ## player enters it, and frees them when they leave.
 
 ## Directory level resources live in; lets levels be referenced by short name (e.g. "overworld")
-const LEVELS_DIR: String = "res://Levels/"
+const LEVELS_DIR: String = "res://Resources/Levels/"
 ## Generic scene for procedurally generated levels
 const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 
@@ -67,7 +67,7 @@ func get_display_name() -> String:
 	return resource_path.get_file().get_basename().capitalize()
 
 
-## Resolve a level name ("caves"), path ("res://Levels/caves.tres") or uid ("uid://...")
+## Resolve a level name ("caves"), path ("res://Resources/Levels/caves.tres") or uid ("uid://...")
 ## to the res:// path of its LevelStats, so each level has one key (e.g. for its saved state)
 static func resolve_path(name_or_path: String) -> String:
 	if name_or_path.begins_with("uid://"):

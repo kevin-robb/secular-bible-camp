@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelStats" format=3]
+[gd_resource type="Resource" script_class="LevelStats" format=3 uid="uid://chji7iitqrdwa"]
 
 [ext_resource type="Script" path="res://Util/Classes/level_stats.gd" id="1_stats"]
 [ext_resource type="Script" path="res://Util/Classes/level_transition.gd" id="2_trans"]
@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
 object_key = "Well"
-target_level = "res://Levels/caves.tres"
+target_level = "uid://3t7agypnww1b"
 
 [sub_resource type="Resource" id="Resource_boat"]
 script = ExtResource("2_trans")

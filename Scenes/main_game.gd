@@ -2,7 +2,7 @@ class_name MainGame
 extends Node2D
 ## Root of a play session. Owns the things that persist for the whole session (Player, PlayerHUD)
 ## and swaps levels (overworld, caves, ...) in and out underneath them.
-## Levels are defined by LevelStats resources in res://Levels/, each naming the scene that builds it.
+## Levels are defined by LevelStats resources in res://Resources/Levels/, each naming the scene that builds it.
 ##
 ## Only the active level is kept in memory. Entering a level starts loading its scene on a background
 ## thread while the screen fades out; the previous level is then freed. A level's save_state() is kept
@@ -13,7 +13,7 @@ signal level_changed(level: Level)
 
 const GROUP: StringName = &"main_game"
 ## Level the game starts in
-const START_LEVEL: String = "res://Levels/overworld.tres"
+const START_LEVEL: String = "uid://chji7iitqrdwa" # res://Resources/Levels/overworld.tres
 const CONSOLE_USAGE: String = "level {name|res://path.tres|reset}   e.g. \"level overworld\""
 
 ## Fade animation ("fade_out") on the ActiveSceneManager; must be set before adding to the tree
@@ -36,7 +36,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	assert(transition_anim_player, "Must set MainGame.transition_anim_player before add_child")
-	Console.add_command("level", console_level, ["level"], 0, "Go to a level (name in res://Levels/ or LevelStats path), or reset the current one")
+	Console.add_command("level", console_level, ["level"], 0, "Go to a level (name in res://Resources/Levels/ or LevelStats path), or reset the current one")
 	# screen is already faded out by ActiveSceneManager, so build the first level straight away
 	change_level(START_LEVEL, true)
 
@@ -74,7 +74,7 @@ func reset_level() -> void:
 
 ## Move the player to another level: fade out, free the current level, load + build the new one, fade in.
 ## Await this to wait until the new level has been entered (the fade-in continues afterward).
-## @param level LevelStats path, or name of one in res://Levels/ (e.g. "caves")
+## @param level LevelStats path, or name of one in res://Resources/Levels/ (e.g. "caves")
 ## @param skip_fade_out Whether the screen is already faded out
 ## @param reset Forget the level's saved state, so it's generated anew
 func change_level(level: String, skip_fade_out: bool = false, reset: bool = false) -> void:

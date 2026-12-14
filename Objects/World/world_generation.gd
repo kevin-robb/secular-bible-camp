@@ -1,7 +1,7 @@
 class_name WorldGeneration
 extends Node
 ## Procedurally generates a level (island landmass, biomes, terrain, objects, enemies) from a seed.
-## Used by the generic GeneratedLevel scene; each level's LevelStats (res://Levels/) makes it different.
+## Used by the generic GeneratedLevel scene; each level's LevelStats (res://Resources/Levels/) makes it different.
 ##
 ## Changes the player makes (broken/emptied objects, loot left on the ground) are recorded in
 ## get_saved_state() and re-applied when the level is rebuilt from the same seed.

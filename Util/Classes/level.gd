@@ -1,7 +1,7 @@
 class_name Level
 extends Node2D
 ## Root script for a world layer that the player can be in (overworld, caves, ...).
-## Each level is defined by a LevelStats resource (res://Levels/*.tres) naming the scene that builds it.
+## Each level is defined by a LevelStats resource (res://Resources/Levels/*.tres) naming the scene that builds it.
 ## Only the active level is in memory: MainGame loads a level's scene (in a background thread)
 ## when the player enters it, and frees it when they leave.
 ##
