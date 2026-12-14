@@ -88,6 +88,8 @@ func _ready() -> void:
 	add_to_group("world_generation")
 	if not level_stats:
 		level_stats = LevelStats.new()
+	Console.add_command("mapimage", console_map_image, ["open"], 0,
+			"Save an image of the current level's biomes and ground (\"mapimage open\" also opens it)")
 
 	# Set physics collision layer 8 (Walls) for any tile layers that use physics
 	for c in sprout_lands_tile_map.get_children(true):
@@ -131,6 +133,28 @@ func _ready() -> void:
 	generate_world()
 	_apply_saved_changes()
 	# (MainGame handles fading the screen back in once the level is ready)
+
+
+func _exit_tree() -> void:
+	Console.remove_command("mapimage")
+
+
+## Console command: save a WorldMapImage of this level to user://maps/ and print where it went
+func console_map_image(open_param: String) -> void:
+	var image: Image = WorldMapImage.render(self)
+	DirAccess.make_dir_recursive_absolute("user://maps")
+	var level_name: String = level_stats.resource_path.get_file().get_basename() if level_stats.resource_path else "level"
+	var path: String = "user://maps/%s_%s_%s.png" % [level_name, world_seed, Time.get_datetime_string_from_system().replace(":", "-")]
+	var err: Error = image.save_png(path)
+	if err != OK:
+		Console.print_error("Couldn't save map image to %s (%s)" % [path, error_string(err)])
+		return
+	var abs_path: String = ProjectSettings.globalize_path(path)
+	Console.print_line("Saved map image: " + abs_path)
+	for line in WorldMapImage.legend(self):
+		Console.print_line("    " + line)
+	if open_param in ["open", "o", "1", "true"]:
+		OS.shell_open(abs_path)
 
 
 ## Seed the generator; 0 picks a new random seed. The seed is kept in world_seed (see Level.save_state).

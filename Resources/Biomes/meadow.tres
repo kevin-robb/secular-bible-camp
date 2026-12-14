@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_biome")
+map_color = Color(0.55, 0.8, 0.35, 1)
 objects = Dictionary[int, float]({
 4: 0.012,
 5: 0.006,

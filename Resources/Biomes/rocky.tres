@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_biome")
+map_color = Color(0.55, 0.55, 0.55, 1)
 ground = 4
 ground_coverage = 0.8
 ground_border = 1

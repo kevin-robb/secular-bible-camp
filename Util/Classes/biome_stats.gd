@@ -6,6 +6,8 @@ extends Resource
 
 ## Player/dev-facing name; empty = from the file name ("chicken_zone.tres" -> "Chicken Zone")
 @export var display_name: String = ""
+## Color of this biome in the dev map image (console command "mapimage")
+@export var map_color: Color = Color.MAGENTA
 
 @export_group("Ground")
 ## Main ground material of the biome (GRASS, DARK_GRASS, SOIL or STONE)
