@@ -72,6 +72,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Resume"
 
+[node name="UnstuckButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer"]
+layout_mode = 2
+tooltip_text = "Teleport to the center of the level, if you're stuck"
+text = "Unstuck"
+
 [node name="AboutButton" type="Button" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer" unique_id=818516366]
 layout_mode = 2
 text = "About the Game"
@@ -89,6 +94,7 @@ layout_mode = 2
 text = "Quit"
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/UnstuckButton" to="." method="_on_unstuck_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/AboutButton" to="." method="_on_about_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer/ButtonsHBoxContainer/ButtonsVBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

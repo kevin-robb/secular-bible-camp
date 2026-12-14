@@ -17,6 +17,14 @@ func _on_resume_button_pressed() -> void:
 	active_scene_manager.set_game_paused.emit(false)
 
 
+## Called when the Unstuck button is pressed: move the player to the level's clear center and resume.
+## (main_game is untyped here so the menu doesn't load the game scripts at launch)
+func _on_unstuck_button_pressed() -> void:
+	if active_scene_manager.main_game:
+		active_scene_manager.main_game.call("unstuck_player")
+	active_scene_manager.set_game_paused.emit(false)
+
+
 ## Called when the Options button inside the PauseMenu is pressed.
 ## Switches the scene to the OptionsMenu
 func _on_options_button_pressed() -> void:

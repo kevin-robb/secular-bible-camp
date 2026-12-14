@@ -125,6 +125,15 @@ func change_level(level: String, skip_fade_out: bool = false, reset: bool = fals
 	fade_in()
 
 
+## Teleport the player to the current level's guaranteed-clear spot (e.g. if stuck behind objects)
+func unstuck_player() -> void:
+	if not current_level or is_changing_level or not player.alive:
+		return
+	player.global_position = current_level.get_safe_position()
+	player.velocity = Vector2.ZERO
+	Console.print_line("Unstuck: moved player to %s" % player.global_position)
+
+
 ## Save the level's state, then take it out of the tree and free it (along with everything spawned in it)
 func _unload_current_level() -> void:
 	if not current_level:

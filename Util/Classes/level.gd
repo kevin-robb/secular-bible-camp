@@ -30,6 +30,12 @@ func get_spawn_position(_from_level: String) -> Vector2:
 	return marker.global_position if marker else Vector2.ZERO
 
 
+## A position that's always clear to stand on, for getting the player unstuck (pause menu "Unstuck").
+## Default: where a new game starts (get_spawn_position("")); generated levels keep their center clear.
+func get_safe_position() -> Vector2:
+	return get_spawn_position("")
+
+
 ## State to keep while this level is unloaded (e.g. the world seed), so it can be rebuilt the same way.
 ## Called just before the level is freed; the result is handed back to restore_state()
 ## the next time the level is entered during this play session.
