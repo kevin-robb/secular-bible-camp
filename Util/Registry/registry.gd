@@ -26,7 +26,7 @@ enum ItemID {
 	BULLET_PIERCE_UP,
 	BULLET_SPEED_UP,
 	BULLET_TRAIL,
-	GET_DASH,
+	UNLOCK_DASH,
 	HEALTH_UP,
 	MILK,
 	MILK_ROCK_SPLASH,
@@ -49,7 +49,7 @@ const ITEM_PATHS: Dictionary[ItemID, String] = {
 	ItemID.BULLET_PIERCE_UP: "res://Resources/Items/Upgrades/bullet_pierce_up.tres",
 	ItemID.BULLET_SPEED_UP: "res://Resources/Items/Upgrades/bullet_speed_up.tres",
 	ItemID.BULLET_TRAIL: "res://Resources/Items/Upgrades/bullet_trail.tres",
-	ItemID.GET_DASH: "res://Resources/Items/Upgrades/get_dash.tres",
+	ItemID.UNLOCK_DASH: "res://Resources/Items/Upgrades/get_dash.tres",
 	ItemID.HEALTH_UP: "res://Resources/Items/Upgrades/health_up.tres",
 	ItemID.MILK: "res://Resources/Items/Upgrades/milk.tres",
 	ItemID.MILK_ROCK_SPLASH: "res://Resources/Items/Upgrades/milk_rock_splash.tres",
@@ -110,8 +110,8 @@ const ENTITY_DIRS: Array[String] = ["res://Resources/EntityStats/"]
 static var _item_ids_by_path: Dictionary[String, int] = { }
 static var _entity_ids_by_path: Dictionary[String, int] = { }
 
-
 ##### ITEMS #####
+
 
 static func get_item(id: ItemID) -> Item:
 	return load(ITEM_PATHS[id]) as Item
@@ -134,8 +134,8 @@ static func get_item_id(item: Item) -> int:
 static func find_item(name_or_id: String) -> int:
 	return _find(ItemID, name_or_id)
 
-
 ##### ENTITIES #####
+
 
 static func get_entity_stats(id: EntityID) -> EntityStats:
 	return load(ENTITY_PATHS[id]) as EntityStats
@@ -158,8 +158,8 @@ static func get_entity_id(stats: EntityStats) -> int:
 static func find_entity(name_or_id: String) -> int:
 	return _find(EntityID, name_or_id)
 
-
 ##### HELPERS #####
+
 
 ## All names in an ID enum, e.g. names_of(Registry.EntityID) -> ["chicken", "chicken_baby", ...]
 static func names_of(id_enum: Dictionary) -> PackedStringArray:

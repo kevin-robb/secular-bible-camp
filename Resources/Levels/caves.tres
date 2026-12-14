@@ -5,11 +5,11 @@
 
 [sub_resource type="Resource" id="Resource_well"]
 script = ExtResource("2_trans")
-object = 11
 target_level = "uid://chji7iitqrdwa"
 
 [resource]
 script = ExtResource("1_stats")
+display_name = "Caves"
 outdoors = false
 always_night = true
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
