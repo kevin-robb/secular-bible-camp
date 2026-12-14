@@ -1,11 +1,21 @@
 class_name GeneratedLevel
 extends Level
-## A level built procedurally by its WorldGeneration child (the overworld island, the caves, ...).
+## Generic scene for levels built procedurally by its WorldGeneration child (the overworld island, the
+## caves, ...). What makes each level different comes from its LevelStats (see res://Levels/).
 ## While the player is elsewhere, the level is freed; its seed and the player's changes
 ## (broken/emptied objects, loot left on the ground) are kept so it's rebuilt the way they left it.
 ## Enemies are re-spawned fresh each visit.
 
 @onready var world_generation: WorldGeneration = $WorldGeneration
+
+
+func _enter_tree() -> void:
+	super()
+	if not stats:
+		stats = LevelStats.new() # e.g. scene run on its own: default settings
+	# before the children's _ready (which generates the world)
+	($WorldGeneration as WorldGeneration).level_stats = stats
+	$CanvasModulate_DayNightCycle.always_night = stats.always_night
 
 
 func save_state() -> Dictionary:

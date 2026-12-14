@@ -18,7 +18,7 @@ enum INTERACT_BEHAVIOR {
 	DROP_LOOT, # drop loot from interact_loot_table
 	DROP_LOOT_AND_DISAPPEAR, # drop loot from interact_loot_table and then die
 	TALK, # start talking, requires dialog LINES
-	TRIGGER_LEVEL_TRANSITION,
+	TRIGGER_LEVEL_TRANSITION, # set per level by LevelStats.transitions (not interactible without one)
 	OPEN_CRAFTING_MENU,
 }
 
@@ -133,9 +133,6 @@ var size_in_tiles: Vector2i:
 @export var interaction_area_position: Vector2 = Vector2.ZERO
 ## (optional) Interaction prompt override
 @export var interact_text: String
-## For TRIGGER_LEVEL_TRANSITION: level to take the player to (a scene in res://Levels/, which is only
-## loaded when the player goes there). Leave empty to regenerate the current world instead.
-@export_file("*.tscn") var transition_target_level: String
 ## Loot to drop when interacted with
 @export var interact_loot_table: LootTable
 ## Dialog lines when interacted with (for TALK behavior)

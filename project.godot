@@ -65,6 +65,7 @@ enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/godot
 
 folder_colors={
 "res://Art/": "purple",
+"res://Levels/": "blue",
 "res://Objects/": "orange",
 "res://Player/": "red",
 "res://References/": "yellow",

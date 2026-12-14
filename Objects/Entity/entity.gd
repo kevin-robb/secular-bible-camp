@@ -3,8 +3,6 @@ class_name Entity
 extends CharacterBody2D
 ## Unified scene script for mobile creatures/enemies and static/interactive world objects.
 
-signal interaction_triggered()
-
 ## The main stats for this entity.
 ## Setter allows live editing of Entity instances in the editor.
 @export var stats: EntityStats:
@@ -52,8 +50,9 @@ var world_object_id: int = -1
 ## Set by WorldGeneration before spawning: this object's one-time interaction already happened
 ## on an earlier visit (e.g. chest already opened), so start in that state without dropping loot again
 var restore_interacted: bool = false
-## For TRIGGER_LEVEL_TRANSITION: level to go to, overriding stats.transition_target_level (set by WorldGeneration)
-var transition_target_level: String = ""
+## Set by WorldGeneration for objects listed in the level's LevelStats.transitions (e.g. the Well):
+## interacting takes the player to another level (or resets this one), overriding stats.interact_behavior
+var level_transition: LevelTransition
 
 var _is_ready: bool = false
 var _stats_initialized: bool = false
@@ -71,6 +70,7 @@ func _initialize_runtime_stats() -> void:
 	var runtime_stats: EntityStats = stats.duplicate(true)
 	runtime_stats.setup()
 	stats = runtime_stats
+	_apply_level_transition()
 	_stats_initialized = true
 	var sprite := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite and stats.sprite_frames:
@@ -176,8 +176,8 @@ func setup_from_stats() -> void:
 		interaction_area.interact = Callable(self, "_on_interact")
 		if stats.interact_text:
 			interaction_area.action_name = stats.interact_text
-		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION and get_transition_target():
-			interaction_area.action_name = "Go to " + Level.get_display_name(get_transition_target())
+		if level_transition:
+			interaction_area.action_name = level_transition.get_interact_text()
 		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
@@ -212,9 +212,20 @@ func setup_from_stats() -> void:
 		_restore_interacted_state()
 
 
-## Level this entity leads to (TRIGGER_LEVEL_TRANSITION), or "" to regenerate the current world instead
-func get_transition_target() -> String:
-	return transition_target_level if transition_target_level else stats.transition_target_level
+## Make this a transition object if the level gave it a level_transition; level transitions are defined
+## per level (LevelStats.transitions), so without one this object has nothing to do when interacted with.
+## Called on the per-instance copy of the stats, before they're applied.
+func _apply_level_transition() -> void:
+	if not level_transition:
+		if stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+			stats.interactible = false
+		return
+	stats.interactible = true
+	stats.interact_behavior = EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION
+	if not stats.interaction_area:
+		var shape := CircleShape2D.new()
+		shape.radius = maxf(stats.size_in_tiles.x, stats.size_in_tiles.y) * 8.0 + 12.0
+		stats.interaction_area = shape
 
 
 ## Skip straight to the end state of the one-time interaction (see restore_interacted)
@@ -324,11 +335,8 @@ func _on_interact() -> void:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			player_hud.toggle_crafting_menu(true)
 		EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-			if get_transition_target():
-				var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
-				await main_game.change_level(get_transition_target())
-			else:
-				interaction_triggered.emit()
+			var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
+			await main_game.use_transition(level_transition)
 		EntityStats.INTERACT_BEHAVIOR.DROP_LOOT:
 			_trigger_interact_loot_table()
 			await _play_interact_anim()

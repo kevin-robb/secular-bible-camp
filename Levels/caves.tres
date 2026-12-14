@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelStats" format=3]
+
+[ext_resource type="Script" path="res://Util/Classes/level_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://Util/Classes/level_transition.gd" id="2_trans"]
+
+[sub_resource type="Resource" id="Resource_well"]
+script = ExtResource("2_trans")
+object_key = "Well"
+target_level = "res://Levels/overworld.tres"
+
+[resource]
+script = ExtResource("1_stats")
+outdoors = false
+always_night = true
+transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
+allowed_biomes = Array[int]([3])
+excluded_objects = Array[String](["Tree"])
+spawn_surface_landmarks = false
+num_enemies = 0
+land_decoration_density = 0.0

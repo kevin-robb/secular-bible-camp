@@ -1,27 +1,14 @@
 class_name WorldGeneration
 extends Node
 ## Procedurally generates a level (island landmass, biomes, terrain, objects, enemies) from a seed.
-## Used by GeneratedLevel scenes (overworld, caves); the exported settings below make each level different.
+## Used by the generic GeneratedLevel scene; each level's LevelStats (res://Levels/) makes it different.
 ##
 ## Changes the player makes (broken/emptied objects, loot left on the ground) are recorded in
 ## get_saved_state() and re-applied when the level is rebuilt from the same seed.
 
-@export_group("Level Settings")
-## If not empty, every land cell gets one of these biomes (e.g. the caves only use ROCKY);
-## empty = the natural mix of meadow, forest, rocky and clearing
-@export var allowed_biomes: Array[WorldGrid.Biome] = []
-## Object keys (see object_stats) never spawned as biome objects, e.g. "Tree" in the caves
-@export var excluded_objects: Array[String] = []
-## Whether to place the surface landmarks: chicken coop, picnic blanket, workbench, and boat
-@export var spawn_surface_landmarks: bool = true
-## Level each object leads to, by object key, e.g. {"Well": "caves"} (a level name or scene path).
-## Overrides EntityStats.transition_target_level for objects spawned in this level.
-@export var transition_targets: Dictionary[String, String] = { }
-## Number of enemies to spawn on walkable land tiles
-@export var num_enemies: int = 20
-## Fraction of free land cells that get a decoration sprite (flowers, grass tufts)
-@export_range(0.0, 1.0, 0.01) var land_decoration_density: float = 0.12
-@export_group("")
+## Settings for the level being generated (biomes, sizes, transitions, ...); set by GeneratedLevel
+## before _ready. Defaults to a plain LevelStats if not set.
+var level_stats: LevelStats
 
 @onready var canvas_modulate_day_night_cycle: CanvasModulate = $"../CanvasModulate_DayNightCycle"
 @onready var enemy_spawner: EnemySpawner = $"../EnemySpawner"
@@ -38,31 +25,33 @@ extends Node
 @onready var tile_map_layer_bush: TileMapLayer = $"../Background/SproutLandsTileMap/Bush"
 @onready var tile_map_layer_objects: TileMapLayer = $"../Background/SproutLandsTileMap/Objects"
 
+## Entity resources for world objects, by object key (used in LevelStats.excluded_objects and
+## LevelTransition.object_key)
+const OBJECT_STATS_PATHS: Dictionary[String, String] = {
+	"Tree": "res://Resources/EntityStats/tree.tres",
+	"ChestFront": "res://Resources/EntityStats/chest_front.tres",
+	"ChestSide": "res://Resources/EntityStats/chest_side.tres",
+	"Well": "res://Resources/EntityStats/well.tres",
+	"ChickenCoop": "res://Resources/EntityStats/chicken_coop.tres",
+	"RockPile": "res://Resources/EntityStats/rock_pile.tres",
+	"Pebble": "res://Resources/EntityStats/pebble.tres",
+	"SmallStump": "res://Resources/EntityStats/small_stump.tres",
+	"Boat": "res://Resources/EntityStats/boat.tres",
+	"PicnicBlanket": "res://Resources/EntityStats/picnic_blanket.tres",
+	"PicnicBasket": "res://Resources/EntityStats/picnic_basket.tres",
+	"OrangeTree": "res://Resources/EntityStats/orange_tree.tres",
+	"Workbench": "res://Resources/EntityStats/workbench.tres",
+}
+
 ## World content is load()ed per instance rather than preload()ed: a preload() lives as long as the script
 ## stays cached, which can outlast the level, whereas these are released when the level is freed.
 ## Main scene for an entity
 var entity_scene: PackedScene = load("res://Objects/Entity/entity.tscn")
-## Entity resources to use when instantiating world objects
-var object_stats: Dictionary[String, EntityStats] = {
-	"Tree": load("res://Resources/EntityStats/tree.tres"),
-	"ChestFront": load("res://Resources/EntityStats/chest_front.tres"),
-	"ChestSide": load("res://Resources/EntityStats/chest_side.tres"),
-	"Well": load("res://Resources/EntityStats/well.tres"),
-	"ChickenCoop": load("res://Resources/EntityStats/chicken_coop.tres"),
-	"RockPile": load("res://Resources/EntityStats/rock_pile.tres"),
-	"Pebble": load("res://Resources/EntityStats/pebble.tres"),
-	"SmallStump": load("res://Resources/EntityStats/small_stump.tres"),
-	"Boat": load("res://Resources/EntityStats/boat.tres"),
-	"PicnicBlanket": load("res://Resources/EntityStats/picnic_blanket.tres"),
-	"PicnicBasket": load("res://Resources/EntityStats/picnic_basket.tres"),
-	"OrangeTree": load("res://Resources/EntityStats/orange_tree.tres"),
-	"Workbench": load("res://Resources/EntityStats/workbench.tres"),
-}
+## Loaded OBJECT_STATS_PATHS
+var object_stats: Dictionary[String, EntityStats] = { }
 
 ## Objects are added to the level root (y-sorted together with the Player), so they're freed with the level
 @onready var main_game_node: Node2D = $".."
-## Reference to the player for resetting the world state
-var player: Player
 
 ## Location of camera center, in pixel coordinates (i.e., half screen size)
 var CAMERA_CENTER_PX: Vector2i
@@ -70,10 +59,6 @@ var CAMERA_CENTER_PX: Vector2i
 var TILESIZE_PX: Vector2i
 ## Location of camera center, in tiles
 var CAMERA_CENTER_TLS: Vector2i
-## Half-extents of the natural island landmass in tiles
-const ISLAND_RADIUS_TLS: Vector2i = Vector2i(38, 30)
-## Overall max map size (rectangle of water); expected size at least 4 * camera viewport size
-const WATER_AREA_TLS: Vector2i = Vector2i(160, 140)
 
 ## Unified world grid storing ground materials, object occupancy, biomes, and A* walkability
 var world_grid: WorldGrid
@@ -87,9 +72,6 @@ var world_seed: int = 0
 ## World position of each spawned object that leads to another level, keyed by target level path,
 ## so the player arrives next to it when coming back from that level
 var transition_points: Dictionary[String, Vector2] = { }
-
-## Spawn density of non-interactive water decoration sprites on remaining free water cells
-const WATER_DECORATION_DENSITY: float = 0.08
 
 ## ItemDrop scene, for re-spawning loot that was left on the ground
 var item_drop_scene: PackedScene = load("res://Util/Items/item_drop.tscn")
@@ -143,6 +125,10 @@ const BIOME_OBJECT_WEIGHTS: Dictionary = {
 
 func _ready() -> void:
 	add_to_group("world_generation")
+	if not level_stats:
+		level_stats = LevelStats.new()
+	for key in OBJECT_STATS_PATHS:
+		object_stats[key] = load(OBJECT_STATS_PATHS[key])
 
 	# Set physics collision layer 8 (Walls) for any tile layers that use physics
 	for c in sprout_lands_tile_map.get_children(true):
@@ -165,20 +151,19 @@ func _ready() -> void:
 	_water_collision_body.collision_mask = 0
 	sprout_lands_tile_map.add_child(_water_collision_body)
 
-	player = get_tree().get_first_node_in_group("player")
 	canvas_modulate_day_night_cycle.reset()
 
 	CAMERA_CENTER_PX = get_viewport().get_visible_rect().get_center()
 	TILESIZE_PX = tile_map_layer_grass.tile_set.tile_size
 	@warning_ignore("integer_division")
 	CAMERA_CENTER_TLS = CAMERA_CENTER_PX / TILESIZE_PX
-	#WATER_AREA_TLS = CAMERA_CENTER_TLS * 4
-	if WATER_AREA_TLS < CAMERA_CENTER_TLS * 4:
-		Console.print_warning("Total map size %s < 4x camera size %s" % [WATER_AREA_TLS, CAMERA_CENTER_TLS])
+	var water_area_tls: Vector2i = level_stats.water_area_tls
+	if water_area_tls < CAMERA_CENTER_TLS * 4:
+		Console.print_warning("Total map size %s < 4x camera size %s" % [water_area_tls, CAMERA_CENTER_TLS])
 
 	@warning_ignore("integer_division")
-	var half_water: Vector2i = WATER_AREA_TLS / 2
-	var world_bounds := Rect2i(-half_water, WATER_AREA_TLS + Vector2i.ONE)
+	var half_water: Vector2i = water_area_tls / 2
+	var world_bounds := Rect2i(-half_water, water_area_tls + Vector2i.ONE)
 	world_grid = WorldGrid.new(world_bounds, TILESIZE_PX)
 	add_child(WorldGridVisualizer.new(world_grid))
 
@@ -187,21 +172,6 @@ func _ready() -> void:
 	generate_world()
 	_apply_saved_changes()
 	# (MainGame handles fading the screen back in once the level is ready)
-
-
-## Reset the world to a fresh random state
-func clear_and_generate_world() -> void:
-	var main_game: MainGame = get_tree().get_first_node_in_group(MainGame.GROUP)
-	player.process_mode = Node.PROCESS_MODE_DISABLED
-	await main_game.fade_out()
-	clear_world()
-	clear_saved_changes() # a brand new world
-	_seed_rng(0)
-	generate_world()
-	canvas_modulate_day_night_cycle.reset()
-	player.global_position = Vector2.ZERO
-	player.process_mode = Node.PROCESS_MODE_INHERIT
-	main_game.fade_in()
 
 
 ## Seed the generator; 0 picks a new random seed. The seed is kept in world_seed (see Level.save_state).
@@ -244,13 +214,6 @@ func restore_saved_state(state: Dictionary) -> void:
 	_removed_object_ids.assign(state.get("removed_objects", { }))
 	_interacted_object_ids.assign(state.get("interacted_objects", { }))
 	_saved_loot.assign(state.get("loot", []))
-
-
-## Forget all recorded player changes
-func clear_saved_changes() -> void:
-	_removed_object_ids.clear()
-	_interacted_object_ids.clear()
-	_saved_loot.clear()
 
 
 ## After (re)generating from the saved seed: free the grid cells of removed objects and put loot back.
@@ -320,7 +283,7 @@ func generate_world() -> void:
 
 	###### LANDMARKS ######
 	_spawn_object_in_biomes("Well", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
-	if spawn_surface_landmarks:
+	if level_stats.spawn_surface_landmarks:
 		if rng.randf() < 0.25:
 			_spawn_object_in_biomes("ChickenCoop", [WorldGrid.Biome.MEADOW, WorldGrid.Biome.CLEARING], 1)
 		_spawn_object_in_biomes("PicnicBlanket", [WorldGrid.Biome.MEADOW], 1)
@@ -353,17 +316,18 @@ func _create_noise(frequency: float, octaves: int) -> FastNoiseLite:
 ## Build an organic connected landmass around (0, 0) using radial falloff + noise
 func _generate_landmass() -> void:
 	var island_noise: FastNoiseLite = _create_noise(0.055, 3)
+	var island_radius: Vector2i = level_stats.island_radius_tls
 	var pad := Vector2i(8, 8)
-	var min_x: int = max(world_grid.bounds.position.x + 2, -ISLAND_RADIUS_TLS.x - pad.x)
-	var max_x: int = min(world_grid.bounds.end.x - 3, ISLAND_RADIUS_TLS.x + pad.x)
-	var min_y: int = max(world_grid.bounds.position.y + 2, -ISLAND_RADIUS_TLS.y - pad.y)
-	var max_y: int = min(world_grid.bounds.end.y - 3, ISLAND_RADIUS_TLS.y + pad.y)
+	var min_x: int = max(world_grid.bounds.position.x + 2, -island_radius.x - pad.x)
+	var max_x: int = min(world_grid.bounds.end.x - 3, island_radius.x + pad.x)
+	var min_y: int = max(world_grid.bounds.position.y + 2, -island_radius.y - pad.y)
+	var max_y: int = min(world_grid.bounds.end.y - 3, island_radius.y + pad.y)
 
 	var raw_land: Dictionary = { }
 	for y in range(min_y, max_y + 1):
 		for x in range(min_x, max_x + 1):
-			var nx: float = float(x) / float(ISLAND_RADIUS_TLS.x)
-			var ny: float = float(y) / float(ISLAND_RADIUS_TLS.y)
+			var nx: float = float(x) / float(island_radius.x)
+			var ny: float = float(y) / float(island_radius.y)
 			var radial_dist: float = sqrt(nx * nx + ny * ny)
 			var elevation: float = 1.0 - radial_dist + island_noise.get_noise_2d(x, y) * 0.45
 			if radial_dist < 0.25 or elevation > 0.0:
@@ -433,6 +397,7 @@ func _assign_biomes() -> void:
 	for cell in world_grid.inland_cells:
 		inland_lookup[cell] = true
 
+	var allowed_biomes: Array[WorldGrid.Biome] = level_stats.allowed_biomes
 	for cell in world_grid.land_cells:
 		var dist_from_origin: float = Vector2(cell).length()
 		var m: float = moisture_noise.get_noise_2d(cell.x, cell.y)
@@ -588,14 +553,12 @@ func spawn_obj_at_pos(obj_key: String, pos_tls: Vector2i, register_occupancy: bo
 		obj.grid_cell = pos_tls
 		obj.grid_size = size_tls
 
-	if obj.stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
-		obj.transition_target_level = transition_targets.get(obj_key, "")
-		var target: String = obj.get_transition_target()
-		if target:
-			# the entity itself asks MainGame to change level; remember where it is for the way back
-			transition_points[Level.resolve_path(target)] = obj.global_position
-		else:
-			obj.interaction_triggered.connect(clear_and_generate_world)
+	var transition: LevelTransition = level_stats.get_transition(obj_key)
+	if transition:
+		obj.level_transition = transition # the entity asks MainGame to change/reset the level
+		if transition.action == LevelTransition.Action.GO_TO_LEVEL and transition.target_level:
+			# remember where it is, so the player arrives next to it when coming back from that level
+			transition_points[LevelStats.resolve_path(transition.target_level)] = obj.global_position
 	main_game_node.add_child.call_deferred(obj)
 
 	if obj_key == "PicnicBlanket":
@@ -654,7 +617,7 @@ func _spawn_biome_object_at(cell: Vector2i) -> bool:
 	var biome: WorldGrid.Biome = world_grid.get_biome(cell)
 	var weights_dict: Dictionary = BIOME_OBJECT_WEIGHTS.get(biome, BIOME_OBJECT_WEIGHTS[WorldGrid.Biome.MEADOW])
 	var obj_key: String = _sample_weighted_object(weights_dict)
-	if obj_key == "None" or obj_key in excluded_objects:
+	if obj_key == "None" or obj_key in level_stats.excluded_objects:
 		return false
 
 	var size_tls: Vector2i = object_stats[obj_key].size_in_tiles
@@ -677,7 +640,7 @@ func _sample_weighted_object(weights_dict: Dictionary) -> String:
 
 func _spawn_land_decorations() -> void:
 	@warning_ignore("narrowing_conversion")
-	var target_count: int = land_decoration_density * world_grid.land_cells.size()
+	var target_count: int = level_stats.land_decoration_density * world_grid.land_cells.size()
 	for _i in range(target_count):
 		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
 		if pos_tls == world_grid.invalid_cell():
@@ -693,7 +656,7 @@ func _spawn_land_decorations() -> void:
 
 func _spawn_water_decorations() -> void:
 	@warning_ignore("narrowing_conversion")
-	var target_count: int = WATER_DECORATION_DENSITY * world_grid.bounds.get_area() * 0.25
+	var target_count: int = level_stats.water_decoration_density * world_grid.bounds.get_area() * 0.25
 	var attempts: int = 0
 	var spawned: int = 0
 	while spawned < target_count and attempts < target_count * 3:
@@ -711,7 +674,7 @@ func _spawn_water_decorations() -> void:
 
 func _spawn_enemies() -> void:
 	var spawned_enemy_cells: Dictionary = { }
-	for _i in range(num_enemies):
+	for _i in range(level_stats.num_enemies):
 		var pos_tls: Vector2i = world_grid.get_random_free_land_cell(Vector2i.ONE, rng)
 		if pos_tls == world_grid.invalid_cell() or spawned_enemy_cells.has(pos_tls):
 			continue
