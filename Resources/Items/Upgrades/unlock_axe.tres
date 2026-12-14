@@ -18,7 +18,6 @@ script = ExtResource("1_mskxr")
 type = 1
 item_name = "Axe"
 sprite = SubResource("AtlasTexture_45a7x")
-description = "New weapon unlocked!
-Scroll or D-Pad Up/Down to change active weapon"
+description = "New weapon unlocked!"
 unique = true
 upgrade_strategy = SubResource("Resource_ixv1r")

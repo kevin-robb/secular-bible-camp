@@ -18,7 +18,6 @@ script = ExtResource("1_gok6j")
 type = 1
 item_name = "Hoe"
 sprite = SubResource("AtlasTexture_fdt62")
-description = "New weapon unlocked!
-Scroll or D-Pad Up/Down to change active weapon"
+description = "New weapon unlocked!"
 unique = true
 upgrade_strategy = SubResource("Resource_xpvjx")

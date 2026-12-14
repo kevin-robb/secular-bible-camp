@@ -114,11 +114,15 @@ func set_current_weapon() -> void:
 	player.current_action_anim = current_weapon.stats.player_use_animation
 
 
-## Signal handler when unlocking a new weapon
+## Signal handler when unlocking a new weapon: unlock it and make it the active weapon
 func _unlock_weapon(wpn_name: String) -> void:
-	for wp: Weapon in weapons:
+	for i in weapons.size():
+		var wp: Weapon = weapons[i]
 		if wp.stats.display_name == wpn_name:
 			wp.stats.unlocked = true
+			if wp.stats.usable() and i != current_weapon_index:
+				current_weapon_index = i
+				set_current_weapon()
 			return
 	assert(false, "Failed to unlock weapon of name: " + wpn_name)
 
