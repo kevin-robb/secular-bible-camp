@@ -1,0 +1,3 @@
+[submodule "secular-bible-camp-assets"]
+	path = Assets
+	url = git@github.com:kevin-robb/secular-bible-camp-assets.git
