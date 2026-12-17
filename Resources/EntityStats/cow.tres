@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://d0huronhodn5k"]
 
-[ext_resource type="Texture2D" uid="uid://clrrm6ctwln2n" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_uw7ja"]
-[ext_resource type="Texture2D" uid="uid://iutaw5p0dl8s" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow/green_cow_animation_sprites.png" id="2_8v3d1"]
+[ext_resource type="Texture2D" uid="uid://clrrm6ctwln2n" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow/brown_cow_animations.png" id="1_uw7ja"]
+[ext_resource type="Texture2D" uid="uid://iutaw5p0dl8s" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow/green_cow_animation_sprites.png" id="2_8v3d1"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="2_lvrnb"]
-[ext_resource type="Texture2D" uid="uid://ba21aobs1rnlo" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow/light_cow_animations.png" id="3_e0y8r"]
+[ext_resource type="Texture2D" uid="uid://ba21aobs1rnlo" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow/light_cow_animations.png" id="3_e0y8r"]
 [ext_resource type="SpriteFrames" uid="uid://dcociw4yjcued" path="res://Resources/SpriteFrames/cow.tres" id="3_lvrnb"]
-[ext_resource type="Texture2D" uid="uid://ddl3hj57pdms8" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow/pink_cow_animation_sprites.png" id="4_8qdp7"]
-[ext_resource type="Texture2D" uid="uid://dq2j33eyk3jie" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow/purple_cow_animation_sprites.png" id="5_3k071"]
+[ext_resource type="Texture2D" uid="uid://ddl3hj57pdms8" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow/pink_cow_animation_sprites.png" id="4_8qdp7"]
+[ext_resource type="Texture2D" uid="uid://dq2j33eyk3jie" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow/purple_cow_animation_sprites.png" id="5_3k071"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_floor"]
 radius = 5.0

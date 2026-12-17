@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dv8thk8b64oa6"]
 
 [ext_resource type="Script" uid="uid://do1vk0x0xhkt8" path="res://UI/Scenes/recipe_button.gd" id="1_60m1t"]
-[ext_resource type="Texture2D" uid="uid://5jfl7htg81qe" path="res://Assets/addons/sprout_lands_premium_tilesets/assets/Objects/signs.png" id="2_ytnxh"]
+[ext_resource type="Texture2D" uid="uid://5jfl7htg81qe" path="res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/assets/Objects/signs.png" id="2_ytnxh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_85xq4"]
 atlas = ExtResource("2_ytnxh")

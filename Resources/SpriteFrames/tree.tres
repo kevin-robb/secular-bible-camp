@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cg05tvrnnm3jh"]
 
-[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="1_4y7nh"]
+[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Assets/SproutLands/sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="1_4y7nh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bt5x8"]
 atlas = ExtResource("1_4y7nh")

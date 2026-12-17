@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp32cvnph8rc7" path="res://UI/Scenes/item_slot.gd" id="1_0oiiu"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_207lh"]
-[ext_resource type="Texture2D" uid="uid://0m3u4lpfyp2y" path="res://Assets/addons/sprout_lands_premium_tilesets/assets/Objects/signs_sides.png" id="2_v653x"]
+[ext_resource type="Texture2D" uid="uid://0m3u4lpfyp2y" path="res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/assets/Objects/signs_sides.png" id="2_v653x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dl2o6"]
 atlas = ExtResource("2_v653x")

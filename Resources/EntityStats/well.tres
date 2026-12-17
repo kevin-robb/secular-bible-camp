@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://dro4aqmymnrjf"]
 
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="1_1jsd1"]
-[ext_resource type="Texture2D" uid="uid://mspp7hp651w5" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/water_well.png" id="2_bd6vy"]
+[ext_resource type="Texture2D" uid="uid://mspp7hp651w5" path="res://Assets/SproutLands/sprites_premium_pack/objects/water_well.png" id="2_bd6vy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jsd1"]
 radius = 6.0

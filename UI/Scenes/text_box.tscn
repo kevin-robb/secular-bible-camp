@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cs38e870a71ri" path="res://Assets/Art/TextBox/text_box.png" id="1_qapqt"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="2_usfrj"]
 [ext_resource type="Texture2D" uid="uid://c0fxbwr8g2u42" path="res://Assets/Art/TextBox/text_box_tail.png" id="3_uygwy"]
-[ext_resource type="Texture2D" uid="uid://bki5gmnkecd6e" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/chicken/free_chicken_sprites.png" id="4_2colb"]
+[ext_resource type="Texture2D" uid="uid://bki5gmnkecd6e" path="res://Assets/SproutLands/sprites_premium_pack/animals/chicken/free_chicken_sprites.png" id="4_2colb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oovka"]
 atlas = ExtResource("4_2colb")

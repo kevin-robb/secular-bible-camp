@@ -4,8 +4,8 @@
 [ext_resource type="Resource" uid="uid://ubpuwnpqpjbq" path="res://Resources/Items/Materials/log.tres" id="2_hgwca"]
 [ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="3_x4quc"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="4_uavnt"]
-[ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/item_shadow.png" id="5_n7c46"]
-[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="6_mfiof"]
+[ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Assets/SproutLands/sprites_premium_pack/objects/item_shadow.png" id="5_n7c46"]
+[ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Assets/SproutLands/sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="6_mfiof"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p56bc"]
 radius = 4.0

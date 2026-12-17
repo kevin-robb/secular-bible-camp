@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_6r883"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="4_jq70i"]
-[ext_resource type="Texture2D" uid="uid://cfedvomyjnebb" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/boats.png" id="5_g0sfg"]
+[ext_resource type="Texture2D" uid="uid://cfedvomyjnebb" path="res://Assets/SproutLands/sprites_premium_pack/objects/boats.png" id="5_g0sfg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q5a2h"]
 radius = 2.0

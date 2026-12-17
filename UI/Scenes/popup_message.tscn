@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvdb4o2ps1d5e" path="res://UI/Scenes/popup_message.gd" id="1_bor1j"]
 [ext_resource type="Texture2D" uid="uid://cs38e870a71ri" path="res://Assets/Art/TextBox/text_box.png" id="2_0hwr0"]
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="3_bor1j"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/SproutLands/sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="3_bor1j"]
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="5_uvc0y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w5f4t"]

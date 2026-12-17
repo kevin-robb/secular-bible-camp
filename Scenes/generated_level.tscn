@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://eqqealn15566" path="res://Resources/UI/daynight_cycle_gradient.tres" id="2_18r40"]
 [ext_resource type="Script" uid="uid://bywcvhffnl1i2" path="res://Objects/World/world_generation.gd" id="3_6y7pd"]
 [ext_resource type="Script" uid="uid://hr0utdgaoyuh" path="res://Util/Components/enemy_spawner.gd" id="4_73nn6"]
-[ext_resource type="PackedScene" uid="uid://csv8m50kp3gk4" path="res://Assets/addons/sprout_lands_premium_tilesets/base/scenes/sprout_lands_tile_map.tscn" id="5_r0mdn"]
+[ext_resource type="PackedScene" uid="uid://csv8m50kp3gk4" path="res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/base/scenes/sprout_lands_tile_map.tscn" id="5_r0mdn"]
 
 [node name="GeneratedLevel" type="Node2D"]
 y_sort_enabled = true
