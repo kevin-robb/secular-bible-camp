@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://djmb1m14ys7k5"]
 
 [ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_ykc8e"]
-[ext_resource type="Texture2D" uid="uid://dcmypy7mndfb4" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/basic_furniture.png" id="2_ykc8e"]
+[ext_resource type="Texture2D" uid="uid://dcmypy7mndfb4" path="res://Assets/Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/basic_furniture.png" id="2_ykc8e"]
 [ext_resource type="Script" uid="uid://dp80aj3vlpb20" path="res://Util/Strategy/player_dash_strategy.gd" id="3_fjklq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ra1qa"]

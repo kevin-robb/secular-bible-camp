@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://y4kh05pgntxq"]
 
 [ext_resource type="Material" uid="uid://dmmfjyiah7blc" path="res://Objects/Shaders/whiten_material.tres" id="1_qo2ri"]
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_vchkr"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_vchkr"]
 [ext_resource type="Script" uid="uid://20s0rv2pcd4p" path="res://Player/Scripts/dash_ghost.gd" id="1_xf7uy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qo2ri"]

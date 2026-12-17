@@ -86,6 +86,7 @@ func _create_action_list() -> void:
 		input_label.text = InputManager.get_action_text(action, shown_device)
 		action_list.add_child(button)
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
+		@warning_ignore("unassigned_variable")
 		if not first_row:
 			first_row = button
 	first_selected_button = first_row if first_row else back_button

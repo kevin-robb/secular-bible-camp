@@ -49,7 +49,7 @@ window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="viewport"
 window/vsync/vsync_mode=0
-mouse_cursor/custom_image="res://Art/Bitlytic/crosshair.png"
+mouse_cursor/custom_image="res://Assets/Art/Bitlytic/crosshair.png"
 mouse_cursor/custom_image_hotspot=Vector2(13, 13)
 
 [editor]
@@ -59,19 +59,19 @@ movie_writer/mjpeg_quality=1.0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/godotdev_nvim_node_copy/plugin.cfg", "res://addons/sprout_lands_premium_tilesets/plugin.cfg")
+enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/godotdev_nvim_node_copy/plugin.cfg", "res://Assets/addons/sprout_lands_premium_tilesets/plugin.cfg")
 
 [file_customization]
 
 folder_colors={
-"res://Art/": "purple",
+"res://Assets/Art/": "purple",
+"res://Assets/Sound/": "blue",
 "res://Objects/": "orange",
 "res://Player/": "red",
 "res://References/": "yellow",
 "res://Resources/": "teal",
 "res://Resources/Levels/": "blue",
 "res://Scenes/": "green",
-"res://Sound/": "blue",
 "res://Tools/": "yellow",
 "res://UI/": "pink",
 "res://Util/": "gray"

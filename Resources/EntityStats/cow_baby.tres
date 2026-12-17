@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://bj7jq435o5dp4"]
 
-[ext_resource type="Texture2D" uid="uid://by134d50iq4w3" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_brown_cow_animations_sprites.png" id="1_wve4k"]
-[ext_resource type="Texture2D" uid="uid://bidxflpifgwl1" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_green_cow_animations_sprites.png" id="2_gagd2"]
-[ext_resource type="Texture2D" uid="uid://c0tgmv5xmvl56" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_light_cow_animations_sprites.png" id="3_dndq4"]
-[ext_resource type="Texture2D" uid="uid://cvo7uxkgw16em" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_pink_cow_animations_sprites.png" id="4_d4sm0"]
-[ext_resource type="Texture2D" uid="uid://rwa6cy3jhqww" path="res://Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_purple_cow_animations_sprites.png" id="5_2qslk"]
+[ext_resource type="Texture2D" uid="uid://by134d50iq4w3" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_brown_cow_animations_sprites.png" id="1_wve4k"]
+[ext_resource type="Texture2D" uid="uid://bidxflpifgwl1" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_green_cow_animations_sprites.png" id="2_gagd2"]
+[ext_resource type="Texture2D" uid="uid://c0tgmv5xmvl56" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_light_cow_animations_sprites.png" id="3_dndq4"]
+[ext_resource type="Texture2D" uid="uid://cvo7uxkgw16em" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_pink_cow_animations_sprites.png" id="4_d4sm0"]
+[ext_resource type="Texture2D" uid="uid://rwa6cy3jhqww" path="res://Assets/Art/sprout_lands_sprites_premium_pack/animals/cow_baby/baby_purple_cow_animations_sprites.png" id="5_2qslk"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="7_1smx5"]
 [ext_resource type="SpriteFrames" uid="uid://7appu0ylf55n" path="res://Resources/SpriteFrames/cow_baby.tres" id="7_v6bwy"]
 

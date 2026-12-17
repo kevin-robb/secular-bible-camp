@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://b6cr11l5mbll6" path="res://Resources/Items/Materials/egg.tres" id="3_dk3qy"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="4_8ulfc"]
 [ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="4_t5n3f"]
-[ext_resource type="Texture2D" uid="uid://h22pso1lnw6q" path="res://Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="5_t5n3f"]
+[ext_resource type="Texture2D" uid="uid://h22pso1lnw6q" path="res://Assets/Art/sprout_lands_sprites_premium_pack/tilesets/building_parts/animal_structures/chikcen_houses.png" id="5_t5n3f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fyp06"]
 height = 44.0

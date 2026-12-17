@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://csgcnn6ggvsri"]
 
 [ext_resource type="Script" uid="uid://bcswx4tax0l7w" path="res://Objects/Weapon/bullet_splash.gd" id="1_15hng"]
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_g661x"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_g661x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0q8vl"]
 atlas = ExtResource("1_g661x")

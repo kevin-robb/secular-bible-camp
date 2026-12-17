@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ceolcwatpaicu"]
 
 [ext_resource type="Script" uid="uid://bbo4ljkvuwlqu" path="res://UI/Scenes/daynightcycle_ui.gd" id="1_altij"]
-[ext_resource type="Shader" uid="uid://bpb74kos2bii7" path="res://Art/Bitbrain/pixelperfect.gdshader" id="1_x3jdy"]
-[ext_resource type="Texture2D" uid="uid://ci51mvskd86sn" path="res://Art/Bitbrain/daynightcycle-ui.png" id="3_so0y8"]
+[ext_resource type="Shader" uid="uid://bpb74kos2bii7" path="res://Assets/Art/Bitbrain/pixelperfect.gdshader" id="1_x3jdy"]
+[ext_resource type="Texture2D" uid="uid://ci51mvskd86sn" path="res://Assets/Art/Bitbrain/daynightcycle-ui.png" id="3_so0y8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qhbnj"]
 shader = ExtResource("1_x3jdy")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://dh5d7qp354vxq"]
 
 [ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_lifgn"]
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="2_lsrv5"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="2_lsrv5"]
 [ext_resource type="Script" uid="uid://dw1eu2lobip1x" path="res://Util/Strategy/damage_bullet_strategy.gd" id="3_3jkqs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jf174"]

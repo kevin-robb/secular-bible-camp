@@ -76,8 +76,8 @@ func _apply_enabled(on: bool) -> void:
 
 
 ## Called by PlayerHUD when the whole HUD is hidden/shown (e.g. pause), without changing `enabled`
-func set_hud_hidden(hidden: bool) -> void:
-	_hud_hidden = hidden
+func set_hud_hidden(hide_it: bool) -> void:
+	_hud_hidden = hide_it
 	visible = enabled and not _hud_hidden
 
 

@@ -61,7 +61,7 @@ static func render(world_gen: WorldGeneration, cell_px: int = 4) -> Image:
 		var cell: Vector2i = m[0]
 		if not area.has_point(cell):
 			continue
-		for offset in [Vector2i.ZERO, half_offset]:
+		for offset: Vector2i in [Vector2i.ZERO, half_offset]:
 			@warning_ignore("integer_division")
 			var center: Vector2i = (cell - area.position + offset) * cell_px + Vector2i.ONE * (cell_px / 2)
 			@warning_ignore("integer_division")

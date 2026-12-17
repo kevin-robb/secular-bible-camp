@@ -22,9 +22,9 @@ mono_crash.*.json
 bin/
 
 # Extra files created for scripts
-*.uid
-*.import
+# *.uid
+# *.import
 
 # Assets to not upload
-Sound/TheWizardsAndTheWastesOST/
-Sound/DotDungeonEP/
+Assets/Sound/TheWizardsAndTheWastesOST/
+Assets/Sound/DotDungeonEP/

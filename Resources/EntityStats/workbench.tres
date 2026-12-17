@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://cfvo8scj05qub"]
 
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="1_xbw2s"]
-[ext_resource type="Texture2D" uid="uid://cpsoxxldgjufu" path="res://Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
+[ext_resource type="Texture2D" uid="uid://cpsoxxldgjufu" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
 size = Vector2(10.0002, 27.9999)

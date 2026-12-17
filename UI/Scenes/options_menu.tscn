@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://1ihe1uo3cwui" path="res://UI/Scenes/options_menu.gd" id="1_acbx6"]
 [ext_resource type="FontFile" uid="uid://b4gqv7ypbcs8v" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_cim28"]
 [ext_resource type="PackedScene" uid="uid://q63v6n5kokki" path="res://UI/Scenes/volume_label_with_slider.tscn" id="3_qdp0k"]
-[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_t7y7n"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="4_t7y7n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qdp0k"]
 font = ExtResource("2_cim28")

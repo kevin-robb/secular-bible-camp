@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AoEStats" format=3 uid="uid://b023ykndrejj"]
 
-[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_cd4bl"]
+[ext_resource type="Texture2D" uid="uid://cmfdllt1cjegk" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/mushrooms_flowers_stones.png" id="1_cd4bl"]
 [ext_resource type="Script" uid="uid://d11eraapokm0l" path="res://Util/Classes/aoe_stats.gd" id="2_eoflv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eoflv"]

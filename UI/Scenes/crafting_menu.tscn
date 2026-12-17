@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="1_lq2wk"]
 [ext_resource type="Script" uid="uid://wg5udwhwkkea" path="res://UI/Scenes/crafting_menu.gd" id="2_nrqbd"]
-[ext_resource type="Texture2D" uid="uid://u7xpepo8o3m5" path="res://Art/Kenney/ui_packed.png" id="3_si50r"]
+[ext_resource type="Texture2D" uid="uid://u7xpepo8o3m5" path="res://Assets/Art/Kenney/ui_packed.png" id="3_si50r"]
 [ext_resource type="PackedScene" uid="uid://dim3jrs64lx8s" path="res://UI/Scenes/ingredient.tscn" id="4_0oedh"]
 [ext_resource type="PackedScene" uid="uid://dv8thk8b64oa6" path="res://UI/Scenes/recipe_button.tscn" id="4_6om1k"]
 [ext_resource type="Script" uid="uid://dbo7dve8xjqbr" path="res://UI/Scenes/craft_button.gd" id="6_2uunc"]

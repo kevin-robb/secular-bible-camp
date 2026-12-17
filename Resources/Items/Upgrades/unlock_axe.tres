@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://lndyvwcekt5m"]
 
 [ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_mskxr"]
-[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_mskxr"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_mskxr"]
 [ext_resource type="Script" uid="uid://dgd7exe4ua6vb" path="res://Util/Strategy/weapon_unlock_strategy.gd" id="3_1redf"]
 [ext_resource type="Resource" uid="uid://dvmnlm8fv545r" path="res://Resources/WeaponStats/axe.tres" id="4_mskxr"]
 

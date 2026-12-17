@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://lu7u0a4gceik" path="res://Util/Classes/bullet_stats.gd" id="1_bsv0j"]
 [ext_resource type="Script" uid="uid://by8nsds1ve6ox" path="res://Util/Classes/weapon_stats.gd" id="2_cgn13"]
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_0hfqp"]
-[ext_resource type="Texture2D" uid="uid://cj2px3x8ekonu" path="res://Art/sprout_lands_sprites_premium_pack/objects/piknik_basket.png" id="4_rvqqa"]
+[ext_resource type="Texture2D" uid="uid://cj2px3x8ekonu" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/piknik_basket.png" id="4_rvqqa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukx6j"]
 atlas = ExtResource("4_rvqqa")

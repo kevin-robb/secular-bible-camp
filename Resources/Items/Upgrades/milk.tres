@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://d1hxxi4cp6v82"]
 
 [ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_rnpt7"]
-[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_7k8fx"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_7k8fx"]
 [ext_resource type="Script" uid="uid://cwjx6uh52jw8j" path="res://Util/Strategy/speed_bullet_strategy.gd" id="3_5sxyw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mngyv"]

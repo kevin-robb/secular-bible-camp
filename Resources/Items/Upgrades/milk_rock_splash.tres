@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://c0yg6btmkmkqx"]
 
 [ext_resource type="Script" uid="uid://dg8gctn2d82bu" path="res://Util/Items/item.gd" id="1_3cgnl"]
-[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_snmct"]
+[ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/Art/sprout_lands_sprites_premium_pack/objects/items_spritesheet.png" id="2_snmct"]
 [ext_resource type="Resource" uid="uid://b023ykndrejj" path="res://Resources/AreaEffects/rock_splash.tres" id="3_mngyv"]
 [ext_resource type="Script" uid="uid://bxcylvdfqnsdx" path="res://Util/Strategy/bullet_splash_strategy.gd" id="3_yf0ev"]
 
