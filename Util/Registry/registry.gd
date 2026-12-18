@@ -80,6 +80,7 @@ enum EntityID {
 	PICNIC_BLANKET,
 	PICNIC_BASKET,
 	WORKBENCH,
+	BALL_AND_CHAIN_BOT,
 }
 
 const ENTITY_PATHS: Dictionary[EntityID, String] = {
@@ -100,6 +101,7 @@ const ENTITY_PATHS: Dictionary[EntityID, String] = {
 	EntityID.PICNIC_BLANKET: "res://Resources/EntityStats/picnic_blanket.tres",
 	EntityID.PICNIC_BASKET: "res://Resources/EntityStats/picnic_basket.tres",
 	EntityID.WORKBENCH: "res://Resources/EntityStats/workbench.tres",
+	EntityID.BALL_AND_CHAIN_BOT: "res://Resources/EntityStats/ball_and_chain_bot.tres",
 }
 
 ## Folders whose resources must all be registered (checked by validate())
