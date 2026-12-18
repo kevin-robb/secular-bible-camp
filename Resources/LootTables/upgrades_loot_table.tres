@@ -41,4 +41,3 @@ metadata/_custom_type_script = "uid://bay81awffhdv4"
 [resource]
 script = ExtResource("5_8egkp")
 item_rolls = Array[ExtResource("1_gwfws")]([SubResource("Resource_gsaxs"), SubResource("Resource_1ch8u"), SubResource("Resource_qiiij"), SubResource("Resource_37ho6"), SubResource("Resource_rnlbv"), SubResource("Resource_1uynk")])
-metadata/_custom_type_script = "uid://woegck7rl0l3"

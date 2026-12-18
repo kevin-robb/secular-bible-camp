@@ -3,6 +3,7 @@
 [ext_resource type="Resource" uid="uid://dshdwxkni16xr" path="res://Resources/LootTables/tree_loot_table.tres" id="1_f4b3o"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="2_qgpbl"]
 [ext_resource type="Texture2D" uid="uid://psis7t1ra2l2" path="res://Assets/SproutLands/sprites_premium_pack/objects/trees_stumps_and_bushes.png" id="3_ejx1f"]
+[ext_resource type="Texture2D" uid="uid://c6135kj60wqdu" path="res://Assets/SproutLands/sprites_premium_pack/objects/tree_animations/tree_fall_animation_sprite_sheet.png" id="3_lvs4p"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4b3o"]
 radius = 4.0
@@ -12,12 +13,87 @@ height = 8.0
 radius = 7.0
 height = 28.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pngbo"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(192, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yju7y"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(256, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjhyd"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(320, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csd6p"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(384, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7o14a"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(448, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuf7a"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(512, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8r6o"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(576, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fspyk"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(640, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5wgf"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(704, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qbhm"]
+atlas = ExtResource("3_lvs4p")
+region = Rect2(768, 0, 64, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvs4p"]
 atlas = ExtResource("3_ejx1f")
 region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pngbo"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pngbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yju7y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjhyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csd6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7o14a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuf7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8r6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fspyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5wgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qbhm")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lvs4p")

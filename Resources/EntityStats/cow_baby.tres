@@ -169,6 +169,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_dkawa")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_jn0ci")
+}],
+"loop": true,
+"name": &"talking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_6ow4f")
 }, {
 "duration": 1.0,

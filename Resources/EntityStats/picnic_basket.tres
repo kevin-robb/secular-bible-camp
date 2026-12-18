@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bkljb81eqonm4" path="res://Resources/Items/Upgrades/health_up.tres" id="2_yqc7v"]
 [ext_resource type="Script" uid="uid://cibkj4rrjfq2l" path="res://Util/Classes/loot_table.gd" id="4_35ox8"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="5_sfrb5"]
+[ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Assets/SproutLands/sprites_premium_pack/objects/item_shadow.png" id="6_n6pur"]
 [ext_resource type="Texture2D" uid="uid://cj2px3x8ekonu" path="res://Assets/SproutLands/sprites_premium_pack/objects/piknik_basket.png" id="6_xbe0e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_emb5i"]
@@ -33,6 +34,10 @@ item_rolls = Array[ExtResource("1_emb5i")]([SubResource("Resource_yqc7v"), SubRe
 [sub_resource type="CircleShape2D" id="CircleShape2D_emb5i"]
 radius = 12.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ru30"]
+atlas = ExtResource("6_n6pur")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_o8qtp"]
 atlas = ExtResource("6_xbe0e")
 region = Rect2(0, 0, 16, 16)
@@ -41,10 +46,26 @@ region = Rect2(0, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_o8qtp")
 }],
 "loop": true,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ru30")
+}],
+"loop": false,
+"name": &"interact",
 "speed": 5.0
 }]
 

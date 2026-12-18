@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EntityStats" format=3 uid="uid://cfvo8scj05qub"]
 
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="1_xbw2s"]
+[ext_resource type="Texture2D" uid="uid://chelf8e8ditxv" path="res://Assets/SproutLands/sprites_premium_pack/objects/item_shadow.png" id="2_e40oj"]
 [ext_resource type="Texture2D" uid="uid://cpsoxxldgjufu" path="res://Assets/SproutLands/sprites_premium_pack/objects/work_station.png" id="2_ooa6w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tbxr"]
@@ -12,12 +13,24 @@ size = Vector2(30, 20)
 [sub_resource type="CircleShape2D" id="CircleShape2D_6ru30"]
 radius = 22.65
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sckfp"]
+atlas = ExtResource("2_e40oj")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tsflo"]
 atlas = ExtResource("2_ooa6w")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pbd5k"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sckfp")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tsflo")
