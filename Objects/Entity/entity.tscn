@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://cbs0wgyi46rke"]
 
-[ext_resource type="Script" path="res://Objects/Entity/entity.gd" id="1_entity"]
+[ext_resource type="Script" uid="uid://cobbchgtmwr24" path="res://Objects/Entity/entity.gd" id="1_entity"]
 [ext_resource type="Script" uid="uid://dre8wuv1keiqw" path="res://Util/Components/hitbox.gd" id="2_hitbox"]
 [ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="3_hurtbox"]
 [ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="4_shader"]
-[ext_resource type="SpriteFrames" uid="uid://b0nmff3vi6ady" path="res://Resources/SpriteFrames/chicken.tres" id="5_frames"]
 [ext_resource type="Script" uid="uid://06rx7xxapo4o" path="res://Util/Components/entity_animation.gd" id="6_anim"]
+[ext_resource type="SpriteFrames" uid="uid://dcociw4yjcued" path="res://Resources/SpriteFrames/cow.tres" id="6_gqkcs"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="7_hbar"]
 [ext_resource type="Script" uid="uid://ceqihdb370cg3" path="res://Util/Components/health.gd" id="8_health"]
-[ext_resource type="Script" path="res://Objects/Entity/entity_state_machine.gd" id="9_sm"]
-[ext_resource type="Script" path="res://Objects/Entity/States/entity_idle.gd" id="10_idle"]
-[ext_resource type="Script" path="res://Objects/Entity/States/entity_wander.gd" id="11_wander"]
-[ext_resource type="Script" path="res://Objects/Entity/States/entity_chase.gd" id="12_chase"]
-[ext_resource type="Script" path="res://Objects/Entity/States/entity_stun.gd" id="13_stun"]
-[ext_resource type="Script" path="res://Objects/Entity/States/entity_talking.gd" id="14_talking"]
+[ext_resource type="Script" uid="uid://cb58rb6xuq0h5" path="res://Objects/Entity/entity_state_machine.gd" id="9_sm"]
+[ext_resource type="Script" uid="uid://tad5jtydjjjj" path="res://Objects/Entity/States/entity_idle.gd" id="10_idle"]
+[ext_resource type="Script" uid="uid://cfbhbtbue4gob" path="res://Objects/Entity/States/entity_wander.gd" id="11_wander"]
+[ext_resource type="Script" uid="uid://de3gx1aikjhof" path="res://Objects/Entity/States/entity_chase.gd" id="12_chase"]
+[ext_resource type="Script" uid="uid://bmwyge5t76x0t" path="res://Objects/Entity/States/entity_stun.gd" id="13_stun"]
+[ext_resource type="Script" uid="uid://p8o40hjsywsi" path="res://Objects/Entity/States/entity_talking.gd" id="14_talking"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="15_interact"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
@@ -29,7 +29,7 @@ height = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
 radius = 27.0
 
-[node name="Entity" type="CharacterBody2D"]
+[node name="Entity" type="CharacterBody2D" unique_id=40828911]
 z_index = 2
 y_sort_enabled = true
 collision_layer = 4
@@ -39,71 +39,71 @@ platform_on_leave = 2
 platform_floor_layers = 4294967040
 script = ExtResource("1_entity")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1861862253]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("2_hitbox")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1296080237]
 shape = SubResource("CircleShape2D_hitbox")
 disabled = true
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=402343097]
 collision_layer = 0
 script = ExtResource("3_hurtbox")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=744412491]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_hurtbox")
 debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)
 
-[node name="FloorCollision" type="CollisionShape2D" parent="."]
+[node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=664045684]
 position = Vector2(0, 8)
 rotation = 1.57079
 shape = SubResource("CapsuleShape2D_floor")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466200788]
 material = ExtResource("4_shader")
-sprite_frames = ExtResource("5_frames")
+sprite_frames = ExtResource("6_gqkcs")
 animation = &"idle"
 
-[node name="EntityAnimation" type="Node" parent="." node_paths=PackedStringArray("animated_sprite_2d")]
+[node name="EntityAnimation" type="Node" parent="." unique_id=499008813 node_paths=PackedStringArray("animated_sprite_2d")]
 script = ExtResource("6_anim")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 
-[node name="HealthBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("7_hbar")]
+[node name="HealthBar" parent="." unique_id=2091764075 node_paths=PackedStringArray("health") instance=ExtResource("7_hbar")]
 visible = false
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
+[node name="Health" type="Node" parent="." unique_id=427932006 node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("8_health")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 invincibility_time = 0.1
 
-[node name="EntityStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="EntityStateMachine" type="Node" parent="." unique_id=1332263532 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("9_sm")
 initial_state = NodePath("Wander")
 
-[node name="Idle" type="Node" parent="EntityStateMachine"]
+[node name="Idle" type="Node" parent="EntityStateMachine" unique_id=1587797208]
 script = ExtResource("10_idle")
 
-[node name="Wander" type="Node" parent="EntityStateMachine"]
+[node name="Wander" type="Node" parent="EntityStateMachine" unique_id=1707261773]
 script = ExtResource("11_wander")
 
-[node name="Chase" type="Node" parent="EntityStateMachine"]
+[node name="Chase" type="Node" parent="EntityStateMachine" unique_id=199390903]
 script = ExtResource("12_chase")
 
-[node name="Stun" type="Node" parent="EntityStateMachine"]
+[node name="Stun" type="Node" parent="EntityStateMachine" unique_id=142821791]
 script = ExtResource("13_stun")
 
-[node name="Talking" type="Node" parent="EntityStateMachine"]
+[node name="Talking" type="Node" parent="EntityStateMachine" unique_id=2083572169]
 script = ExtResource("14_talking")
 
-[node name="InteractionArea" parent="." instance=ExtResource("15_interact")]
+[node name="InteractionArea" parent="." unique_id=1605713466 instance=ExtResource("15_interact")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=379526630]
 shape = SubResource("CircleShape2D_interact")
 debug_color = Color(0.445148, 0.573144, 0.478428, 0.42)
 
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=498237746]

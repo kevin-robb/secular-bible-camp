@@ -1,3 +1,4 @@
+@tool
 class_name EntityStats
 extends Resource
 ## Stats resource defining an entity (mobile creatures/enemies and static/interactive world objects).
@@ -43,17 +44,28 @@ static var _validated_log_keys: Dictionary[String, bool] = { }
 @export var category: CATEGORY = CATEGORY.BREAKABLE
 
 @export_group("Visuals")
-## Sprite sheet including animations, at minimum must have:
-## idle (fine if only one frame)
-## Optional animations:
-## death (if breakable or disappears on interact)
-## interact, interact_done (if interactible)
-## stunned (only if stunnable)
-## talking (only if interactible with TALK)
-## walk_right (if can_move), walk_left, walk_up, walk_down
-## run_right, run_left, run_up, run_down
+## Sprite sheet with this entity's animations. Required ones depend on the settings below
+## (see get_required_animations()):
+## idle (always; fine if only one frame)
+## death (if breakable or can_move)
+## walk_right, stunned (if can_move; stunned only if stunnable)
+## interact, interact_done (if interactible with DROP_LOOT; only interact for DROP_LOOT_AND_DISAPPEAR)
+## talking (if interactible with TALK)
+## Optional animations (used if present):
+## walk_left, walk_up, walk_down, run_right, run_left, run_up, run_down,
 ## idle_right, idle_left, idle_up, idle_down
-@export var sprite_frames: SpriteFrames
+## [b]Editor:[/b] creating a New SpriteFrames here fills it with empty required animations (with the
+## correct loop modes), so you only need to add the frames. If you change the settings later, press
+## "Add Missing Animations" to add any that became required.
+@export var sprite_frames: SpriteFrames:
+	set(value):
+		sprite_frames = value
+		if Engine.is_editor_hint() and value and _is_blank(value):
+			# deferred so the other settings are already loaded/applied when this runs
+			_autofill_blank_sprite_frames.call_deferred()
+## [Editor] Add empty animations for any required ones missing from sprite_frames (creating it if
+## unset) and fix their loop modes. Existing animations and frames are never removed.
+@export_tool_button("Add Missing Animations", "SpriteFrames") var _add_missing_animations_button: Callable = add_missing_animations
 ## Position offset of the AnimatedSprite2D to achieve the desired "center/origin" position;
 ## origin should be in lower middle of the entity
 @export var sprite_frames_position: Vector2 = Vector2.ZERO
@@ -185,11 +197,41 @@ var wander_speed: float
 @export var distance_range: float = 50.0
 
 
+## Speed (FPS) given to animations created by add_missing_animations()
+const TEMPLATE_ANIM_FPS: float = 5.0
+## Animations whose loop mode can be either (validation and add_missing_animations() leave it alone)
+const LOOP_MODE_FLEXIBLE: Array[String] = ["interact_done"]
+
+
+## Animations this entity's settings require, mapped to their loop mode
+## (single source for validation and the editor template).
+func get_required_animations() -> Dictionary[String, bool]:
+	var anims: Dictionary[String, bool] = { "idle": true }
+	if breakable or can_move:
+		anims["death"] = false # played once before the entity fades out
+	if can_move:
+		anims["walk_right"] = true # mirrored for left unless walk_left exists
+		if stunnable:
+			anims["stunned"] = true
+	if interactible:
+		match interact_behavior:
+			INTERACT_BEHAVIOR.DROP_LOOT:
+				anims["interact"] = false # must finish so interact_done can play
+				anims["interact_done"] = true
+			INTERACT_BEHAVIOR.DROP_LOOT_AND_DISAPPEAR:
+				anims["interact"] = false
+			INTERACT_BEHAVIOR.TALK:
+				anims["talking"] = true
+	return anims
+
+
 ## Check if an animation is present in this entity's sprite_frames
 ## AND has a specific loop mode
 func _require_anim(anim: String, loop_mode: bool) -> void:
 	if not sprite_frames.has_animation(anim):
 		Console.print_warning("%s missing required animation '%s'" % [log_key, anim])
+		return
+	if anim in LOOP_MODE_FLEXIBLE:
 		return
 	var actual_lm: bool = sprite_frames.get_animation_loop(anim)
 	if actual_lm != loop_mode:
@@ -199,16 +241,53 @@ func _require_anim(anim: String, loop_mode: bool) -> void:
 
 ## Validate that this entity has animations provided for any required behaviors
 func _validate_animations() -> void:
-	_require_anim("idle", true)
-	if interactible:
-		_require_anim("interact", false)
-		_require_anim("interact_done", true)
-	if breakable:
-		_require_anim("death", false)
-	if stunnable:
-		_require_anim("stun", true)
-	if can_move:
-		_require_anim("walk_right", true)
+	if not sprite_frames:
+		Console.print_warning("%s has no sprite_frames" % log_key)
+		return
+	var required: Dictionary[String, bool] = get_required_animations()
+	for anim: String in required:
+		_require_anim(anim, required[anim])
+
+
+## Whether a SpriteFrames is fresh/empty (no animations, or only Godot's empty "default")
+static func _is_blank(frames: SpriteFrames) -> bool:
+	var names: PackedStringArray = frames.get_animation_names()
+	return names.is_empty() or (names.size() == 1 and names[0] == "default" and frames.get_frame_count("default") == 0)
+
+
+func _autofill_blank_sprite_frames() -> void:
+	if sprite_frames and _is_blank(sprite_frames):
+		add_missing_animations()
+
+
+## [Editor] Add empty animations for any required ones that are missing (creating sprite_frames if
+## unset) and correct the loop mode of existing required ones. Never removes animations or frames.
+func add_missing_animations() -> void:
+	if not sprite_frames:
+		sprite_frames = SpriteFrames.new()
+	var frames: SpriteFrames = sprite_frames
+	var required: Dictionary[String, bool] = get_required_animations()
+	# a new SpriteFrames starts with an empty "default" animation; reuse it as "idle"
+	if not frames.has_animation("idle") and frames.has_animation("default") and frames.get_frame_count("default") == 0:
+		frames.rename_animation("default", "idle")
+	var added: PackedStringArray = []
+	var fixed: PackedStringArray = []
+	for anim: String in required:
+		if not frames.has_animation(anim):
+			frames.add_animation(anim)
+			frames.set_animation_speed(anim, TEMPLATE_ANIM_FPS)
+			frames.set_animation_loop(anim, required[anim])
+			added.append(anim)
+		elif anim not in LOOP_MODE_FLEXIBLE and frames.get_animation_loop(anim) != required[anim]:
+			frames.set_animation_loop(anim, required[anim])
+			fixed.append(anim)
+	frames.emit_changed()
+	emit_changed()
+	var who: String = resource_path.get_file() if not resource_path.is_empty() else "EntityStats"
+	if added.is_empty() and fixed.is_empty():
+		print("%s: sprite_frames already has all required animations %s" % [who, str(required.keys())])
+	else:
+		print("%s: added animations %s, fixed loop mode of %s (fill in the frames in the SpriteFrames panel)" % [who, str(added), str(fixed)])
 
 
 ## Initialize randomized per-instance values and texture variants.
