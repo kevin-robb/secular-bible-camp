@@ -16,14 +16,18 @@ extends CharacterBody2D
 			update_from_stats()
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+## Hitbox *for this entity to take damage*
 @onready var hitbox: Hitbox = $Hitbox
+## Collision area *for the player to take damage*
 @onready var hitbox_collision: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var health: Health = $Health
 @onready var health_bar: HealthBar = $HealthBar
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var interaction_area: InteractionArea = $InteractionArea
 @onready var interaction_area_collision: CollisionShape2D = $InteractionArea/CollisionShape2D
+## Hurtbox *for the player to take damage*
 @onready var hurtbox: Hurtbox = $Hurtbox
+## Collision area *for the player to take damage*
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var entity_animation: EntityAnimation = $EntityAnimation
 @onready var state_machine: EntityStateMachine = $EntityStateMachine

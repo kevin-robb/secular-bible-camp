@@ -319,28 +319,28 @@ text = "Instructions:
 4. Select each CollisionShape2D: move/resize
 5. Save the modified EntityStats"
 
-[node name="Entity" parent="." unique_id=40828911 instance=ExtResource("1_otgwj")]
+[node name="Scratch Entity" parent="." unique_id=40828911 instance=ExtResource("1_otgwj")]
 stats = ExtResource("2_objde")
 
-[node name="CollisionShape2D" parent="Entity/Hitbox" parent_id_path=PackedInt32Array(40828911, 1861862253) index="0" unique_id=1296080237]
+[node name="CollisionShape2D" parent="Scratch Entity/Hitbox" parent_id_path=PackedInt32Array(40828911, 1861862253) index="0" unique_id=1296080237]
 position = Vector2(0, -9)
 shape = SubResource("CapsuleShape2D_632n2")
 
-[node name="CollisionShape2D" parent="Entity/Hurtbox" parent_id_path=PackedInt32Array(40828911, 402343097) index="0" unique_id=744412491]
+[node name="CollisionShape2D" parent="Scratch Entity/Hurtbox" parent_id_path=PackedInt32Array(40828911, 402343097) index="0" unique_id=744412491]
 position = Vector2(0, -9)
 shape = SubResource("CapsuleShape2D_xmt5m")
 
-[node name="FloorCollision" parent="Entity" index="2" unique_id=664045684]
+[node name="FloorCollision" parent="Scratch Entity" index="2" unique_id=664045684]
 position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_7ey0p")
 
-[node name="AnimatedSprite2D" parent="Entity" index="3" unique_id=1466200788]
+[node name="AnimatedSprite2D" parent="Scratch Entity" index="3" unique_id=1466200788]
 material = SubResource("ShaderMaterial_jgkc1")
 position = Vector2(-3, -10)
 sprite_frames = SubResource("SpriteFrames_vqoa8")
 animation = &"idle"
 
-[node name="CollisionShape2D" parent="Entity/InteractionArea" parent_id_path=PackedInt32Array(40828911, 1605713466) index="0" unique_id=379526630]
+[node name="CollisionShape2D" parent="Scratch Entity/InteractionArea" parent_id_path=PackedInt32Array(40828911, 1605713466) index="0" unique_id=379526630]
 shape = null
 
-[editable path="Entity"]
+[editable path="Scratch Entity"]

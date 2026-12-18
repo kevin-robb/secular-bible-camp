@@ -107,6 +107,7 @@ var size_in_tiles: Vector2i:
 ## Whether the entity can be broken/damaged by player's attacks
 @export var breakable: bool = true
 ## If breakable, the collision area for the entity's hitbox
+## (enemy takes damage when player attack hurtbox enters this)
 @export var hitbox_area: Shape2D
 @export var hitbox_area_position: Vector2 = Vector2.ZERO
 ## Total health (if breakable)
@@ -117,7 +118,8 @@ var size_in_tiles: Vector2i:
 @export var death_loot_table: LootTable
 ## Whether the entity will hurt the player on contact
 @export var do_contact_damage: bool = false
-## If do_contact_damage (or can aggro), the player will receive damage when entering this hurtbox area
+## If do_contact_damage (or can aggro), the collision area for the entity's hurtbox
+## (player takes damage when player hitbox enters this)
 @export var hurtbox_area: Shape2D
 @export var hurtbox_area_position: Vector2 = Vector2.ZERO
 ## Damage dealt on contact with the player
