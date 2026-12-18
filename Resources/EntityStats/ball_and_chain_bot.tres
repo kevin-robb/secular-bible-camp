@@ -34,8 +34,9 @@ height = 24.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmt5m"]
 height = 26.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_melee"]
-radius = 14.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_62sfk"]
+radius = 6.0
+height = 38.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhao2"]
 atlas = ExtResource("5_gt5bu")
@@ -329,10 +330,11 @@ death_loot_table = SubResource("Resource_f3n6u")
 do_contact_damage = true
 hurtbox_area = SubResource("CapsuleShape2D_xmt5m")
 hurtbox_area_position = Vector2(0, -9)
-damage = 3.0
 has_melee_attack = true
-melee_attack_area = SubResource("CircleShape2D_melee")
-melee_attack_area_position = Vector2(14, -8)
+melee_attack_range = 55.0
+melee_attack_damage = 3.0
+melee_attack_area = SubResource("CapsuleShape2D_62sfk")
+melee_attack_area_position = Vector2(29, -5)
 can_move = true
 player_response = 1
 stun_time = 3.0

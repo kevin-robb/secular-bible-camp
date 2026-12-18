@@ -22,6 +22,10 @@ radius = 13.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
 radius = 8.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_va6qs"]
+radius = 6.0
+height = 22.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_floor"]
 radius = 5.0
 height = 16.0
@@ -62,6 +66,9 @@ collision_layer = 0
 script = ExtResource("3_hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHurtbox" unique_id=1346798189]
+position = Vector2(21, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_va6qs")
 disabled = true
 debug_color = Color(0.95, 0.55, 0.1, 0.42)
 

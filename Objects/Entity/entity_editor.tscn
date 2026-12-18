@@ -18,11 +18,15 @@ height = 24.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmt5m"]
 height = 26.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_62sfk"]
+radius = 6.0
+height = 38.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ey0p"]
 radius = 4.0
 height = 14.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jgkc1"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arcxc"]
 resource_local_to_scene = true
 shader = ExtResource("3_k651b")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -191,8 +195,8 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_thned")
 }],
-"loop": true,
-"name": &"attack_right",
+"loop": false,
+"name": &"attack",
 "speed": 5.0
 }, {
 "frames": [{
@@ -259,7 +263,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4gds4")
 }],
-"loop": true,
+"loop": false,
 "name": &"start_preparing_attack",
 "speed": 5.0
 }, {
@@ -330,15 +334,19 @@ shape = SubResource("CapsuleShape2D_632n2")
 position = Vector2(0, -9)
 shape = SubResource("CapsuleShape2D_xmt5m")
 
-[node name="FloorCollision" parent="Scratch Entity" index="2" unique_id=664045684]
+[node name="CollisionShape2D" parent="Scratch Entity/MeleeHurtbox" parent_id_path=PackedInt32Array(40828911, 451336916) index="0" unique_id=1346798189]
+position = Vector2(29, -5)
+shape = SubResource("CapsuleShape2D_62sfk")
+
+[node name="FloorCollision" parent="Scratch Entity" index="3" unique_id=664045684]
 position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_7ey0p")
 
-[node name="AnimatedSprite2D" parent="Scratch Entity" index="3" unique_id=1466200788]
-material = SubResource("ShaderMaterial_jgkc1")
+[node name="AnimatedSprite2D" parent="Scratch Entity" index="4" unique_id=1466200788]
+material = SubResource("ShaderMaterial_arcxc")
 position = Vector2(-3, -10)
 sprite_frames = SubResource("SpriteFrames_vqoa8")
-animation = &"idle"
+animation = &"attack"
 
 [node name="CollisionShape2D" parent="Scratch Entity/InteractionArea" parent_id_path=PackedInt32Array(40828911, 1605713466) index="0" unique_id=379526630]
 shape = null
