@@ -9,6 +9,10 @@ var disabled: bool = false:
 		disabled = val
 		for c in get_children():
 			c.set_deferred("disabled", val)
+## If >= 0, replaces the damage / knockback taken from owner.stats (e.g. an entity's melee attack
+## hurtbox uses EntityStats.melee_attack_damage instead of its contact damage)
+var damage_override: float = -1.0
+var knockback_override: float = -1.0
 
 
 func _ready() -> void:
@@ -26,6 +30,10 @@ func on_area_entered(area: Area2D) -> void:
 	if area is Hitbox && valid:
 		# check if this is a bullet hitting something and it doesn't have the right attribute
 		var attack: Attack = Attack.new(owner.stats if "stats" in owner else null)
+		if damage_override >= 0.0:
+			attack.damage = damage_override * (owner.stats.crit_damage_mult if attack.is_critical else 1.0)
+		if knockback_override >= 0.0:
+			attack.knockback = knockback_override
 		if area.owner is Entity and owner is Bullet:
 			if area.owner.stats.category == EntityStats.CATEGORY.INDESTRUCTABLE:
 				attack.weapon_breaks = true

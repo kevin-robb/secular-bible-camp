@@ -42,6 +42,8 @@ func physics_process_state(delta: float) -> void:
 	if distance_to_player > entity.stats.chase_radius:
 		transitioned.emit(self, "wander")
 		return
+	if entity.current_speed >= 0 and try_melee_attack(distance_to_player):
+		return
 
 	if !direction or entity.current_speed >= 0:
 		var target_pos: Vector2 = player.global_position

@@ -131,6 +131,8 @@ func _physics_process(_delta: float) -> void:
 	if entity.stunned:
 		animated_sprite_2d.play("stunned")
 		return
+	if entity is Entity and entity.attacking:
+		return # the Attacking state plays its own animations
 	if entity.talking and "talking" in anims:
 		animated_sprite_2d.play("talking")
 		return

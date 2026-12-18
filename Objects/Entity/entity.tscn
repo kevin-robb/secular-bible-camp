@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bmwyge5t76x0t" path="res://Objects/Entity/States/entity_stun.gd" id="13_stun"]
 [ext_resource type="Script" uid="uid://p8o40hjsywsi" path="res://Objects/Entity/States/entity_talking.gd" id="14_talking"]
 [ext_resource type="PackedScene" uid="uid://dk8r3tgnnmbj6" path="res://Util/Components/interaction_area.tscn" id="15_interact"]
+[ext_resource type="Script" uid="uid://bwof68nij5n7" path="res://Objects/Entity/States/entity_attacking.gd" id="16_attacking"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
 radius = 13.0
@@ -56,6 +57,14 @@ position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_hurtbox")
 debug_color = Color(0.960784, 0.180392, 0.219608, 0.419608)
 
+[node name="MeleeHurtbox" type="Area2D" parent="." unique_id=451336916]
+collision_layer = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHurtbox" unique_id=1346798189]
+disabled = true
+debug_color = Color(0.95, 0.55, 0.1, 0.42)
+
 [node name="FloorCollision" type="CollisionShape2D" parent="." unique_id=664045684]
 position = Vector2(0, 8)
 rotation = 1.57079
@@ -96,6 +105,9 @@ script = ExtResource("13_stun")
 
 [node name="Talking" type="Node" parent="EntityStateMachine" unique_id=2083572169]
 script = ExtResource("14_talking")
+
+[node name="Attacking" type="Node" parent="EntityStateMachine" unique_id=1566691925]
+script = ExtResource("16_attacking")
 
 [node name="InteractionArea" parent="." unique_id=1605713466 instance=ExtResource("15_interact")]
 

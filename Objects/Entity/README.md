@@ -30,6 +30,7 @@ Work through the inspector groups. The ones that matter most:
 | (top)                       | `category`: BREAKABLE / INDESTRUCTABLE / TREE / CHEST special hit behavior                      |
 | Behavior                    | `can_move` (creature/enemy vs. static object), `player_response`, `aggro_on_hit`                |
 | Health & Combat             | `breakable`, `max_health`, `death_loot_table`; `do_contact_damage` + `damage` for enemies       |
+| Melee Attack                | `has_melee_attack`, `melee_attack_range`, wind-up/cooldown, damage, area (see below)            |
 | Interactivity               | `interactible`, `interact_behavior`, `interact_loot_table`, `LINES` (for TALK)                  |
 | On-Hit Effects              | `stunnable`, `stun_time`                                                                        |
 | Movement / Vision Ranges    | speeds, `detection_radius` / `chase_radius` (only used if `can_move`)                           |
@@ -51,9 +52,12 @@ are required.
 | `interactible` + DROP_LOOT               | `interact` (once), `interact_done` (either)            |
 | `interactible` + DROP_LOOT_AND_DISAPPEAR | `interact` (once)                                      |
 | `interactible` + TALK                    | `talking` (loops)                                      |
+| `can_move` + `has_melee_attack`          | `attack` (once); `preparing_attack` (loops)\*          |
 
    Optional, used if present: `walk_left/up/down`, `run_right/left/up/down`,
-   `idle_right/left/up/down`. Without `walk_left`, `walk_right` is mirrored.
+   `idle_right/left/up/down`, `start_preparing_attack` (once). Without `walk_left`, `walk_right`
+   is mirrored. \*Optional animations left with no frames are removed when the game loads the entity,
+   so the default is used instead (e.g. `idle` instead of an empty `preparing_attack`).
 2. Click the SpriteFrames value to open the **SpriteFrames** panel, select each animation, and use
    **Add frames from sprite sheet** (grid icon) to pick its frames. Adjust FPS as needed (default 5).
 3. Changed the settings later? Press **Add Missing Animations** (below `sprite_frames`). It adds
@@ -79,6 +83,7 @@ Each entity has four optional areas, each a `Shape2D` plus a position offset in 
 | `hitbox_area`          | `Hitbox/CollisionShape2D`          | where the player's attacks can **hit this entity**                                                | `breakable` (or should take hits)    |
 | `hurtbox_area`         | `Hurtbox/CollisionShape2D`         | touching it **hurts the player**                                                                  | `do_contact_damage` / `aggro_on_hit` |
 | `interaction_area`     | `InteractionArea/CollisionShape2D` | standing in it shows the interact prompt                                                          | `interactible`                       |
+| `melee_attack_area`    | `MeleeHurtbox/CollisionShape2D`    | hurts the player during the active frames of `attack`; draw it for the **unflipped** sprite (it's mirrored when the entity faces the other way) | `has_melee_attack` |
 
 The entity's origin (0, 0) should be at the **bottom-middle** (its "feet"), because that's what
 y-sorting and world placement use.
@@ -101,6 +106,24 @@ y-sorting and world placement use.
 
 Don't do this by setting `stats` on `entity.tscn` itself; if you do, clear it again before saving
 that scene, or every entity would get your new one as its default.
+
+## Melee attacks
+
+For an enemy that swings a weapon (e.g. `ball_and_chain_bot`), set `has_melee_attack` (it also needs
+`can_move` and `player_response` = CHASE; that combination makes it hostile even without
+`do_contact_damage`). Then:
+
+1. Chase until within `melee_attack_range` → enter the **Attacking** state.
+2. `start_preparing_attack` once (if present) → `preparing_attack` for `melee_attack_windup_time`.
+3. `attack`: `melee_attack_area` is active during `melee_attack_active_frames` (first, last
+   frame; last = -1 means the end), hitting the player at most once for `melee_attack_damage` /
+   `melee_attack_knockback`.
+4. If the player is still in range: `preparing_attack` for `melee_attack_cooldown`, then attack
+   again. If not: back to Chase. A swing always finishes; the start and preparing animations are
+   interrupted as soon as the player leaves (beyond `melee_attack_range` × 1.25).
+
+Getting hit still stuns it (if `stunnable`), which cancels the attack. `do_contact_damage` works
+independently, so an enemy can have both.
 
 ## 6. Make it appear in the game
 

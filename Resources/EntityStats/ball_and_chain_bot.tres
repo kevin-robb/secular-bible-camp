@@ -34,6 +34,9 @@ height = 24.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmt5m"]
 height = 26.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_melee"]
+radius = 14.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhao2"]
 atlas = ExtResource("5_gt5bu")
 region = Rect2(0, 0, 126, 39)
@@ -197,8 +200,8 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_thned")
 }],
-"loop": true,
-"name": &"attack_right",
+"loop": false,
+"name": &"attack",
 "speed": 5.0
 }, {
 "frames": [{
@@ -265,7 +268,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4gds4")
 }],
-"loop": true,
+"loop": false,
 "name": &"start_preparing_attack",
 "speed": 5.0
 }, {
@@ -327,6 +330,9 @@ do_contact_damage = true
 hurtbox_area = SubResource("CapsuleShape2D_xmt5m")
 hurtbox_area_position = Vector2(0, -9)
 damage = 3.0
+has_melee_attack = true
+melee_attack_area = SubResource("CircleShape2D_melee")
+melee_attack_area_position = Vector2(14, -8)
 can_move = true
 player_response = 1
 stun_time = 3.0

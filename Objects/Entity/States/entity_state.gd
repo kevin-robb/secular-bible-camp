@@ -43,6 +43,16 @@ func try_chase() -> bool:
 	return false
 
 
+## Attempts to switch to the attacking state if this is a hostile melee entity within attack range
+func try_melee_attack(distance_to_player: float) -> bool:
+	if not entity.stats.has_melee_attack or not entity.aggro or not entity.stats.melee_attack_area:
+		return false
+	if distance_to_player <= entity.stats.melee_attack_range:
+		transitioned.emit(self, "attacking")
+		return true
+	return false
+
+
 func get_distance_to_player() -> float:
 	return player.global_position.distance_to(entity.global_position)
 

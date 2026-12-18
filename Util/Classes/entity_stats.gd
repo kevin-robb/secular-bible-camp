@@ -51,9 +51,11 @@ static var _validated_log_keys: Dictionary[String, bool] = { }
 ## walk_right, stunned (if can_move; stunned only if stunnable)
 ## interact, interact_done (if interactible with DROP_LOOT; only interact for DROP_LOOT_AND_DISAPPEAR)
 ## talking (if interactible with TALK)
-## Optional animations (used if present):
+## attack (if can_move and has_melee_attack)
+## Optional animations (used if present; any left with no frames are removed at load):
 ## walk_left, walk_up, walk_down, run_right, run_left, run_up, run_down,
-## idle_right, idle_left, idle_up, idle_down
+## idle_right, idle_left, idle_up, idle_down,
+## start_preparing_attack, preparing_attack (melee; see the Melee Attack group)
 ## [b]Editor:[/b] creating a New SpriteFrames here fills it with empty required animations (with the
 ## correct loop modes), so you only need to add the frames. If you change the settings later, press
 ## "Add Missing Animations" to add any that became required.
@@ -131,6 +133,33 @@ var size_in_tiles: Vector2i:
 ## Multiplier applied to damage if it crits
 @export_range(0.0, 10.0, 0.5) var crit_damage_mult: float = 2.0
 
+@export_group("Melee Attack")
+## Whether this entity attacks with a melee weapon. If set (and the entity can_move, chases the player,
+## and is hostile), Chase switches to the Attacking state once the player is within melee_attack_range.
+## A melee entity with player_response CHASE is always hostile, even without do_contact_damage.
+## Animations: "attack" (required, oneshot), "preparing_attack" (loops during wind-up and cooldown;
+## removed at load if left empty, and "idle" is used instead), and the optional "start_preparing_attack"
+## (oneshot, played on entering the Attacking state).
+@export var has_melee_attack: bool = false
+## Distance to the player at which the entity stops chasing and starts attacking.
+## The player counts as having left once farther than this * MELEE_LEAVE_RANGE_MULT.
+@export_range(0.0, 100.0, 1.0, "or_greater") var melee_attack_range: float = 20.0
+## Seconds spent in "preparing_attack" before the first attack (after "start_preparing_attack")
+@export_range(0.0, 5.0, 0.05, "or_greater") var melee_attack_windup_time: float = 0.3
+## Seconds spent in "preparing_attack" between attacks while the player stays in range
+@export_range(0.0, 10.0, 0.05, "or_greater") var melee_attack_cooldown: float = 1.0
+## Damage dealt to the player by a melee hit (crit_chance / crit_damage_mult also apply)
+@export_range(0.0, 100.0, 1.0, "or_greater") var melee_attack_damage: float = 2.0
+## Knockback dealt to the player by a melee hit
+@export_range(0.0, 200.0, 10.0, "or_greater") var melee_attack_knockback: float = 30.0
+## Area that hurts the player while the attack is active, drawn for the entity facing the way its
+## sprite sheet faces (it's mirrored automatically when the entity turns around)
+@export var melee_attack_area: Shape2D
+@export var melee_attack_area_position: Vector2 = Vector2.ZERO
+## Frames of the "attack" animation (first, last; 0-based) during which melee_attack_area is
+## active. A last frame of -1 means the end of the animation. The player can be hit once per attack.
+@export var melee_attack_active_frames: Vector2i = Vector2i(0, -1)
+
 @export_group("Behavior")
 ## Whether this entity moves and uses AI movement states (wander, chase, stun)
 @export var can_move: bool = false
@@ -204,6 +233,15 @@ var wander_speed: float
 const TEMPLATE_ANIM_FPS: float = 5.0
 ## Animations whose loop mode can be either (validation and add_missing_animations() leave it alone)
 const LOOP_MODE_FLEXIBLE: Array[String] = ["interact_done"]
+## Optional animations: loop mode they must have if present. Ones that are left with no frames are
+## removed at load (see setup()), so the game falls back to its default (e.g. "idle").
+const OPTIONAL_ANIMATIONS: Dictionary[String, bool] = {
+	"start_preparing_attack": false,
+	"preparing_attack": true,
+}
+## How much farther than melee_attack_range the player must get to count as having left the range
+## (a margin so the entity doesn't flip between Chase and Attacking at the edge)
+const MELEE_LEAVE_RANGE_MULT: float = 1.25
 
 
 ## Animations this entity's settings require, mapped to their loop mode
@@ -216,6 +254,8 @@ func get_required_animations() -> Dictionary[String, bool]:
 		anims["walk_right"] = true # mirrored for left unless walk_left exists
 		if stunnable:
 			anims["stunned"] = true
+	if can_move and has_melee_attack:
+		anims["attack"] = false # must finish to end the attack
 	if interactible:
 		match interact_behavior:
 			INTERACT_BEHAVIOR.DROP_LOOT:
@@ -225,6 +265,15 @@ func get_required_animations() -> Dictionary[String, bool]:
 				anims["interact"] = false
 			INTERACT_BEHAVIOR.TALK:
 				anims["talking"] = true
+	return anims
+
+
+## Animations "Add Missing Animations" adds: the required ones, plus optional ones that are useful to
+## have a slot for (they're removed at load if left empty). Maps name to loop mode.
+func get_template_animations() -> Dictionary[String, bool]:
+	var anims: Dictionary[String, bool] = get_required_animations()
+	if can_move and has_melee_attack:
+		anims["preparing_attack"] = OPTIONAL_ANIMATIONS["preparing_attack"]
 	return anims
 
 
@@ -250,6 +299,20 @@ func _validate_animations() -> void:
 	var required: Dictionary[String, bool] = get_required_animations()
 	for anim: String in required:
 		_require_anim(anim, required[anim])
+	for anim: String in OPTIONAL_ANIMATIONS:
+		if sprite_frames.has_animation(anim) and sprite_frames.get_animation_loop(anim) != OPTIONAL_ANIMATIONS[anim]:
+			Console.print_error("%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(not OPTIONAL_ANIMATIONS[anim])])
+
+
+## Remove optional animations that were left with no frames, so the game falls back to its default
+## for them. Only done on per-instance copies at runtime (see setup()), never to the saved resource.
+func _remove_empty_optional_animations() -> void:
+	if not sprite_frames:
+		return
+	var required: Dictionary[String, bool] = get_required_animations()
+	for anim: StringName in sprite_frames.get_animation_names():
+		if not required.has(anim) and sprite_frames.get_frame_count(anim) == 0:
+			sprite_frames.remove_animation(anim)
 
 
 ## Whether a SpriteFrames is fresh/empty (no animations, or only Godot's empty "default")
@@ -269,7 +332,7 @@ func add_missing_animations() -> void:
 	if not sprite_frames:
 		sprite_frames = SpriteFrames.new()
 	var frames: SpriteFrames = sprite_frames
-	var required: Dictionary[String, bool] = get_required_animations()
+	var required: Dictionary[String, bool] = get_template_animations()
 	# a new SpriteFrames starts with an empty "default" animation; reuse it as "idle"
 	if not frames.has_animation("idle") and frames.has_animation("default") and frames.get_frame_count("default") == 0:
 		frames.rename_animation("default", "idle")
@@ -300,6 +363,7 @@ func setup() -> void:
 	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)
 	if atlas_texture_variants and not atlas_texture_variants.is_empty():
 		swap_textures(atlas_texture_variants.pick_random())
+	_remove_empty_optional_animations()
 	if not _validated_log_keys.has(log_key):
 		_validated_log_keys[log_key] = true
 		_validate_animations()

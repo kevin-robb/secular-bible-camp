@@ -29,6 +29,9 @@ extends CharacterBody2D
 @onready var hurtbox: Hurtbox = $Hurtbox
 ## Collision area *for the player to take damage*
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
+## Hurts the player during melee attacks (see EntityStats.melee_attack_area and the Attacking state)
+@onready var melee_hurtbox: Hurtbox = $MeleeHurtbox
+@onready var melee_hurtbox_collision: CollisionShape2D = $MeleeHurtbox/CollisionShape2D
 @onready var entity_animation: EntityAnimation = $EntityAnimation
 @onready var state_machine: EntityStateMachine = $EntityStateMachine
 
@@ -37,6 +40,8 @@ var alive: bool = true
 var stunned: bool = false
 var aggro: bool = false
 var talking: bool = false
+## Set while in the Attacking state, which then controls the sprite instead of EntityAnimation
+var attacking: bool = false
 var current_speed: float = 0.0
 
 ## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
@@ -112,6 +117,9 @@ func update_from_stats() -> void:
 	if is_instance_valid(hurtbox_collision):
 		hurtbox_collision.shape = stats.hurtbox_area
 		hurtbox_collision.position = stats.hurtbox_area_position
+	if is_instance_valid(melee_hurtbox_collision):
+		melee_hurtbox_collision.shape = stats.melee_attack_area
+		melee_hurtbox_collision.position = stats.melee_attack_area_position
 	if is_instance_valid(animated_sprite_2d):
 		animated_sprite_2d.position = stats.sprite_frames_position
 
@@ -133,6 +141,8 @@ func update_stats_from_editor() -> void:
 		stats.interaction_area_position = interaction_area_collision.position
 	if is_instance_valid(hurtbox_collision):
 		stats.hurtbox_area_position = hurtbox_collision.position
+	if is_instance_valid(melee_hurtbox_collision):
+		stats.melee_attack_area_position = melee_hurtbox_collision.position
 
 
 func _process(_delta: float) -> void:
@@ -179,7 +189,11 @@ func setup_from_stats() -> void:
 	if stats.respond_aggro_group != "None":
 		add_to_group(stats.respond_aggro_group)
 
-	aggro = stats.can_move and stats.do_contact_damage and stats.player_response == EntityStats.PLAYER_RESPONSE.CHASE
+	aggro = stats.can_move and (stats.do_contact_damage or stats.has_melee_attack) and stats.player_response == EntityStats.PLAYER_RESPONSE.CHASE
+	if aggro and stats.has_melee_attack:
+		stats.follow_radius = 0.0 # keep closing in until within melee range
+		if is_instance_valid(health_bar):
+			health_bar.self_modulate = Color(1.0, 0.0, 0.0)
 
 	if stats.interactible:
 		interaction_area.interact = Callable(self, "_on_interact")
@@ -205,6 +219,13 @@ func setup_from_stats() -> void:
 		hurtbox.disabled = true
 	else:
 		hurtbox.queue_free()
+
+	if stats.can_move and stats.has_melee_attack and stats.melee_attack_area:
+		melee_hurtbox.damage_override = stats.melee_attack_damage
+		melee_hurtbox.knockback_override = stats.melee_attack_knockback
+		set_melee_hurtbox_active(false)
+	elif is_instance_valid(melee_hurtbox):
+		melee_hurtbox.queue_free()
 
 	if not stats.can_move:
 		if is_instance_valid(entity_animation):
@@ -246,6 +267,19 @@ func _restore_interacted_state() -> void:
 		animated_sprite_2d.play("interact_done")
 
 
+## Turn the melee attack area on/off (no-op if this entity has no melee attack)
+func set_melee_hurtbox_active(active: bool) -> void:
+	if is_instance_valid(melee_hurtbox_collision) and not melee_hurtbox.is_queued_for_deletion():
+		melee_hurtbox_collision.set_deferred("disabled", not active)
+
+
+## Mirror the melee attack area horizontally (it's drawn for the unflipped sprite)
+func set_melee_hurtbox_mirrored(mirrored: bool) -> void:
+	if is_instance_valid(melee_hurtbox_collision):
+		var pos: Vector2 = stats.melee_attack_area_position
+		melee_hurtbox_collision.position = Vector2(-pos.x if mirrored else pos.x, pos.y)
+
+
 ## Make this entity aggressive to the player, unless it is too far away from the originally damaged aggressor
 func enable_aggro(aggressor_position: Vector2) -> void:
 	if aggro or global_position.distance_to(aggressor_position) > stats.aggro_radius:
@@ -284,6 +318,7 @@ func on_death() -> void:
 	alive = false
 	if is_instance_valid(hurtbox):
 		hurtbox.disabled = true
+	set_melee_hurtbox_active(false)
 	if is_instance_valid(hitbox):
 		hitbox.set_deferred("disabled", true)
 	if is_instance_valid(hitbox_collision):
