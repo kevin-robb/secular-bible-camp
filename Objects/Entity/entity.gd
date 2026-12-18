@@ -94,6 +94,8 @@ func update_from_stats() -> void:
 		return
 	if is_instance_valid(animated_sprite_2d) and stats.sprite_frames:
 		animated_sprite_2d.sprite_frames = stats.sprite_frames
+		if stats.sprite_frames.has_animation("idle"):
+			animated_sprite_2d.animation = &"idle" # editor preview (base scene has no frames of its own)
 	if is_instance_valid(floor_collision):
 		floor_collision.shape = stats.floor_collision_area
 		floor_collision.position = stats.floor_collision_area_position
@@ -148,6 +150,8 @@ func setup_from_stats() -> void:
 
 	if stats.sprite_frames:
 		animated_sprite_2d.sprite_frames = stats.sprite_frames.duplicate(true)
+		if animated_sprite_2d.sprite_frames.has_animation("idle"):
+			animated_sprite_2d.play("idle")
 	animated_sprite_2d.modulate = Color("ffffff")
 	animated_sprite_2d.rotation = 0.0
 

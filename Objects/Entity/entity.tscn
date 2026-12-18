@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="3_hurtbox"]
 [ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="4_shader"]
 [ext_resource type="Script" uid="uid://06rx7xxapo4o" path="res://Util/Components/entity_animation.gd" id="6_anim"]
-[ext_resource type="SpriteFrames" uid="uid://dcociw4yjcued" path="res://Resources/SpriteFrames/cow.tres" id="6_gqkcs"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="7_hbar"]
 [ext_resource type="Script" uid="uid://ceqihdb370cg3" path="res://Util/Components/health.gd" id="8_health"]
 [ext_resource type="Script" uid="uid://cb58rb6xuq0h5" path="res://Objects/Entity/entity_state_machine.gd" id="9_sm"]
@@ -64,8 +63,6 @@ shape = SubResource("CapsuleShape2D_floor")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466200788]
 material = ExtResource("4_shader")
-sprite_frames = ExtResource("6_gqkcs")
-animation = &"idle"
 
 [node name="EntityAnimation" type="Node" parent="." unique_id=499008813 node_paths=PackedStringArray("animated_sprite_2d")]
 script = ExtResource("6_anim")

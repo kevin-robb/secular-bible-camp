@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://y64yuufautik" path="res://Resources/LootTables/upgrades_loot_table.tres" id="1_6q44b"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="2_5xwok"]
-[ext_resource type="SpriteFrames" uid="uid://d1gqjlonqb7q6" path="res://Resources/SpriteFrames/chest_front.tres" id="3_eqg60"]
+[ext_resource type="Texture2D" uid="uid://dkai14l67i31q" path="res://Assets/SproutLands/sprites_premium_pack/tilesets/building_parts/chest.png" id="3_b675o"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6q44b"]
 radius = 4.00001
@@ -15,10 +15,86 @@ height = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_eqg60"]
 radius = 17.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_30hun"]
+atlas = ExtResource("3_b675o")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afj5n"]
+atlas = ExtResource("3_b675o")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yt15"]
+atlas = ExtResource("3_b675o")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ywd"]
+atlas = ExtResource("3_b675o")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_two2g"]
+atlas = ExtResource("3_b675o")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ahvxa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30hun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afj5n")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yt15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ywd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yt15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ywd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_two2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30hun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afj5n")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30hun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afj5n")
+}],
+"loop": true,
+"name": &"interact_done",
+"speed": 1.0
+}]
+
 [resource]
 script = ExtResource("2_5xwok")
 category = 3
-sprite_frames = ExtResource("3_eqg60")
+sprite_frames = SubResource("SpriteFrames_ahvxa")
 sprite_frames_position = Vector2(0, -5)
 flip_sprite_randomly = true
 blocks_player = true
