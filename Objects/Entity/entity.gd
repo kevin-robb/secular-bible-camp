@@ -267,17 +267,44 @@ func _restore_interacted_state() -> void:
 		animated_sprite_2d.play("interact_done")
 
 
-## Turn the melee attack area on/off (no-op if this entity has no melee attack)
-func set_melee_hurtbox_active(active: bool) -> void:
+## Turn the melee attack area on/off (no-op if this entity has no melee attack).
+## follow_up: this is a later hit of the same swing, so it ignores the player's invincibility.
+func set_melee_hurtbox_active(active: bool, follow_up: bool = false) -> void:
 	if is_instance_valid(melee_hurtbox_collision) and not melee_hurtbox.is_queued_for_deletion():
+		melee_hurtbox.ignores_invincibility = follow_up
 		melee_hurtbox_collision.set_deferred("disabled", not active)
 
 
 ## Mirror the melee attack area horizontally (it's drawn for the unflipped sprite)
 func set_melee_hurtbox_mirrored(mirrored: bool) -> void:
 	if is_instance_valid(melee_hurtbox_collision):
-		var pos: Vector2 = stats.melee_attack_area_position
-		melee_hurtbox_collision.position = Vector2(-pos.x if mirrored else pos.x, pos.y)
+		melee_hurtbox_collision.position = _melee_area_offset(mirrored)
+
+
+## Whether the melee area must be mirrored to face a point (it's drawn for the unflipped sprite)
+func melee_mirrored_toward(target: Vector2) -> bool:
+	var default_facing_left: bool = entity_animation.default_facing_left if is_instance_valid(entity_animation) else false
+	return (target.x < global_position.x) != default_facing_left
+
+
+## Whether the melee area (facing the target) would cover the target shape from where this entity is now
+func melee_area_overlaps(target: CollisionShape2D) -> bool:
+	if not stats.melee_attack_area or not is_instance_valid(target) or not target.shape:
+		return false
+	var mirrored: bool = melee_mirrored_toward(target.global_position)
+	var area_xform := Transform2D(0.0, global_position + _melee_area_offset(mirrored))
+	return stats.melee_attack_area.collide(area_xform, target.shape, target.global_transform)
+
+
+## Where this entity could stand so its melee area is centered on a target point:
+## [spot to attack it unmirrored, spot to attack it mirrored] (e.g. one on each side of the player)
+func get_melee_attack_spots(target: Vector2) -> Array[Vector2]:
+	return [target - _melee_area_offset(false), target - _melee_area_offset(true)]
+
+
+func _melee_area_offset(mirrored: bool) -> Vector2:
+	var pos: Vector2 = stats.melee_attack_area_position
+	return Vector2(-pos.x if mirrored else pos.x, pos.y)
 
 
 ## Make this entity aggressive to the player, unless it is too far away from the originally damaged aggressor

@@ -45,17 +45,23 @@ func physics_process_state(delta: float) -> void:
 	if entity.current_speed >= 0 and try_melee_attack(distance_to_player):
 		return
 
+	# melee attackers that only reach one way head for a spot where their attack covers the player
+	var goal: Vector2 = player.global_position
+	if can_melee() and entity.stats.melee_attack_targeting == EntityStats.MELEE_TARGETING.OVERLAP:
+		goal = get_melee_attack_spot()
+	var distance_to_goal: float = entity.global_position.distance_to(goal)
+
 	if !direction or entity.current_speed >= 0:
-		var target_pos: Vector2 = player.global_position
+		var target_pos: Vector2 = goal
 		_recalc_timer -= delta
 		if _recalc_timer <= 0.0:
 			_recalc_timer = PATH_RECALC_INTERVAL
 			var world_grid: WorldGrid = get_world_grid()
 			if world_grid:
-				_path = world_grid.get_path_world(entity.global_position, player.global_position)
+				_path = world_grid.get_path_world(entity.global_position, goal)
 				_path_index = 1 if _path.size() > 1 else 0
 
-		if not _path.is_empty() and distance_to_player > 20.0:
+		if not _path.is_empty() and distance_to_goal > 20.0:
 			while _path_index < _path.size() - 1 and entity.global_position.distance_to(_path[_path_index]) <= WAYPOINT_REACHED_DIST:
 				_path_index += 1
 			if _path_index < _path.size() - 1:
@@ -78,5 +84,10 @@ func physics_process_state(delta: float) -> void:
 
 	if distance_to_player <= entity.stats.follow_radius:
 		entity.velocity = Vector2.ZERO
+	# slow down on arrival so it doesn't overshoot the attack spot
+	if goal != player.global_position and entity.current_speed > 0.0:
+		var max_speed: float = distance_to_goal / maxf(delta, 0.0001)
+		if entity.velocity.length() > max_speed:
+			entity.velocity = entity.velocity.limit_length(max_speed)
 
 	entity.move_and_slide()

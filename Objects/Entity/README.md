@@ -113,14 +113,24 @@ For an enemy that swings a weapon (e.g. `ball_and_chain_bot`), set `has_melee_at
 `can_move` and `player_response` = CHASE; that combination makes it hostile even without
 `do_contact_damage`). Then:
 
-1. Chase until within `melee_attack_range` → enter the **Attacking** state.
+1. Chase until in position (`melee_attack_targeting`), then enter the **Attacking** state:
+   - **OVERLAP** (default): chase to the nearer of the two spots beside the player where
+     `melee_attack_area` (facing the player) covers the player's hitbox, and attack once it does.
+     Use this for attacks that only reach one way, like a side swing.
+   - **DISTANCE**: attack once within `melee_attack_range`, from any direction (for attacks that
+     reach all around).
 2. `start_preparing_attack` once (if present) → `preparing_attack` for `melee_attack_windup_time`.
-3. `attack`: `melee_attack_area` is active during `melee_attack_active_frames` (first, last
-   frame; last = -1 means the end), hitting the player at most once for `melee_attack_damage` /
-   `melee_attack_knockback`.
+3. `attack`: `melee_attack_area` is active during each hit window in `melee_attack_active_frames`,
+   given as (first, last) frame pairs, 0-based, where last = -1 means the end of the animation.
+   Each window can hit the player once, for `melee_attack_damage` / `melee_attack_knockback`.
+   For example, `[(0, 0), (4, 4)]` is a double hit on frames 0 and 4, and `[(0, 1), (4, 5)]` is two
+   hits lasting 2 frames each. Later hits in a swing ignore the invincibility the player got from
+   earlier ones.
 4. If the player is still in range: `preparing_attack` for `melee_attack_cooldown`, then attack
    again. If not: back to Chase. A swing always finishes; the start and preparing animations are
-   interrupted as soon as the player leaves (beyond `melee_attack_range` × 1.25).
+   interrupted as soon as the player leaves. For OVERLAP, "leaves" means no longer covered by the
+   area and more than `melee_reposition_distance` from the attack spot; for DISTANCE, beyond
+   `melee_attack_range` × 1.25.
 
 Getting hit still stuns it (if `stunnable`), which cancels the attack. `do_contact_damage` works
 independently, so an enemy can have both.

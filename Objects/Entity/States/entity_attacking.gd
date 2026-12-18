@@ -2,7 +2,7 @@ extends EntityState
 ## Melee attack loop, entered from Chase once a hostile entity with EntityStats.has_melee_attack gets
 ## within melee_attack_range of the player:
 ##   "start_preparing_attack" (optional, once) -> "preparing_attack" for melee_attack_windup_time
-##   -> "attack" (melee_attack_area active during melee_attack_active_frames)
+##   -> "attack" (melee_attack_area active during each hit window in melee_attack_active_frames)
 ##   -> player still in range: "preparing_attack" for melee_attack_cooldown, then attack again
 ##   -> player left: back to Chase (the "attack" animation always finishes first; the start and
 ##      preparing phases are interrupted as soon as the player leaves)
@@ -15,8 +15,10 @@ var phase: Phase = Phase.START
 ## Time left in the PREPARING phase (wind-up or cooldown)
 var _prepare_time_left: float = 0.0
 var _sprite: AnimatedSprite2D
-## Whether the entity faces left (mirrored relative to its sprite sheet's facing)
-var _facing_left: bool = false
+## Index into melee_attack_active_frames of the hit window the current frame is in (-1 = none)
+var _active_window: int = -1
+## Hit windows started so far in this swing (later ones ignore the player's invincibility)
+var _windows_started: int = 0
 
 
 func enter() -> void:
@@ -74,6 +76,8 @@ func _start_preparing(duration: float) -> void:
 
 func _start_attack() -> void:
 	phase = Phase.ATTACKING
+	_active_window = -1
+	_windows_started = 0
 	_face_player()
 	_sprite.play("attack")
 	_on_frame_changed()
@@ -93,24 +97,56 @@ func _on_animation_finished() -> void:
 				transitioned.emit(self, "chase")
 
 
-## Turn melee_attack_area on only during melee_attack_active_frames of "attack"
+## Turn melee_attack_area on only during the hit windows of "attack"
 func _on_frame_changed() -> void:
 	if phase != Phase.ATTACKING or not entity.alive or _sprite.animation != &"attack":
 		return
-	var frames: Vector2i = entity.stats.melee_attack_active_frames
-	var last: int = frames.y if frames.y >= 0 else _sprite.sprite_frames.get_frame_count("attack") - 1
-	entity.set_melee_hurtbox_active(_sprite.frame >= frames.x and _sprite.frame <= last)
+	var window: int = _window_at(_sprite.frame)
+	if window == _active_window:
+		return
+	_active_window = window
+	# off first, even between back-to-back windows, so a player already inside the area gets hit again
+	entity.set_melee_hurtbox_active(false)
+	if window >= 0:
+		_enable_window(window, _windows_started > 0)
+		_windows_started += 1
+
+
+## Turn the area back on for a hit window after the physics server has seen it turned off
+func _enable_window(window: int, follow_up: bool) -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if phase == Phase.ATTACKING and _active_window == window and entity.alive:
+		entity.set_melee_hurtbox_active(true, follow_up)
+
+
+## Index of the hit window containing an "attack" frame, or -1
+func _window_at(frame: int) -> int:
+	var windows: Array[Vector2i] = entity.stats.melee_attack_active_frames
+	var last_frame: int = _sprite.sprite_frames.get_frame_count("attack") - 1
+	for i in windows.size():
+		var last: int = windows[i].y if windows[i].y >= 0 else last_frame
+		if frame >= windows[i].x and frame <= last:
+			return i
+	return -1
 
 
 func _player_in_range() -> bool:
-	return get_distance_to_player() <= entity.stats.melee_attack_range * EntityStats.MELEE_LEAVE_RANGE_MULT
+	if entity.stats.melee_attack_targeting == EntityStats.MELEE_TARGETING.DISTANCE:
+		return get_distance_to_player() <= entity.stats.melee_attack_range * EntityStats.MELEE_LEAVE_RANGE_MULT
+	if entity.melee_area_overlaps(get_player_hit_shape()):
+		return true
+	# not covered from here; allow a little slack before giving up to reposition
+	var hit_shape: CollisionShape2D = get_player_hit_shape()
+	if not hit_shape:
+		return false
+	var spots: Array[Vector2] = entity.get_melee_attack_spots(hit_shape.global_position)
+	var spot: Vector2 = spots[1] if entity.melee_mirrored_toward(hit_shape.global_position) else spots[0]
+	return entity.global_position.distance_to(spot) <= entity.stats.melee_reposition_distance
 
 
 ## Turn the sprite (and the melee area) towards the player
 func _face_player() -> void:
-	var dx: float = player.global_position.x - entity.global_position.x
-	if absf(dx) > 1.0:
-		_facing_left = dx < 0.0
-	var default_facing_left: bool = entity.entity_animation.default_facing_left if is_instance_valid(entity.entity_animation) else false
-	_sprite.flip_h = _facing_left != default_facing_left
+	if absf(player.global_position.x - entity.global_position.x) > 1.0:
+		_sprite.flip_h = entity.melee_mirrored_toward(player.global_position)
 	entity.set_melee_hurtbox_mirrored(_sprite.flip_h) # area is drawn for the unflipped sprite

@@ -13,6 +13,12 @@ enum PLAYER_RESPONSE {
 	FLEE, # TODO implement flee
 }
 
+## How a melee entity decides it's in position to attack (see melee_attack_targeting)
+enum MELEE_TARGETING {
+	OVERLAP, # move to where the melee area covers the player
+	DISTANCE, # attack once within melee_attack_range, from any direction
+}
+
 ## Options for what happens when the player interacts with the entity
 enum INTERACT_BEHAVIOR {
 	NONE, # default, not interactible
@@ -135,30 +141,43 @@ var size_in_tiles: Vector2i:
 
 @export_group("Melee Attack")
 ## Whether this entity attacks with a melee weapon. If set (and the entity can_move, chases the player,
-## and is hostile), Chase switches to the Attacking state once the player is within melee_attack_range.
-## A melee entity with player_response CHASE is always hostile, even without do_contact_damage.
+## and is hostile), Chase switches to the Attacking state once it's in position (see
+## melee_attack_targeting). A melee entity with player_response CHASE is always hostile, even
+## without do_contact_damage.
 ## Animations: "attack" (required, oneshot), "preparing_attack" (loops during wind-up and cooldown;
 ## removed at load if left empty, and "idle" is used instead), and the optional "start_preparing_attack"
 ## (oneshot, played on entering the Attacking state).
 @export var has_melee_attack: bool = false
-## Distance to the player at which the entity stops chasing and starts attacking.
+## How the entity decides it's in position to attack:
+## OVERLAP: chase to a spot beside the player where melee_attack_area would cover the player's
+## hitbox, and attack once it does. Use this for attacks that only reach one way (e.g. a side swing).
+## DISTANCE: attack as soon as the player is within melee_attack_range, from any direction
+## (for attacks that reach all around the entity).
+@export var melee_attack_targeting: MELEE_TARGETING = MELEE_TARGETING.OVERLAP
+## DISTANCE targeting: distance to the player at which the entity stops chasing and starts attacking.
 ## The player counts as having left once farther than this * MELEE_LEAVE_RANGE_MULT.
 @export_range(0.0, 100.0, 1.0, "or_greater") var melee_attack_range: float = 20.0
+## OVERLAP targeting: once attacking, how far (px) the player can move from where they'd be hit before
+## the entity stops attacking (after finishing a swing) and repositions. Smaller = more accurate,
+## but more time spent repositioning instead of swinging.
+@export_range(0.0, 50.0, 1.0, "or_greater") var melee_reposition_distance: float = 6.0
 ## Seconds spent in "preparing_attack" before the first attack (after "start_preparing_attack")
 @export_range(0.0, 5.0, 0.05, "or_greater") var melee_attack_windup_time: float = 0.3
 ## Seconds spent in "preparing_attack" between attacks while the player stays in range
 @export_range(0.0, 10.0, 0.05, "or_greater") var melee_attack_cooldown: float = 1.0
-## Damage dealt to the player by a melee hit (crit_chance / crit_damage_mult also apply)
+## Damage dealt to the player by each melee hit (crit_chance / crit_damage_mult also apply)
 @export_range(0.0, 100.0, 1.0, "or_greater") var melee_attack_damage: float = 2.0
-## Knockback dealt to the player by a melee hit
+## Knockback dealt to the player by each melee hit
 @export_range(0.0, 200.0, 10.0, "or_greater") var melee_attack_knockback: float = 30.0
 ## Area that hurts the player while the attack is active, drawn for the entity facing the way its
 ## sprite sheet faces (it's mirrored automatically when the entity turns around)
 @export var melee_attack_area: Shape2D
 @export var melee_attack_area_position: Vector2 = Vector2.ZERO
-## Frames of the "attack" animation (first, last; 0-based) during which melee_attack_area is
-## active. A last frame of -1 means the end of the animation. The player can be hit once per attack.
-@export var melee_attack_active_frames: Vector2i = Vector2i(0, -1)
+## Hit windows of the "attack" animation: each is (first frame, last frame), 0-based, during which
+## melee_attack_area is active and can hit the player once. A last frame of -1 means the end of the
+## animation. E.g. a double hit on frames 0 and 4: [(0, 0), (4, 4)]; two hits lasting 2 frames each:
+## [(0, 1), (4, 5)]. Later hits in the same swing ignore the player's invincibility from earlier ones.
+@export var melee_attack_active_frames: Array[Vector2i] = [Vector2i(0, -1)]
 
 @export_group("Behavior")
 ## Whether this entity moves and uses AI movement states (wander, chase, stun)

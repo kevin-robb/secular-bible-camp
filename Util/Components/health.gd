@@ -85,7 +85,7 @@ func _on_health_gained(amount: int) -> void:
 
 ## Triggered by Hitbox when it is damaged
 func _on_hitbox_damaged(attack: Attack) -> void:
-	if !owner.alive or invincible:
+	if !owner.alive or (invincible and not attack.ignores_invincibility):
 		return
 
 	health -= attack.damage

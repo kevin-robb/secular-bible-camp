@@ -10,6 +10,9 @@ var is_critical: bool = false
 
 ## Whether this weapon (e.g., bullet) should break on applying the attack
 var weapon_breaks: bool = false
+## Whether this hit lands even during the target's invincibility (e.g. the second hit of an enemy's
+## double-hit melee swing, which would otherwise be blocked by the i-frames from the first)
+var ignores_invincibility: bool = false
 
 
 func roll_crit(crit_chance: float, crit_damage_mult: float) -> void:

@@ -13,6 +13,8 @@ var disabled: bool = false:
 ## hurtbox uses EntityStats.melee_attack_damage instead of its contact damage)
 var damage_override: float = -1.0
 var knockback_override: float = -1.0
+## Whether hits from this hurtbox ignore the target's invincibility (see Attack.ignores_invincibility)
+var ignores_invincibility: bool = false
 
 
 func _ready() -> void:
@@ -34,6 +36,7 @@ func on_area_entered(area: Area2D) -> void:
 			attack.damage = damage_override * (owner.stats.crit_damage_mult if attack.is_critical else 1.0)
 		if knockback_override >= 0.0:
 			attack.knockback = knockback_override
+		attack.ignores_invincibility = ignores_invincibility
 		if area.owner is Entity and owner is Bullet:
 			if area.owner.stats.category == EntityStats.CATEGORY.INDESTRUCTABLE:
 				attack.weapon_breaks = true
