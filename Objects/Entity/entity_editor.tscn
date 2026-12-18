@@ -18,9 +18,8 @@ height = 24.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmt5m"]
 height = 26.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_62sfk"]
-radius = 6.0
-height = 38.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ey0p"]
+size = Vector2(38, 8)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ey0p"]
 radius = 4.0
@@ -336,7 +335,7 @@ shape = SubResource("CapsuleShape2D_xmt5m")
 
 [node name="CollisionShape2D" parent="Scratch Entity/MeleeHurtbox" parent_id_path=PackedInt32Array(40828911, 451336916) index="0" unique_id=1346798189]
 position = Vector2(29, -5)
-shape = SubResource("CapsuleShape2D_62sfk")
+shape = SubResource("RectangleShape2D_7ey0p")
 
 [node name="FloorCollision" parent="Scratch Entity" index="3" unique_id=664045684]
 position = Vector2(0, -2)
@@ -346,7 +345,7 @@ shape = SubResource("CapsuleShape2D_7ey0p")
 material = SubResource("ShaderMaterial_otgwj")
 position = Vector2(-3, -10)
 sprite_frames = SubResource("SpriteFrames_vqoa8")
-animation = &"idle"
+animation = &"attack"
 
 [node name="CollisionShape2D" parent="Scratch Entity/InteractionArea" parent_id_path=PackedInt32Array(40828911, 1605713466) index="0" unique_id=379526630]
 shape = null

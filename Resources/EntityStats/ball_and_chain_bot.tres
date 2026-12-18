@@ -34,9 +34,8 @@ height = 24.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmt5m"]
 height = 26.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_62sfk"]
-radius = 6.0
-height = 38.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ey0p"]
+size = Vector2(38, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhao2"]
 atlas = ExtResource("5_gt5bu")
@@ -333,7 +332,7 @@ hurtbox_area_position = Vector2(0, -9)
 has_melee_attack = true
 melee_attack_range = 55.0
 melee_attack_damage = 3.0
-melee_attack_area = SubResource("CapsuleShape2D_62sfk")
+melee_attack_area = SubResource("RectangleShape2D_7ey0p")
 melee_attack_area_position = Vector2(29, -5)
 melee_attack_active_frames = Array[Vector2i]([Vector2i(0, 0), Vector2i(4, 4)])
 can_move = true

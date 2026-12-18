@@ -8,25 +8,29 @@ enum CATEGORY { BREAKABLE, INDESTRUCTABLE, TREE, CHEST }
 
 ## Options for how the entity will behave on seeing the player
 enum PLAYER_RESPONSE {
-	IGNORE,
-	CHASE, # may or may not be in a friendly way
-	FLEE, # TODO implement flee
+	IGNORE, ## no reaction
+	CHASE, ## follow around the player (may or may not be in a friendly way)
+	FLEE, ## TODO implement flee
 }
 
 ## How a melee entity decides it's in position to attack (see melee_attack_targeting)
 enum MELEE_TARGETING {
-	OVERLAP, # move to where the melee area covers the player
-	DISTANCE, # attack once within melee_attack_range, from any direction
+	## Chase to a spot beside the player where melee_attack_area would cover the player's
+	## hitbox, and attack once it does (for attacks that only reach one way, e.g. a side swing).
+	OVERLAP,
+	## Attack as soon as the player is within melee_attack_range, from any direction
+	## (for attacks that reach all around the entity).
+	DISTANCE,
 }
 
 ## Options for what happens when the player interacts with the entity
 enum INTERACT_BEHAVIOR {
-	NONE, # default, not interactible
-	DROP_LOOT, # drop loot from interact_loot_table
-	DROP_LOOT_AND_DISAPPEAR, # drop loot from interact_loot_table and then die
-	TALK, # start talking, requires dialog LINES
-	TRIGGER_LEVEL_TRANSITION, # set per level by LevelStats.transitions (not interactible without one)
-	OPEN_CRAFTING_MENU,
+	NONE, ## default, not interactible
+	DROP_LOOT, ## drop loot from interact_loot_table
+	DROP_LOOT_AND_DISAPPEAR, ## drop loot from interact_loot_table and then die
+	TALK, ## start talking, requires dialog LINES
+	TRIGGER_LEVEL_TRANSITION, ## [internal use] set per level by LevelStats.transitions (not interactible without one)
+	OPEN_CRAFTING_MENU, ## open the crafting menu, disable attacking
 }
 
 ## [DEV] Global ID of this entity: its Registry.EntityID (-1 if not registered). Set automatically
@@ -148,11 +152,7 @@ var size_in_tiles: Vector2i:
 ## removed at load if left empty, and "idle" is used instead), and the optional "start_preparing_attack"
 ## (oneshot, played on entering the Attacking state).
 @export var has_melee_attack: bool = false
-## How the entity decides it's in position to attack:
-## OVERLAP: chase to a spot beside the player where melee_attack_area would cover the player's
-## hitbox, and attack once it does. Use this for attacks that only reach one way (e.g. a side swing).
-## DISTANCE: attack as soon as the player is within melee_attack_range, from any direction
-## (for attacks that reach all around the entity).
+## How the entity decides it's in position to attack
 @export var melee_attack_targeting: MELEE_TARGETING = MELEE_TARGETING.OVERLAP
 ## DISTANCE targeting: distance to the player at which the entity stops chasing and starts attacking.
 ## The player counts as having left once farther than this * MELEE_LEAVE_RANGE_MULT.
