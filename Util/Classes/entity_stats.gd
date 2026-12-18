@@ -65,6 +65,7 @@ static var _validated_log_keys: Dictionary[String, bool] = { }
 			_autofill_blank_sprite_frames.call_deferred()
 ## [Editor] Add empty animations for any required ones missing from sprite_frames (creating it if
 ## unset) and fix their loop modes. Existing animations and frames are never removed.
+@warning_ignore("unused_private_class_variable")
 @export_tool_button("Add Missing Animations", "SpriteFrames") var _add_missing_animations_button: Callable = add_missing_animations
 ## Position offset of the AnimatedSprite2D to achieve the desired "center/origin" position;
 ## origin should be in lower middle of the entity
