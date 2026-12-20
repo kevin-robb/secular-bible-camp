@@ -14,13 +14,11 @@ extends Object
 ## values already saved with those IDs in scenes and resources.
 
 enum ItemID {
-	# Collectibles
 	EGG,
 	LOG,
 	ORANGE,
 	ROCK,
 	STICK,
-	# Upgrades
 	BULLET_DAMAGE_UP,
 	BULLET_PARTICLES,
 	BULLET_PIERCE_UP,
@@ -34,7 +32,6 @@ enum ItemID {
 	UNLOCK_AXE,
 	UNLOCK_HOE,
 	UNLOCK_WATERING_CAN,
-	# Collectibles
 	FLINT,
 }
 
@@ -61,12 +58,10 @@ const ITEM_PATHS: Dictionary[ItemID, String] = {
 }
 
 enum EntityID {
-	# Enemies / creatures
 	CHICKEN,
 	CHICKEN_BABY,
 	COW,
 	COW_BABY,
-	# World objects
 	TREE,
 	ORANGE_TREE,
 	SMALL_STUMP,

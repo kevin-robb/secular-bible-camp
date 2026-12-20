@@ -22,6 +22,10 @@ kanban-plugin: basic
 
 - [ ] [[Axe break fences]]
 
+- [ ] [[multiple attacks per enemy]] <br>within same animation or multiple animations, different hitbox shapes per
+
+- [ ] [[enemy ranged attacks]] <br>spawn projectiles for non-player
+
 - [ ] [[Blood moon]] <br>when angering the animals, should have a message show like "you shouldnt have done that" or "rip and tear" and tint the screen red
 
 - [ ] [[Board boat, drive around]]
