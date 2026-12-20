@@ -199,14 +199,14 @@ func _physics_process(_delta: float) -> void:
 				anim_direction = DIRECTION.RIGHT # default
 		if anim_direction == DIRECTION.RIGHT:
 			anim_name = "walk_right"
-			animated_sprite_2d.flip_h = default_facing_left
+			_set_mirrored(false)
 		if anim_direction == DIRECTION.LEFT:
 			if "walk_left" in anims:
 				anim_name = "walk_left"
-				animated_sprite_2d.flip_h = default_facing_left
+				_set_mirrored(false)
 			else:
 				anim_name = "walk_right" # use _right and mirror it
-				animated_sprite_2d.flip_h = not default_facing_left
+				_set_mirrored(true)
 				anim_direction = DIRECTION.RIGHT
 
 		# Advance walk to run if moving fast
@@ -231,3 +231,12 @@ func _physics_process(_delta: float) -> void:
 
 	animated_sprite_2d.speed_scale = anim_speed_scale
 	animated_sprite_2d.play(anim_name)
+
+
+## Mirror the sprite (or not) relative to its default facing. Entities also reflect the sprite's
+## offset so an off-center character turns in place.
+func _set_mirrored(mirrored: bool) -> void:
+	if entity is Entity:
+		entity.set_sprite_mirrored(mirrored)
+	else:
+		animated_sprite_2d.flip_h = mirrored != default_facing_left

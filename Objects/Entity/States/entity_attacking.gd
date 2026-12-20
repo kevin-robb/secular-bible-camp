@@ -148,5 +148,4 @@ func _player_in_range() -> bool:
 ## Turn the sprite (and the melee area) towards the player
 func _face_player() -> void:
 	if absf(player.global_position.x - entity.global_position.x) > 1.0:
-		_sprite.flip_h = entity.melee_mirrored_toward(player.global_position)
-	entity.set_melee_hurtbox_mirrored(_sprite.flip_h) # area is drawn for the unflipped sprite
+		entity.set_sprite_mirrored(entity.melee_mirrored_toward(player.global_position))

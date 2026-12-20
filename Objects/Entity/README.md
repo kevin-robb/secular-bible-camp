@@ -77,13 +77,13 @@ loop mode (once per entity type), so check the console after the first test.
 
 Each entity has four optional areas, each a `Shape2D` plus a position offset in the stats:
 
-| Stats field            | Node in entity.tscn                | Purpose                                                                                           | Needed when                          |
-|------------------------|------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------------------|
-| `floor_collision_area` | `FloorCollision`                   | physics body; keep it to the **footprint at the base** so the player can walk behind the top half | `has_collision`                      |
-| `hitbox_area`          | `Hitbox/CollisionShape2D`          | where the player's attacks can **hit this entity**                                                | `breakable` (or should take hits)    |
-| `hurtbox_area`         | `Hurtbox/CollisionShape2D`         | touching it **hurts the player**                                                                  | `do_contact_damage` / `aggro_on_hit` |
-| `interaction_area`     | `InteractionArea/CollisionShape2D` | standing in it shows the interact prompt                                                          | `interactible`                       |
-| `melee_attack_area`    | `MeleeHurtbox/CollisionShape2D`    | hurts the player during the active frames of `attack`; draw it for the **unflipped** sprite (it's mirrored when the entity faces the other way) | `has_melee_attack` |
+| Stats field            | Node in entity.tscn                | Purpose                                                                                                                                         | Needed when                          |
+|------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| `floor_collision_area` | `FloorCollision`                   | physics body; keep it to the **footprint at the base** so the player can walk behind the top half                                               | `has_collision`                      |
+| `hitbox_area`          | `Hitbox/CollisionShape2D`          | where the player's attacks can **hit this entity**                                                                                              | `breakable` (or should take hits)    |
+| `hurtbox_area`         | `Hurtbox/CollisionShape2D`         | touching it **hurts the player**                                                                                                                | `do_contact_damage` / `aggro_on_hit` |
+| `interaction_area`     | `InteractionArea/CollisionShape2D` | standing in it shows the interact prompt                                                                                                        | `interactible`                       |
+| `melee_attack_area`    | `MeleeHurtbox/CollisionShape2D`    | hurts the player during the active frames of `attack`; draw it for the **unflipped** sprite (it's mirrored when the entity faces the other way) | `has_melee_attack`                   |
 
 The entity's origin (0, 0) should be at the **bottom-middle** (its "feet"), because that's what
 y-sorting and world placement use.
@@ -95,8 +95,10 @@ y-sorting and world placement use.
    instance's `stats` to your new resource. The sprite and shapes appear. Then Right-click the Entity and select
    **Editable Children** so its child nodes can be selected.
 3. Drag the nodes and shape handles in the 2D view:
-   - select **AnimatedSprite2D** and move it until the feet sit on the origin (→ `sprite_frames_position`)
-   - select each **CollisionShape2D** and move/resize it (→ `*_area_position` and the shape's size)
+   - select **AnimatedSprite2D** and move it so the entity is centered and the feet sit on the origin.
+   - select each **CollisionShape2D** and move/resize it.
+   - to edit the Melee attack shapes, you can first select **AnimatedSprite2D** and change the displayed
+     animation & frame to make it easier to line up the attack hurtbox
 
    Positions are copied into the stats continuously, and since the shapes are the stats' own
    resources, resizing edits them directly.

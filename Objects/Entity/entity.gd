@@ -42,6 +42,8 @@ var aggro: bool = false
 var talking: bool = false
 ## Set while in the Attacking state, which then controls the sprite instead of EntityAnimation
 var attacking: bool = false
+## Whether the sprite is mirrored from the way it faces in the editor (see set_sprite_mirrored)
+var sprite_mirrored: bool = false
 var current_speed: float = 0.0
 
 ## Offset to apply to the death animation sprite, if applicable; copied outside of stats to allow modification
@@ -170,7 +172,7 @@ func setup_from_stats() -> void:
 	animated_sprite_2d.rotation = 0.0
 
 	if not stats.can_move and stats.flip_sprite_randomly and randf() < 0.5:
-		animated_sprite_2d.flip_h = true
+		set_sprite_mirrored(true)
 		animated_sprite_2d.offset.x *= -1
 		death_anim_offset.x *= -1
 
@@ -273,6 +275,21 @@ func set_melee_hurtbox_active(active: bool, follow_up: bool = false) -> void:
 	if is_instance_valid(melee_hurtbox_collision) and not melee_hurtbox.is_queued_for_deletion():
 		melee_hurtbox.ignores_invincibility = follow_up
 		melee_hurtbox_collision.set_deferred("disabled", not active)
+
+
+## Face the sprite the opposite way from how it was set up in the editor (or back again).
+## The x offsets of the sprite (stats.sprite_frames_position) and the melee area are reflected about
+## the entity's origin, so a character drawn off-center in its frames stays in place when it turns.
+func set_sprite_mirrored(mirrored: bool) -> void:
+	sprite_mirrored = mirrored
+	if not is_instance_valid(animated_sprite_2d):
+		return
+	var default_facing_left: bool = entity_animation.default_facing_left if is_instance_valid(entity_animation) else false
+	animated_sprite_2d.flip_h = mirrored != default_facing_left
+	if stats:
+		var x: float = stats.sprite_frames_position.x
+		animated_sprite_2d.position.x = -x if mirrored else x
+	set_melee_hurtbox_mirrored(mirrored)
 
 
 ## Mirror the melee attack area horizontally (it's drawn for the unflipped sprite)
