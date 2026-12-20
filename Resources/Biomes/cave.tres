@@ -15,5 +15,6 @@ objects = Dictionary[int, float]({
 10: 0.003
 })
 enemies = Dictionary[int, float]({
-17: 0.001
+17: 0.001,
+18: 0.001
 })
