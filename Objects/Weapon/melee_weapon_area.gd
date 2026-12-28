@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 
 ## Callback from hurtbox when hitting an enemy
 func on_enemy_hit(_attack: Attack) -> void:
-	HitPause.slow_down_timer(0.75, 0.05)
+	HitPause.slow_down_timer(DevSettings.current.hit_pause_speed, DevSettings.current.hit_pause_time)
 
 ## Signal emitted when we've reached end of life and are about to be deleted
 signal expired()

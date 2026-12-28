@@ -6,9 +6,6 @@ extends MarginContainer
 @onready var label: Label = $MarginContainer/Label
 var auto_hide_timer: Timer
 
-## Maximum text box width [px], additional text adds a new row
-const MAX_WIDTH: int = 256
-
 ## Current text to display
 var text_to_display: String
 ## Sprite texture to display
@@ -23,7 +20,7 @@ func init(text: String, sprite: Texture2D, pos: Vector2) -> void:
 	upgrade_image = sprite
 	global_position = pos
 	# Make popup duration longer the more text there is to read
-	fade_time = len(text) / 30.0
+	fade_time = len(text) / DevSettings.current.popup_reading_speed
 
 
 ## Called when entering node tree; setup and trigger the popup
@@ -36,7 +33,7 @@ func _ready() -> void:
 
 	margin_container["theme_override_constants/margin_bottom"] = 8
 	await resized
-	var max_width: int = UIStyle.scaled_text_width(MAX_WIDTH)
+	var max_width: int = UIStyle.scaled_text_width(DevSettings.current.dialog_max_width)
 	custom_minimum_size.x = min(size.x, max_width)
 	if size.x > max_width:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -71,6 +68,6 @@ func _on_message_auto_hide() -> void:
 		auto_hide_timer.queue_free()
 	# fade it out; queue_free this node on finish
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 1.0).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 0.0, DevSettings.current.popup_fade_time).set_ease(Tween.EASE_OUT)
 	tween.play()
 	tween.finished.connect(queue_free)

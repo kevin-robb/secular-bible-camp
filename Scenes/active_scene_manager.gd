@@ -32,13 +32,15 @@ var can_pause: bool = false
 
 
 func _ready() -> void:
-	var dev_skip_menu: bool = GlobalSettings.DEVELOPER_MODE and GlobalSettings.DEV_SKIP_MAIN_MENU
+	var dev_skip_menu: bool = GlobalSettings.DEVELOPER_MODE and DevSettings.current.skip_main_menu
 	assert(initial_menu, "Must set initial menu")
 	for c: MenuBase in menus.get_children():
 		assert(c is MenuBase)
 		c.toggle_visible(c == initial_menu && !dev_skip_menu)
 	if !dev_skip_menu:
 		_toggle_pause(true, false) # start paused, but don't show pause menu
+	_update_fade_time()
+	DevSettings.current.changed.connect(_update_fade_time)
 	switch_active_scene.connect(_switch_menu_scene)
 	set_game_paused.connect(_toggle_pause)
 	start_game.connect(_start_game)
@@ -53,8 +55,12 @@ func _ready() -> void:
 	Console.add_command("weather", TimeManager.console_set_weather, ["weather"], 0, "Set the weather (clear or rain)")
 
 
+func _update_fade_time() -> void:
+	level_transition_anim_player.speed_scale = 1.0 / DevSettings.current.level_fade_time # the animation takes 1 s
+
+
 func _input(event: InputEvent) -> void:
-	if DisplayManager.console_is_open:
+	if DisplayManager.console_is_open or DisplayManager.is_typing:
 		return
 	if event.is_action_pressed("pause") and can_pause:
 		set_game_paused.emit(not game_paused)

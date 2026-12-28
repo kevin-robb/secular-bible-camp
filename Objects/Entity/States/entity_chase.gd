@@ -1,6 +1,5 @@
 extends EntityState
 
-const PATH_RECALC_INTERVAL: float = 0.2
 const WAYPOINT_REACHED_DIST: float = 6.0
 
 var direction: Vector2
@@ -55,7 +54,7 @@ func physics_process_state(delta: float) -> void:
 		var target_pos: Vector2 = goal
 		_recalc_timer -= delta
 		if _recalc_timer <= 0.0:
-			_recalc_timer = PATH_RECALC_INTERVAL
+			_recalc_timer = DevSettings.current.enemy_path_interval
 			var world_grid: WorldGrid = get_world_grid()
 			if world_grid:
 				_path = world_grid.get_path_world(entity.global_position, goal)

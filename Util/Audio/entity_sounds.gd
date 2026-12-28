@@ -3,9 +3,6 @@ extends Node
 ## Plays an entity's occasional idle sounds, aggro sound, and animation sounds (see the Sounds group in
 ## EntityStats). Added by the Entity itself, if it has any of these.
 
-## Don't repeat the aggro sound within this time, e.g. if it keeps losing sight of the player [s]
-const AGGRO_COOLDOWN: float = 5.0
-
 var entity: Entity
 var _time_to_idle_sound: float = 0.0
 var _last_aggro_ticks: int = -1000000
@@ -51,7 +48,7 @@ func is_calm() -> bool:
 
 func play_aggro() -> void:
 	var ticks: int = Time.get_ticks_msec()
-	if entity.alive and ticks - _last_aggro_ticks >= AGGRO_COOLDOWN * 1000.0:
+	if entity.alive and ticks - _last_aggro_ticks >= DevSettings.current.aggro_sound_cooldown * 1000.0:
 		_last_aggro_ticks = ticks
 		SoundManager.play_at(entity.stats.aggro_sound, entity.global_position, SoundManager.GROUP_ENTITY)
 

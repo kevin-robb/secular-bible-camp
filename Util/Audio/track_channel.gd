@@ -20,9 +20,6 @@ class Voice:
 	func remaining() -> float:
 		return length - player.get_playback_position() if player.playing else 0.0
 
-## Fade time used for tracks that don't have their own [s]
-var default_crossfade_time: float = 4.0
-
 var _parent: Node
 var _bus: StringName
 ## The track that's playing or fading in, if any
@@ -160,7 +157,7 @@ func _update_fade(voice: Voice, delta: float) -> void:
 
 ## @param length Length of the track, if known, to not spend most of a short one fading [s]
 func _get_fade_time(track: AudioTrack, length: float = INF) -> float:
-	var time: float = track.crossfade_time if track.crossfade_time >= 0.0 else default_crossfade_time
+	var time: float = track.crossfade_time if track.crossfade_time >= 0.0 else DevSettings.current.crossfade_time
 	return minf(time, length / 3.0)
 
 

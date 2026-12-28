@@ -6,11 +6,6 @@ extends Node
 @onready var cooldown_timer: Timer = $CooldownTimer
 @onready var ghost_timer: Timer = $GhostTimer
 
-@export var incorporeal_during_dash := true
-@export var dash_recovery_time: float = 0.15 # extra time after dash that player is still moving fast, so still show ghosts
-@export var dash_cooldown: float = 0.5
-@export var ghost_spawn_time: float = 0.03
-
 const DASH_GHOST = preload("res://Player/Scripts/dash_ghost.tscn")
 
 
@@ -21,7 +16,7 @@ func spawn_ghost() -> void:
 	Level.get_object_parent(get_tree()).add_child(ghost)
 	# if we are still dashing (or just out of it), start the timer again
 	if state == DASH_STATE.DASHING or state == DASH_STATE.RECOVERY:
-		ghost_timer.start()
+		ghost_timer.start(DevSettings.current.dash_ghost_interval)
 
 ## (Optional) physics collision to disable while the dash is active
 @export var physics_collision: CollisionShape2D
@@ -41,25 +36,22 @@ func _ready() -> void:
 	duration_timer.one_shot = true
 	recovery_timer.timeout.connect(end_recovery)
 	recovery_timer.one_shot = true
-	recovery_timer.wait_time = dash_recovery_time
 	cooldown_timer.timeout.connect(end_cooldown)
 	cooldown_timer.one_shot = true
-	cooldown_timer.wait_time = dash_cooldown
 
 	ghost_timer.timeout.connect(spawn_ghost)
 	ghost_timer.one_shot = true
-	ghost_timer.wait_time = ghost_spawn_time
 
 
 func start_dash(duration: float) -> void:
 	state = DASH_STATE.DASHING
 	if physics_collision:
 		physics_disabled_before_dash = physics_collision.disabled
-		if incorporeal_during_dash and not physics_collision.disabled:
+		if DevSettings.current.dash_through_objects and not physics_collision.disabled:
 			physics_collision.disabled = true
 	duration_timer.wait_time = duration
 	duration_timer.start()
-	ghost_timer.start()
+	ghost_timer.start(DevSettings.current.dash_ghost_interval)
 	# TODO can't change player material/shader to make them white during dash, since they already have flash_effect_shader
 	#player.player_sprite.material.set_shader_params("mix_weight", 0.7)
 	#player.player_sprite.material.set_shader_params("whiten", true)
@@ -68,9 +60,9 @@ func start_dash(duration: float) -> void:
 func end_dash() -> void:
 	state = DASH_STATE.RECOVERY
 	#player.player_sprite.material.set_shader_params("whiten", false)
-	recovery_timer.start()
+	recovery_timer.start(DevSettings.current.dash_recovery_time)
 	# re-enable collision if we disabled it
-	if physics_collision and incorporeal_during_dash:
+	if physics_collision:
 		if not physics_disabled_before_dash and physics_collision.disabled:
 			physics_collision.disabled = physics_disabled_before_dash
 
@@ -81,4 +73,4 @@ func end_cooldown() -> void:
 
 func end_recovery() -> void:
 	state = DASH_STATE.COOLDOWN
-	cooldown_timer.start()
+	cooldown_timer.start(DevSettings.current.dash_cooldown)

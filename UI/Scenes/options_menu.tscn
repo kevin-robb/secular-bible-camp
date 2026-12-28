@@ -131,6 +131,11 @@ text = "Interface"
 layout_mode = 2
 text = "Change Keybindings"
 
+[node name="DevSettingsButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Developer Settings"
+
 [node name="BackButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1204827592]
 layout_mode = 2
 text = "Back"
@@ -141,4 +146,5 @@ text = "Back"
 [connection signal="toggled" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/DevModeCheckButton" to="." method="_on_dev_mode_check_button_toggled"]
 [connection signal="item_selected" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer3/InputSchemeOptionButton" to="." method="_on_input_scheme_option_button_item_selected"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/KeybindingsButton" to="." method="_on_keybindings_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/DevSettingsButton" to="." method="_on_dev_settings_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/InterfaceButton" to="." method="_on_interface_button_pressed"]

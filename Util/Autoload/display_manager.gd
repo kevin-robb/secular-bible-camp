@@ -2,6 +2,8 @@ extends Node
 
 ## Whether the dev console is open
 var console_is_open: bool = false
+## Whether the player is typing in a menu's text field, so keys shouldn't do anything else
+var is_typing: bool = false
 
 
 ## Typing keys taken out of ui_* actions while the console is open: [[action, event], ...]
@@ -16,6 +18,15 @@ func on_console_opened() -> void:
 func on_console_closed() -> void:
 	console_is_open = false
 	_restore_ui_typing_keys()
+
+
+## Call when starting and when done typing in a text field, so that every key can be typed (see below)
+func set_typing(on: bool) -> void:
+	is_typing = on
+	if on:
+		_suspend_ui_typing_keys()
+	elif not console_is_open:
+		_restore_ui_typing_keys()
 
 
 ## Text fields react to the built-in ui_* actions (e.g. LineEdit stops editing on ui_cancel), so a
@@ -54,7 +65,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # this node will run while game is paused or unpaused
-	if GlobalSettings.WIN_CAPTURE_FOCUS:
+	if DevSettings.current.capture_mouse:
 		get_window().grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	Console.console_opened.connect(on_console_opened)
@@ -62,6 +73,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_typing:
+		return
 	if event.is_action_pressed("toggle_fullscreen") and not GlobalSettings.is_window_embedded():
 		# toggle between windowed and full-screen, keeping the choice in sync with the options menu
 		var index: int = GlobalSettings.WINDOW_MODES.FULLSCREEN
@@ -74,8 +87,8 @@ func _input(event: InputEvent) -> void:
 		toggle_2d_collision_shape_visibility()
 	elif event.is_action_pressed("screenshot"):
 		var img: Image = get_viewport().get_texture().get_image()
-		DirAccess.make_dir_recursive_absolute(GlobalSettings.SCREENSHOTS_DIR)
-		img.save_png(GlobalSettings.SCREENSHOTS_DIR + "/" + GlobalSettings.datetime() + ".png")
+		DirAccess.make_dir_recursive_absolute(DevSettings.current.screenshots_dir)
+		img.save_png(DevSettings.current.screenshots_dir + "/" + GlobalSettings.datetime() + ".png")
 
 
 # Currently godot can't toggle visibility of 2D collision shapes at runtime, this is a workaround.

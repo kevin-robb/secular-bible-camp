@@ -34,13 +34,13 @@ You can also drag a `.tres` from the registry onto the normal property.
 Music, ambience, and weather each play one track at a time. A random track that fits the time of day and weather is
 picked. It fades into another shortly before it ends, or into itself if there's no other.
 
-- Fade time: `default_crossfade_time` in `sound_manager.tscn`, or `AudioTrack.crossfade_time` for one track
-- Hours: `DAY_HOUR`, `NIGHT_HOUR`, `DAWN_LENGTH_HOURS`, `DUSK_LENGTH_HOURS` in `time_manager.gd`
+- Fade time: `crossfade_time` in the developer settings, or `AudioTrack.crossfade_time` for one track
+- Hours: `day_hour`, `night_hour`, `dawn_length`, `dusk_length` in the developer settings
 
 ## Limits
 
-Sounds over a limit are skipped: `max_sounds` and `group_limits` in `sound_manager.tscn`, and `max_simultaneous` and
-`min_interval` per `SoundEffect`. `important` sounds cut off another one instead. A limiter on the Master bus prevents
+Sounds over a limit are skipped: `max_sounds`, `max_pickup_sounds`, and `max_entity_sounds` in the developer settings
+(Options > Developer Settings), and `max_simultaneous` and `min_interval` per `SoundEffect`. `important` sounds cut off another one instead. A limiter on the Master bus prevents
 clipping.
 
 ## Code

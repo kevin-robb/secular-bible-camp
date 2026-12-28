@@ -10,9 +10,6 @@ signal acquire_ammo(type: Item.AMMO_TYPE, amount: int)
 @warning_ignore("unused_signal")
 signal gain_hp_from_food(type: Item.AMMO_TYPE, amount: int)
 
-## How long (seconds) a diagonal aim is kept after releasing one of its two keys
-const DIAGONAL_GRACE_TIME: float = 0.1
-
 ## The player's inventory
 var inventory: Inventory = Inventory.new()
 # --- Stats needed for generic EntityAnimation ---
@@ -88,7 +85,7 @@ func get_aim_angle(to_mouse: bool) -> float:
 
 
 ## Update _held_aim from the aim keys / right stick, or the direction of motion if those aren't held.
-## Going from a diagonal to one of its two keys only counts after DIAGONAL_GRACE_TIME, so letting go
+## Going from a diagonal to one of its two keys only counts after DevSettings.diagonal_grace_time, so letting go
 ## of both keys at slightly different moments keeps the diagonal.
 func _update_held_aim(delta: float) -> void:
 	# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
@@ -102,7 +99,7 @@ func _update_held_aim(delta: float) -> void:
 			and InputManager.active_device != InputManager.Device.GAMEPAD
 	):
 		_diagonal_release_time += delta
-		if _diagonal_release_time < DIAGONAL_GRACE_TIME:
+		if _diagonal_release_time < DevSettings.current.diagonal_grace_time:
 			return # may be about to release the other key too
 	_diagonal_release_time = 0.0
 	_held_aim = input
@@ -116,7 +113,7 @@ func _input(event: InputEvent) -> void:
 		toggle_godmode()
 	if GlobalSettings.DEVELOPER_MODE and event.is_action_pressed("dev_toggle_super_speed"):
 		if player_movement.max_speed_mult == 1.0:
-			player_movement.max_speed_mult = 10.0
+			player_movement.max_speed_mult = DevSettings.current.super_speed_mult
 			Console.print_line("Set player speed to %sx" % player_movement.max_speed_mult)
 		else:
 			player_movement.max_speed_mult = 1.0

@@ -12,8 +12,6 @@ extends Node2D
 signal level_changed(level: Level)
 
 const GROUP: StringName = &"main_game"
-## Level the game starts in
-const START_LEVEL: String = "uid://chji7iitqrdwa" # res://Resources/Levels/overworld.tres
 const CONSOLE_USAGE: String = "level {name|res://path.tres|reset}   e.g. \"level overworld\""
 
 ## Fade animation ("fade_out") on the ActiveSceneManager; must be set before adding to the tree
@@ -38,7 +36,7 @@ func _ready() -> void:
 	assert(transition_anim_player, "Must set MainGame.transition_anim_player before add_child")
 	Console.add_command("level", console_level, ["level"], 0, "Go to a level (name in res://Resources/Levels/ or LevelStats path), or reset the current one")
 	# screen is already faded out by ActiveSceneManager, so build the first level straight away
-	change_level(START_LEVEL, true)
+	change_level(DevSettings.current.start_level, true)
 
 
 func _exit_tree() -> void:

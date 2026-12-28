@@ -2,14 +2,6 @@ extends Node
 ## Singleton to spawn visual damage number indicators on entities when they take damage.
 ## Called within the Health component shared by all damage-able entities.
 
-const HORZ_SPREAD_PX_MEAN: float = 0
-const HORZ_SPREAD_PX_STD: float = 10
-const VERT_JUMP_PX_MEAN: float = 12
-const VERT_JUMP_PX_STD: float = 6
-const JUMP_TIME_SEC: float = 0.25 # duration of pop up/spread animation component
-const FALL_TIME_SEC: float = 0.5 # duration of fall/shrink after apex
-const FALL_DIST_PX: float = 20 # how far to fall after apex before disappearing
-
 
 func display_number(value: int, position: Vector2, is_critical: bool = false) -> void:
 	if not GlobalSettings.show_damage_numbers:
@@ -32,14 +24,17 @@ func display_number(value: int, position: Vector2, is_critical: bool = false) ->
 	await number.resized
 	number.pivot_offset = Vector2(number.size / 2)
 
-	var hspread: float = randfn(HORZ_SPREAD_PX_MEAN, HORZ_SPREAD_PX_STD)
-	var vjump: float = randfn(VERT_JUMP_PX_MEAN, VERT_JUMP_PX_STD)
+	var settings: DevSettings = DevSettings.current
+	var hspread: float = randfn(0.0, settings.damage_number_spread)
+	var vjump: float = randfn(settings.damage_number_height, settings.damage_number_height_variation)
+	var jump_time: float = settings.damage_number_jump_time
+	var fall_time: float = settings.damage_number_fall_time
 
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
-	tween.tween_property(number, "position:x", number.position.x - hspread, JUMP_TIME_SEC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(number, "position:y", number.position.y - vjump, JUMP_TIME_SEC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(number, "position:y", number.position.y - vjump + FALL_DIST_PX, FALL_TIME_SEC).set_ease(Tween.EASE_IN).set_delay(JUMP_TIME_SEC)
-	tween.tween_property(number, "scale", Vector2.ZERO, JUMP_TIME_SEC).set_ease(Tween.EASE_IN).set_delay(FALL_TIME_SEC)
+	tween.tween_property(number, "position:x", number.position.x - hspread, jump_time).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number, "position:y", number.position.y - vjump, jump_time).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number, "position:y", number.position.y - vjump + settings.damage_number_fall_distance, fall_time).set_ease(Tween.EASE_IN).set_delay(jump_time)
+	tween.tween_property(number, "scale", Vector2.ZERO, jump_time).set_ease(Tween.EASE_IN).set_delay(fall_time)
 
 	await tween.finished
 	number.queue_free()

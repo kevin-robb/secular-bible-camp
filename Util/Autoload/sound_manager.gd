@@ -3,28 +3,15 @@
 ##   Too many at once are skipped, so any of these can return null.
 ## - Background tracks (music, ambience, weather) play by themselves, as set up in LevelStats.tracks and
 ##   BiomeStats.tracks (see TrackPlayer).
+## Limits and fade times are in DevSettings.
 extends Node
 
 ## Audio buses (see default_bus_layout.tres); volumes are set per bus in the options menu
 const SFX_BUS: StringName = &"SFX"
 const MUSIC_BUS: StringName = &"Music"
-## Groups of sounds that share a limit (see group_limits)
+## Groups of sounds that share a limit (see _get_group_limit)
 const GROUP_PICKUP: StringName = &"pickup"
 const GROUP_ENTITY: StringName = &"entity"
-
-@export_group("Background Tracks")
-## How long tracks take to fade in, out, and into each other [s]; AudioTrack.crossfade_time can override it
-@export_range(0.0, 30.0, 0.5) var default_crossfade_time: float = 4.0
-
-@export_group("Sound Effects")
-## Most sound effects that can play at the same time; any more are skipped, except for
-## SoundEffect.important ones. Each effect also has its own limits.
-@export_range(1, 64, 1) var max_sounds: int = 16
-## Most sound effects that can play at the same time per group ("pickup": all items, "entity": all sounds made by
-## entities), so there's always room for others
-@export var group_limits: Dictionary[StringName, int] = { GROUP_PICKUP: 4, GROUP_ENTITY: 8 }
-## Distance from the center of the screen at which sounds in the world can't be heard anymore [px; a tile is 16]
-@export_range(50.0, 2000.0, 10.0) var hearing_distance: float = 450.0
 
 
 ## A player for sound effects, which is reused
@@ -47,7 +34,7 @@ var _track_player: TrackPlayer
 
 func _ready() -> void:
 	_track_player = TrackPlayer.new()
-	_track_player.setup(MUSIC_BUS, default_crossfade_time)
+	_track_player.setup(MUSIC_BUS)
 	add_child(_track_player)
 	# Debugging aid: catch missing audio files
 	if OS.is_debug_build():
@@ -63,11 +50,11 @@ func stop_all() -> void:
 		voice.player.queue_free()
 	_voices.clear()
 	_last_started.clear()
-	_track_player.fade_out(1.0)
+	_track_player.fade_out(DevSettings.current.quit_fade_time)
 
 
 ## Play a sound effect everywhere. Does nothing if it's null or has no files.
-## @param group Which of group_limits it counts towards, if any
+## @param group Which group's limit it counts towards, if any
 ## @return Its player, or null if it was skipped because too many are playing
 func play(sound: SoundEffect, group: StringName = &"") -> AudioStreamPlayer:
 	return _play(sound, group, AudioStreamPlayer) as AudioStreamPlayer
@@ -75,7 +62,7 @@ func play(sound: SoundEffect, group: StringName = &"") -> AudioStreamPlayer:
 
 ## Play a sound effect at a place in the world, so it's quieter farther away
 func play_at(sound: SoundEffect, position: Vector2, group: StringName = &"") -> AudioStreamPlayer2D:
-	if position.distance_to(_get_listener_position()) > hearing_distance:
+	if position.distance_to(_get_listener_position()) > DevSettings.current.hearing_distance:
 		return null # don't load it just to not hear it
 	var player := _play(sound, group, AudioStreamPlayer2D, position) as AudioStreamPlayer2D
 	return player
@@ -109,7 +96,7 @@ func _play(sound: SoundEffect, group: StringName, player_type: Variant, position
 	_last_started[key] = ticks
 	if voice.player is AudioStreamPlayer2D:
 		var player_2d := voice.player as AudioStreamPlayer2D
-		player_2d.max_distance = hearing_distance
+		player_2d.max_distance = DevSettings.current.hearing_distance
 		player_2d.global_position = position
 	voice.player.set(&"stream", stream)
 	voice.player.set(&"volume_linear", sound.volume_linear)
@@ -138,9 +125,9 @@ func _get_voice(sound: SoundEffect, key: String, group: StringName, player_type:
 			oldest_unimportant = voice
 	if same_sound >= sound.max_simultaneous:
 		return null
-	if not sound.important and group and same_group >= group_limits.get(group, max_sounds):
+	if not sound.important and group and same_group >= _get_group_limit(group):
 		return null
-	if total >= max_sounds:
+	if total >= DevSettings.current.max_sounds:
 		if not sound.important or not oldest_unimportant:
 			return null
 		oldest_unimportant.player.call(&"stop")
@@ -154,6 +141,16 @@ func _get_voice(sound: SoundEffect, key: String, group: StringName, player_type:
 	add_child(new_voice.player)
 	_voices.append(new_voice)
 	return new_voice
+
+
+## Most sounds of this group that can play at the same time, so there's always room for others
+func _get_group_limit(group: StringName) -> int:
+	match group:
+		GROUP_PICKUP:
+			return DevSettings.current.max_pickup_sounds
+		GROUP_ENTITY:
+			return DevSettings.current.max_entity_sounds
+	return DevSettings.current.max_sounds
 
 
 ## Sounds in the world are heard from the center of the screen

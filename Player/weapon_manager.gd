@@ -16,7 +16,7 @@ extends Node
 ## Amount of currently-held ammo of each type
 var ammo_amounts: Dictionary[Item.AMMO_TYPE, int] = {
 	Item.AMMO_TYPE.NONE: -1,
-	Item.AMMO_TYPE.ROCK: 3,
+	Item.AMMO_TYPE.ROCK: DevSettings.current.starting_rocks,
 	Item.AMMO_TYPE.ORANGE: 0,
 }
 

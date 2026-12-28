@@ -3,25 +3,16 @@ extends Node
 ## The player's movement controller.
 class_name PlayerMovement
 
-@export var can_move_during_dialog := true
-
-@export_group("Speed Values")
-## Initial player speed. May be increased by upgrades
-@export var max_speed: float = 100.0
-## Acceleration applied while changing player speed
-@export var acceleration_time: float = 0.1
+## Current max speed, including upgrades (the rest of the values are in DevSettings)
+var max_speed: float:
+	get:
+		# don't let max speed become negative or zero (or so small it's basically zero)
+		return maxf(DevSettings.current.player_speed + speed_from_upgrades, 0.1)
+var speed_from_upgrades: float = 0.0
 ## Multiplier for max speed. Mainly used to increase speed for dev testing
 var max_speed_mult: float = 1.0
-
-@export_group("Dash")
-## Whether dashing is allowed
-@export var can_dash: bool = true
-## Player speed is multiplied by this during dash
-@export var dash_speed_mult: float = 3.0
-## How long the dash lasts (seconds)
-@export var dash_duration: float = 0.2
-## Seconds from start of dash that player is invincible (0 to disable)
-@export var dash_invincibility_duration: float = 0.5
+## Whether the player can dash (yet)
+var can_dash: bool = DevSettings.current.start_with_dash
 
 @onready var player: Player = get_owner()
 @onready var dash: Node = $Dash
@@ -37,10 +28,9 @@ func _ready() -> void:
 
 ## Use negative input to lower max speed, positive input to increase it, 0 to just update display
 func on_max_speed_change(max_speed_increase: float) -> void:
-	max_speed += max_speed_increase
+	speed_from_upgrades += max_speed_increase
 	if max_speed_increase < 0:
-		# don't let max speed become negative or zero (or so small it's basically zero)
-		max_speed = max(max_speed, 0.1)
+		speed_from_upgrades = maxf(speed_from_upgrades, 0.1 - DevSettings.current.player_speed)
 
 
 ## Set dash enable (& possibly other stats; add more params to signal)
@@ -57,7 +47,7 @@ func on_dash_stats_change(dash_enabled: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if !player.alive:
 		return
-	if not can_move_during_dialog and DialogManager.is_dialog_active:
+	if not DevSettings.current.can_move_during_dialog and DialogManager.is_dialog_active:
 		return
 	# Read the player's current velocity
 	var velocity: Vector2 = player.velocity
@@ -66,19 +56,19 @@ func _physics_process(delta: float) -> void:
 	var target_speed: float = max_speed * max_speed_mult
 	# Check for dash start, and set direction
 	if can_dash and dash.state == Dash.DASH_STATE.READY and Input.is_action_just_pressed("dash"):
-		dash.start_dash(dash_duration)
-		if dash_invincibility_duration > 0 and health:
-			health.set_invincible.emit(dash_invincibility_duration)
+		dash.start_dash(DevSettings.current.dash_duration)
+		if DevSettings.current.dash_invincibility_time > 0 and health:
+			health.set_invincible.emit(DevSettings.current.dash_invincibility_time)
 	# Move faster while dashing.
 	if dash.state == Dash.DASH_STATE.DASHING:
 		# TODO Do not apply accel/decel (or just raise it?)
 		# TODO Do not allow changing direction during dash
-		target_speed *= dash_speed_mult
+		target_speed *= DevSettings.current.dash_speed_mult
 	# Move slower while shooting
 	if player.fire_button_held:
-		target_speed *= 0.5
+		target_speed *= DevSettings.current.firing_speed_mult
 	# Apply any changes to velocity (acceleration limit)
-	velocity = velocity.move_toward(input_direction * target_speed, (1.0 / acceleration_time) * delta * target_speed)
+	velocity = velocity.move_toward(input_direction * target_speed, (1.0 / DevSettings.current.player_acceleration_time) * delta * target_speed)
 	# Slow down when changing directions
 	if input_direction.y && sign(input_direction.y) != sign(velocity.y):
 		velocity.y *= 0.75

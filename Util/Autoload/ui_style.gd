@@ -39,8 +39,6 @@ const FONT_STYLES: Dictionary[String, Dictionary] = {
 	# TODO replace "system" with the "path" of a font in Assets/, so it looks the same on every computer
 	"script": { "name": "Script", "system": ["Z003", "URW Chancery L", "Apple Chancery", "Snell Roundhand", "Segoe Script", "Lucida Handwriting", "cursive"] },
 }
-const DEFAULT_FONT_STYLE: String = "pixel"
-const DEFAULT_TITLE_FONT_STYLE: String = "script"
 ## Compact pixel fonts to use instead, where a pixel font is too big for the space even at its smallest
 const COMPACT_FONT_STYLES: Array[String] = ["pixel", "pixel_short"]
 
@@ -52,7 +50,6 @@ const FONT_SIZES: Dictionary[String, Dictionary] = {
 	"large": { "name": "Large", "scale": 1.25, "pixel_scale": 1.5 },
 	"huge": { "name": "Huge", "scale": 1.5, "pixel_scale": 2.0 },
 }
-const DEFAULT_FONT_SIZE: String = "medium"
 
 ## Ways to make in-game text stand out from the world, in display order. Keys are saved in settings.ini.
 const TEXT_OUTLINES: Dictionary[String, Dictionary] = {
@@ -60,9 +57,6 @@ const TEXT_OUTLINES: Dictionary[String, Dictionary] = {
 	"stroke": { "name": "Stroke" },
 	"none": { "name": "None" },
 }
-const DEFAULT_TEXT_OUTLINE: String = "stroke"
-## Stroke thickness (outline_size) as a fraction of the font size
-const STROKE_RATIO: float = 0.25
 
 ## Metadata: widest this text may be [px, unscaled]; its font shrinks to fit
 const META_FIT_WIDTH: StringName = &"ui_fit_width"
@@ -78,27 +72,27 @@ const META_STYLE: StringName = &"ui_font_style"
 const META_BASE_SHADOW: StringName = &"ui_base_shadow_color"
 
 ## Key in FONT_STYLES. Setting it applies it and saves to settings.ini.
-var font_style: String = DEFAULT_FONT_STYLE:
+var font_style: String = DevSettings.current.default_font_style:
 	set(value):
-		font_style = value if FONT_STYLES.has(value) else DEFAULT_FONT_STYLE
+		font_style = value if FONT_STYLES.has(value) else DevSettings.current.default_font_style
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "font_style", font_style)
 		_apply()
 ## Key in FONT_STYLES, for big titles (nodes with META_TITLE). Setting it applies it and saves to settings.ini.
-var title_font_style: String = DEFAULT_TITLE_FONT_STYLE:
+var title_font_style: String = DevSettings.current.default_title_font_style:
 	set(value):
-		title_font_style = value if FONT_STYLES.has(value) else DEFAULT_TITLE_FONT_STYLE
+		title_font_style = value if FONT_STYLES.has(value) else DevSettings.current.default_title_font_style
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "title_font_style", title_font_style)
 		_apply()
 ## Key in FONT_SIZES. Setting it applies it and saves to settings.ini.
-var font_size: String = DEFAULT_FONT_SIZE:
+var font_size: String = DevSettings.current.default_font_size:
 	set(value):
-		font_size = value if FONT_SIZES.has(value) else DEFAULT_FONT_SIZE
+		font_size = value if FONT_SIZES.has(value) else DevSettings.current.default_font_size
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "font_size", font_size)
 		_apply()
 ## Key in TEXT_OUTLINES. Setting it applies it and saves to settings.ini.
-var text_outline: String = DEFAULT_TEXT_OUTLINE:
+var text_outline: String = DevSettings.current.default_text_outline:
 	set(value):
-		text_outline = value if TEXT_OUTLINES.has(value) else DEFAULT_TEXT_OUTLINE
+		text_outline = value if TEXT_OUTLINES.has(value) else DevSettings.current.default_text_outline
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "text_outline", text_outline)
 		_apply()
 
@@ -120,10 +114,10 @@ func _ready() -> void:
 	_engine_font = theme.default_font if theme.default_font else ThemeDB.fallback_font
 	_engine_font_size = theme.default_font_size if theme.default_font_size > 0 else ThemeDB.fallback_font_size
 	get_tree().node_added.connect(_on_node_added)
-	var saved_style: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_style", DEFAULT_FONT_STYLE))
-	var saved_size: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_size", DEFAULT_FONT_SIZE))
-	var saved_outline: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "text_outline", DEFAULT_TEXT_OUTLINE))
-	var saved_title: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "title_font_style", DEFAULT_TITLE_FONT_STYLE))
+	var saved_style: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_style", DevSettings.current.default_font_style))
+	var saved_size: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_size", DevSettings.current.default_font_size))
+	var saved_outline: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "text_outline", DevSettings.current.default_text_outline))
+	var saved_title: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "title_font_style", DevSettings.current.default_title_font_style))
 	if saved_size != font_size:
 		font_size = saved_size
 	if saved_style != font_style:
@@ -249,7 +243,7 @@ func _apply_text_outline(label: Label) -> void:
 		# thickness on each side is a whole number of the font's pixels (or screen pixels, if not a pixel font)
 		var pixel_size: int = FONT_STYLES[label.get_meta(META_STYLE, font_style)].get("pixel_size", 0)
 		var pixel: float = float(size) / pixel_size if pixel_size else 1.0
-		stroke = roundi(2 * pixel * maxf(1.0, roundf(size * STROKE_RATIO / 2 / pixel)))
+		stroke = roundi(2 * pixel * maxf(1.0, roundf(size * DevSettings.current.text_stroke_ratio / 2 / pixel)))
 	label.add_theme_color_override(&"font_shadow_color", color if text_outline == "shadow" else Color.TRANSPARENT)
 	label.add_theme_color_override(&"font_outline_color", color)
 	label.add_theme_constant_override(&"outline_size", stroke)

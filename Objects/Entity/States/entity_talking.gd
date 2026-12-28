@@ -2,13 +2,8 @@ extends EntityState
 
 @onready var health: Health = $"../../Health"
 
-## When player gets this far away from the speaker, they will stop talking
-@export var distance_to_stop_talking: float = 40
-var sq_dist_to_stop_talking: float
-
 
 func enter() -> void:
-	sq_dist_to_stop_talking = distance_to_stop_talking * distance_to_stop_talking
 	entity.velocity = Vector2.ZERO
 	entity.current_speed = 0.0
 	entity.talking = true
@@ -31,7 +26,7 @@ func speaker_hit(_attack: Attack) -> void:
 
 
 func process_state(_delta: float) -> void:
-	if entity.global_position.distance_squared_to(player.global_position) > sq_dist_to_stop_talking:
+	if entity.global_position.distance_to(player.global_position) > DevSettings.current.stop_talking_distance:
 		DialogManager.interrupt_dialog(DialogManager.INTERRUPT_CAUSE.PLAYER_WALKED_AWAY)
 		stop_talking()
 

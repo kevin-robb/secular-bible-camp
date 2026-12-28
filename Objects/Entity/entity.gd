@@ -376,7 +376,7 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 	if is_instance_valid(hurtbox):
 		hurtbox.disabled = false
 	stats.follow_radius = 0.0
-	stats.chase_radius = 1.5 * stats.aggro_radius
+	stats.chase_radius = DevSettings.current.provoked_chase_radius_mult * stats.aggro_radius
 	stats.detection_radius = stats.aggro_radius
 	if entity_sounds:
 		entity_sounds.play_aggro()

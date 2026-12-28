@@ -109,7 +109,7 @@ var size_in_tiles: Vector2i:
 @export var has_collision: bool = true
 ## Whether the entity blocks the player from moving through it (adds layer 8 / Walls)
 @export var blocks_player: bool = false
-## Whether it casts a shadow in the player's light, if GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS is on.
+## Whether it casts a shadow in the player's light, if DevSettings.light_blocked_by_objects is on.
 ## Only applies to things that block the player and can't move.
 @export var blocks_light: bool = true
 ## Physics collision area (should be only the "floor area" to allow walking behind it)
@@ -156,7 +156,7 @@ var size_in_tiles: Vector2i:
 ## How the entity decides it's in position to attack
 @export var melee_attack_targeting: MELEE_TARGETING = MELEE_TARGETING.OVERLAP
 ## DISTANCE targeting: distance to the player at which the entity stops chasing and starts attacking.
-## The player counts as having left once farther than this * MELEE_LEAVE_RANGE_MULT.
+## The player counts as having left once farther than this * DevSettings.melee_leave_range_mult.
 @export_range(0.0, 100.0, 1.0, "or_greater") var melee_attack_range: float = 20.0
 ## OVERLAP targeting: once attacking, how far (px) the player can move from where they'd be hit before
 ## the entity stops attacking (after finishing a swing) and repositions. Smaller = more accurate,
@@ -276,9 +276,6 @@ const OPTIONAL_ANIMATIONS: Dictionary[String, bool] = {
 	"start_preparing_attack": false,
 	"preparing_attack": true,
 }
-## How much farther than melee_attack_range the player must get to count as having left the range
-## (a margin so the entity doesn't flip between Chase and Attacking at the edge)
-const MELEE_LEAVE_RANGE_MULT: float = 1.25
 
 
 ## Animations this entity's settings require, mapped to their loop mode

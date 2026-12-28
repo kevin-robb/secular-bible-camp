@@ -8,7 +8,7 @@ extends Node2D
 ## That color goes from the tint itself (no visible effect) to the light's configured one as it gets dark
 ## (white = the world's normal colors), and is never darker than the tint.
 ##
-## If GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS is on, objects the player can't walk through (trees, rocks, ...)
+## If DevSettings.light_blocked_by_objects is on, objects the player can't walk through (trees, rocks, ...)
 ## cast shadows. Those objects themselves are lit by a second copy of each light that ignores shadows,
 ## since otherwise they'd be blacked out by their own.
 
@@ -19,10 +19,6 @@ const MASK_DEFAULT: int = 1
 const MASK_BLOCKERS: int = 2
 ## Radius of generated light textures [px]
 const TEXTURE_RADIUS: int = 128
-## The lights fade in as the world gets darker than this (0 = full daylight, 1 = pitch black),
-const MIN_DARKNESS: float = 0.25
-## and are at full strength from here on
-const FULL_DARKNESS: float = 0.6
 const FADE_CONSOLE_USAGE: String = "lightfade {soft|hard|level|0.0 to 1.0}"
 const COLOR_CONSOLE_USAGE: String = "lightcolor {area|lantern|flashlight} {#rrggbb|reset}"
 const BLOCK_CONSOLE_USAGE: String = "lightblock [on|off]"
@@ -55,7 +51,7 @@ func _ready() -> void:
 	_cone = _make_lights()
 	UpgradeManager.add_lantern.connect(_on_add_lantern)
 	UpgradeManager.add_flashlight.connect(_on_add_flashlight)
-	Console.add_command("lightblock", console_lightblock, ["state"], 0, "Toggle whether trees, rocks, etc. block the player's light")
+	Console.add_command("lightblock", console_lightblock, ["state"], 0, "Set whether trees, rocks, etc. block the player's light")
 	Console.add_command("lightcolor", console_lightcolor, ["light", "color"], 0, "Try out light colors: " + COLOR_CONSOLE_USAGE)
 	Console.add_command("lightfade", console_lightfade, ["fade"], 0, "Set how the player's light fades out: " + FADE_CONSOLE_USAGE)
 
@@ -84,7 +80,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var tint: Color = _get_tint()
 	var darkness: float = 1.0 - clampf(tint.get_luminance(), 0.0, 1.0)
-	var strength: float = smoothstep(MIN_DARKNESS, FULL_DARKNESS, darkness)
+	var strength: float = smoothstep(DevSettings.current.light_min_darkness, DevSettings.current.light_full_darkness, darkness)
 	var radius: float = 0.0
 	if level.stats.darkness or lantern_radius > 0.0:
 		radius = level.stats.light_radius + lantern_radius
@@ -138,7 +134,7 @@ func _update_lights(lights: Array[PointLight2D], radius: float, color: Color) ->
 			light.color = color
 			# same color but transparent, since black would leave dark fringes along shadow edges
 			light.shadow_color = Color(color, 0.0)
-	lights[0].shadow_enabled = GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS
+	lights[0].shadow_enabled = DevSettings.current.light_blocked_by_objects
 
 
 ## Regenerate the light textures if the falloff or flashlight arc changed
@@ -203,9 +199,10 @@ func console_lightblock(state_param: String) -> void:
 	if state_param in ["h", "help"]:
 		Console.print_line("Usage: " + BLOCK_CONSOLE_USAGE)
 		return
-	var state: int = GlobalSettings.parse_console_toggle(state_param, GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS, BLOCK_CONSOLE_USAGE)
+	var state: int = GlobalSettings.parse_console_toggle(state_param, DevSettings.current.light_blocked_by_objects, BLOCK_CONSOLE_USAGE)
 	if state != -1:
-		GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS = state == 1
+		DevSettings.current.change(&"light_blocked_by_objects", state == 1)
+		DevSettings.current.save()
 		Console.print_line("Objects block light: " + str(state == 1))
 
 

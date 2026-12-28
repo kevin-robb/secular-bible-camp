@@ -8,10 +8,8 @@ signal day_start()
 ## Signal emitted when it becomes nighttime
 signal night_start()
 
-## Possible time intervals to use for emission frequency
+## Possible time intervals to use for emission frequency (see DevSettings.clock_precision)
 enum TIME_PRECISION { MINUTE, TEN_MINUTE, HOUR }
-## New time will only be emitted when it is at least this different from the last emitted time
-@export var signal_precision: TIME_PRECISION = TIME_PRECISION.MINUTE
 
 ## Constant time conversion values for convenience
 const SECONDS_PER_MINUTE: int = 60
@@ -23,13 +21,10 @@ const SECONDS_PER_DAY: int = SECONDS_PER_MINUTE * MINUTES_PER_HOUR * HOURS_PER_D
 const DAY_PER_SECONDS: float = 1.0 / SECONDS_PER_DAY
 const MINUTES_PER_SECOND: float = 1.0 / SECONDS_PER_MINUTE
 
-## Configurable timescale to control ingame time advancement speed
-@export var REAL_SECONDS_PER_INGAME_DAY: int = 300
 ## Ingame-real timescale, reconfigured to an easier-to-use form
 var INGAME_SECONDS_PER_REAL_SECOND: float = 0
-
-## Chance to rain on transition between day/night
-@export_range(0.0, 1.0, 0.1) var DAILY_RAIN_CHANCE: float = 0.1
+## DevSettings.day_length that was applied last
+var _day_length: int
 
 ## Types of weather states
 enum WEATHER_STATE { CLEAR, RAIN }
@@ -41,21 +36,11 @@ var current_weather_state: WEATHER_STATE = WEATHER_STATE.CLEAR:
 		current_weather_state = ws
 		weather_change.emit(ws)
 
-## Hour that "night time" begins (24hr format)
-@export var NIGHT_HOUR: int = 18
-## Hour that "day time" begins (24hr format)
-@export var DAY_HOUR: int = 5
-## How long dawn (from DAY_HOUR) and dusk (from NIGHT_HOUR) last, for choosing background tracks [hours]
-@export var DAWN_LENGTH_HOURS: int = 2
-@export var DUSK_LENGTH_HOURS: int = 2
-## Hour the game starts at (24hr format)
-@export var INITIAL_HOUR: int = 12
-
 ## Time since game start, in real seconds
 var real_seconds_since_game_start: float = 0.0
 ## Current ingame time, expressed as ingame seconds since 00:00:00 on day 1
 var ingame_time_seconds: float
-## Tracks last minute/tens/hour (depending on signal_precision) to control emission rate
+## Tracks last minute/tens/hour (depending on clock_precision) to control emission rate
 var last_time_interval: int = -1
 
 ## NOTE to get time since game start, can do this:
@@ -68,13 +53,22 @@ var last_time_interval: int = -1
 func _ready() -> void:
 	day_start.connect(on_daytime_start)
 	night_start.connect(on_nighttime_start)
+	_day_length = DevSettings.current.day_length
+	DevSettings.current.changed.connect(_on_dev_settings_changed)
+
+
+## Apply a new day length right away. (Only if that's what changed, to keep a speed set with the console.)
+func _on_dev_settings_changed() -> void:
+	if DevSettings.current.day_length != _day_length:
+		_day_length = DevSettings.current.day_length
+		set_game_timescale(float(SECONDS_PER_DAY) / float(_day_length))
 
 
 ## Set the game time to a specific HH:MM:SS
 func set_game_time(hour: int, minute: int = 0, second: int = 0) -> void:
 	ingame_time_seconds = hour * SECONDS_PER_HOUR + minute * SECONDS_PER_MINUTE + second
 	# begin the background audio track for the initial day/night state
-	if is_nighttime(INITIAL_HOUR):
+	if is_nighttime(DevSettings.current.start_hour):
 		on_nighttime_start()
 	else:
 		on_daytime_start()
@@ -90,8 +84,8 @@ func set_game_timescale(timescale: float) -> void:
 ## Function called when game starts
 func start_game_time() -> void:
 	real_seconds_since_game_start = 0.0
-	set_game_time(INITIAL_HOUR)
-	set_game_timescale(float(SECONDS_PER_DAY) / float(REAL_SECONDS_PER_INGAME_DAY))
+	set_game_time(DevSettings.current.start_hour)
+	set_game_timescale(float(SECONDS_PER_DAY) / float(DevSettings.current.day_length))
 
 
 ## Advance time, called regularly
@@ -111,8 +105,8 @@ func _recalculate_time() -> void:
 	@warning_ignore("integer_division")
 	var hour: int = int(current_day_minutes / MINUTES_PER_HOUR)
 	var minute: int = int(current_day_minutes % MINUTES_PER_HOUR)
-	# Only emit a signal if the new time is more than the specified signal_precision
-	match signal_precision:
+	# Only emit a signal if the new time is more than the specified clock_precision
+	match DevSettings.current.clock_precision:
 		TIME_PRECISION.MINUTE:
 			if last_time_interval == minute:
 				return
@@ -129,9 +123,9 @@ func _recalculate_time() -> void:
 			last_time_interval = hour
 
 	time_tick.emit(ingame_time_seconds, day, hour, minute)
-	if hour == DAY_HOUR and minute == 0:
+	if hour == DevSettings.current.day_hour and minute == 0:
 		day_start.emit()
-	elif hour == NIGHT_HOUR and minute == 0:
+	elif hour == DevSettings.current.night_hour and minute == 0:
 		night_start.emit()
 
 
@@ -139,12 +133,12 @@ func _recalculate_time() -> void:
 ## @param hour - Hour to check, in 24hr format
 func is_nighttime(hour: int) -> bool:
 	assert(hour >= 0 and hour < HOURS_PER_DAY)
-	return hour <= DAY_HOUR or hour >= NIGHT_HOUR
+	return hour <= DevSettings.current.day_hour or hour >= DevSettings.current.night_hour
 
 
 ## Check whether the weather should change. Called on transitions between night/day.
 func check_weather_change(_going_to_day: bool) -> WEATHER_STATE:
-	current_weather_state = WEATHER_STATE.RAIN if randf() < DAILY_RAIN_CHANCE else WEATHER_STATE.CLEAR
+	current_weather_state = WEATHER_STATE.RAIN if randf() < DevSettings.current.rain_chance else WEATHER_STATE.CLEAR
 	return current_weather_state
 
 
@@ -154,14 +148,14 @@ func get_current_hour() -> int:
 	return (int(ingame_time_seconds) % SECONDS_PER_DAY) / SECONDS_PER_HOUR
 
 
-## Which part of the day it is. Dawn starts at DAY_HOUR and dusk at NIGHT_HOUR.
+## Which part of the day it is. Dawn starts at DevSettings.day_hour and dusk at night_hour.
 func get_time_of_day() -> LevelTrack.TimeOfDay:
 	var hour: int = get_current_hour()
-	if hour < DAY_HOUR or hour >= NIGHT_HOUR + DUSK_LENGTH_HOURS:
+	if hour < DevSettings.current.day_hour or hour >= DevSettings.current.night_hour + DevSettings.current.dusk_length:
 		return LevelTrack.TimeOfDay.NIGHT
-	if hour >= NIGHT_HOUR:
+	if hour >= DevSettings.current.night_hour:
 		return LevelTrack.TimeOfDay.DUSK
-	return LevelTrack.TimeOfDay.DAWN if hour < DAY_HOUR + DAWN_LENGTH_HOURS else LevelTrack.TimeOfDay.DAY
+	return LevelTrack.TimeOfDay.DAWN if hour < DevSettings.current.day_hour + DevSettings.current.dawn_length else LevelTrack.TimeOfDay.DAY
 
 
 ## Do stuff when it becomes daytime

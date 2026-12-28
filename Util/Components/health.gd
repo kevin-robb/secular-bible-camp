@@ -26,7 +26,7 @@ var damage_numbers_position: Vector2
 ## Sound to play when hurt (optional)
 @export var hurt_sound: SoundEffect
 
-## Invincibility time (sec) after taking any damage
+## Invincibility time (sec) after taking any damage (for the player: see DevSettings)
 @export var invincibility_time: float = 0.0
 var invincible: bool = false
 var inv_timer: Timer
@@ -50,6 +50,8 @@ func _ready() -> void:
 
 	if "stats" in owner:
 		max_health = owner.stats.max_health
+	if owner is Player:
+		max_health = DevSettings.current.player_max_health
 
 	health = max_health
 	if hitbox:
@@ -70,7 +72,6 @@ func _ready() -> void:
 	set_invincible.connect(on_start_invincibility)
 	inv_timer = Timer.new()
 	inv_timer.one_shot = true
-	inv_timer.wait_time = invincibility_time
 	inv_timer.timeout.connect(on_inv_timer_timeout)
 	add_child(inv_timer)
 
@@ -111,9 +112,9 @@ func _on_hitbox_damaged(attack: Attack) -> void:
 	if health <= 0:
 		death()
 	else:
-		if invincibility_time > 0:
-			#set_invincible.emit(invincibility_time)
-			on_start_invincibility(invincibility_time)
+		var inv_time: float = DevSettings.current.player_invincibility_time if owner is Player else invincibility_time
+		if inv_time > 0:
+			on_start_invincibility(inv_time)
 
 
 func death() -> void:

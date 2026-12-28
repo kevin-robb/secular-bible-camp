@@ -14,7 +14,7 @@ enum Channel { MUSIC, AMBIENCE, WEATHER }
 @export var channel: Channel = Channel.MUSIC
 @export_range(0.0, 1.0, 0.05) var volume_linear: float = 1.0
 ## How long it takes to fade into this track, including into itself when it loops [s];
-## negative = SoundManager's default_crossfade_time
+## negative = DevSettings.crossfade_time
 @export_range(-1.0, 30.0, 0.5) var crossfade_time: float = -1.0
 
 

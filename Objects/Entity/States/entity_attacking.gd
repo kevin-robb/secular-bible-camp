@@ -133,7 +133,7 @@ func _window_at(frame: int) -> int:
 
 func _player_in_range() -> bool:
 	if entity.stats.melee_attack_targeting == EntityStats.MELEE_TARGETING.DISTANCE:
-		return get_distance_to_player() <= entity.stats.melee_attack_range * EntityStats.MELEE_LEAVE_RANGE_MULT
+		return get_distance_to_player() <= entity.stats.melee_attack_range * DevSettings.current.melee_leave_range_mult
 	if entity.melee_area_overlaps(get_player_hit_shape()):
 		return true
 	# not covered from here; allow a little slack before giving up to reposition

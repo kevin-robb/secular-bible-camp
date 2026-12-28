@@ -3,9 +3,7 @@ extends Node
 var noise: FastNoiseLite = preload("res://Resources/UI/camera_noise.tres")
 
 var shake_strength: float = 0.0
-var shake_speed: float = 30.0
 var noise_index: float = 0.0
-var decay_rate: float = 8.0
 
 
 func add_trauma(amount: float) -> void:
@@ -17,8 +15,8 @@ func set_frequency(freq: float) -> void:
 
 
 func _process(delta: float) -> void:
-	shake_strength = lerp(shake_strength, 0.0, decay_rate * delta)
-	noise_index += delta * shake_speed
+	shake_strength = lerp(shake_strength, 0.0, minf(DevSettings.current.camera_shake_decay * delta, 1.0))
+	noise_index += delta * DevSettings.current.camera_shake_speed
 
 
 func get_offset() -> Vector2:

@@ -2,8 +2,6 @@ class_name VolumeLabelWithSlider
 extends HBoxContainer
 ## Volume slider (0-100%) for one audio bus. Applies to the AudioServer and saves to config.
 
-## Default volume when nothing is saved yet (100% = unity gain, the sound files' own loudness)
-const DEFAULT_VOLUME_PERCENT: float = 100.0
 ## Volume used for 0% (effectively silent, avoids -inf dB)
 const SILENT_DB: float = -80.0
 ## Audio bus and label for each volume type
@@ -44,7 +42,8 @@ func _ready() -> void:
 func _load_percent() -> float:
 	if ConfigFileHandler.setting_exists("audio", setting_key):
 		return clampf(float(ConfigFileHandler.load_setting("audio", setting_key)), 0.0, 100.0)
-	var percent: float = DEFAULT_VOLUME_PERCENT
+	# 100% = unity gain, the sound files' own loudness
+	var percent: float = DevSettings.current.get("default_%s_volume" % volume_type)
 	var legacy_key: String = volume_type + "_volume"
 	if ConfigFileHandler.setting_exists("audio", legacy_key):
 		percent = roundf(clampf(db_to_linear(float(ConfigFileHandler.load_setting("audio", legacy_key))) * 100.0, 0.0, 100.0))

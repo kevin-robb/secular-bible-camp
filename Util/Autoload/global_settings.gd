@@ -1,18 +1,10 @@
 extends Node
 
 #### Globally Available Settings ####
+## Settings for the game itself, that players can't change, are in DevSettings instead.
+
 ## Whether to allow dev keypresses and actions
 static var DEVELOPER_MODE: bool = false
-## Whether to boot straight into the game when DEVELOPER_MODE is on
-static var DEV_SKIP_MAIN_MENU: bool = false
-## Whether the game will capture focus during gameplay
-static var WIN_CAPTURE_FOCUS: bool = false
-## Where screenshots will be saved
-static var SCREENSHOTS_DIR: String = "user://screenshots"
-## Whether objects the player can't walk through (trees, rocks, ...) block the player's light at night and in
-## dark levels, casting shadows; otherwise light passes through them. Individual objects can opt out with
-## EntityStats.blocks_light. Try it live with the "lightblock" console command.
-static var LIGHT_BLOCKED_BY_OBJECTS: bool = true
 
 ## Canvas layers, bottom to top (the world itself is the default canvas, layer 0).
 ## The dev console is above all of these (console/canvas_layer in project.godot), and the
@@ -25,7 +17,7 @@ const CANVAS_LAYER_MENUS: int = 3
 signal show_controls_hud_changed(on: bool)
 ## Whether the on-screen controls hint panel is shown. Setting it saves to settings.ini.
 ## Loaded from config by InterfaceMenu at startup.
-var show_controls_hud: bool = true:
+var show_controls_hud: bool = DevSettings.current.default_show_controls_hud:
 	set(value):
 		show_controls_hud = value
 		ConfigFileHandler.save_setting("interface", "show_controls_hud", value)
@@ -34,21 +26,21 @@ var show_controls_hud: bool = true:
 ## Whether the aim direction arrow is always shown around the player, on any input device (otherwise
 ## only while using the aim keys in keyboard-only mode). Setting it saves to settings.ini.
 ## Loaded from config by InterfaceMenu at startup.
-var always_show_aim_indicator: bool = false:
+var always_show_aim_indicator: bool = DevSettings.current.default_always_show_aim:
 	set(value):
 		always_show_aim_indicator = value
 		ConfigFileHandler.save_setting("interface", "always_show_aim_indicator", value)
 
 ## Whether the FPS counter is shown. Setting it saves to settings.ini.
 ## Loaded from config by InterfaceMenu at startup.
-var show_fps: bool = true:
+var show_fps: bool = DevSettings.current.default_show_fps:
 	set(value):
 		show_fps = value
 		ConfigFileHandler.save_setting("interface", "show_fps", value)
 
 ## Whether damage numbers pop up when something is hurt. Setting it saves to settings.ini.
 ## Loaded from config by InterfaceMenu at startup.
-var show_damage_numbers: bool = true:
+var show_damage_numbers: bool = DevSettings.current.default_show_damage_numbers:
 	set(value):
 		show_damage_numbers = value
 		ConfigFileHandler.save_setting("interface", "show_damage_numbers", value)

@@ -97,7 +97,6 @@ script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 hurt_sound = ExtResource("22_hurt")
-invincibility_time = 1.5
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=801308831]
 collision_mask = 0
@@ -123,7 +122,6 @@ player_camera = NodePath("../PlayerCamera")
 
 [node name="PlayerMovement" type="Node" parent="." unique_id=854753989]
 script = ExtResource("3_cjxe3")
-can_dash = false
 
 [node name="Dash" parent="PlayerMovement" unique_id=982710883 node_paths=PackedStringArray("physics_collision") instance=ExtResource("9_8viyr")]
 physics_collision = NodePath("../../FloorCollision")

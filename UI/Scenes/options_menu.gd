@@ -5,6 +5,8 @@ extends MenuBase
 @export var keybindings_menu: KeybindingsMenu
 ## Reference to interface menu
 @export var interface_menu: InterfaceMenu
+## Reference to developer settings menu
+@export var dev_settings_menu: DevSettingsMenu
 
 @onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/MasterVolume
 @onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/MusicVolume
@@ -14,6 +16,7 @@ extends MenuBase
 @onready var resolution_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer/ResolutionOptionButton
 @onready var dev_mode_check_button: CheckButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/DevModeCheckButton
 @onready var input_scheme_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer3/InputSchemeOptionButton
+@onready var dev_settings_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/DevSettingsButton
 @onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
 
 
@@ -29,6 +32,7 @@ func _ready() -> void:
 		# in a release build, force developer_mode to false and hide the option to enable it.
 		GlobalSettings.DEVELOPER_MODE = false
 		dev_mode_check_button.queue_free()
+	dev_settings_button.visible = GlobalSettings.DEVELOPER_MODE
 
 	# Setup developer console (plugin by jitspoe)
 	Console.pause_enabled = true # pause the game while the console is open
@@ -152,9 +156,16 @@ func _on_interface_button_pressed() -> void:
 	active_scene_manager.switch_active_scene.emit(self, interface_menu)
 
 
+## When Developer Settings is pressed (only there in Developer Mode), go to them
+func _on_dev_settings_button_pressed() -> void:
+	dev_settings_menu.previous_menu = self
+	active_scene_manager.switch_active_scene.emit(self, dev_settings_menu)
+
+
 ## When Developer Mode checkbox is clicked
 func _on_dev_mode_check_button_toggled(toggled_on: bool) -> void:
 	GlobalSettings.DEVELOPER_MODE = toggled_on
+	dev_settings_button.visible = toggled_on
 	if not toggled_on:
 		get_tree().call_group(WorldGridVisualizer.GROUP, "set_enabled", false) # hide dev-only overlay
 	ConfigFileHandler.save_setting("metadata", "developer_mode", toggled_on)

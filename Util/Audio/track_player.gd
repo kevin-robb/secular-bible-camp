@@ -6,9 +6,6 @@ extends Node
 
 ## How often to check which tracks should be playing [s]
 const CHECK_INTERVAL: float = 0.25
-## How long the player must be in a different biome before changing to its tracks, so walking along the edge of
-## one doesn't keep switching back and forth [s]
-const BIOME_CHANGE_DELAY: float = 2.0
 ## Longest step for fades [s], so they continue where they were after the game freezes, e.g. while loading a level
 const MAX_STEP: float = 0.1
 
@@ -20,11 +17,10 @@ var _biome: BiomeStats
 var _time_in_other_biome: float = 0.0
 
 
-func setup(bus: StringName, default_crossfade_time: float) -> void:
+func setup(bus: StringName) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # keep playing in menus
 	for channel: AudioTrack.Channel in AudioTrack.Channel.values():
 		_channels[channel] = TrackChannel.new(self, bus)
-		_channels[channel].default_crossfade_time = default_crossfade_time
 		_pools[channel] = [] as Array[AudioTrack]
 
 
@@ -94,6 +90,6 @@ func _update_biome(level: Level) -> void:
 		_time_in_other_biome = 0.0
 		return
 	_time_in_other_biome += CHECK_INTERVAL
-	if not _biome or _time_in_other_biome >= BIOME_CHANGE_DELAY:
+	if not _biome or _time_in_other_biome >= DevSettings.current.biome_track_delay:
 		_biome = biome
 		_time_in_other_biome = 0.0

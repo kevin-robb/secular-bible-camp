@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c3feu4smcqoq6" path="res://UI/Scenes/death_screen.tscn" id="7_nrqea"]
 [ext_resource type="PackedScene" uid="uid://lji10d3d6dx1" path="res://UI/Scenes/about_menu.tscn" id="8_clctg"]
 [ext_resource type="PackedScene" path="res://UI/Scenes/interface_menu.tscn" id="9_iface"]
+[ext_resource type="PackedScene" path="res://UI/Scenes/dev_settings_menu.tscn" id="10_devset"]
 
 [sub_resource type="Animation" id="Animation_oynsq"]
 length = 0.001
@@ -90,14 +91,20 @@ active_scene_manager = NodePath("../..")
 z_index = 10
 active_scene_manager = NodePath("../..")
 
-[node name="OptionsMenu" parent="Menus" unique_id=588047527 node_paths=PackedStringArray("keybindings_menu", "interface_menu", "active_scene_manager") instance=ExtResource("3_kb7ii")]
+[node name="OptionsMenu" parent="Menus" unique_id=588047527 node_paths=PackedStringArray("keybindings_menu", "interface_menu", "dev_settings_menu", "active_scene_manager") instance=ExtResource("3_kb7ii")]
 visible = false
 z_index = 10
 keybindings_menu = NodePath("../KeybindingsMenu")
 interface_menu = NodePath("../InterfaceMenu")
+dev_settings_menu = NodePath("../DevSettingsMenu")
 active_scene_manager = NodePath("../..")
 
 [node name="InterfaceMenu" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("9_iface")]
+visible = false
+z_index = 10
+active_scene_manager = NodePath("../..")
+
+[node name="DevSettingsMenu" parent="Menus" node_paths=PackedStringArray("active_scene_manager") instance=ExtResource("10_devset")]
 visible = false
 z_index = 10
 active_scene_manager = NodePath("../..")

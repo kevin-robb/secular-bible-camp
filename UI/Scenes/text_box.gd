@@ -9,20 +9,10 @@ class_name TextBox
 ## Sound to play when a letter is typed
 var speech_sound: SoundEffect
 
-## Maximum number of characters wide to show in a text box
-const MAX_WIDTH: int = 256
-
 ## Current text to display
 var text: String = ""
 ## Index of letter currently being added to the display
 var letter_index: int = 0
-
-## Time in seconds displayed per letter
-var letter_time: float = 0.03
-## Time in seconds displayed per space
-var space_time: float = 0.06
-## Time in seconds displayed per punctuation mark
-var punctuation_time: float = 0.06
 
 signal finished_displaying()
 
@@ -41,7 +31,7 @@ func display_text(text_to_display: String, p_speech_sound: SoundEffect = null) -
 	speech_sound = p_speech_sound if p_speech_sound else AudioRegistry.get_sound(AudioRegistry.DIALOG_TEXT)
 
 	await resized
-	var max_width: int = UIStyle.scaled_text_width(MAX_WIDTH)
+	var max_width: int = UIStyle.scaled_text_width(DevSettings.current.dialog_max_width)
 	custom_minimum_size.x = min(size.x, max_width)
 	if size.x > max_width:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -81,11 +71,11 @@ func _display_letter() -> void:
 
 	match text[letter_index]:
 		"!", ".", ",", "?":
-			timer.start(punctuation_time)
+			timer.start(DevSettings.current.dialog_punctuation_time)
 		" ":
-			timer.start(space_time)
+			timer.start(DevSettings.current.dialog_space_time)
 		_:
-			timer.start(letter_time)
+			timer.start(DevSettings.current.dialog_letter_time)
 			# play sound when letter is shown
 			SoundManager.play(speech_sound)
 

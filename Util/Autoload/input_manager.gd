@@ -43,11 +43,6 @@ const DEVICE_EXCLUDED_ACTIONS: Dictionary[Device, Array] = {
 ## Pre-overhaul config section (single keyboard/mouse binding per action); migrated on load
 const LEGACY_CONFIG_SECTION: String = "keybinding"
 
-## Stick/trigger deflection required to count as controller use (avoids drift switching device)
-const JOY_AXIS_THRESHOLD: float = 0.5
-## Mouse movement (px) in one event required to count as mouse use (avoids desk bumps switching device)
-const MOUSE_MOTION_THRESHOLD: float = 3.0
-
 ## Friendlier names for actions whose InputMap names don't read well
 ## (each fire action only appears on the devices it applies to, so both are just "Fire")
 const ACTION_DISPLAY_NAMES: Dictionary[String, String] = {
@@ -136,11 +131,11 @@ func is_deliberate_input(event: InputEvent) -> bool:
 		return event.pressed
 	if event is InputEventMouseMotion:
 		# screen_relative is unaffected by viewport stretch scaling
-		return (event as InputEventMouseMotion).screen_relative.length() >= MOUSE_MOTION_THRESHOLD
+		return (event as InputEventMouseMotion).screen_relative.length() >= DevSettings.current.mouse_switch_threshold
 	if event is InputEventJoypadButton:
 		return event.pressed
 	if event is InputEventJoypadMotion:
-		return absf((event as InputEventJoypadMotion).axis_value) >= JOY_AXIS_THRESHOLD
+		return absf((event as InputEventJoypadMotion).axis_value) >= DevSettings.current.controller_switch_threshold
 	return false
 
 
@@ -212,9 +207,9 @@ func _device_for_mode(mode: DeviceMode) -> Device:
 ## Hide the mouse cursor unless playing with keyboard+mouse.
 func _apply_mouse_mode() -> void:
 	if active_device != Device.KEYBOARD_AND_MOUSE:
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN if GlobalSettings.WIN_CAPTURE_FOCUS else Input.MOUSE_MODE_HIDDEN
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN if DevSettings.current.capture_mouse else Input.MOUSE_MODE_HIDDEN
 	else:
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED if GlobalSettings.WIN_CAPTURE_FOCUS else Input.MOUSE_MODE_VISIBLE
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED if DevSettings.current.capture_mouse else Input.MOUSE_MODE_VISIBLE
 
 
 #### Bindings ####

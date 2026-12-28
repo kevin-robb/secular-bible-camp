@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 ## Callback from bullet's hurtbox when hitting an enemy
 func on_enemy_hit(attack: Attack) -> void:
 	current_pierce_count += 1
-	HitPause.slow_down_timer(0.75, 0.05)
+	HitPause.slow_down_timer(DevSettings.current.hit_pause_speed, DevSettings.current.hit_pause_time)
 	# die on reaching max targets pierced
 	if current_pierce_count >= stats.max_pierce or attack.weapon_breaks:
 		remove()

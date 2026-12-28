@@ -1,14 +1,8 @@
 extends Node
 
-## Max distance to render visuals for parent node.
-## Expressed as ratio of furthest dist on screen (player to corner)
-@export var max_render_distance_visuals: float = 1.2
 ## Furthest distance (pixels squared) from the player to render entity visuals
 var visuals_render_dist_thresh_px_sq: float
 
-## Max distance to render physics/collision for parent node.
-## Expressed as ratio of furthest dist on screen (player to corner)
-@export var max_render_distance_physics: float = 3.0
 ## Furthest distance (pixels squared) from the player to render entity physics
 var physics_render_dist_thresh_px_sq: float
 
@@ -20,10 +14,15 @@ var orig_process_mode: Node.ProcessMode
 
 func _ready() -> void:
 	orig_process_mode = owner.process_mode
+	_update_thresholds()
+	DevSettings.current.changed.connect(_update_thresholds)
+
+
+func _update_thresholds() -> void:
 	@warning_ignore("unsafe_method_access")
 	var dist_player_to_corner_px: float = (owner.get_viewport_rect().size * 0.5).length() * 0.5
-	visuals_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_visuals) ** 2
-	physics_render_dist_thresh_px_sq = (dist_player_to_corner_px * max_render_distance_physics) ** 2
+	visuals_render_dist_thresh_px_sq = (dist_player_to_corner_px * DevSettings.current.render_distance_visuals) ** 2
+	physics_render_dist_thresh_px_sq = (dist_player_to_corner_px * DevSettings.current.render_distance_physics) ** 2
 
 
 func _physics_process(_delta: float) -> void:

@@ -9,7 +9,7 @@ func enter() -> void:
 		return
 
 	idle_timer = Timer.new()
-	idle_timer.wait_time = randi_range(3, 10)
+	idle_timer.wait_time = randi_range(DevSettings.current.enemy_idle_time_min, maxi(DevSettings.current.enemy_idle_time_min, DevSettings.current.enemy_idle_time_max))
 	idle_timer.timeout.connect(on_timeout)
 	idle_timer.autostart = true
 	add_child(idle_timer)
