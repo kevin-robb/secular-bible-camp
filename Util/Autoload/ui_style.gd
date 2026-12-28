@@ -102,6 +102,8 @@ var text_outline: String = DEFAULT_TEXT_OUTLINE:
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "text_outline", text_outline)
 		_apply()
 
+## Material for UI in the world that should stay readable in the dark
+var _unlit_material := CanvasItemMaterial.new()
 ## The font currently in use
 var font: Font
 ## The engine's own default font and size, from before we replaced them
@@ -112,6 +114,8 @@ var _fonts: Dictionary[String, Font] = { }
 
 
 func _ready() -> void:
+	_unlit_material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	ignore_lighting(InteractionManager)
 	var theme: Theme = ThemeDB.get_default_theme()
 	_engine_font = theme.default_font if theme.default_font else ThemeDB.fallback_font
 	_engine_font_size = theme.default_font_size if theme.default_font_size > 0 else ThemeDB.fallback_font_size
@@ -129,6 +133,15 @@ func _ready() -> void:
 	if saved_outline != text_outline:
 		text_outline = saved_outline
 	_apply()
+
+
+## Make a node and its children ignore night and darkness, for UI that's drawn in the world
+## (dialog, popups, prompts). Doesn't replace existing materials.
+func ignore_lighting(node: Node) -> void:
+	if node is CanvasItem and not (node as CanvasItem).material:
+		(node as CanvasItem).material = _unlit_material
+	for c in node.get_children():
+		ignore_lighting(c)
 
 
 ## Convert a "Medium" font size to the size to use for a style (default: the current one), at the

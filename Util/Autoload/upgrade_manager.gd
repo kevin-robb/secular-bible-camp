@@ -7,6 +7,10 @@ signal change_max_health(max_health_increase: float)
 signal change_max_speed(max_speed_increase: float)
 ## Signal emitted to player_movement.gd to indicate a dash-related upgrade (or downgrade)
 signal change_dash_stats(dash_enabled: bool)
+## Signal emitted to player_light.gd to widen the circle of light around the player
+signal add_lantern(radius_increase: float)
+## Signal emitted to player_light.gd to add a cone of light in front of the player
+signal add_flashlight(arc_width_deg: float, distance: float)
 ## Signal emitted to weapon_manager.gd to unlock the weapon of given display_name
 signal unlock_weapon(wpn_name: String)
 ## Signal emitted to stats_menu_display.gd to add val to a stat (at left of screen)
@@ -50,6 +54,10 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 			update_stat_menu_entry.emit("PlayerSpeed", upgrade_strategy.speed_increase)
 		elif upgrade_strategy is PlayerDashStrategy:
 			change_dash_stats.emit(true)
+		elif upgrade_strategy is PlayerLanternStrategy:
+			add_lantern.emit(upgrade_strategy.radius_increase)
+		elif upgrade_strategy is PlayerFlashlightStrategy:
+			add_flashlight.emit(upgrade_strategy.arc_width_deg, upgrade_strategy.distance)
 		elif upgrade_strategy is WeaponUnlockStrategy:
 			unlock_weapon.emit(upgrade_strategy.weapon_to_unlock.display_name)
 
@@ -61,6 +69,7 @@ func show_upgrade_popup(upgrade: Item) -> void:
 		print("WARNING: Cannot show upgrade popup, since player reference is null!")
 		return
 	var popup: PopupMessage = (load(POPUP_MESSAGE_PATH) as PackedScene).instantiate()
+	UIStyle.ignore_lighting(popup)
 	popup.init(upgrade.prettyDescription(), upgrade.sprite, player.global_position)
 	get_tree().root.add_child(popup)
 

@@ -16,6 +16,7 @@ extends Node2D
 
 func _ready() -> void:
 	visible = false
+	UIStyle.ignore_lighting(self)
 
 
 ## In step with the player's aim, which updates just before this

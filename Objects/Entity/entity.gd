@@ -65,6 +65,9 @@ var restore_interacted: bool = false
 ## interacting takes the player to another level (or resets this one), overriding stats.interact_behavior
 var level_transition: LevelTransition
 
+## Blocks the player's light, for solid objects (see PlayerLight)
+var light_occluder: LightOccluder2D
+
 var _is_ready: bool = false
 var _stats_initialized: bool = false
 var _setup_done: bool = false
@@ -212,6 +215,8 @@ func setup_from_stats() -> void:
 
 	if not stats.has_collision:
 		floor_collision.queue_free()
+	elif stats.blocks_player and stats.blocks_light and not stats.can_move and stats.floor_collision_area:
+		_add_light_occluder()
 
 	var can_aggro: bool = stats.aggro_on_hit or stats.respond_aggro_group != "None"
 	if stats.do_contact_damage:
@@ -242,6 +247,35 @@ func setup_from_stats() -> void:
 
 	if restore_interacted:
 		_restore_interacted_state()
+
+
+## Block the player's light with the same shape that blocks the player (see PlayerLight)
+func _add_light_occluder() -> void:
+	light_occluder = LightOccluder2D.new()
+	light_occluder.occluder = OccluderPolygon2D.new()
+	light_occluder.occluder.polygon = _get_shape_outline(floor_collision.shape)
+	light_occluder.transform = floor_collision.transform
+	add_child(light_occluder)
+	animated_sprite_2d.light_mask = PlayerLight.MASK_BLOCKERS
+
+
+## Approximate a collision shape as a polygon
+static func _get_shape_outline(shape: Shape2D) -> PackedVector2Array:
+	var half: Vector2 = shape.get_rect().size / 2.0
+	var radius: float = 0.0 # of the corners
+	if shape is CapsuleShape2D:
+		radius = (shape as CapsuleShape2D).radius
+	elif shape is CircleShape2D:
+		radius = (shape as CircleShape2D).radius
+	var points := PackedVector2Array()
+	for corner: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]:
+		if radius == 0.0:
+			points.append(corner * half)
+			continue
+		var center: Vector2 = corner * (half - Vector2(radius, radius))
+		for i in 4:
+			points.append(center + Vector2(radius, 0).rotated(corner.angle() - PI / 4 + i * PI / 6))
+	return points
 
 
 ## Make this a transition object if the level gave it a level_transition; level transitions are defined
@@ -369,6 +403,9 @@ func on_death() -> void:
 		hitbox_collision.set_deferred("disabled", true)
 	if is_instance_valid(floor_collision):
 		floor_collision.set_deferred("disabled", true)
+	if light_occluder:
+		light_occluder.queue_free()
+		light_occluder = null
 	if is_instance_valid(interaction_area):
 		interaction_area.queue_free()
 	if world_grid and grid_size != Vector2i.ZERO:

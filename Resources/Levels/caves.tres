@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://di5eqmaa475bf" path="res://Util/Classes/biome_stats.gd" id="4_fjgxj"]
 [ext_resource type="Script" uid="uid://ypwv6qeoahu3" path="res://Util/Classes/landmark_spawn.gd" id="4_landmark"]
 [ext_resource type="Resource" uid="uid://bn5ge3dud4tfg" path="res://Resources/Biomes/cave.tres" id="5_cave"]
+[ext_resource type="Gradient" path="res://Resources/Lighting/light_falloff_soft.tres" id="6_falloff"]
 
 [sub_resource type="Resource" id="LevelBiome_cave"]
 script = ExtResource("3_lbiome")
@@ -24,6 +25,8 @@ target_level = "uid://chji7iitqrdwa"
 script = ExtResource("1_stats")
 outdoors = false
 always_night = true
+darkness = true
+light_falloff = ExtResource("6_falloff")
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
 biomes = Array[ExtResource("3_lbiome")]([SubResource("LevelBiome_cave")])
 landmarks = Array[ExtResource("4_landmark")]([SubResource("Resource_oi3mj")])

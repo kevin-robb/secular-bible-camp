@@ -109,6 +109,9 @@ var size_in_tiles: Vector2i:
 @export var has_collision: bool = true
 ## Whether the entity blocks the player from moving through it (adds layer 8 / Walls)
 @export var blocks_player: bool = false
+## Whether it casts a shadow in the player's light, if GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS is on.
+## Only applies to things that block the player and can't move.
+@export var blocks_light: bool = true
 ## Physics collision area (should be only the "floor area" to allow walking behind it)
 @export var floor_collision_area: Shape2D
 ## Position offset of the floor_collision_area to achieve the desired "center/origin" position;

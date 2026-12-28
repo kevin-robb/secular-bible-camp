@@ -26,6 +26,7 @@ func display_number(value: int, position: Vector2, is_critical: bool = false) ->
 	number.add_theme_constant_override("shadow_offset_x", 1)
 	number.add_theme_constant_override("shadow_offset_y", 1)
 
+	UIStyle.ignore_lighting(number)
 	call_deferred("add_child", number)
 
 	await number.resized

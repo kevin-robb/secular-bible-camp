@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bamabai3lsn04" path="res://Resources/WeaponStats/old_gun.tres" id="17_755ss"]
 [ext_resource type="Resource" uid="uid://bajmrm5gjkmyx" path="res://Resources/WeaponStats/watering_can.tres" id="17_bbimk"]
 [ext_resource type="Script" path="res://Player/Scripts/aim_indicator.gd" id="20_aimin"]
+[ext_resource type="Script" path="res://Player/Scripts/player_light.gd" id="21_light"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
 [ext_resource type="Resource" uid="uid://dwldr1lh8mrxh" path="res://Resources/WeaponStats/fruit_basket.tres" id="19_n471f"]
 
@@ -133,6 +134,9 @@ weapon_stats_list = Array[ExtResource("11_7emwf")]([ExtResource("9_dj0eo"), ExtR
 [node name="AimIndicator" type="Node2D" parent="."]
 z_index = 3
 script = ExtResource("20_aimin")
+
+[node name="PlayerLight" type="Node2D" parent="."]
+script = ExtResource("21_light")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=859688348]
 zoom = Vector2(2, 2)

@@ -1,15 +1,22 @@
+class_name DayNightCycle
 extends CanvasModulate
+
+## Group containing the active level's overlay
+const GROUP: StringName = &"day_night_cycle"
 
 ## Gradient defining color overlay wrt time. White = let normal colors go through
 @export var gradient_texture: GradientTexture1D
 ## Always use the darkest (midnight) color instead of following the time of day, e.g. underground
 @export var always_night: bool = false
+## Pitch black at all times (see LevelStats.darkness); takes priority over always_night
+@export var darkness: bool = false
 ## Whether to update the color following day/night gradient as time progresses;
 ## disable to instead set the color manually or externally
 var update_color_with_time: bool = true
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	TimeManager.time_tick.connect(update_color)
 	# We want the overlay to change to red when the Player aggroes enemies;
 	# this can be accomplished by adding this node to each desired aggro group,
@@ -20,7 +27,9 @@ func _ready() -> void:
 ## Reset the node to its default state
 func reset() -> void:
 	visible = true
-	if always_night:
+	if darkness:
+		set_overlay_color(Color.BLACK)
+	elif always_night:
 		set_overlay_color(gradient_texture.gradient.sample(0.0))
 	else:
 		update_color_with_time = true
@@ -53,5 +62,7 @@ func set_overlay_color(col: Color) -> void:
 ## On enemy group(s) aggro, tint red
 func enable_aggro(_aggressor_position: Vector2) -> void:
 	Console.print_line("Day/Night Cycle node received enable_aggro call")
+	if darkness:
+		return # a red tint would light the level up
 	set_overlay_color(Color.FIREBRICK)
 	## TODO show a message like "shouldnt have done that..." or "rip and tear"

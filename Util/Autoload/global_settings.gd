@@ -9,6 +9,10 @@ static var DEV_SKIP_MAIN_MENU: bool = false
 static var WIN_CAPTURE_FOCUS: bool = false
 ## Where screenshots will be saved
 static var SCREENSHOTS_DIR: String = "user://screenshots"
+## Whether objects the player can't walk through (trees, rocks, ...) block the player's light at night and in
+## dark levels, casting shadows; otherwise light passes through them. Individual objects can opt out with
+## EntityStats.blocks_light. Try it live with the "lightblock" console command.
+static var LIGHT_BLOCKED_BY_OBJECTS: bool = false
 
 ## Canvas layers, bottom to top (the world itself is the default canvas, layer 0).
 ## The dev console is above all of these (console/canvas_layer in project.godot), and the

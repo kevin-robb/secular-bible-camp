@@ -33,6 +33,8 @@ enum ItemID {
 	UNLOCK_HOE,
 	UNLOCK_WATERING_CAN,
 	FLINT,
+	LANTERN,
+	FLASHLIGHT,
 }
 
 const ITEM_PATHS: Dictionary[ItemID, String] = {
@@ -55,6 +57,8 @@ const ITEM_PATHS: Dictionary[ItemID, String] = {
 	ItemID.UNLOCK_HOE: "res://Resources/Items/Upgrades/unlock_hoe.tres",
 	ItemID.UNLOCK_WATERING_CAN: "res://Resources/Items/Upgrades/unlock_watering_can.tres",
 	ItemID.FLINT: "res://Resources/Items/Materials/flint.tres",
+	ItemID.LANTERN: "res://Resources/Items/Upgrades/lantern.tres",
+	ItemID.FLASHLIGHT: "res://Resources/Items/Upgrades/flashlight.tres",
 }
 
 enum EntityID {

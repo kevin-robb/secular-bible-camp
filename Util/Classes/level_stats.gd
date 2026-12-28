@@ -26,6 +26,17 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 ## Always use the darkest (midnight) tint instead of following the time of day, e.g. underground
 @export var always_night: bool = false
 
+@export_subgroup("Darkness")
+## Pitch black, at all times of day, except for the light around the player
+@export var darkness: bool = false
+## Radius of the light around the player, before lanterns [px; a tile is 16]. Outside of darkness levels
+## this only applies (at night) once the player has a lantern.
+@export_range(0.0, 300.0, 1.0, "or_greater") var light_radius: float = 56.0
+## How the player's lights fade out, from their center (left) to their edge (right). Only the alpha matters:
+## opaque = fully lit, transparent = dark. There are soft and hard-edged ones in res://Resources/Lighting/;
+## empty = the soft one.
+@export var light_falloff: Gradient
+
 @export_group("Transitions")
 ## Objects that take the player somewhere when interacted with (e.g. the Well leads to the caves,
 ## the Boat resets the world). Objects with no entry here are not transitions in this level.

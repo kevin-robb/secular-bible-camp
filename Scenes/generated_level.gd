@@ -16,6 +16,7 @@ func _enter_tree() -> void:
 	# before the children's _ready (which generates the world)
 	($WorldGeneration as WorldGeneration).level_stats = stats
 	$CanvasModulate_DayNightCycle.always_night = stats.always_night
+	$CanvasModulate_DayNightCycle.darkness = stats.darkness
 
 
 func save_state() -> Dictionary:
