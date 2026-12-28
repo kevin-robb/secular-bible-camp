@@ -36,6 +36,12 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var decoration_density: float = 0.0
 
 
+@export_group("Audio")
+## Tracks to play while the player is in this biome. For each kind (music, ambience, weather) that has any here for
+## the current time and weather, they play instead of the level's.
+@export var tracks: Array[LevelTrack] = []
+
+
 func get_display_name() -> String:
 	if display_name:
 		return display_name

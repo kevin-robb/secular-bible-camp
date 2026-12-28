@@ -31,3 +31,8 @@ func restore_state(state: Dictionary) -> void:
 ## Arrive next to whatever leads to the level we came from (e.g. the well), else at the spawn clearing
 func get_spawn_position(from_level: String) -> Vector2:
 	return world_generation.get_arrival_position(from_level)
+
+
+func get_biome_at(pos: Vector2) -> BiomeStats:
+	var cell: Vector2i = world_generation.world_grid.world_to_cell(pos)
+	return world_generation.get_biome_stats(cell) if world_generation.world_grid.is_in_bounds(cell) else null

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://by8nsds1ve6ox" path="res://Util/Classes/weapon_stats.gd" id="4_5trrf"]
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="5_fvvmb"]
 [ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/SproutLands/sprites_premium_pack/objects/items_spritesheet.png" id="5_w885o"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/weapon_swing.tres" id="a_weapon_swing"]
 
 [sub_resource type="Resource" id="Resource_3a1gj"]
 script = ExtResource("1_w885o")
@@ -19,10 +20,10 @@ region = Rect2(32, 32, 16, 16)
 
 [resource]
 script = ExtResource("4_5trrf")
+sound_effect = ExtResource("a_weapon_swing")
 display_name = "Gun-like twig"
 texture = SubResource("AtlasTexture_x2p1y")
 dev_only = true
-sound_effect = "WeaponSwing"
 firing_cooldown = 0.01
 damage = 50.0
 knockback = 10.0

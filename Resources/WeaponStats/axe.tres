@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://by8nsds1ve6ox" path="res://Util/Classes/weapon_stats.gd" id="2_r5dpm"]
 [ext_resource type="Script" uid="uid://cv0ddjvnqlhu7" path="res://Util/Strategy/base_upgrade_strategy.gd" id="3_22p1i"]
 [ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/SproutLands/sprites_premium_pack/objects/items_spritesheet.png" id="4_la768"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/weapon_swing.tres" id="a_weapon_swing"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_la768"]
 atlas = ExtResource("4_la768")
@@ -11,13 +12,13 @@ region = Rect2(32, 0, 16, 16)
 
 [resource]
 script = ExtResource("2_r5dpm")
+sound_effect = ExtResource("a_weapon_swing")
 display_name = "Axe"
 texture = SubResource("AtlasTexture_la768")
 type = 1
 unlocked = false
 attributes = Array[int]([1])
 player_use_animation = "axe"
-sound_effect = "WeaponSwing"
 firing_cooldown = 1.0
 knockback = 10.0
 camera_shake_amount = 30.0

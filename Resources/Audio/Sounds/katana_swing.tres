@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" uid="uid://dvpjaep18bjgr" path="res://Util/Audio/sound_effect.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+stream_paths = Array[String](["uid://l4sg2cj6hjvw", "uid://dyvtl1jq3iil5", "uid://bnar348b6h81g", "uid://odx3x3vskt1r", "uid://bpss2uhlw55gg"])
+volume_linear = 0.35
+pitch_range = 0.05

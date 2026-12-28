@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://bqhsb61n64did" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_3/Mage_Samurai/Idle.png" id="7_mqhtr"]
 [ext_resource type="Texture2D" uid="uid://bb1el648flomr" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_3/Mage_Samurai/build_up.png" id="8_gke3j"]
 [ext_resource type="Texture2D" uid="uid://dh6g8nnkxykp3" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_3/Mage_Samurai/walk.png" id="9_75l8a"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/katana_swing.tres" id="a_katana_swing"]
+[ext_resource type="Script" path="res://Util/Audio/animation_sound.gd" id="a_anim"]
 
 [sub_resource type="Resource" id="Resource_k1bxy"]
 script = ExtResource("1_mqhtr")
@@ -549,8 +551,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="AnimationSound_0"]
+script = ExtResource("a_anim")
+frame = 4
+sound = ExtResource("a_katana_swing")
+
+[sub_resource type="Resource" id="AnimationSound_1"]
+script = ExtResource("a_anim")
+frame = 14
+sound = ExtResource("a_katana_swing")
+
 [resource]
 script = ExtResource("4_2aypn")
+animation_sounds = Array[ExtResource("a_anim")]([SubResource("AnimationSound_0"), SubResource("AnimationSound_1")])
 sprite_frames = SubResource("SpriteFrames_vqoa8")
 sprite_frames_position = Vector2(28, -6)
 height_in_tiles = 2

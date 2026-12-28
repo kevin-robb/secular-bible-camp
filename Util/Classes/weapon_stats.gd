@@ -23,8 +23,8 @@ enum BULLET_ATTRIBUTE { NONE, CAN_BREAK_TREES }
 ## [Optional] Starting upgrades for this weapon.
 ## Basically a way to give a weapon some unique feature, implemented as an upgrade strategy.
 @export var starting_upgrades: Array[BaseUpgradeStrategy]
-## Sound effect to play each time the weapon is used
-@export var sound_effect: String = "PlayerShoot"
+## Sound to play each time the weapon is used; empty = the default one ("player_shoot" in the AudioRegistry)
+@export var sound_effect: SoundEffect
 
 @export_group("General Stats")
 ## Delay between attacks, in seconds

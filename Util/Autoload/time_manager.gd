@@ -45,6 +45,9 @@ var current_weather_state: WEATHER_STATE = WEATHER_STATE.CLEAR:
 @export var NIGHT_HOUR: int = 18
 ## Hour that "day time" begins (24hr format)
 @export var DAY_HOUR: int = 5
+## How long dawn (from DAY_HOUR) and dusk (from NIGHT_HOUR) last, for choosing background tracks [hours]
+@export var DAWN_LENGTH_HOURS: int = 2
+@export var DUSK_LENGTH_HOURS: int = 2
 ## Hour the game starts at (24hr format)
 @export var INITIAL_HOUR: int = 12
 
@@ -142,7 +145,6 @@ func is_nighttime(hour: int) -> bool:
 ## Check whether the weather should change. Called on transitions between night/day.
 func check_weather_change(_going_to_day: bool) -> WEATHER_STATE:
 	current_weather_state = WEATHER_STATE.RAIN if randf() < DAILY_RAIN_CHANCE else WEATHER_STATE.CLEAR
-	refresh_ambience()
 	return current_weather_state
 
 
@@ -152,32 +154,23 @@ func get_current_hour() -> int:
 	return (int(ingame_time_seconds) % SECONDS_PER_DAY) / SECONDS_PER_HOUR
 
 
-## Play the background soundscape for the current weather and time of day, or silence it
-## when the player is indoors (e.g. in the caves). Called when the time of day/weather or the level changes.
-func refresh_ambience() -> void:
-	if not Level.is_outdoors(get_tree()):
-		SoundManager.stop_background_channel(0)
-	elif current_weather_state == WEATHER_STATE.RAIN:
-		SoundManager.play_background_sound(0, "WeatherRain")
-	elif is_nighttime(get_current_hour()):
-		SoundManager.play_background_sound(0, "SoundscapeNight")
-	else:
-		SoundManager.play_background_sound(0, "SoundscapeDay")
+## Which part of the day it is. Dawn starts at DAY_HOUR and dusk at NIGHT_HOUR.
+func get_time_of_day() -> LevelTrack.TimeOfDay:
+	var hour: int = get_current_hour()
+	if hour < DAY_HOUR or hour >= NIGHT_HOUR + DUSK_LENGTH_HOURS:
+		return LevelTrack.TimeOfDay.NIGHT
+	if hour >= NIGHT_HOUR:
+		return LevelTrack.TimeOfDay.DUSK
+	return LevelTrack.TimeOfDay.DAWN if hour < DAY_HOUR + DAWN_LENGTH_HOURS else LevelTrack.TimeOfDay.DAY
 
 
 ## Do stuff when it becomes daytime
 func on_daytime_start() -> void:
-	if Level.is_outdoors(get_tree()):
-		SoundManager.play_sound("DayStart")
-	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(true)
 
 
 ## Do stuff when it becomes nighttime
 func on_nighttime_start() -> void:
-	if Level.is_outdoors(get_tree()):
-		SoundManager.play_sound("NightStart")
-	# Check if weather should change, and switch background soundscape appropriately.
 	check_weather_change(false)
 
 ####### Bullet time stuff that doesn't seem to actually work #######
@@ -227,4 +220,15 @@ func console_set_timescale(timescale_param: String) -> void:
 		return
 	TimeManager.set_game_timescale(timescale_param.to_float())
 
-## TODO DEV function to set weather
+
+## DEV function to set the weather
+func console_set_weather(weather_param: String) -> void:
+	match weather_param.to_lower():
+		"clear":
+			current_weather_state = WEATHER_STATE.CLEAR
+		"rain":
+			current_weather_state = WEATHER_STATE.RAIN
+		_:
+			Console.print_line("Usage: weather {clear|rain}")
+			return
+	Console.print_line("Weather set to %s" % weather_param)

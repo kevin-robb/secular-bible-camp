@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://ypwv6qeoahu3" path="res://Util/Classes/landmark_spawn.gd" id="4_landmark"]
 [ext_resource type="Resource" uid="uid://bn5ge3dud4tfg" path="res://Resources/Biomes/cave.tres" id="5_cave"]
 [ext_resource type="Gradient" path="res://Resources/Lighting/light_falloff_soft.tres" id="6_falloff"]
+[ext_resource type="Script" path="res://Util/Audio/level_track.gd" id="a_ltrack"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/music_caves.tres" id="a_music_caves"]
 
 [sub_resource type="Resource" id="LevelBiome_cave"]
 script = ExtResource("3_lbiome")
@@ -21,6 +23,10 @@ metadata/_custom_type_script = "uid://ypwv6qeoahu3"
 script = ExtResource("2_trans")
 target_level = "uid://chji7iitqrdwa"
 
+[sub_resource type="Resource" id="LevelTrack_0"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_music_caves")
+
 [resource]
 script = ExtResource("1_stats")
 outdoors = false
@@ -28,6 +34,7 @@ always_night = true
 darkness = true
 light_color = Color(0.62, 0.5, 0.36, 1)
 light_falloff = ExtResource("6_falloff")
+tracks = Array[ExtResource("a_ltrack")]([SubResource("LevelTrack_0")])
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
 biomes = Array[ExtResource("3_lbiome")]([SubResource("LevelBiome_cave")])
 landmarks = Array[ExtResource("4_landmark")]([SubResource("Resource_oi3mj")])

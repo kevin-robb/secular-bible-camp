@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AudioTrack" format=3]
+
+[ext_resource type="Script" path="res://Util/Audio/audio_track.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+file = "uid://d2hgsbcjyh0x6"
+channel = 1
+volume_linear = 0.9

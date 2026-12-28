@@ -36,6 +36,11 @@ func get_safe_position() -> Vector2:
 	return get_spawn_position("")
 
 
+## The biome at a position, or null if there isn't one (used to pick background tracks)
+func get_biome_at(_position: Vector2) -> BiomeStats:
+	return null
+
+
 ## State to keep while this level is unloaded (e.g. the world seed), so it can be rebuilt the same way.
 ## Called just before the level is freed; the result is handed back to restore_state()
 ## the next time the level is entered during this play session.

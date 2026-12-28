@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://Player/Scripts/player_light.gd" id="21_light"]
 [ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="18_b1ygp"]
 [ext_resource type="Resource" uid="uid://dwldr1lh8mrxh" path="res://Resources/WeaponStats/fruit_basket.tres" id="19_n471f"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/player_hurt.tres" id="22_hurt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5xbb6"]
 radius = 6.0
@@ -95,7 +96,7 @@ y_offset = -25.0
 script = ExtResource("2_lfmf2")
 hitbox = NodePath("../Hitbox")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
-hurt_sound_key = "PlayerHurt"
+hurt_sound = ExtResource("22_hurt")
 invincibility_time = 1.5
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=801308831]

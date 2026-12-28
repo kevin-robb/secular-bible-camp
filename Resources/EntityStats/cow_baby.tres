@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cvo7uxkgw16em" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow_baby/baby_pink_cow_animations_sprites.png" id="4_d4sm0"]
 [ext_resource type="Texture2D" uid="uid://rwa6cy3jhqww" path="res://Assets/SproutLands/sprites_premium_pack/animals/cow_baby/baby_purple_cow_animations_sprites.png" id="5_2qslk"]
 [ext_resource type="Script" uid="uid://b2ndid1c72ti5" path="res://Util/Classes/entity_stats.gd" id="7_1smx5"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/cow_moo_baby.tres" id="a_cow_moo_baby"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/enemy_hurt.tres" id="a_enemy_hurt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_floor"]
 radius = 5.0
@@ -198,12 +200,13 @@ animations = [{
 
 [resource]
 script = ExtResource("7_1smx5")
+idle_sound = ExtResource("a_cow_moo_baby")
+hurt_sound = ExtResource("a_enemy_hurt")
 sprite_frames = SubResource("SpriteFrames_hfifk")
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_wve4k"), ExtResource("2_gagd2"), ExtResource("3_dndq4"), ExtResource("4_d4sm0"), ExtResource("5_2qslk")])
 floor_collision_area = SubResource("CapsuleShape2D_floor")
 floor_collision_area_position = Vector2(0, 8)
 hitbox_area = SubResource("CircleShape2D_hitbox")
-hurt_sound_key = "EnemyHurt"
 hurtbox_area = SubResource("CircleShape2D_hurtbox")
 hurtbox_area_position = Vector2(0, 3)
 knockback = 1.0

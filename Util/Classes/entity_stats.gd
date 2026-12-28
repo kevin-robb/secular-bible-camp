@@ -127,8 +127,6 @@ var size_in_tiles: Vector2i:
 @export var hitbox_area_position: Vector2 = Vector2.ZERO
 ## Total health (if breakable)
 @export_range(0.0, 100.0, 1.0, "or_greater") var max_health: float = 10.0
-## Optional key for sound to play when hurt (see SoundManager.db)
-@export var hurt_sound_key: String = ""
 ## Pool of possible item drops on death
 @export var death_loot_table: LootTable
 ## Whether the entity will hurt the player on contact
@@ -211,6 +209,23 @@ var size_in_tiles: Vector2i:
 	"Hello, I am an entity",
 	"Well,... see ya",
 ]
+
+## All of these are optional. Drop audio files onto them, or choose a sound from res://Resources/Audio/Sounds/.
+## If a sound has several files, a random one is picked each time.
+@export_group("Sounds")
+## Plays occasionally while wandering or standing around, but not when chasing, attacking, or talking
+@export var idle_sound: SoundEffect
+## Shortest and longest time between idle sounds [s]
+@export var idle_sound_interval: Vector2 = Vector2(10.0, 30.0)
+## Plays when it turns on the player: on becoming aggro, or on noticing the player if it's always hostile
+@export var aggro_sound: SoundEffect
+@export var hurt_sound: SoundEffect
+@export var death_sound: SoundEffect
+## Plays when interacted with (e.g. opening a chest)
+@export var interact_sound: SoundEffect
+## Sounds for specific frames of its animations, e.g. for each swing in "attack". Drop audio files onto this to
+## add one, then set its animation and frame.
+@export var animation_sounds: Array[AnimationSound] = []
 
 @export_group("Movement")
 ## Time in seconds to accelerate to full speed from 0

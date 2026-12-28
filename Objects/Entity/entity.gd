@@ -67,6 +67,8 @@ var level_transition: LevelTransition
 
 ## Blocks the player's light, for solid objects (see PlayerLight)
 var light_occluder: LightOccluder2D
+## Plays the sounds in stats that aren't tied to an event here; null if there are none
+var entity_sounds: EntitySounds
 
 var _is_ready: bool = false
 var _stats_initialized: bool = false
@@ -91,8 +93,8 @@ func _initialize_runtime_stats() -> void:
 	if sprite and stats.sprite_frames:
 		sprite.sprite_frames = stats.sprite_frames
 	var health_node := get_node_or_null("Health") as Health
-	if health_node and stats.hurt_sound_key:
-		health_node.hurt_sound_key = stats.hurt_sound_key
+	if health_node:
+		health_node.hurt_sound = stats.hurt_sound
 
 
 func _ready() -> void:
@@ -245,6 +247,10 @@ func setup_from_stats() -> void:
 				animated_sprite_2d.sprite_frames.remove_frame("idle", rmv_frame)
 		animated_sprite_2d.play("idle")
 
+	if EntitySounds.is_needed(stats):
+		entity_sounds = EntitySounds.new(self)
+		add_child(entity_sounds)
+
 	if restore_interacted:
 		_restore_interacted_state()
 
@@ -372,6 +378,8 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 	stats.follow_radius = 0.0
 	stats.chase_radius = 1.5 * stats.aggro_radius
 	stats.detection_radius = stats.aggro_radius
+	if entity_sounds:
+		entity_sounds.play_aggro()
 
 
 ## Called by Hitbox when damaged
@@ -394,6 +402,7 @@ func on_death() -> void:
 	if not alive:
 		return
 	alive = false
+	SoundManager.play_at(stats.death_sound, global_position, SoundManager.GROUP_ENTITY)
 	if is_instance_valid(hurtbox):
 		hurtbox.disabled = true
 	set_melee_hurtbox_active(false)
@@ -455,6 +464,7 @@ func _play_interact_anim() -> void:
 
 ## Callback for interaction by player
 func _on_interact() -> void:
+	SoundManager.play_at(stats.interact_sound, global_position)
 	match stats.interact_behavior:
 		EntityStats.INTERACT_BEHAVIOR.OPEN_CRAFTING_MENU:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")

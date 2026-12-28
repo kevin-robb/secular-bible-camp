@@ -48,9 +48,9 @@ func _ready() -> void:
 		_start_game(initial_menu, true)
 
 	# Connect global DEV Console commands
-	Console.add_command("play", SoundManager.console_play_sound, ["sound"], 0, "Play a sound")
 	Console.add_command("time", TimeManager.console_set_time, ["hour", "minute", "second"], 0, "Set the in-game time")
 	Console.add_command("timescale", TimeManager.console_set_timescale, ["scale"], 0, "Set the speed of in-game day-night cycle")
+	Console.add_command("weather", TimeManager.console_set_weather, ["weather"], 0, "Set the weather (clear or rain)")
 
 
 func _input(event: InputEvent) -> void:

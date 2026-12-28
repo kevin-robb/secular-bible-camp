@@ -111,14 +111,7 @@ func _physics_process(delta: float) -> void:
 		current_pickup_speed += 2 * delta
 
 
-## Partially free this instance to prevent any more detection/collection,
-## and play the collection audio, which will free the node on completion.
+## Play the pickup sound and remove this item
 func collect() -> void:
-	visible = false
-	detection_hitbox.get_child(0).set_deferred("disabled", true)
-	collection_hitbox.get_child(0).set_deferred("disabled", true)
-	# NOTE: cannot queue_free until the sound has finished playing, or it will stop
-	if stack.item.pickup_sound_key:
-		await SoundManager.play_sound(stack.item.pickup_sound_key).finished
-
-	self.call_deferred("queue_free")
+	SoundManager.play(stack.item.get_pickup_sound(), SoundManager.GROUP_PICKUP)
+	queue_free()

@@ -9,7 +9,8 @@ var current_line_index: int = 0
 var text_box: TextBox
 var text_box_position: Vector2
 
-var sfx_key: String
+## Sound for each letter; null = the default one
+var speech_sound: SoundEffect
 
 var is_dialog_active: bool = false
 var can_advance_line: bool = false
@@ -25,12 +26,12 @@ var auto_hide_timer: Timer
 signal dialog_finished()
 
 
-func start_dialog(position: Vector2, lines: Array[String], speech_sfx_key: String = "DialogText") -> void:
+func start_dialog(position: Vector2, lines: Array[String], p_speech_sound: SoundEffect = null) -> void:
 	if is_dialog_active:
 		return
 	dialog_lines = lines
 	text_box_position = position
-	sfx_key = speech_sfx_key
+	speech_sound = p_speech_sound
 	_show_text_box()
 	is_dialog_active = true
 
@@ -41,7 +42,7 @@ func _show_text_box() -> void:
 	UIStyle.ignore_lighting(text_box)
 	get_tree().root.add_child(text_box)
 	text_box.global_position = text_box_position
-	text_box.display_text(dialog_lines[current_line_index], sfx_key)
+	text_box.display_text(dialog_lines[current_line_index], speech_sound)
 	can_advance_line = false
 
 

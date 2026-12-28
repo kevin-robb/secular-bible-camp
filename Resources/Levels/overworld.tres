@@ -10,6 +10,19 @@
 [ext_resource type="Resource" uid="uid://cp3syuxlw272q" path="res://Resources/Biomes/rocky.tres" id="8_rocky"]
 [ext_resource type="Resource" uid="uid://dw3138vbyt46w" path="res://Resources/Biomes/clearing.tres" id="9_clearing"]
 [ext_resource type="Resource" uid="uid://bofvhgc523qkq" path="res://Resources/Biomes/chicken_zone.tres" id="10_chicken"]
+[ext_resource type="Script" path="res://Util/Audio/level_track.gd" id="a_ltrack"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/music_forest.tres" id="a_music_forest"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/music_river.tres" id="a_music_river"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/music_mystery.tres" id="a_music_mystery"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/birds_morning.tres" id="a_birds_morning"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/birds_garden.tres" id="a_birds_garden"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/crickets.tres" id="a_crickets"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/crickets_summer.tres" id="a_crickets_summer"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/rain_01.tres" id="a_rain_01"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/rain_02.tres" id="a_rain_02"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/rain_03.tres" id="a_rain_03"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/rain_06.tres" id="a_rain_06"]
+[ext_resource type="Resource" path="res://Resources/Audio/Tracks/rain_07.tres" id="a_rain_07"]
 
 [sub_resource type="Resource" id="LevelBiome_meadow"]
 script = ExtResource("3_lbiome")
@@ -63,8 +76,78 @@ script = ExtResource("2_trans")
 object = 13
 action = 1
 
+[sub_resource type="Resource" id="LevelTrack_0"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_music_forest")
+
+[sub_resource type="Resource" id="LevelTrack_1"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_music_river")
+time = 2
+
+[sub_resource type="Resource" id="LevelTrack_2"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_music_mystery")
+time = 4
+
+[sub_resource type="Resource" id="LevelTrack_3"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_birds_morning")
+time = 1
+weather = 1
+
+[sub_resource type="Resource" id="LevelTrack_4"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_birds_garden")
+time = 2
+weather = 1
+
+[sub_resource type="Resource" id="LevelTrack_5"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_crickets")
+time = 3
+weather = 1
+
+[sub_resource type="Resource" id="LevelTrack_6"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_crickets")
+time = 4
+weather = 1
+
+[sub_resource type="Resource" id="LevelTrack_7"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_crickets_summer")
+time = 4
+weather = 1
+
+[sub_resource type="Resource" id="LevelTrack_8"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_rain_01")
+weather = 2
+
+[sub_resource type="Resource" id="LevelTrack_9"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_rain_02")
+weather = 2
+
+[sub_resource type="Resource" id="LevelTrack_10"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_rain_03")
+weather = 2
+
+[sub_resource type="Resource" id="LevelTrack_11"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_rain_06")
+weather = 2
+
+[sub_resource type="Resource" id="LevelTrack_12"]
+script = ExtResource("a_ltrack")
+track = ExtResource("a_rain_07")
+weather = 2
+
 [resource]
 script = ExtResource("1_stats")
+tracks = Array[ExtResource("a_ltrack")]([SubResource("LevelTrack_0"), SubResource("LevelTrack_1"), SubResource("LevelTrack_2"), SubResource("LevelTrack_3"), SubResource("LevelTrack_4"), SubResource("LevelTrack_5"), SubResource("LevelTrack_6"), SubResource("LevelTrack_7"), SubResource("LevelTrack_8"), SubResource("LevelTrack_9"), SubResource("LevelTrack_10"), SubResource("LevelTrack_11"), SubResource("LevelTrack_12")])
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well"), SubResource("Resource_boat")])
 biomes = Array[ExtResource("3_lbiome")]([SubResource("LevelBiome_meadow"), SubResource("LevelBiome_forest"), SubResource("LevelBiome_rocky"), SubResource("LevelBiome_clearing"), SubResource("LevelBiome_chicken")])
 start_biome = ExtResource("6_meadow")

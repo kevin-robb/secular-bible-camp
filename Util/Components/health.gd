@@ -23,8 +23,8 @@ const FLASH_EFFECT_SHADER_MATERIAL: ShaderMaterial = preload("res://Objects/Shad
 ## Relative position for center of damage numbers to entity global position.
 var damage_numbers_position: Vector2
 
-## Optional key for sound to play when hurt. See SoundManager.db for keys
-@export var hurt_sound_key: String
+## Sound to play when hurt (optional)
+@export var hurt_sound: SoundEffect
 
 ## Invincibility time (sec) after taking any damage
 @export var invincibility_time: float = 0.0
@@ -95,8 +95,10 @@ func _on_hitbox_damaged(attack: Attack) -> void:
 		@warning_ignore("narrowing_conversion")
 		DamageNumbers.display_number(attack.damage, owner.global_position + damage_numbers_position, attack.is_critical)
 
-	if hurt_sound_key:
-		SoundManager.play_sound(hurt_sound_key)
+	if owner is Player:
+		SoundManager.play(hurt_sound)
+	else:
+		SoundManager.play_at(hurt_sound, owner.global_position, SoundManager.GROUP_ENTITY)
 
 	# Flash the sprite white using shader
 	if "material" in animated_sprite_2d and animated_sprite_2d.material:

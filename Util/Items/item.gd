@@ -38,8 +38,9 @@ func prettyDescription() -> String:
 ## the ground for the rest of the game (see UpgradeManager.is_used_up)
 @export var unique: bool = false
 
-## Optional sound to play when picked up by the player. See SoundManager.db for valid keys.
-@export var pickup_sound_key: String = "CollectItem"
+## Sound to play when picked up by the player. Empty = the default one: "upgrade_pickup" for upgrades and
+## "item_pickup" for everything else, in res://Resources/Audio/Sounds/.
+@export var pickup_sound: SoundEffect
 
 @export_group("Collectible-Only")
 ## Max number of this Item type that can fit in a stack
@@ -57,6 +58,12 @@ enum AMMO_TYPE {
 }
 ## Type of ammo this is
 @export var ammo_type: AMMO_TYPE = AMMO_TYPE.NONE
+
+
+func get_pickup_sound() -> SoundEffect:
+	if pickup_sound:
+		return pickup_sound
+	return AudioRegistry.get_sound(AudioRegistry.UPGRADE_PICKUP if type == TYPE.UPGRADE else AudioRegistry.ITEM_PICKUP)
 
 
 func _to_string() -> String:

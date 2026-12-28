@@ -40,6 +40,11 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 ## empty = the soft one.
 @export var light_falloff: Gradient
 
+@export_group("Audio")
+## Music, ambience, and weather tracks that can play here. For each kind, a random one of those that fit the time
+## of day and weather plays, and they fade into each other. Drop audio files onto this to add them.
+@export var tracks: Array[LevelTrack] = []
+
 @export_group("Transitions")
 ## Objects that take the player somewhere when interacted with (e.g. the Well leads to the caves,
 ## the Boat resets the world). Objects with no entry here are not transitions in this level.

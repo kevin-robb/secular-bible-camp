@@ -127,7 +127,7 @@ func _input(event: InputEvent) -> void:
 func on_death() -> void:
 	alive = false
 	player_death.emit()
-	SoundManager.play_sound("PlayerDeath")
+	SoundManager.play_name(AudioRegistry.PLAYER_DEATH)
 
 
 ## DEV function to toggle noclip

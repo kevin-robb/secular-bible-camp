@@ -119,7 +119,6 @@ func change_level(level: String, skip_fade_out: bool = false, reset: bool = fals
 	player.global_position = new_level.get_spawn_position(from_path)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	Console.print_line("Entered level %s" % path)
-	TimeManager.refresh_ambience() # outdoor soundscape/weather only plays in outdoor levels
 	level_changed.emit(new_level)
 	is_changing_level = false
 	fade_in()

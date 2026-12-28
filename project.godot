@@ -60,7 +60,7 @@ movie_writer/mjpeg_quality=1.0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/export_used_assets/plugin.cfg", "res://addons/godotdev_nvim_node_copy/plugin.cfg", "res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/plugin.cfg")
+enabled=PackedStringArray("res://addons/audio_inspector/plugin.cfg", "res://addons/console/plugin.cfg", "res://addons/export_used_assets/plugin.cfg", "res://addons/godotdev_nvim_node_copy/plugin.cfg", "res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/plugin.cfg")
 
 [file_customization]
 

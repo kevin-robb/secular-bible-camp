@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://d4bc743hchh4k" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_10/Ball_and_Chain_Bot/run.png" id="8_7ey0p"]
 [ext_resource type="Texture2D" uid="uid://c62imkwrqhlk0" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_10/Ball_and_Chain_Bot/charge.png" id="8_632n2"]
 [ext_resource type="Texture2D" uid="uid://drh1tr7lfbus8" path="res://Assets/PenUsbMic/SciFi/Sci_fi_Character_Pack_10/Ball_and_Chain_Bot/transition_to_charge.png" id="8_yhao2"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/mace_swing.tres" id="a_mace_swing"]
+[ext_resource type="Script" path="res://Util/Audio/animation_sound.gd" id="a_anim"]
 
 [sub_resource type="Resource" id="Resource_k1bxy"]
 script = ExtResource("1_vqoa8")
@@ -313,8 +315,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="AnimationSound_0"]
+script = ExtResource("a_anim")
+sound = ExtResource("a_mace_swing")
+
+[sub_resource type="Resource" id="AnimationSound_1"]
+script = ExtResource("a_anim")
+frame = 4
+sound = ExtResource("a_mace_swing")
+
 [resource]
 script = ExtResource("1_lmbew")
+animation_sounds = Array[ExtResource("a_anim")]([SubResource("AnimationSound_0"), SubResource("AnimationSound_1")])
 sprite_frames = SubResource("SpriteFrames_vqoa8")
 sprite_frames_position = Vector2(-3, -10)
 height_in_tiles = 2

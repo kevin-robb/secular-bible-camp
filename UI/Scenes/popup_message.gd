@@ -6,8 +6,6 @@ extends MarginContainer
 @onready var label: Label = $MarginContainer/Label
 var auto_hide_timer: Timer
 
-## Key in SoundManager.db for sound to play when popup appears
-const SFX_KEY: String = "DialogText"
 ## Maximum text box width [px], additional text adds a new row
 const MAX_WIDTH: int = 256
 
@@ -30,7 +28,6 @@ func init(text: String, sprite: Texture2D, pos: Vector2) -> void:
 
 ## Called when entering node tree; setup and trigger the popup
 func _ready() -> void:
-	assert(SFX_KEY in SoundManager.db.keys(), "Invalid speech sound effect key, see SoundManager.db")
 	assert(upgrade_image, "Must set upgrade sprite")
 	assert(text_to_display, "Must set upgrade text")
 	scale = Vector2.ZERO # start out hidden, will grow on popup
@@ -57,7 +54,7 @@ func _ready() -> void:
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(self, "scale", Vector2(1, 1), 0.15).set_trans(Tween.TRANS_BACK)
 	# play the popup sound
-	await SoundManager.play_sound(SFX_KEY).finished
+	SoundManager.play_name(AudioRegistry.DIALOG_TEXT)
 	# set it up so text box will automatically close after a few seconds
 	if not auto_hide_timer:
 		auto_hide_timer = Timer.new()

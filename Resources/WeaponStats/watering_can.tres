@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://c3f0xmnwimh7m" path="res://Resources/AreaEffects/mushroom_spread.tres" id="4_ks2kc"]
 [ext_resource type="Script" uid="uid://bxcylvdfqnsdx" path="res://Util/Strategy/bullet_splash_strategy.gd" id="5_6gq27"]
 [ext_resource type="Texture2D" uid="uid://cekmpb3nlfdwl" path="res://Assets/SproutLands/sprites_premium_pack/objects/items_spritesheet.png" id="6_ks2kc"]
+[ext_resource type="Resource" path="res://Resources/Audio/Sounds/weapon_swing.tres" id="a_weapon_swing"]
 
 [sub_resource type="Resource" id="Resource_a652a"]
 script = ExtResource("5_6gq27")
@@ -17,13 +18,13 @@ region = Rect2(32, 16, 16, 16)
 
 [resource]
 script = ExtResource("2_bxq3u")
+sound_effect = ExtResource("a_weapon_swing")
 display_name = "Watering Can"
 texture = SubResource("AtlasTexture_eh1rs")
 type = 1
 unlocked = false
 player_use_animation = "water"
 starting_upgrades = Array[ExtResource("3_48hbr")]([SubResource("Resource_a652a")])
-sound_effect = "WeaponSwing"
 firing_cooldown = 1.0
 knockback = 10.0
 camera_shake_amount = 30.0

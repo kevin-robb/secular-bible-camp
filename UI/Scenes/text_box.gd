@@ -6,8 +6,8 @@ class_name TextBox
 @onready var timer: Timer = $LetterDisplayTimer
 @onready var next_indicator: AnimatedSprite2D = $NinePatchRect/ControlBottomRight/NextIndicator
 
-## Key in SoundManager.db for sound to play when a letter is typed
-var sfx_key: String = "DialogText"
+## Sound to play when a letter is typed
+var speech_sound: SoundEffect
 
 ## Maximum number of characters wide to show in a text box
 const MAX_WIDTH: int = 256
@@ -35,11 +35,10 @@ func _ready() -> void:
 	scale = Vector2.ZERO
 
 
-func display_text(text_to_display: String, speech_sfx_key: String = "DialogText") -> void:
-	assert(speech_sfx_key in SoundManager.db.keys(), "Invalid speech sound effect key, see SoundManager.db")
+func display_text(text_to_display: String, p_speech_sound: SoundEffect = null) -> void:
 	text = text_to_display
 	label.text = text_to_display
-	sfx_key = speech_sfx_key
+	speech_sound = p_speech_sound if p_speech_sound else AudioRegistry.get_sound(AudioRegistry.DIALOG_TEXT)
 
 	await resized
 	var max_width: int = UIStyle.scaled_text_width(MAX_WIDTH)
@@ -67,7 +66,8 @@ func _display_letter() -> void:
 	if need_to_interrupt:
 		label.text += "-"
 		# TODO something crazy to make the sound stand out
-		await SoundManager.play_sound(sfx_key).finished
+		SoundManager.play(speech_sound)
+		await get_tree().create_timer(0.1).timeout
 		finished_displaying.emit()
 		next_indicator.visible = false
 		return
@@ -87,8 +87,7 @@ func _display_letter() -> void:
 		_:
 			timer.start(letter_time)
 			# play sound when letter is shown
-			var _pitch_scale: float = 0.3 if text[letter_index] in ["a", "e", "i", "o", "u"] else 0.1
-			await SoundManager.play_sound(sfx_key).finished # TODO add a way to pass varying pitch_scale w/o duplicating sfx instance
+			SoundManager.play(speech_sound)
 
 
 func _on_letter_display_timer_timeout() -> void:

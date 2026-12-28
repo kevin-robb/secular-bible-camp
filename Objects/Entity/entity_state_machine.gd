@@ -56,5 +56,9 @@ func on_child_transition(state: EntityState, new_state_name: String) -> void:
 	if current_state:
 		current_state.exit()
 
+	# noticing the player, for entities that are always hostile (others: see Entity.enable_aggro)
+	if owner is Entity and owner.aggro and owner.entity_sounds and state.name in [&"Wander", &"Idle"] and new_state.name == &"Chase":
+		owner.entity_sounds.play_aggro()
+
 	new_state.enter()
 	current_state = new_state
