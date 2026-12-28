@@ -5,8 +5,11 @@ extends Resource
 @export var ingredients: Array[CraftingIngredient]
 ## The result of crafting
 @export var output: CraftingIngredient
-## Whether this recipe should be disabled/hidden, e.g., after crafting a unique item
-var disabled: bool = false
+
+
+## Whether this recipe should be in the crafting menu: not if it makes a unique item the player already has
+func is_available() -> bool:
+	return not UpgradeManager.is_used_up(output.item)
 
 
 func craft(inventory: Inventory) -> void:
@@ -18,13 +21,9 @@ func craft(inventory: Inventory) -> void:
 	else:
 		inventory.add_item(ItemStack.new(output.item, output.count))
 
-	# if this is a unique recipe, disable it now
-	if output.item.unique:
-		disabled = true
-
 
 func can_craft(inventory: Inventory) -> bool:
-	var valid: bool = true
+	var valid: bool = is_available()
 
 	for ingredient: CraftingIngredient in ingredients:
 		if !inventory.has_count(ingredient.item, ingredient.count):

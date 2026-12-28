@@ -188,7 +188,8 @@ func console_give(item_id_param: String, num_param: String) -> void:
 	var num: int = num_param.to_int()
 	# Check random
 	if item_id_param in ["-1", "rand", "random", "any"]:
-		var upgrades: Array[Item] = Items.get_items_of_type(Item.TYPE.UPGRADE)
+		var upgrades: Array[Item] = Items.get_items_of_type(Item.TYPE.UPGRADE).filter(
+				func(u: Item) -> bool: return not UpgradeManager.is_used_up(u))
 		if upgrades.is_empty():
 			Console.print_error("No available upgrades to give")
 			return
@@ -202,6 +203,9 @@ func console_give(item_id_param: String, num_param: String) -> void:
 		Console.print_error("Unknown item name or id %s (see \"give list\")" % item_id_param)
 		return
 	var item: Item = Registry.get_item(id)
+	if UpgradeManager.is_used_up(item):
+		Console.print_error("Player already has %s, which is one-time-only" % item.name)
+		return
 	if item.type == Item.TYPE.UPGRADE:
 		# Apply the upgrade to the player
 		UpgradeManager.acquire_upgrade(item)

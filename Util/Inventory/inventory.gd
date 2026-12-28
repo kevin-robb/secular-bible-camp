@@ -12,6 +12,8 @@ func _init() -> void:
 
 # Take in ItemStack, add in relevant slots, returns either adjusted ItemStack or Empty
 func add_item(new_stack: ItemStack) -> ItemStack:
+	var item: Item = new_stack.item
+	var count: int = new_stack.count
 	for stack: ItemStack in items:
 		if new_stack.is_empty():
 			break
@@ -33,6 +35,8 @@ func add_item(new_stack: ItemStack) -> ItemStack:
 			stack.count = new_stack.count
 			new_stack = ItemStack.new(Items.EMPTY)
 	updated.emit()
+	if new_stack.is_empty() or new_stack.count < count:
+		UpgradeManager.mark_acquired(item)
 	# Return any remaining items
 	return new_stack
 

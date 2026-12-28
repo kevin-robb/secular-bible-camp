@@ -15,7 +15,9 @@ func roll_loot() -> Array[ItemStack]:
 	var items: Array[ItemStack]
 	if item_rolls.size() < 1:
 		return items
-	var weights: Array = item_rolls.map(func(roll: ItemRoll) -> float: return roll.weight)
+	# unique items the player already has can't drop again
+	var rolls: Array[ItemRoll] = item_rolls.filter(func(roll: ItemRoll) -> bool: return not UpgradeManager.is_used_up(roll.item))
+	var weights: Array = rolls.map(func(roll: ItemRoll) -> float: return roll.weight)
 	var total_weight: float = 0.0
 	for w: float in weights:
 		total_weight += w
@@ -26,9 +28,9 @@ func roll_loot() -> Array[ItemStack]:
 
 	for i: int in roll_times:
 		var index: int = rng.rand_weighted(weights)
-		if index == item_rolls.size():
+		if index == rolls.size():
 			continue # this roll => no drop
-		var roll: ItemRoll = item_rolls[index]
+		var roll: ItemRoll = rolls[index]
 		if roll.item:
 			items.append(ItemStack.new(roll.item, randi_range(roll.count_min, roll.count_max)))
 	return items

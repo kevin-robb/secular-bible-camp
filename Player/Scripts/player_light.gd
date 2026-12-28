@@ -4,7 +4,9 @@ extends Node2D
 ## them, plus a cone in the direction they're facing once they have a flashlight.
 ##
 ## The world is darkened by the level's CanvasModulate (see day_night_cycle.gd). These lights use the
-## "mix" blend mode, which shows the world in its normal colors wherever they reach, however dark it is.
+## "mix" blend mode, which replaces the level's tint with the light's own color wherever they reach.
+## That color goes from the tint itself (no visible effect) to white (normal colors) as it gets dark,
+## so the light never makes anything darker.
 ##
 ## If GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS is on, objects the player can't walk through (trees, rocks, ...)
 ## cast shadows. Those objects themselves are lit by a second copy of each light that ignores shadows,
@@ -70,21 +72,23 @@ func _physics_process(_delta: float) -> void:
 	var level := get_tree().get_first_node_in_group(Level.GROUP) as Level
 	if not level or not level.stats:
 		return
-	var strength: float = smoothstep(MIN_DARKNESS, FULL_DARKNESS, _get_darkness())
+	var tint: Color = _get_tint()
+	var darkness: float = 1.0 - clampf(tint.get_luminance(), 0.0, 1.0)
+	var strength: float = smoothstep(MIN_DARKNESS, FULL_DARKNESS, darkness)
 	var radius: float = 0.0
 	if level.stats.darkness or lantern_radius > 0.0:
 		radius = level.stats.light_radius + lantern_radius
 	if strength > 0.0:
 		_update_textures(level.stats)
-	_update_lights(_circle, radius, strength)
-	_update_lights(_cone, flashlight_distance, strength)
+	_update_lights(_circle, radius, strength, tint)
+	_update_lights(_cone, flashlight_distance, strength, tint)
 	rotation = player.aim_angle
 
 
-## How dark the level is now: 0 = full daylight, 1 = pitch black
-func _get_darkness() -> float:
+## The color the level is tinted with now: white = full daylight, black = pitch black
+func _get_tint() -> Color:
 	var overlay := get_tree().get_first_node_in_group(DayNightCycle.GROUP) as DayNightCycle
-	return 1.0 - clampf(overlay.color.get_luminance(), 0.0, 1.0) if overlay and overlay.visible else 0.0
+	return overlay.color if overlay and overlay.visible else Color.WHITE
 
 
 func _make_lights() -> Array[PointLight2D]:
@@ -100,12 +104,14 @@ func _make_lights() -> Array[PointLight2D]:
 	return lights
 
 
-func _update_lights(lights: Array[PointLight2D], radius: float, strength: float) -> void:
+func _update_lights(lights: Array[PointLight2D], radius: float, strength: float, tint: Color) -> void:
 	for light in lights:
 		light.enabled = radius > 0.0 and strength > 0.0
 		if light.enabled:
 			light.texture_scale = radius / TEXTURE_RADIUS
-			light.color.a = strength
+			light.color = tint.lerp(Color.WHITE, strength)
+			# same color but transparent, since black would leave dark fringes along shadow edges
+			light.shadow_color = Color(light.color, 0.0)
 	lights[0].shadow_enabled = GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS
 
 

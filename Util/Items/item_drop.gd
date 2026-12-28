@@ -18,6 +18,8 @@ var current_pickup_speed: float = -0.4
 var stack: ItemStack
 ## Whether to fling the item out from where it spawned; off for loot restored where it was left
 var fling_on_spawn: bool = true
+## Whether the player is picking this up right now
+var is_being_collected: bool = false
 ## Speed vector of the item while being dropped by an enemy
 var velocity: Vector2
 ## Tween to handle deceleration during drop
@@ -25,7 +27,11 @@ var velocity_tween: Tween
 
 
 func _ready() -> void:
+	if UpgradeManager.is_used_up(stack.item):
+		queue_free() # e.g. left on the ground in this level, but since gotten elsewhere
+		return
 	add_to_group("loot")
+	UpgradeManager.unique_item_acquired.connect(_on_unique_item_acquired)
 	if stack.item.type == Item.TYPE.UPGRADE:
 		# must be much closer to attract upgrades
 		detection_hitbox.scale = Vector2(0.4, 0.4)
@@ -41,6 +47,12 @@ func _ready() -> void:
 	velocity_tween.tween_property(self, "velocity", Vector2.ZERO, 0.75)
 	velocity_tween.set_trans(Tween.TRANS_BOUNCE)
 	velocity_tween.set_ease(Tween.EASE_OUT)
+
+
+## The player got a unique item somewhere else: remove any others of it lying around
+func _on_unique_item_acquired(item: Item) -> void:
+	if item == stack.item and not is_being_collected:
+		queue_free()
 
 
 func update_display() -> void:
@@ -70,6 +82,7 @@ func on_body_entered_detection_range(body: Node2D) -> void:
 func on_body_entered_collection_range(body: Node2D) -> void:
 	if body is not Player:
 		return
+	is_being_collected = true
 	match stack.item.type:
 		Item.TYPE.AMMO:
 			assert(stack.item.ammo_type != Item.AMMO_TYPE.NONE, "Item type set to AMMO, but you forgot to set the Ammo-Only AMMO_TYPE")
@@ -84,6 +97,7 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 				# some items are left, which cannot be picked up.
 				# so purge the target so it stops following the player
 				target = null
+				is_being_collected = false
 		Item.TYPE.UPGRADE:
 			# Add upgrade to player, and run collect() to play sound and free this instance
 			UpgradeManager.acquire_upgrade(stack.item)

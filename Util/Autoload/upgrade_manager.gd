@@ -17,12 +17,16 @@ signal unlock_weapon(wpn_name: String)
 signal update_stat_menu_entry(key: String, val: float)
 ## Signal emitted to upgrades_display.gd to add the upgrade to display (at top of screen)
 signal add_upgrade_display(upgrade: Item)
+## Signal emitted when the player gets a unique item, so it should no longer be available anywhere
+signal unique_item_acquired(item: Item)
 
 ## Loaded on first use rather than preload()ed with this autoload at launch
 const POPUP_MESSAGE_PATH: String = "res://UI/Scenes/popup_message.tscn"
 
 ## All player-level bullet upgrade Strategies obtained so far
 var bullet_upgrades: Array[BaseBulletStrategy] = []
+## IDs (Registry.ItemID) of the unique items the player has gotten so far this game
+var _acquired_unique_ids: Array[int] = []
 ## Reference to player, set by player when ready; needed to get position to show popups.
 ## (Typed Node2D, not Player: a class type hint in an autoload loads that script and everything
 ## it preloads at launch.)
@@ -32,7 +36,20 @@ var player: Node2D
 ## Forget all upgrades from the previous play session (called when a game ends)
 func reset() -> void:
 	bullet_upgrades.clear()
+	_acquired_unique_ids.clear()
 	player = null
+
+
+## Whether this is a one-time-only item (Item.unique) that the player has already gotten
+func is_used_up(item: Item) -> bool:
+	return item and item.unique and item.id in _acquired_unique_ids
+
+
+## Record that the player got an item (upgrade or not), which uses it up if it's unique
+func mark_acquired(item: Item) -> void:
+	if item.unique and not is_used_up(item):
+		_acquired_unique_ids.append(item.id)
+		unique_item_acquired.emit(item)
 
 
 func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
@@ -75,8 +92,12 @@ func show_upgrade_popup(upgrade: Item) -> void:
 
 
 ## External function for classes (e.g., ItemDrop, CraftingRecipe) to apply an upgrade
+## Does nothing if it's a unique upgrade that the player already has.
 ## @param upgrade: Upgrade to apply
 func acquire_upgrade(upgrade: Item) -> void:
+	if is_used_up(upgrade):
+		return
+	mark_acquired(upgrade)
 	obtain_upgrade(upgrade.upgrade_strategy)
 	show_upgrade_popup(upgrade)
 	add_upgrade_display.emit(upgrade)

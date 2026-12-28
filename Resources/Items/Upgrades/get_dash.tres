@@ -18,4 +18,5 @@ item_name = "Old Clock"
 sprite = SubResource("AtlasTexture_ra1qa")
 description = "New ability unlocked!
 Press Shift/X while moving to dash"
+unique = true
 upgrade_strategy = SubResource("Resource_0txfn")

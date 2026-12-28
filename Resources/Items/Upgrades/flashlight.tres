@@ -19,4 +19,5 @@ type = 1
 item_name = "Flashlight"
 sprite = SubResource("AtlasTexture_sprite")
 description = "Light up the dark in the direction you're facing!"
+unique = true
 upgrade_strategy = SubResource("Resource_strategy")

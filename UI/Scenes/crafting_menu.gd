@@ -32,12 +32,15 @@ func _ready() -> void:
 		c.queue_free()
 
 	for r in CraftingRegistry.recipes:
+		if not r.is_available():
+			continue
 		var spawned: RecipeButton = recipe_button_scene.instantiate()
 		spawned.crafting_recipe = r
 		spawned.selected.connect(on_recipe_selected)
 		recipe_container.add_child(spawned)
 
 	player.inventory.updated.connect(on_inventory_updated)
+	UpgradeManager.unique_item_acquired.connect(_on_unique_item_acquired)
 
 
 func show_recipe(recipe: CraftingRecipe) -> void:
@@ -95,11 +98,15 @@ func _on_craft_button_pressed() -> void:
 		return
 
 	selected_recipe.craft(player.inventory)
-	# if this crafted a unique item, remove it from the menu now
-	if selected_recipe.disabled:
-		for c in recipe_container.get_children():
-			if c.crafting_recipe.output == selected_recipe.output:
-				c.queue_free()
+
+
+## The player got a unique item (crafted or found): remove its recipe from the menu
+func _on_unique_item_acquired(item: Item) -> void:
+	for c: RecipeButton in recipe_container.get_children():
+		if c.crafting_recipe.output.item == item:
+			c.queue_free()
+	if selected_recipe and selected_recipe.output.item == item:
+		clean_up()
 
 
 func on_inventory_updated() -> void:

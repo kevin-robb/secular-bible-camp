@@ -34,7 +34,8 @@ enum TYPE {
 func prettyDescription() -> String:
 	return GlobalSettings.fill_keybind_action_text(description)
 
-## Whether this item/upgrade is unique, so only one should ever exist
+## One-time-only: once the player has gotten this, it's removed from loot tables, the crafting menu and
+## the ground for the rest of the game (see UpgradeManager.is_used_up)
 @export var unique: bool = false
 
 ## Optional sound to play when picked up by the player. See SoundManager.db for valid keys.
