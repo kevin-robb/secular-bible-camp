@@ -3,18 +3,18 @@ extends MenuBase
 
 ## Reference to keybindings menu
 @export var keybindings_menu: KeybindingsMenu
+## Reference to interface menu
+@export var interface_menu: InterfaceMenu
 
-@onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MasterVolume
-@onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MusicVolume
-@onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/SfxVolume
-@onready var mute_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/MuteCheckBox
-@onready var window_mode_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/WindowModeOptionButton
-@onready var resolution_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ResolutionOptionButton
-@onready var dev_mode_check_button: CheckButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/DevModeCheckButton
-@onready var input_scheme_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
+@onready var master_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/MasterVolume
+@onready var music_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/MusicVolume
+@onready var sfx_volume: VolumeLabelWithSlider = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/SfxVolume
+@onready var mute_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/MuteCheckBox
+@onready var window_mode_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer2/WindowModeOptionButton
+@onready var resolution_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer/ResolutionOptionButton
+@onready var dev_mode_check_button: CheckButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/DevModeCheckButton
+@onready var input_scheme_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/HBoxContainer3/InputSchemeOptionButton
 @onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
-@onready var controls_hud_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ControlsHudCheckBox
-@onready var aim_indicator_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/AimIndicatorCheckBox
 
 
 ## Read current options from config, assign them across the codebase, then disable self until activated
@@ -82,16 +82,6 @@ func _ready() -> void:
 		GlobalSettings.set_window_mode(w_ind) # also applies the resolution when windowed
 		_refresh_window_options()
 
-	# Init controls HUD toggle
-	GlobalSettings.show_controls_hud = ConfigFileHandler.load_setting("interface", "show_controls_hud", true)
-	controls_hud_check_box.set_pressed_no_signal(GlobalSettings.show_controls_hud)
-	controls_hud_check_box.toggled.connect(_on_controls_hud_check_box_toggled)
-
-	# Init aim direction arrow toggle
-	GlobalSettings.always_show_aim_indicator = ConfigFileHandler.load_setting("interface", "always_show_aim_indicator", false)
-	aim_indicator_check_box.set_pressed_no_signal(GlobalSettings.always_show_aim_indicator)
-	aim_indicator_check_box.toggled.connect(_on_aim_indicator_check_box_toggled)
-
 	# Init input device options (auto-detect, or lock prompts/cursor to one device)
 	for mode in InputManager.DEVICE_MODES:
 		input_scheme_option_button.add_item(InputManager.DEVICE_MODE_NAMES[mode], mode) # item id = saved mode value
@@ -111,23 +101,11 @@ func _on_mute_check_box_toggled(toggled_on: bool) -> void:
 
 
 ## Refresh selections when shown, since the window mode can also change via the fullscreen key
-## and the controls HUD via the dev console
 func toggle_visible(on: bool) -> void:
 	if on:
 		if not GlobalSettings.is_window_embedded():
 			_refresh_window_options()
-		controls_hud_check_box.set_pressed_no_signal(GlobalSettings.show_controls_hud)
 	super(on)
-
-
-## Callback when the "Show controls on screen" checkbox is clicked (saved by GlobalSettings)
-func _on_controls_hud_check_box_toggled(toggled_on: bool) -> void:
-	GlobalSettings.show_controls_hud = toggled_on
-
-
-## Callback when the "Always show aim direction" checkbox is clicked (saved by GlobalSettings)
-func _on_aim_indicator_check_box_toggled(toggled_on: bool) -> void:
-	GlobalSettings.always_show_aim_indicator = toggled_on
 
 
 ## Show the actual window mode, and only allow picking a resolution in windowed modes
@@ -166,6 +144,12 @@ func _on_keybindings_button_pressed() -> void:
 	keybindings_menu._create_action_list() # recreate the keybindings action list to show/hide the dev keys
 	keybindings_menu.previous_menu = self
 	active_scene_manager.switch_active_scene.emit(self, keybindings_menu)
+
+
+## When Interface is pressed, go to the interface options
+func _on_interface_button_pressed() -> void:
+	interface_menu.previous_menu = self
+	active_scene_manager.switch_active_scene.emit(self, interface_menu)
 
 
 ## When Developer Mode checkbox is clicked

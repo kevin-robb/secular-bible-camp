@@ -32,6 +32,7 @@ func _ready() -> void:
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v_box.add_child(_hint_label)
 	v_box.move_child(_hint_label, 1)
+	UIStyle.style_changed.connect(_fit_rows)
 	_select_tab(InputManager.active_device)
 	process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -89,9 +90,16 @@ func _create_action_list() -> void:
 		@warning_ignore("unassigned_variable")
 		if not first_row:
 			first_row = button
+	_fit_rows()
 	first_selected_button = first_row if first_row else back_button
 	if visible:
 		first_selected_button.grab_focus.call_deferred()
+
+
+## Make each row tall enough for its text (a Button doesn't do so for its child nodes)
+func _fit_rows() -> void:
+	for row: Button in action_list.get_children():
+		row.custom_minimum_size.y = (row.get_node("MarginContainer") as Control).get_combined_minimum_size().y
 
 
 ## When an action-key button is pressed, begin listening for an input to remap to

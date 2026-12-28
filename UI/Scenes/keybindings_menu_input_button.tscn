@@ -8,10 +8,6 @@ bg_color = Color(1, 1, 1, 0.52549)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km5qv"]
 
-[sub_resource type="SystemFont" id="SystemFont_km5qv"]
-font_names = PackedStringArray("Ubuntu Sans Mono")
-subpixel_positioning = 0
-
 [node name="InputButton" type="Button" unique_id=1655868439]
 custom_minimum_size = Vector2(0, 24)
 anchors_preset = 10
@@ -31,9 +27,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 3
+theme_override_constants/margin_top = 1
 theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=661051665]
 layout_mode = 2
@@ -41,7 +37,6 @@ layout_mode = 2
 [node name="ActionLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=289487639]
 layout_mode = 2
 mouse_filter = 1
-theme_override_fonts/font = SubResource("SystemFont_km5qv")
 text = "action name"
 vertical_alignment = 1
 
@@ -53,6 +48,5 @@ mouse_filter = 1
 [node name="InputLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1677485044]
 layout_mode = 2
 mouse_filter = 1
-theme_override_fonts/font = SubResource("SystemFont_km5qv")
 text = "input key"
 vertical_alignment = 1

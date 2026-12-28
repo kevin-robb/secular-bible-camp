@@ -12,17 +12,19 @@ const FALL_DIST_PX: float = 20 # how far to fall after apex before disappearing
 
 
 func display_number(value: int, position: Vector2, is_critical: bool = false) -> void:
+	if not GlobalSettings.show_damage_numbers:
+		return
 	var number := Label.new()
 	number.global_position = position
 	number.text = str(value)
 	number.z_index = 5 # in front of most things
-	number.label_settings = LabelSettings.new()
 
 	var color := "#FFF8" if value == 0 else ("#FFF" if not is_critical else "#B22")
-	number.label_settings.font_color = color
-	number.label_settings.font_size = 8
-	number.label_settings.outline_color = "#000"
-	number.label_settings.outline_size = 1
+	number.add_theme_color_override("font_color", Color(color))
+	number.add_theme_font_size_override("font_size", 8) # scaled by UIStyle
+	number.add_theme_color_override("font_shadow_color", Color.BLACK) # or a stroke, chosen by UIStyle
+	number.add_theme_constant_override("shadow_offset_x", 1)
+	number.add_theme_constant_override("shadow_offset_y", 1)
 
 	call_deferred("add_child", number)
 

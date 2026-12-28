@@ -51,6 +51,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.898039, 0.576471, 0.419608, 1)
 theme_override_font_sizes/font_size = 8
 text = "Day 13"
+metadata/ui_fit_width = 44.0
+metadata/ui_fit_text = "Day 100"
 metadata/_edit_lock_ = true
 
 [node name="DayLabel" type="Label" parent="CenterContainerDay/DayLabelBackground" unique_id=1396099393]
@@ -62,6 +64,8 @@ offset_bottom = 10.0
 theme_override_colors/font_color = Color(0.490196, 0.219608, 0.2, 1)
 theme_override_font_sizes/font_size = 8
 text = "Day 13"
+metadata/ui_fit_width = 44.0
+metadata/ui_fit_text = "Day 100"
 metadata/_edit_lock_ = true
 
 [node name="CenterContainerTime" type="CenterContainer" parent="." unique_id=1229129700]
@@ -77,6 +81,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.898039, 0.576471, 0.419608, 1)
 theme_override_font_sizes/font_size = 8
 text = "12:00 am"
+metadata/ui_fit_width = 45.0
+metadata/ui_fit_text = "12:00 pm"
 metadata/_edit_lock_ = true
 
 [node name="TimeLabel" type="Label" parent="CenterContainerTime/TimeLabelBackground" unique_id=615944294]
@@ -88,6 +94,8 @@ offset_bottom = 10.0
 theme_override_colors/font_color = Color(0.490196, 0.219608, 0.2, 1)
 theme_override_font_sizes/font_size = 8
 text = "12:00 am"
+metadata/ui_fit_width = 45.0
+metadata/ui_fit_text = "12:00 pm"
 metadata/_edit_lock_ = true
 
 [node name="Arrow" type="TextureRect" parent="." unique_id=1043565866]

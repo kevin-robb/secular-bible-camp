@@ -20,7 +20,7 @@ const CANVAS_LAYER_MENUS: int = 3
 ## Emitted when show_controls_hud changes (options menu checkbox or dev console)
 signal show_controls_hud_changed(on: bool)
 ## Whether the on-screen controls hint panel is shown. Setting it saves to settings.ini.
-## Loaded from config by OptionsMenu at startup.
+## Loaded from config by InterfaceMenu at startup.
 var show_controls_hud: bool = true:
 	set(value):
 		show_controls_hud = value
@@ -29,11 +29,25 @@ var show_controls_hud: bool = true:
 
 ## Whether the aim direction arrow is always shown around the player, on any input device (otherwise
 ## only while using the aim keys in keyboard-only mode). Setting it saves to settings.ini.
-## Loaded from config by OptionsMenu at startup.
+## Loaded from config by InterfaceMenu at startup.
 var always_show_aim_indicator: bool = false:
 	set(value):
 		always_show_aim_indicator = value
 		ConfigFileHandler.save_setting("interface", "always_show_aim_indicator", value)
+
+## Whether the FPS counter is shown. Setting it saves to settings.ini.
+## Loaded from config by InterfaceMenu at startup.
+var show_fps: bool = true:
+	set(value):
+		show_fps = value
+		ConfigFileHandler.save_setting("interface", "show_fps", value)
+
+## Whether damage numbers pop up when something is hurt. Setting it saves to settings.ini.
+## Loaded from config by InterfaceMenu at startup.
+var show_damage_numbers: bool = true:
+	set(value):
+		show_damage_numbers = value
+		ConfigFileHandler.save_setting("interface", "show_damage_numbers", value)
 
 ## Supported input peripheral types
 enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, KEYBOARD_ONLY, TOUCH_SCREEN } # first three match InputManager.Device

@@ -10,6 +10,8 @@ extends CanvasLayer
 @onready var active_weapon_display: ActiveWeaponDisplay = $FullScreenWidth/ActiveWeaponDisplay
 @onready var upgrades_display: UpgradesDisplay = $FullScreenWidth/UpgradesDisplayControl
 var controls_hint: ControlsHint
+## Whether HUD elements are hidden because the game is paused
+var _paused: bool = false
 
 var crafting: bool:
 	get():
@@ -32,6 +34,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	label_fps.visible = GlobalSettings.show_fps and not _paused
 	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
 
 
@@ -63,7 +66,8 @@ func toggle_pause(toggle_on: bool = true) -> void:
 	inventory_display.visible = not toggle_on
 	stats_menu_display.visible = not toggle_on
 	active_weapon_display.visible = not toggle_on
-	label_fps.visible = not toggle_on
+	_paused = toggle_on
+	label_fps.visible = GlobalSettings.show_fps and not _paused
 	day_night_cycle_ui.visible = not toggle_on
 	upgrades_display.visible = not toggle_on
 	controls_hint.set_hud_hidden(toggle_on)

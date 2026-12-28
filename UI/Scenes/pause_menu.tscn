@@ -2,16 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c3da3nollyseq" path="res://UI/Scenes/pause_menu.gd" id="1_1do6l"]
 
-[sub_resource type="SystemFont" id="SystemFont_h6jt3"]
-font_names = PackedStringArray("Z003")
-subpixel_positioning = 0
-
-[sub_resource type="LabelSettings" id="LabelSettings_u42pe"]
-font = SubResource("SystemFont_h6jt3")
-font_size = 64
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
 [node name="PauseMenu" type="Control" unique_id=2032101430 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
 anchors_preset = 15
@@ -56,8 +46,10 @@ alignment = 1
 
 [node name="HeaderLabel" type="Label" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=135412211]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
 text = "Paused"
-label_settings = SubResource("LabelSettings_u42pe")
 horizontal_alignment = 1
 
 [node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/PauseMenuMarginContainer/PauseMenuVBoxContainer" unique_id=1901836458]

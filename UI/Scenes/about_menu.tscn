@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://lji10d3d6dx1"]
 
 [ext_resource type="Script" uid="uid://crqb18d6o7lvt" path="res://UI/Scenes/about_menu.gd" id="1_pwhdy"]
-[ext_resource type="FontFile" uid="uid://b4gqv7ypbcs8v" path="res://UI/Font/Silkscreen-Bold.ttf" id="2_1het5"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_cinmn"]
-font = ExtResource("2_1het5")
-font_size = 48
 
 [node name="AboutMenu" type="Control" unique_id=1103286173 node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
 layout_mode = 3
@@ -43,12 +38,19 @@ alignment = 1
 
 [node name="HeaderLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1316768425]
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "About"
-label_settings = SubResource("LabelSettings_cinmn")
 horizontal_alignment = 1
 
-[node name="BodyLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=507651391]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BodyLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=507651391]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Wow, thanks for visiting the About page! I'm Kevin, a robotics engineer by day, and the rest of the time I play games, make art, ride a bike, learn more VIM shortcuts, and develop games!
 
 This is a \"game\" I've been developing off and on during the past year. There has been very little planning and no real end goal, I've just had fun adding features and systems as I learn the Godot engine.

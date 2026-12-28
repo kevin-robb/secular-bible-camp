@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/Scenes/interface_menu.gd" id="1_iface"]
+[ext_resource type="Script" path="res://UI/Scripts/fit_scroll_container.gd" id="2_fitsc"]
+[ext_resource type="Theme" uid="uid://d1eibj6u66lma" path="res://UI/Theme/main_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.75, 0.84, 0.44, 1)
+
+[node name="InterfaceMenu" type="Control" node_paths=PackedStringArray("canvas_layer", "first_selected_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iface")
+canvas_layer = NodePath("CanvasLayer")
+first_selected_button = NodePath("CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(560, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Interface"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" node_paths=PackedStringArray("panel")]
+layout_mode = 2
+script = ExtResource("2_fitsc")
+panel = NodePath("../../..")
+
+[node name="Settings" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="FontStyleRow" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/FontStyleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Font Style"
+
+[node name="FontStyleOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/FontStyleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="FontSizeRow" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/FontSizeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Font Size"
+
+[node name="FontSizeOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/FontSizeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="TextOutlineRow" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/TextOutlineRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Text Outline"
+
+[node name="TextOutlineOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/TextOutlineRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Preview" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
+
+[node name="PreviewLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/Preview"]
+layout_mode = 2
+theme = ExtResource("3_theme")
+text = "In-game text looks like this"
+horizontal_alignment = 1
+
+[node name="ControlsHudCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show controls on screen"
+
+[node name="AimIndicatorCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Always show aim direction"
+
+[node name="DamageNumbersCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show damage numbers"
+
+[node name="FpsCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show FPS counter"
+
+[node name="BackButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
