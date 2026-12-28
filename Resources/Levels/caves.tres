@@ -26,6 +26,7 @@ script = ExtResource("1_stats")
 outdoors = false
 always_night = true
 darkness = true
+light_color = Color(0.62, 0.5, 0.36, 1)
 light_falloff = ExtResource("6_falloff")
 transitions = Array[ExtResource("2_trans")]([SubResource("Resource_well")])
 biomes = Array[ExtResource("3_lbiome")]([SubResource("LevelBiome_cave")])

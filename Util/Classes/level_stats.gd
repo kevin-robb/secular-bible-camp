@@ -32,6 +32,9 @@ const GENERATED_LEVEL_SCENE: String = "res://Scenes/generated_level.tscn"
 ## Radius of the light around the player, before lanterns [px; a tile is 16]. Outside of darkness levels
 ## this only applies (at night) once the player has a lantern.
 @export_range(0.0, 300.0, 1.0, "or_greater") var light_radius: float = 56.0
+## Tone and brightness of the light around the player, until they get a lantern (which has its own color).
+## White shows the world in its normal colors; darker is dimmer.
+@export_color_no_alpha var light_color: Color = Color(0.62, 0.5, 0.36)
 ## How the player's lights fade out, from their center (left) to their edge (right). Only the alpha matters:
 ## opaque = fully lit, transparent = dark. There are soft and hard-edged ones in res://Resources/Lighting/;
 ## empty = the soft one.

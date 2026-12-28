@@ -11,6 +11,7 @@ region = Rect2(64, 0, 16, 16)
 [sub_resource type="Resource" id="Resource_strategy"]
 script = ExtResource("3_strat")
 radius_increase = 48.0
+light_color = Color(0.82, 0.67, 0.47, 1)
 
 [resource]
 script = ExtResource("1_item")

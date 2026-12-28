@@ -8,9 +8,9 @@ signal change_max_speed(max_speed_increase: float)
 ## Signal emitted to player_movement.gd to indicate a dash-related upgrade (or downgrade)
 signal change_dash_stats(dash_enabled: bool)
 ## Signal emitted to player_light.gd to widen the circle of light around the player
-signal add_lantern(radius_increase: float)
+signal add_lantern(radius_increase: float, light_color: Color)
 ## Signal emitted to player_light.gd to add a cone of light in front of the player
-signal add_flashlight(arc_width_deg: float, distance: float)
+signal add_flashlight(arc_width_deg: float, distance: float, light_color: Color)
 ## Signal emitted to weapon_manager.gd to unlock the weapon of given display_name
 signal unlock_weapon(wpn_name: String)
 ## Signal emitted to stats_menu_display.gd to add val to a stat (at left of screen)
@@ -72,9 +72,9 @@ func obtain_upgrade(upgrade_strategy: BaseUpgradeStrategy) -> void:
 		elif upgrade_strategy is PlayerDashStrategy:
 			change_dash_stats.emit(true)
 		elif upgrade_strategy is PlayerLanternStrategy:
-			add_lantern.emit(upgrade_strategy.radius_increase)
+			add_lantern.emit(upgrade_strategy.radius_increase, upgrade_strategy.light_color)
 		elif upgrade_strategy is PlayerFlashlightStrategy:
-			add_flashlight.emit(upgrade_strategy.arc_width_deg, upgrade_strategy.distance)
+			add_flashlight.emit(upgrade_strategy.arc_width_deg, upgrade_strategy.distance, upgrade_strategy.light_color)
 		elif upgrade_strategy is WeaponUnlockStrategy:
 			unlock_weapon.emit(upgrade_strategy.weapon_to_unlock.display_name)
 

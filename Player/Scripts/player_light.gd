@@ -5,8 +5,8 @@ extends Node2D
 ##
 ## The world is darkened by the level's CanvasModulate (see day_night_cycle.gd). These lights use the
 ## "mix" blend mode, which replaces the level's tint with the light's own color wherever they reach.
-## That color goes from the tint itself (no visible effect) to white (normal colors) as it gets dark,
-## so the light never makes anything darker.
+## That color goes from the tint itself (no visible effect) to the light's configured one as it gets dark
+## (white = the world's normal colors), and is never darker than the tint.
 ##
 ## If GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS is on, objects the player can't walk through (trees, rocks, ...)
 ## cast shadows. Those objects themselves are lit by a second copy of each light that ignores shadows,
@@ -24,6 +24,7 @@ const MIN_DARKNESS: float = 0.25
 ## and are at full strength from here on
 const FULL_DARKNESS: float = 0.6
 const FADE_CONSOLE_USAGE: String = "lightfade {soft|hard|level|0.0 to 1.0}"
+const COLOR_CONSOLE_USAGE: String = "lightcolor {area|lantern|flashlight} {#rrggbb|reset}"
 const BLOCK_CONSOLE_USAGE: String = "lightblock [on|off]"
 
 ## Added to the level's base radius by lanterns
@@ -31,12 +32,17 @@ var lantern_radius: float = 0.0
 ## Flashlight cone; no flashlight if the distance is 0
 var flashlight_arc_deg: float = 0.0
 var flashlight_distance: float = 0.0
+## Colors of the upgrades' lights; the light the player has without a lantern uses LevelStats.light_color
+var lantern_color: Color = Color.WHITE
+var flashlight_color: Color = Color.WHITE
 
 ## Each light is a pair: the one casting shadows, and the one lighting the objects that block light
 var _circle: Array[PointLight2D] = []
 var _cone: Array[PointLight2D] = []
 ## Falloff set by the "lightfade" console command, overriding the level's
 var _falloff_override: Gradient
+## Colors set by the "lightcolor" console command, by light name ("area", "lantern", "flashlight")
+var _color_overrides: Dictionary[String, Color] = { }
 ## What the current textures were generated from
 var _texture_falloff: Gradient
 var _texture_arc_deg: float = -1.0
@@ -50,19 +56,23 @@ func _ready() -> void:
 	UpgradeManager.add_lantern.connect(_on_add_lantern)
 	UpgradeManager.add_flashlight.connect(_on_add_flashlight)
 	Console.add_command("lightblock", console_lightblock, ["state"], 0, "Toggle whether trees, rocks, etc. block the player's light")
+	Console.add_command("lightcolor", console_lightcolor, ["light", "color"], 0, "Try out light colors: " + COLOR_CONSOLE_USAGE)
 	Console.add_command("lightfade", console_lightfade, ["fade"], 0, "Set how the player's light fades out: " + FADE_CONSOLE_USAGE)
 
 
 func _exit_tree() -> void:
 	Console.remove_command("lightblock")
+	Console.remove_command("lightcolor")
 	Console.remove_command("lightfade")
 
 
-func _on_add_lantern(radius_increase: float) -> void:
+func _on_add_lantern(radius_increase: float, light_color: Color) -> void:
+	lantern_color = light_color
 	lantern_radius += radius_increase
 
 
-func _on_add_flashlight(arc_width_deg: float, distance: float) -> void:
+func _on_add_flashlight(arc_width_deg: float, distance: float, light_color: Color) -> void:
+	flashlight_color = light_color
 	flashlight_arc_deg = maxf(flashlight_arc_deg, arc_width_deg)
 	flashlight_distance = maxf(flashlight_distance, distance)
 
@@ -80,8 +90,12 @@ func _physics_process(_delta: float) -> void:
 		radius = level.stats.light_radius + lantern_radius
 	if strength > 0.0:
 		_update_textures(level.stats)
-	_update_lights(_circle, radius, strength, tint)
-	_update_lights(_cone, flashlight_distance, strength, tint)
+	var circle_color: Color = _color_overrides.get("area", level.stats.light_color)
+	if lantern_radius > 0.0:
+		circle_color = _color_overrides.get("lantern", lantern_color)
+	var cone_color: Color = _color_overrides.get("flashlight", flashlight_color)
+	_update_lights(_circle, radius, _get_lit_color(tint, circle_color, strength))
+	_update_lights(_cone, flashlight_distance, _get_lit_color(tint, cone_color, strength))
 	rotation = player.aim_angle
 
 
@@ -89,6 +103,16 @@ func _physics_process(_delta: float) -> void:
 func _get_tint() -> Color:
 	var overlay := get_tree().get_first_node_in_group(DayNightCycle.GROUP) as DayNightCycle
 	return overlay.color if overlay and overlay.visible else Color.WHITE
+
+
+## What a light should tint the world with: from the level's tint to the light's own color as it gets dark.
+## Each channel is at least the tint's, so a dim or toned light can't darken anything.
+## Fully transparent if the light should be off.
+func _get_lit_color(tint: Color, light_color: Color, strength: float) -> Color:
+	if strength <= 0.0:
+		return Color(0, 0, 0, 0)
+	var color: Color = tint.lerp(light_color, strength)
+	return Color(maxf(color.r, tint.r), maxf(color.g, tint.g), maxf(color.b, tint.b))
 
 
 func _make_lights() -> Array[PointLight2D]:
@@ -104,14 +128,16 @@ func _make_lights() -> Array[PointLight2D]:
 	return lights
 
 
-func _update_lights(lights: Array[PointLight2D], radius: float, strength: float, tint: Color) -> void:
+func _update_lights(lights: Array[PointLight2D], radius: float, color: Color) -> void:
 	for light in lights:
-		light.enabled = radius > 0.0 and strength > 0.0
+		light.enabled = radius > 0.0 and color != Color(0, 0, 0, 0)
 		if light.enabled:
 			light.texture_scale = radius / TEXTURE_RADIUS
-			light.color = tint.lerp(Color.WHITE, strength)
+			# texture_scale doesn't apply to the offset
+			light.offset.x = light.get_meta(&"center_x", 0.0) * light.texture_scale
+			light.color = color
 			# same color but transparent, since black would leave dark fringes along shadow edges
-			light.shadow_color = Color(light.color, 0.0)
+			light.shadow_color = Color(color, 0.0)
 	lights[0].shadow_enabled = GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS
 
 
@@ -169,7 +195,7 @@ func _set_texture(lights: Array[PointLight2D], arc_deg: float, falloff: Gradient
 	var old_texture: Texture2D = lights[0].texture
 	for light in lights:
 		light.texture = texture
-		light.offset = Vector2(left + width / 2.0, 0.0) # from the texture's center to the light's origin
+		light.set_meta(&"center_x", left + width / 2.0) # where the texture's center goes, before scaling
 
 
 ## Console command: "lightblock" toggles, "lightblock on|off" sets it
@@ -181,6 +207,18 @@ func console_lightblock(state_param: String) -> void:
 	if state != -1:
 		GlobalSettings.LIGHT_BLOCKED_BY_OBJECTS = state == 1
 		Console.print_line("Objects block light: " + str(state == 1))
+
+
+## Console command to try out light colors; "reset" goes back to the configured one
+func console_lightcolor(light_param: String, color_param: String) -> void:
+	if light_param not in ["area", "lantern", "flashlight"] or not (color_param == "reset" or Color.html_is_valid(color_param)):
+		Console.print_line("Usage: " + COLOR_CONSOLE_USAGE)
+		return
+	if color_param == "reset":
+		_color_overrides.erase(light_param)
+	else:
+		_color_overrides[light_param] = Color(Color.html(color_param), 1.0)
+	Console.print_line("Light color of %s: %s" % [light_param, color_param])
 
 
 ## Console command to try out falloffs: a number is the fraction of the radius that fades out

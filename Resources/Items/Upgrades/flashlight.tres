@@ -12,6 +12,7 @@ region = Rect2(16, 224, 16, 16)
 script = ExtResource("3_strat")
 arc_width_deg = 50.0
 distance = 200.0
+light_color = Color(0.92, 0.84, 0.68, 1)
 
 [resource]
 script = ExtResource("1_item")
