@@ -33,14 +33,13 @@ visible = false
 layout_mode = 0
 offset_left = 31.0
 offset_top = 37.0
-offset_right = 103.0
-offset_bottom = 99.0
-scale = Vector2(0.28097, 0.28097)
+offset_right = 51.0
+offset_bottom = 54.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 6
-theme_override_constants/shadow_offset_y = 6
-theme_override_font_sizes/font_size = 48
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
 text = "64"
 
 [node name="NameLabel" type="Label" parent="." unique_id=1569922465]
@@ -52,6 +51,7 @@ offset_left = -378.0
 offset_top = -20.0
 offset_right = -4.0
 offset_bottom = 19.0
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)

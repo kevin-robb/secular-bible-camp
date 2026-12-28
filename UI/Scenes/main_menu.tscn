@@ -41,6 +41,7 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 64
 text = "Secular Bible Camp"
 horizontal_alignment = 1
+metadata/ui_title = true
 metadata/ui_fit_width = 1200.0
 
 [node name="SubtitleLabel" type="Label" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer/TitleVBoxContainer" unique_id=1414852934]
@@ -50,6 +51,7 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 36
 text = "a little game project by kevin robb"
 horizontal_alignment = 1
+metadata/ui_title = true
 metadata/ui_fit_width = 1200.0
 
 [node name="ButtonsHBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainMenuMarginContainer/MainMenuVBoxContainer" unique_id=671804996]

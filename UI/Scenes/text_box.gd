@@ -42,8 +42,9 @@ func display_text(text_to_display: String, speech_sfx_key: String = "DialogText"
 	sfx_key = speech_sfx_key
 
 	await resized
-	custom_minimum_size.x = min(size.x, MAX_WIDTH)
-	if size.x > MAX_WIDTH:
+	var max_width: int = UIStyle.scaled_text_width(MAX_WIDTH)
+	custom_minimum_size.x = min(size.x, max_width)
+	if size.x > max_width:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
 		await resized # wait for x resize
 		await resized # wait for y resize

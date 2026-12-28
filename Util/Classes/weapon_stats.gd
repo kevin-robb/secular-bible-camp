@@ -79,12 +79,12 @@ func get_display_label(ammo_amount: int) -> String:
 	if type == WEAPON_TYPE.MELEE:
 		return self.display_name
 	elif self.ammo_type == Item.AMMO_TYPE.NONE:
-		return self.display_name + " ⨯ 󰛤  "
+		return self.display_name + " x 󰛤  "
 	elif ammo_amount == -1:
 		assert(false, "Illegal: -1 ammo only valid for ammo type NONE")
-		return self.display_name + " ⨯ 󰛤  "
+		return self.display_name + " x 󰛤  "
 	else:
-		return self.display_name + " ⨯ " + str(ammo_amount)
+		return self.display_name + " x " + str(ammo_amount)
 
 
 func _ready() -> void:

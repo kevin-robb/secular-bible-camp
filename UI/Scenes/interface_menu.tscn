@@ -83,6 +83,19 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
+[node name="TitleFontRow" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/TitleFontRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Title Font"
+
+[node name="TitleFontOptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/TitleFontRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
 [node name="FontSizeRow" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings"]
 layout_mode = 2
 
@@ -113,7 +126,20 @@ layout_mode = 2
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
 
-[node name="PreviewLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/Preview"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/Preview"]
+layout_mode = 2
+
+[node name="PreviewTitle" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/Preview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 36
+text = "Titles look like this"
+horizontal_alignment = 1
+metadata/ui_title = true
+metadata/ui_fit_width = 500.0
+
+[node name="PreviewLabel" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/Settings/Preview/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("3_theme")
 text = "In-game text looks like this"

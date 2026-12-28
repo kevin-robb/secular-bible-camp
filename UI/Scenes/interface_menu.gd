@@ -3,6 +3,7 @@ extends MenuBase
 ## Options for how the game's UI looks and what it shows. Changes apply (and save) immediately.
 
 @onready var font_style_option_button: OptionButton = %FontStyleOptionButton
+@onready var title_font_option_button: OptionButton = %TitleFontOptionButton
 @onready var font_size_option_button: OptionButton = %FontSizeOptionButton
 @onready var text_outline_option_button: OptionButton = %TextOutlineOptionButton
 @onready var controls_hud_check_box: CheckBox = %ControlsHudCheckBox
@@ -18,11 +19,13 @@ func _ready() -> void:
 
 	for style: String in UIStyle.FONT_STYLES:
 		_add_option(font_style_option_button, UIStyle.FONT_STYLES[style].name, style, UIStyle.font_style)
+		_add_option(title_font_option_button, UIStyle.FONT_STYLES[style].name, style, UIStyle.title_font_style)
 	for font_size: String in UIStyle.FONT_SIZES:
 		_add_option(font_size_option_button, UIStyle.FONT_SIZES[font_size].name, font_size, UIStyle.font_size)
 	for outline: String in UIStyle.TEXT_OUTLINES:
 		_add_option(text_outline_option_button, UIStyle.TEXT_OUTLINES[outline].name, outline, UIStyle.text_outline)
 	font_style_option_button.item_selected.connect(_on_font_style_selected)
+	title_font_option_button.item_selected.connect(_on_title_font_selected)
 	font_size_option_button.item_selected.connect(_on_font_size_selected)
 	text_outline_option_button.item_selected.connect(_on_text_outline_selected)
 
@@ -66,6 +69,10 @@ func _add_option(button: OptionButton, text: String, key: String, current_key: S
 
 func _on_font_style_selected(index: int) -> void:
 	UIStyle.font_style = font_style_option_button.get_item_metadata(index)
+
+
+func _on_title_font_selected(index: int) -> void:
+	UIStyle.title_font_style = title_font_option_button.get_item_metadata(index)
 
 
 func _on_font_size_selected(index: int) -> void:

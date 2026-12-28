@@ -19,30 +19,38 @@ const CONFIG_SECTION: StringName = &"interface"
 const SPROUT_FONTS: String = "res://Assets/SproutLands/ui_pack_premium/fonts/font_files_ttf/"
 ## Pixel font with every common character; fills in for those missing from other pixel fonts
 const PIXEL_FALLBACK: String = "res://UI/Font/Silkscreen-Regular.ttf"
+const PIXEL_FALLBACK_SIZE: int = 8
 
-## Font styles in display order; add new ones (e.g. script) here. Keys are saved in settings.ini.
+## Font styles in display order; add new ones here. Keys are saved in settings.ini.
 ## - name: shown in the menu
 ## - path: font file ("" for the engine's default font)
-## - pixel: whether this is a pixel font (sharp edges, and missing characters use PIXEL_FALLBACK)
-## - scale: (optional) size multiplier. Pixel fonts look best when 16 * scale is a multiple of the
-##   size they were drawn at, which is 8 for most of these but 9 or 18 for a couple.
+## - system: (instead of path) names of installed fonts to try, in order
+## - pixel_size: (pixel fonts only) font size at which one pixel of the font is one pixel on screen.
+##   Only multiples of it are used, without anti-aliasing, so every pixel of the font stays square.
+##   Characters missing from the font come from PIXEL_FALLBACK.
 const FONT_STYLES: Dictionary[String, Dictionary] = {
 	"normal": { "name": "Normal", "path": "" },
-	"pixel": { "name": "Pixel", "path": SPROUT_FONTS + "pixelfont_2_5x5_sproutlands.ttf", "pixel": true },
-	"pixel_short": { "name": "Pixel Short", "path": SPROUT_FONTS + "pixelfont_1_5x4_sproutlands.ttf", "pixel": true },
-	"pixel_wide": { "name": "Pixel Wide", "path": SPROUT_FONTS + "pixelfont_3_7x5_sproutlands.ttf", "pixel": true },
-	"pixel_bold": { "name": "Pixel Bold", "path": SPROUT_FONTS + "pixelfont_4_7x7_sproutlands.ttf", "pixel": true, "scale": 1.125 },
-	"pixel_tall": { "name": "Pixel Tall", "path": SPROUT_FONTS + "pixelfont_7_8x14_sproutlands.ttf", "pixel": true, "scale": 1.125 },
-	"pixel_classic": { "name": "Pixel Classic", "path": PIXEL_FALLBACK, "pixel": true },
+	"pixel": { "name": "Pixel", "path": SPROUT_FONTS + "pixelfont_2_5x5_sproutlands.ttf", "pixel_size": 8 },
+	"pixel_short": { "name": "Pixel Short", "path": SPROUT_FONTS + "pixelfont_1_5x4_sproutlands.ttf", "pixel_size": 8 },
+	"pixel_wide": { "name": "Pixel Wide", "path": SPROUT_FONTS + "pixelfont_3_7x5_sproutlands.ttf", "pixel_size": 8 },
+	"pixel_bold": { "name": "Pixel Bold", "path": SPROUT_FONTS + "pixelfont_4_7x7_sproutlands.ttf", "pixel_size": 9 },
+	"pixel_tall": { "name": "Pixel Tall", "path": SPROUT_FONTS + "pixelfont_7_8x14_sproutlands.ttf", "pixel_size": 18 },
+	"pixel_classic": { "name": "Pixel Classic", "path": PIXEL_FALLBACK, "pixel_size": PIXEL_FALLBACK_SIZE },
+	# TODO replace "system" with the "path" of a font in Assets/, so it looks the same on every computer
+	"script": { "name": "Script", "system": ["Z003", "URW Chancery L", "Apple Chancery", "Snell Roundhand", "Segoe Script", "Lucida Handwriting", "cursive"] },
 }
 const DEFAULT_FONT_STYLE: String = "pixel"
+const DEFAULT_TITLE_FONT_STYLE: String = "script"
+## Compact pixel fonts to use instead, where a pixel font is too big for the space even at its smallest
+const COMPACT_FONT_STYLES: Array[String] = ["pixel", "pixel_short"]
 
 ## Font sizes in display order, as multipliers. Keys are saved in settings.ini.
+## Pixel fonts can only grow in whole steps, so they have their own multipliers that land on them.
 const FONT_SIZES: Dictionary[String, Dictionary] = {
-	"small": { "name": "Small", "scale": 0.75 },
-	"medium": { "name": "Medium", "scale": 1.0 },
-	"large": { "name": "Large", "scale": 1.25 },
-	"huge": { "name": "Huge", "scale": 1.5 },
+	"small": { "name": "Small", "scale": 0.75, "pixel_scale": 0.5 },
+	"medium": { "name": "Medium", "scale": 1.0, "pixel_scale": 1.0 },
+	"large": { "name": "Large", "scale": 1.25, "pixel_scale": 1.5 },
+	"huge": { "name": "Huge", "scale": 1.5, "pixel_scale": 2.0 },
 }
 const DEFAULT_FONT_SIZE: String = "medium"
 
@@ -60,8 +68,12 @@ const STROKE_RATIO: float = 0.25
 const META_FIT_WIDTH: StringName = &"ui_fit_width"
 ## Metadata: text to measure for META_FIT_WIDTH (default: the text it has when applied)
 const META_FIT_TEXT: StringName = &"ui_fit_text"
+## Metadata: set to true on a Label to use the title font instead
+const META_TITLE: StringName = &"ui_title"
 ## Metadata set by this script: a node's original ("Medium") font size
 const META_BASE_SIZE: StringName = &"ui_base_font_size"
+## Metadata set by this script: the font style a node uses, if it isn't always font_style
+const META_STYLE: StringName = &"ui_font_style"
 ## Metadata set by this script: a label's original shadow color
 const META_BASE_SHADOW: StringName = &"ui_base_shadow_color"
 
@@ -70,6 +82,12 @@ var font_style: String = DEFAULT_FONT_STYLE:
 	set(value):
 		font_style = value if FONT_STYLES.has(value) else DEFAULT_FONT_STYLE
 		ConfigFileHandler.save_setting(CONFIG_SECTION, "font_style", font_style)
+		_apply()
+## Key in FONT_STYLES, for big titles (nodes with META_TITLE). Setting it applies it and saves to settings.ini.
+var title_font_style: String = DEFAULT_TITLE_FONT_STYLE:
+	set(value):
+		title_font_style = value if FONT_STYLES.has(value) else DEFAULT_TITLE_FONT_STYLE
+		ConfigFileHandler.save_setting(CONFIG_SECTION, "title_font_style", title_font_style)
 		_apply()
 ## Key in FONT_SIZES. Setting it applies it and saves to settings.ini.
 var font_size: String = DEFAULT_FONT_SIZE:
@@ -101,19 +119,30 @@ func _ready() -> void:
 	var saved_style: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_style", DEFAULT_FONT_STYLE))
 	var saved_size: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "font_size", DEFAULT_FONT_SIZE))
 	var saved_outline: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "text_outline", DEFAULT_TEXT_OUTLINE))
+	var saved_title: String = str(ConfigFileHandler.load_setting(CONFIG_SECTION, "title_font_style", DEFAULT_TITLE_FONT_STYLE))
 	if saved_size != font_size:
 		font_size = saved_size
 	if saved_style != font_style:
 		font_style = saved_style
+	if saved_title != title_font_style:
+		title_font_style = saved_title
 	if saved_outline != text_outline:
 		text_outline = saved_outline
 	_apply()
 
 
-## Convert a "Medium" font size to the size to use for the current style and size settings
-func scaled_size(base_size: int) -> int:
-	var style_scale: float = FONT_STYLES[font_style].get("scale", 1.0)
-	return maxi(1, roundi(base_size * style_scale * float(FONT_SIZES[font_size].scale)))
+## Convert a "Medium" font size to the size to use for a style (default: the current one), at the
+## current size setting
+func scaled_size(base_size: int, style: String = font_style) -> int:
+	var pixel_size: int = FONT_STYLES[style].get("pixel_size", 0)
+	if pixel_size == 0:
+		return maxi(1, roundi(base_size * float(FONT_SIZES[font_size].scale)))
+	return pixel_size * maxi(1, roundi(base_size * float(FONT_SIZES[font_size].pixel_scale) / pixel_size))
+
+
+## Convert the maximum width of a text box, widening it for larger text so it doesn't get too tall
+func scaled_text_width(base_width: int) -> int:
+	return roundi(base_width * clampf(float(scaled_size(_engine_font_size)) / _engine_font_size, 1.0, 1.75))
 
 
 func _apply() -> void:
@@ -135,24 +164,42 @@ func _get_font(style: String) -> Font:
 	if _fonts.has(style):
 		return _fonts[style]
 	var info: Dictionary = FONT_STYLES[style]
+	var pixel_size: int = info.get("pixel_size", 0)
 	var out: Font = _engine_font
-	if info.path:
+	if info.has("system"):
+		var system_font := SystemFont.new()
+		system_font.font_names = PackedStringArray(info.system)
+		system_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		out = system_font
+	elif info.path:
 		if ResourceLoader.exists(info.path):
 			out = load(info.path)
 		else:
 			# the Assets submodule is private, so it might not be there
 			push_warning("Missing font for style '%s': %s" % [style, info.path])
-			out = load(PIXEL_FALLBACK) if info.get("pixel", false) else _engine_font
-	if info.get("pixel", false) and out is FontFile:
-		var file: FontFile = out
-		file.hinting = TextServer.HINTING_NONE
-		file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		var fallbacks: Array[Font] = [_engine_font]
-		if file.resource_path != PIXEL_FALLBACK:
-			fallbacks.push_front(load(PIXEL_FALLBACK))
-		file.fallbacks = fallbacks
+			out = load(PIXEL_FALLBACK) if pixel_size else _engine_font
+	if pixel_size and out is FontFile:
+		_setup_pixel_font(out as FontFile, pixel_size)
 	_fonts[style] = out
 	return out
+
+
+## Make a pixel font render sharply, and fill in its missing characters
+func _setup_pixel_font(file: FontFile, pixel_size: int) -> void:
+	file.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	file.hinting = TextServer.HINTING_NONE
+	file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	if file.resource_path == PIXEL_FALLBACK:
+		file.fallbacks = [_engine_font] as Array[Font]
+		return
+	var fallback_file: FontFile = load(PIXEL_FALLBACK)
+	_setup_pixel_font(fallback_file, PIXEL_FALLBACK_SIZE)
+	# scale it so its pixels line up at this font's sizes too
+	var fallback := FontVariation.new()
+	fallback.base_font = fallback_file
+	var fallback_scale: float = PIXEL_FALLBACK_SIZE * maxf(1.0, roundf(float(pixel_size) / PIXEL_FALLBACK_SIZE)) / pixel_size
+	fallback.variation_transform = Transform2D().scaled(Vector2.ONE * fallback_scale)
+	file.fallbacks = [fallback, _engine_font] as Array[Font]
 
 
 func _on_node_added(node: Node) -> void:
@@ -183,25 +230,55 @@ func _apply_text_outline(label: Label) -> void:
 			return
 		label.set_meta(META_BASE_SHADOW, shadow)
 	var color: Color = label.get_meta(META_BASE_SHADOW)
-	var stroke: int = maxi(1, roundi(label.get_theme_font_size(&"font_size") * STROKE_RATIO)) if text_outline == "stroke" else 0
+	var stroke: int = 0
+	if text_outline == "stroke":
+		var size: int = label.get_theme_font_size(&"font_size")
+		# thickness on each side is a whole number of the font's pixels (or screen pixels, if not a pixel font)
+		var pixel_size: int = FONT_STYLES[label.get_meta(META_STYLE, font_style)].get("pixel_size", 0)
+		var pixel: float = float(size) / pixel_size if pixel_size else 1.0
+		stroke = roundi(2 * pixel * maxf(1.0, roundf(size * STROKE_RATIO / 2 / pixel)))
 	label.add_theme_color_override(&"font_shadow_color", color if text_outline == "shadow" else Color.TRANSPARENT)
 	label.add_theme_color_override(&"font_outline_color", color)
 	label.add_theme_constant_override(&"outline_size", stroke)
 
 
-## Scale the font size of one node, if it doesn't just use the default size
+## Scale the font size of one node, and set its font if it doesn't just use the default font/size
 func _apply_font_size(control: Control) -> void:
+	var is_title: bool = control.get_meta(META_TITLE, false)
 	if not control.has_meta(META_BASE_SIZE):
 		if control.has_theme_font_size_override(&"font_size"):
 			control.set_meta(META_BASE_SIZE, control.get_theme_font_size(&"font_size"))
-		elif control.has_meta(META_FIT_WIDTH):
+		elif is_title or control.has_meta(META_FIT_WIDTH):
 			control.set_meta(META_BASE_SIZE, _engine_font_size)
 		else:
 			return
-	var size: int = scaled_size(control.get_meta(META_BASE_SIZE))
-	if control.has_meta(META_FIT_WIDTH):
-		var fit_text: String = control.get_meta(META_FIT_TEXT, control.get(&"text"))
-		var max_width: float = control.get_meta(META_FIT_WIDTH)
-		while size > 1 and font.get_string_size(fit_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > max_width:
-			size -= 1
-	control.add_theme_font_size_override(&"font_size", size)
+	var base_size: int = control.get_meta(META_BASE_SIZE)
+	var main_style: String = title_font_style if is_title else font_style
+	var style: String = main_style
+	var size: int = _fitted_size(control, base_size, style)
+	if FONT_STYLES[style].has("pixel_size"):
+		# a pixel font can't go below its pixel_size, so use a more compact one if that's too big
+		for compact: String in COMPACT_FONT_STYLES:
+			if size > 0 and FONT_STYLES[style].pixel_size <= base_size * 1.5:
+				break
+			style = compact
+			size = _fitted_size(control, base_size, style)
+	control.add_theme_font_size_override(&"font_size", size if size > 0 else int(FONT_STYLES[style].get("pixel_size", 1)))
+	control.set_meta(META_STYLE, style)
+	if style != font_style:
+		control.add_theme_font_override(&"font", _get_font(style))
+	else:
+		control.remove_theme_font_override(&"font")
+
+
+## Get the font size for a node, shrunk to satisfy META_FIT_WIDTH if it has one. 0 if it can't fit.
+func _fitted_size(control: Control, base_size: int, style: String) -> int:
+	var size: int = scaled_size(base_size, style)
+	if not control.has_meta(META_FIT_WIDTH):
+		return size
+	var fit_text: String = control.get_meta(META_FIT_TEXT, control.get(&"text"))
+	var max_width: float = control.get_meta(META_FIT_WIDTH)
+	var step: int = FONT_STYLES[style].get("pixel_size", 1)
+	while size > 0 and _get_font(style).get_string_size(fit_text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > max_width:
+		size -= step
+	return size
