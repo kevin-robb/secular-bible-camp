@@ -28,6 +28,7 @@ func _ready() -> void:
 	# give required references to player's weapon controller
 	var weapon_mgr: WeaponManager = player.find_child("WeaponManager")
 	crafting_menu.crafting_menu_shown.connect(weapon_mgr.toggle_weapons_disabled)
+	crafting_menu.crafting_menu_shown.connect(_on_crafting_menu_shown)
 	weapon_mgr.init(stats_menu_display, active_weapon_display)
 	# setup crafting menu to close on player death, so it doesn't get in the way of death screen
 	player.player_death.connect(toggle_pause)
@@ -36,6 +37,13 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	label_fps.visible = GlobalSettings.show_fps and not _paused
 	label_fps.text = str(int(Engine.get_frames_per_second()), " fps")
+
+
+## The crafting menu covers the controls hint, so only show one at a time
+func _on_crafting_menu_shown(shown: bool) -> void:
+	if not shown:
+		await crafting_menu.animation_player.animation_finished # it's still sliding away
+	controls_hint.set_crafting_menu_open(crafting_menu.crafting) # may have been reopened by now
 
 
 ## Toggle the crafting menu

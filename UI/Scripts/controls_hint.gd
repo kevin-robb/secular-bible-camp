@@ -11,9 +11,10 @@ const SCREEN_MARGIN: float = 16.0
 const CONSOLE_USAGE: String = "controlshud [on|off]"
 
 ## Whether the panel is turned on (mirrors GlobalSettings.show_controls_hud);
-## it's also hidden while the whole HUD is hidden (paused)
+## it's also hidden while the whole HUD is hidden (paused) or the crafting menu is in its place
 var enabled: bool = true
 var _hud_hidden: bool = false
+var _crafting_menu_open: bool = false
 
 var _title: Label
 var _grid: GridContainer
@@ -72,13 +73,23 @@ func set_enabled(on: bool) -> void:
 
 func _apply_enabled(on: bool) -> void:
 	enabled = on
-	visible = enabled and not _hud_hidden
+	_update_visible()
 
 
 ## Called by PlayerHUD when the whole HUD is hidden/shown (e.g. pause), without changing `enabled`
 func set_hud_hidden(hide_it: bool) -> void:
 	_hud_hidden = hide_it
-	visible = enabled and not _hud_hidden
+	_update_visible()
+
+
+## Called by PlayerHUD when the crafting menu, which covers the same part of the screen, opens/closes
+func set_crafting_menu_open(open: bool) -> void:
+	_crafting_menu_open = open
+	_update_visible()
+
+
+func _update_visible() -> void:
+	visible = enabled and not _hud_hidden and not _crafting_menu_open
 
 
 ## Console command: "controlshud" toggles, "controlshud on|off" sets it
