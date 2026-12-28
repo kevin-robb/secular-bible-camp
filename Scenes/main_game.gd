@@ -114,7 +114,7 @@ func change_level(level: String, skip_fade_out: bool = false, reset: bool = fals
 	current_level_path = path
 	add_child(new_level) # the level builds itself in _ready (e.g. world generation)
 	move_child(new_level, 0) # keep it before the HUD in the tree
-	player.global_position = new_level.get_spawn_position(from_path)
+	player.teleport(new_level.get_spawn_position(from_path))
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	Console.print_line("Entered level %s" % path)
 	level_changed.emit(new_level)
@@ -126,8 +126,7 @@ func change_level(level: String, skip_fade_out: bool = false, reset: bool = fals
 func unstuck_player() -> void:
 	if not current_level or is_changing_level or not player.alive:
 		return
-	player.global_position = current_level.get_safe_position()
-	player.velocity = Vector2.ZERO
+	player.teleport(current_level.get_safe_position())
 	Console.print_line("Unstuck: moved player to %s" % player.global_position)
 
 

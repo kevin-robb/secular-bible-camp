@@ -70,10 +70,11 @@ func _physics_process(delta: float) -> void:
 	# Apply any changes to velocity (acceleration limit)
 	velocity = velocity.move_toward(input_direction * target_speed, (1.0 / DevSettings.current.player_acceleration_time) * delta * target_speed)
 	# Slow down when changing directions
+	var turn_slowdown: float = pow(0.75, delta * 240.0)
 	if input_direction.y && sign(input_direction.y) != sign(velocity.y):
-		velocity.y *= 0.75
+		velocity.y *= turn_slowdown
 	if input_direction.x && sign(input_direction.x) != sign(velocity.x):
-		velocity.x *= 0.75
+		velocity.x *= turn_slowdown
 	# Reassign velocity and move the player
 	player.velocity = velocity
 	player.current_speed = player.velocity.length()

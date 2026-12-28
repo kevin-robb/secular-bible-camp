@@ -19,7 +19,7 @@ var level_stats: LevelStats
 @onready var tile_map_layer_dark_grass: TileMapLayer = $"../Background/SproutLandsTileMap/DarkGrass"
 @onready var tile_map_layer_fences: TileMapLayer = $"../Background/SproutLandsTileMap/Fence"
 @onready var tile_map_layer_stone: TileMapLayer = $"../Background/SproutLandsTileMap/Stone"
-@onready var tile_map_layer_water: TileMapLayer = $"../Background/SproutLandsTileMap/Water"
+@onready var water_surface: WaterSurface = $"../Background/WaterSurface"
 @onready var tile_map_layer_soil: TileMapLayer = $"../Background/SproutLandsTileMap/Soil"
 @onready var tile_map_layer_path: TileMapLayer = $"../Background/SproutLandsTileMap/Path"
 @onready var tile_map_layer_bush: TileMapLayer = $"../Background/SproutLandsTileMap/Bush"
@@ -49,7 +49,7 @@ var CAMERA_CENTER_TLS: Vector2i
 
 ## Unified world grid storing ground materials, object occupancy, biomes, and A* walkability
 var world_grid: WorldGrid
-## StaticBody2D holding shoreline water colliders so the player/entities cannot walk onto water
+## StaticBody2D holding shoreline water colliders (the water itself is purely visual) so the player/entities cannot walk onto water
 var _water_collision_body: StaticBody2D
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -97,10 +97,6 @@ func _ready() -> void:
 			c.tile_set.set_physics_layer_collision_layer(0, 128)
 			c.tile_set.set_physics_layer_collision_mask(0, 0)
 
-	# Keep water purely visual because grass shoreline tiles overlap water edges;
-	# _water_collision_body enforces physical shoreline boundaries on actual WATER cells.
-	tile_map_layer_water.collision_enabled = false
-
 	# Ensure ground overlay layers (DarkGrass, Soil, Stone) draw above base Grass and below Path
 	sprout_lands_tile_map.move_child(tile_map_layer_dark_grass, tile_map_layer_grass.get_index() + 1)
 	sprout_lands_tile_map.move_child(tile_map_layer_soil, tile_map_layer_grass.get_index() + 1)
@@ -127,6 +123,8 @@ func _ready() -> void:
 	var world_bounds := Rect2i(-half_water, water_area_tls + Vector2i.ONE)
 	world_grid = WorldGrid.new(world_bounds, TILESIZE_PX)
 	add_child(WorldGridVisualizer.new(world_grid))
+	# beyond the edges of the map too, in case the camera sees that far
+	water_surface.area = Rect2(world_bounds.position * TILESIZE_PX, world_bounds.size * TILESIZE_PX).grow(CAMERA_CENTER_PX.x)
 
 	clear_world()
 	_seed_rng(world_seed)
@@ -346,6 +344,8 @@ func _generate_landmass() -> void:
 	for cell in world_grid.land_cells:
 		if _are_all_neighbors_land(visited, cell):
 			world_grid.inland_cells.append(cell)
+		else:
+			world_grid.shore_cells.append(cell)
 
 
 func _count_ortho_neighbors(cell_set: Dictionary, cell: Vector2i) -> int:
@@ -536,9 +536,8 @@ func _land_ground(material: WorldGrid.GroundMaterial) -> WorldGrid.GroundMateria
 	return material
 
 
-## Paint TileMapLayers from the underlying WorldGrid ground materials
+## Paint TileMapLayers from the underlying WorldGrid ground materials (other than water, see WaterSurface)
 func _paint_terrain_layers() -> void:
-	var water_cells: Array[Vector2i] = []
 	var dark_grass_cells: Array[Vector2i] = []
 	var soil_cells: Array[Vector2i] = []
 	var stone_cells: Array[Vector2i] = []
@@ -546,7 +545,6 @@ func _paint_terrain_layers() -> void:
 	for y in range(world_grid.bounds.position.y, world_grid.bounds.end.y):
 		for x in range(world_grid.bounds.position.x, world_grid.bounds.end.x):
 			var cell := Vector2i(x, y)
-			water_cells.append(cell)
 			match world_grid.get_ground(cell):
 				WorldGrid.GroundMaterial.DARK_GRASS:
 					dark_grass_cells.append(cell)
@@ -555,46 +553,34 @@ func _paint_terrain_layers() -> void:
 				WorldGrid.GroundMaterial.STONE:
 					stone_cells.append(cell)
 
-	tile_map_layer_water.set_cells_terrain_connect(water_cells, 0, 0)
-	if not world_grid.land_cells.is_empty():
-		tile_map_layer_grass.set_cells_terrain_connect(world_grid.land_cells, 0, 0)
-	if not dark_grass_cells.is_empty():
-		tile_map_layer_dark_grass.set_cells_terrain_connect(dark_grass_cells, 0, 1)
-	if not soil_cells.is_empty():
-		tile_map_layer_soil.set_cells_terrain_connect(soil_cells, 0, 1)
-	if not stone_cells.is_empty():
-		tile_map_layer_stone.set_cells_terrain_connect(stone_cells, 0, 1)
+	TerrainPainter.paint(tile_map_layer_grass, world_grid.land_cells, 0, 0, world_seed)
+	TerrainPainter.paint(tile_map_layer_dark_grass, dark_grass_cells, 0, 1, world_seed)
+	TerrainPainter.paint(tile_map_layer_soil, soil_cells, 0, 1, world_seed)
+	TerrainPainter.paint(tile_map_layer_stone, stone_cells, 0, 1, world_seed)
 
 
 ## Build merged rectangle colliders for water cells near the shoreline (within 3 tiles of land)
 func _build_water_collision() -> void:
-	var near_water: Dictionary = { }
-	for land_cell in world_grid.land_cells:
-		for dy in range(-3, 4):
-			for dx in range(-3, 4):
-				var candidate := Vector2i(land_cell.x + dx, land_cell.y + dy)
-				if world_grid.is_in_bounds(candidate) and world_grid.is_water(candidate):
-					near_water[candidate] = true
-
-	var rows: Dictionary = { }
-	for cell: Vector2i in near_water.keys():
-		if not rows.has(cell.y):
-			rows[cell.y] = []
-		rows[cell.y].append(cell.x)
-
-	for y: int in rows.keys():
-		var xs: Array = rows[y]
-		xs.sort()
-		var run_start: int = xs[0]
-		var run_prev: int = xs[0]
-		for i in range(1, xs.size()):
-			if xs[i] == run_prev + 1:
-				run_prev = xs[i]
-			else:
-				_add_water_span_collider(run_start, run_prev, y)
-				run_start = xs[i]
-				run_prev = xs[i]
-		_add_water_span_collider(run_start, run_prev, y)
+	# for each row, the water cells that are close enough; land cells mark the ones around them
+	var bounds: Rect2i = world_grid.bounds
+	var near_land := PackedByteArray()
+	near_land.resize(bounds.size.x * bounds.size.y)
+	for cell in world_grid.shore_cells:
+		var area: Rect2i = Rect2i(cell - Vector2i(3, 3), Vector2i(7, 7)).intersection(bounds)
+		for y in range(area.position.y, area.end.y):
+			var row: int = (y - bounds.position.y) * bounds.size.x - bounds.position.x
+			for x in range(area.position.x, area.end.x):
+				near_land[row + x] = 1
+	for y in range(bounds.position.y, bounds.end.y):
+		var row: int = (y - bounds.position.y) * bounds.size.x - bounds.position.x
+		var run_start: int = bounds.end.x # of the current span; none yet
+		for x in range(bounds.position.x, bounds.end.x + 1):
+			var is_near: bool = x < bounds.end.x and near_land[row + x] and world_grid.is_water(Vector2i(x, y))
+			if is_near and run_start > x:
+				run_start = x
+			elif not is_near and run_start < x:
+				_add_water_span_collider(run_start, x - 1, y)
+				run_start = bounds.end.x
 
 
 func _add_water_span_collider(x_start: int, x_end: int, y: int) -> void:

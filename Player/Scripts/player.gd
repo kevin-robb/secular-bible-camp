@@ -39,6 +39,7 @@ var _diagonal_release_time: float = 0.0
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
 @onready var player_movement: PlayerMovement = $PlayerMovement
+@onready var player_camera: Camera2D = $PlayerCamera
 
 
 func _ready() -> void:
@@ -60,6 +61,14 @@ func _exit_tree() -> void:
 	Console.remove_command("noclip")
 	Console.remove_command("godmode")
 	Console.remove_command("speed")
+
+
+## Move the player somewhere else at once, without showing them moving there
+func teleport(to: Vector2) -> void:
+	global_position = to
+	velocity = Vector2.ZERO
+	reset_physics_interpolation()
+	player_camera.snap_to_player()
 
 
 ## Runs before the child nodes' _physics_process, so they all see this frame's aim

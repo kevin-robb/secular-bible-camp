@@ -19,6 +19,7 @@ func _ready() -> void:
 	if stats.hurt_player:
 		effect_area.collision_mask += 1 # bit 0, value 1 = PLAYER
 
+	global_position = global_position.round() # see Entity.snap_to_pixel
 	proc_timer.wait_time = stats.cooldown_time
 	proc_timer.timeout.connect(on_proc_timer)
 
@@ -50,7 +51,7 @@ func fill_textures() -> void:
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = stats.random_small_textures.pick_random()
 		# position is relative to aoe center
-		sp.global_position = randf() * 1.3 * stats.area_radius * Vector2.RIGHT.rotated(randf_range(0.0, 2 * PI))
+		sp.position = (randf() * 1.3 * stats.area_radius * Vector2.RIGHT.rotated(randf_range(0.0, 2 * PI))).round()
 		sp.scale = Vector2.ZERO
 		add_child(sp)
 		var tween: Tween = get_tree().create_tween()

@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cyamy5xub8dde" path="res://Player/Scripts/player_movement.gd" id="3_cjxe3"]
 [ext_resource type="Script" uid="uid://wdfdcy8igchl" path="res://Player/Scripts/player_camera.gd" id="5_dq44d"]
 [ext_resource type="SpriteFrames" uid="uid://dlmbvmpir8dc3" path="res://Resources/SpriteFrames/player_sprout.tres" id="6_76lrf"]
-[ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="6_hshwv"]
 [ext_resource type="Script" uid="uid://06rx7xxapo4o" path="res://Util/Components/entity_animation.gd" id="7_efx54"]
 [ext_resource type="Script" uid="uid://dre8wuv1keiqw" path="res://Util/Components/hitbox.gd" id="8_pcl1g"]
 [ext_resource type="PackedScene" uid="uid://pumwa38gl7me" path="res://Player/Scripts/dash.tscn" id="9_8viyr"]
@@ -111,9 +110,10 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_2ix7w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1822454892]
-material = ExtResource("6_hshwv")
+position = Vector2(0, 8)
 sprite_frames = ExtResource("6_76lrf")
 animation = &"idle"
+offset = Vector2(0, -8)
 
 [node name="EntityAnimation" type="Node" parent="." unique_id=1919764545 node_paths=PackedStringArray("animated_sprite_2d", "player_camera")]
 script = ExtResource("7_efx54")
@@ -138,8 +138,9 @@ script = ExtResource("20_aimin")
 script = ExtResource("21_light")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=859688348]
+physics_interpolation_mode = 2
+top_level = true
 zoom = Vector2(2, 2)
-process_callback = 0
 script = ExtResource("5_dq44d")
 
 [node name="Rain" type="GPUParticles2D" parent="PlayerCamera" unique_id=1723953212]

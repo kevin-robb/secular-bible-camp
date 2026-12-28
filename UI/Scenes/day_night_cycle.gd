@@ -33,6 +33,11 @@ func reset() -> void:
 		set_overlay_color(gradient_texture.gradient.sample(0.0))
 	else:
 		update_color_with_time = true
+		_update_to_current_time() # rather than waiting for the clock to change
+
+
+func _update_to_current_time() -> void:
+	TimeManager.emit_time_to(update_color)
 
 
 ## Update the overlay color to reflect the current time of day

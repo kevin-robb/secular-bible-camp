@@ -9,6 +9,7 @@ extends Control
 
 func _ready() -> void:
 	TimeManager.time_tick.connect(set_daytime)
+	TimeManager.emit_time_to(set_daytime)
 
 
 func set_daytime(_sec_since_start: float, day: int, hour: int, minute: int) -> void:

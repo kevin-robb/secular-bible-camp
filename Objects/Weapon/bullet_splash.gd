@@ -8,7 +8,7 @@ const AOE_DAMAGE: PackedScene = preload("res://Objects/Weapon/aoe_damage.tscn")
 
 
 func _ready() -> void:
-	top_level = true
+	z_index = 2 # in between other things, depending on how far down the screen it is
 	# Here, we reparent the node to the level (not the bullet) but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()
@@ -33,6 +33,7 @@ func spawn_aoe_damage() -> void:
 ## Called when bullet expires, so we can run one shot splash effect
 func on_bullet_expired() -> void:
 	global_position = target.global_position
+	reset_physics_interpolation()
 	spawn_aoe_damage()
 	rotation = target.rotation
 	emitting = true

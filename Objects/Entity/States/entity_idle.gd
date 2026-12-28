@@ -5,6 +5,7 @@ var idle_timer: Timer
 
 func enter() -> void:
 	entity.velocity = Vector2.ZERO
+	entity.snap_to_pixel()
 	if not entity.stats.can_move:
 		return
 

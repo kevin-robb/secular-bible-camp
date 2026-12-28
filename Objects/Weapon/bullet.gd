@@ -50,14 +50,13 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.RIGHT.rotated(rotation + stats.spiral_speed * current_lifetime)
 	sprite.rotation = stats.spiral_speed * current_lifetime + sprite_rotation_offset_rad
-	# apply deceleration via damping
+	# apply deceleration via damping (the ratio is per 1/240 s)
 	var flat_dampen: float = stats.dampening * delta
-	var scaled_dampen: float = stats.dampening_ratio * current_speed
-	if flat_dampen > scaled_dampen:
-		scaled_dampen = flat_dampen
-	current_speed = move_toward(current_speed, 0, scaled_dampen)
+	var scaled_dampen: float = (1.0 - pow(1.0 - stats.dampening_ratio, delta * 240.0)) * current_speed
+	var previous_speed: float = current_speed
+	current_speed = move_toward(current_speed, 0, maxf(flat_dampen, scaled_dampen))
 	# update bullet velocity vector
-	velocity = direction * current_speed * delta
+	velocity = direction * (previous_speed + current_speed) / 2.0 * delta
 	# die on physics collision
 	var collision: KinematicCollision2D = move_and_collide(velocity)
 	if stats.has_physics_collision and collision:

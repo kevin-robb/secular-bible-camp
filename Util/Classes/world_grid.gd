@@ -32,6 +32,7 @@ var _astar: AStarGrid2D
 ## Cached lists of cells generated for quick sampling
 var land_cells: Array[Vector2i] = []
 var inland_cells: Array[Vector2i] = []
+var shore_cells: Array[Vector2i] = [] # land next to water
 
 
 func _init(p_bounds: Rect2i, p_tile_size: Vector2i = Vector2i(16, 16)) -> void:
@@ -63,6 +64,7 @@ func reset() -> void:
 	_occupancy.fill(OccupancyType.FREE)
 	land_cells.clear()
 	inland_cells.clear()
+	shore_cells.clear()
 	_astar.fill_solid_region(bounds, true)
 
 

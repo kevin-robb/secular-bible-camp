@@ -5,6 +5,7 @@ extends EntityState
 
 func enter() -> void:
 	entity.velocity = Vector2.ZERO
+	entity.snap_to_pixel()
 	entity.current_speed = 0.0
 	entity.talking = true
 	DialogManager.start_dialog(entity.global_position, entity.stats.LINES)

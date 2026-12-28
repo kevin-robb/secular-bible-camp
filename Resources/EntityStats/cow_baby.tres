@@ -203,6 +203,7 @@ script = ExtResource("7_1smx5")
 idle_sound = ExtResource("a_cow_moo_baby")
 hurt_sound = ExtResource("a_enemy_hurt")
 sprite_frames = SubResource("SpriteFrames_hfifk")
+ground_y = 14.0
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_wve4k"), ExtResource("2_gagd2"), ExtResource("3_dndq4"), ExtResource("4_d4sm0"), ExtResource("5_2qslk")])
 floor_collision_area = SubResource("CapsuleShape2D_floor")
 floor_collision_area_position = Vector2(0, 8)

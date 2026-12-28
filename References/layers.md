@@ -14,6 +14,7 @@ This project uses:
 6. --
 7. Object
 8. Walls
+9. Light Blockers (objects that cast shadows, see `PlayerLight`)
 
 ## Assign nodes to layers
 Different nodes will have several collision shapes inside them.
@@ -95,3 +96,12 @@ collision_mask = 1  # value 1 = bit 0 = Player
 collision_mask = 4  # value 4 = bit 2 = Enemy
 collision_mask = 5  # value 5 = bits 0 and 2 = Player and Enemy
 ```
+
+
+## Draw order
+Things in a level are y-sorted by their `position.y`, so that has to be where they touch the ground:
+- Entities: a sprite whose feet are not at the entity's origin needs `EntityStats.ground_y` (e.g. chickens and cows).
+- Bullets, item drops, and effects: `z_index` 2, above everything on the ground.
+
+Don't use `top_level` for things in a level: it takes them out of the sorting.
+Things that stand still should be on whole pixels (`Entity.snap_to_pixel()`), or they wobble as the camera moves.

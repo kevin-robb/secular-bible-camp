@@ -10,7 +10,8 @@ extends Node2D
 ##
 ## If DevSettings.light_blocked_by_objects is on, objects the player can't walk through (trees, rocks, ...)
 ## cast shadows. Those objects themselves are lit by a second copy of each light that ignores shadows,
-## since otherwise they'd be blacked out by their own.
+## since otherwise they'd be blacked out by their own. Instead, _update_exposure() checks how much of each one can be
+## seen from the player, to darken those that are behind something else.
 
 const DEFAULT_FALLOFF: Gradient = preload("res://Resources/Lighting/light_falloff_soft.tres")
 const HARD_FALLOFF: Gradient = preload("res://Resources/Lighting/light_falloff_hard.tres")
@@ -19,6 +20,15 @@ const MASK_DEFAULT: int = 1
 const MASK_BLOCKERS: int = 2
 ## Radius of generated light textures [px]
 const TEXTURE_RADIUS: int = 128
+## How often to check which objects are near enough to be lit, and how much of each the light reaches [s]
+const NEARBY_INTERVAL: float = 0.5
+const EXPOSURE_INTERVAL: float = 0.05
+## How long it takes an object to go from dark to lit as the light reaches it, or back [s]
+const EXPOSURE_FADE_TIME: float = 0.15
+## Where to aim at an object to see how much of it the light reaches: from one side of it (-1) to the other (1)
+const EXPOSURE_SAMPLES: Array[float] = [-0.85, -0.4, 0.0, 0.4, 0.85]
+## Fraction of an object that the light has to reach for it to be fully lit
+const FULL_EXPOSURE: float = 0.5
 const FADE_CONSOLE_USAGE: String = "lightfade {soft|hard|level|0.0 to 1.0}"
 const COLOR_CONSOLE_USAGE: String = "lightcolor {area|lantern|flashlight} {#rrggbb|reset}"
 const BLOCK_CONSOLE_USAGE: String = "lightblock [on|off]"
@@ -39,6 +49,14 @@ var _cone: Array[PointLight2D] = []
 var _falloff_override: Gradient
 ## Colors set by the "lightcolor" console command, by light name ("area", "lantern", "flashlight")
 var _color_overrides: Dictionary[String, Color] = { }
+## How much light reaches each object that blocks light and is near enough to be lit, by instance id (since they can be
+## freed at any time), and how much should, which it fades to
+var _exposure: Dictionary[int, float] = { }
+var _exposure_goal: Dictionary[int, float] = { }
+## Where the player was when this was last checked
+var _exposure_from: Vector2 = Vector2.INF
+var _time_to_nearby: float = 0.0
+var _time_to_exposure: float = 0.0
 ## What the current textures were generated from
 var _texture_falloff: Gradient
 var _texture_arc_deg: float = -1.0
@@ -74,7 +92,7 @@ func _on_add_flashlight(arc_width_deg: float, distance: float, light_color: Colo
 
 
 ## In step with the player's aim, which updates just before this
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var level := get_tree().get_first_node_in_group(Level.GROUP) as Level
 	if not level or not level.stats:
 		return
@@ -93,6 +111,73 @@ func _physics_process(_delta: float) -> void:
 	_update_lights(_circle, radius, _get_lit_color(tint, circle_color, strength))
 	_update_lights(_cone, flashlight_distance, _get_lit_color(tint, cone_color, strength))
 	rotation = player.aim_angle
+	if strength > 0.0:
+		_update_exposure(maxf(radius, flashlight_distance), delta)
+
+
+## Work out how much light reaches the objects that block it (see Entity.set_light_exposure)
+func _update_exposure(reach: float, delta: float) -> void:
+	_time_to_nearby -= delta
+	if _time_to_nearby <= 0.0:
+		_time_to_nearby = NEARBY_INTERVAL
+		_find_nearby(reach + 100.0) # their sprites can be big, and the player is moving
+		_exposure_from = Vector2.INF # something may have been broken or added
+	_time_to_exposure -= delta
+	var update_goals: bool = _time_to_exposure <= 0.0 and global_position != _exposure_from
+	if update_goals:
+		_time_to_exposure = EXPOSURE_INTERVAL
+		_exposure_from = global_position
+	for id in _exposure:
+		var entity := instance_from_id(id) as Entity
+		if not entity:
+			continue # freed since the last check of what's nearby
+		if update_goals and entity.light_occluder:
+			_exposure_goal[id] = _get_exposure(entity)
+		if _exposure[id] != _exposure_goal[id]:
+			_exposure[id] = move_toward(_exposure[id], _exposure_goal[id], delta / EXPOSURE_FADE_TIME)
+			entity.set_light_exposure(_exposure[id])
+
+
+func _find_nearby(distance: float) -> void:
+	var nearby: Dictionary[int, float] = { }
+	for entity: Entity in get_tree().get_nodes_in_group(Entity.LIGHT_BLOCKERS_GROUP):
+		if entity.global_position.distance_squared_to(global_position) > distance * distance:
+			continue
+		var id: int = entity.get_instance_id()
+		if _exposure.has(id):
+			nearby[id] = _exposure[id]
+		else:
+			# it's still out of the light, so no need to fade
+			nearby[id] = _get_exposure(entity)
+			_exposure_goal[id] = nearby[id]
+			entity.set_light_exposure(nearby[id])
+	for id in _exposure:
+		if not nearby.has(id):
+			_exposure_goal.erase(id)
+	_exposure = nearby
+
+
+## How lit an object is from here, going by how much of it can be seen past the other objects that block light
+func _get_exposure(entity: Entity) -> float:
+	if not DevSettings.current.light_blocked_by_objects:
+		return 1.0
+	var center: Vector2 = entity.light_occluder.global_position
+	var side: Vector2 = (center - global_position).orthogonal().normalized()
+	var half_width: float = 0.0
+	for point in entity.light_occluder.occluder.polygon:
+		half_width = maxf(half_width, absf(entity.light_occluder.transform.basis_xform(point).dot(side)))
+	var query := PhysicsRayQueryParameters2D.new()
+	query.from = global_position
+	query.collision_mask = Entity.LAYER_LIGHT_BLOCKERS
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var reached: int = 0
+	for sample in EXPOSURE_SAMPLES:
+		query.to = center + side * half_width * sample
+		# it has to get to the object's near side; others may well overlap the rest of it
+		var hit: Dictionary = space.intersect_ray(query)
+		if hit.is_empty() or hit.collider == entity:
+			reached += 1
+	return minf(float(reached) / EXPOSURE_SAMPLES.size() / FULL_EXPOSURE, 1.0)
 
 
 ## The color the level is tinted with now: white = full daylight, black = pitch black

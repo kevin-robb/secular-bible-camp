@@ -68,8 +68,16 @@ func _ready() -> void:
 	if DevSettings.current.capture_mouse:
 		get_window().grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+	_apply_vsync()
+	DevSettings.current.changed.connect(_apply_vsync)
 	Console.console_opened.connect(on_console_opened)
 	Console.console_closed.connect(on_console_closed)
+
+
+func _apply_vsync() -> void:
+	var mode: DisplayServer.VSyncMode = DisplayServer.VSYNC_ENABLED if DevSettings.current.vsync else DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() != mode:
+		DisplayServer.window_set_vsync_mode(mode)
 
 
 func _input(event: InputEvent) -> void:

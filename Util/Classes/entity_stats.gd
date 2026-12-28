@@ -50,6 +50,10 @@ var log_key: String = "[Unset Entity]"
 ## Validating once per type keeps the dev console from filling up (and growing memory) with the same
 ## warning for every tree/rock in every generated world.
 static var _validated_log_keys: Dictionary[String, bool] = { }
+## See get_shared_runtime_stats()
+var _shared: WeakRef
+## Results of _get_runtime_frames() that are in use
+static var _runtime_frames: Dictionary[String, WeakRef] = { }
 ## Category for special hit/damage behaviors
 @export var category: CATEGORY = CATEGORY.BREAKABLE
 
@@ -82,6 +86,9 @@ static var _validated_log_keys: Dictionary[String, bool] = { }
 ## Position offset of the AnimatedSprite2D to achieve the desired "center/origin" position;
 ## origin should be in lower middle of the entity
 @export var sprite_frames_position: Vector2 = Vector2.ZERO
+## Height, relative to the origin, at which it touches the ground (its feet). Decides what's drawn in front:
+## whichever touches the ground lower on the screen. 0 is right if the origin is in the lower middle of the entity.
+@export var ground_y: float = 0.0
 ## If set, the atlas used for Sprite Frames will be swapped to one of these chosen at random.
 ## Layout must exactly match original sprite sheet used to create SpriteFrames.
 @export var atlas_texture_variants: Array[Texture2D]
@@ -338,15 +345,29 @@ func _validate_animations() -> void:
 			Console.print_error("%s animation '%s' has incorrect loop mode %s" % [log_key, anim, str(not OPTIONAL_ANIMATIONS[anim])])
 
 
-## Remove optional animations that were left with no frames, so the game falls back to its default
-## for them. Only done on per-instance copies at runtime (see setup()), never to the saved resource.
-func _remove_empty_optional_animations() -> void:
-	if not sprite_frames:
-		return
+## sprite_frames as used in the game: with the given atlas texture (if any), and without optional animations that
+## were left with no frames, so the game falls back to its default for them. The saved resource isn't changed.
+## Entities that look the same share the result; it's freed along with the last of them.
+func _get_runtime_frames(atlas: Texture2D) -> SpriteFrames:
+	var key: String = "%d:%d" % [sprite_frames.get_instance_id(), atlas.get_instance_id() if atlas else 0]
+	var cached: WeakRef = _runtime_frames.get(key)
+	var frames: SpriteFrames = cached.get_ref() if cached else null
+	if frames:
+		return frames
 	var required: Dictionary[String, bool] = get_required_animations()
+	var empty: Array[StringName] = []
 	for anim: StringName in sprite_frames.get_animation_names():
 		if not required.has(anim) and sprite_frames.get_frame_count(anim) == 0:
-			sprite_frames.remove_animation(anim)
+			empty.append(anim)
+	if not atlas and empty.is_empty():
+		return sprite_frames
+	frames = sprite_frames.duplicate()
+	for anim in empty:
+		frames.remove_animation(anim)
+	if atlas:
+		_swap_textures(frames, atlas)
+	_runtime_frames[key] = weakref(frames)
+	return frames
 
 
 ## Whether a SpriteFrames is fresh/empty (no animations, or only Godot's empty "default")
@@ -390,14 +411,25 @@ func add_missing_animations() -> void:
 		print("%s: added animations %s, fixed loop mode of %s (fill in the frames in the SpriteFrames panel)" % [who, str(added), str(fixed)])
 
 
+## A copy of these stats that has been setup(), shared by all entities that never change it.
+## It's freed along with the last of them.
+func get_shared_runtime_stats() -> EntityStats:
+	var shared: EntityStats = _shared.get_ref() if _shared else null
+	if not shared:
+		shared = duplicate()
+		shared.id = id # the copy has no resource_path to look it up from
+		shared.setup()
+		_shared = weakref(shared)
+	return shared
+
+
 ## Initialize randomized per-instance values and texture variants.
 func setup() -> void:
 	log_key = "[" + str(id) + ":" + name + "]" # TODO add per-spawned-entity id too (like a local ID) to this too
 	chase_speed = chase_speed_mean + randf_range(-chase_speed_variation, chase_speed_variation)
 	wander_speed = wander_speed_mean + randf_range(-wander_speed_variation, wander_speed_variation)
-	if atlas_texture_variants and not atlas_texture_variants.is_empty():
-		swap_textures(atlas_texture_variants.pick_random())
-	_remove_empty_optional_animations()
+	if sprite_frames:
+		sprite_frames = _get_runtime_frames(atlas_texture_variants.pick_random() if atlas_texture_variants else null)
 	if not _validated_log_keys.has(log_key):
 		_validated_log_keys[log_key] = true
 		_validate_animations()
@@ -405,15 +437,15 @@ func setup() -> void:
 
 ## Reuse single sprite frames with different main atlas textures.
 ## Textures are expected to be identical sprite sheet layouts.
-func swap_textures(p_texture: Texture2D) -> void:
-	# duplicate frames to make this change unique to each instantiated scene
-	var unique_frames: SpriteFrames = sprite_frames.duplicate(true)
-	sprite_frames = unique_frames
-	# loop over all animation frames to swap the underlying atlas texture
-	for anim_name: StringName in sprite_frames.get_animation_names():
-		for i in sprite_frames.get_frame_count(anim_name):
-			# duplicate texture to make this change unique to each instantiated scene
-			var texture: AtlasTexture = sprite_frames.get_frame_texture(anim_name, i).duplicate(true)
-			sprite_frames.set_frame(anim_name, i, texture)
-			assert(texture.atlas.get_size() == p_texture.get_size())
-			texture.atlas = p_texture
+static func _swap_textures(frames: SpriteFrames, atlas: Texture2D) -> void:
+	var swapped: Dictionary[Texture2D, AtlasTexture] = { } # the same region is often in several frames
+	for anim_name: StringName in frames.get_animation_names():
+		for i in frames.get_frame_count(anim_name):
+			var original := frames.get_frame_texture(anim_name, i) as AtlasTexture
+			if not original:
+				continue
+			if not swapped.has(original):
+				assert(original.atlas.get_size() == atlas.get_size())
+				swapped[original] = original.duplicate()
+				swapped[original].atlas = atlas
+			frames.set_frame(anim_name, i, swapped[original], frames.get_frame_duration(anim_name, i))

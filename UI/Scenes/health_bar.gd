@@ -5,7 +5,8 @@ class_name HealthBar
 @onready var label: Label = $Label
 
 @export var health: Health
-@export var color: Color = Color("f77664")
+const DEFAULT_COLOR := Color("f77664")
+@export var color: Color = DEFAULT_COLOR
 @export var y_offset: float = -17.405
 
 @export var show_verbose_info: bool = false

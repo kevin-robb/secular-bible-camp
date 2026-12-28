@@ -5,6 +5,7 @@ var timer: Timer
 
 func enter() -> void:
 	entity.velocity = Vector2.ZERO
+	entity.snap_to_pixel()
 	entity.current_speed = 0.0
 	timer = Timer.new()
 	timer.wait_time = entity.stats.stun_time

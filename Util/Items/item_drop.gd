@@ -4,14 +4,16 @@ extends Node2D
 @export var randomize_color: bool = false
 ## Target node (e.g., the player) to move towards
 var target: Node2D = null
-## Speed used while being pulled into a target for collection.
+## Speed [px/s] used while being pulled into a target for collection.
 ## Negative init value adds a small bounce animation
-var current_pickup_speed: float = -0.4
+var current_pickup_speed: float = -96.0
+## How much faster it gets while being pulled [px/s^2]
+const PICKUP_ACCELERATION: float = 480.0
 
 @onready var item_sprite: Sprite2D = $ItemSprite
 @onready var detection_hitbox: Area2D = $DetectionHitbox
 @onready var collection_hitbox: Area2D = $CollectionHitbox
-@onready var count_label: Label = $CountLabel
+@onready var count_label: Label = $ItemSprite/CountLabel
 @onready var overhead_label: Label = $OverheadLabel
 
 ## The particular item this is, as well as how many of it there are
@@ -105,10 +107,13 @@ func on_body_entered_collection_range(body: Node2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	global_position += velocity * delta
 	if target != null:
-		global_position = global_position.move_toward(target.global_position, current_pickup_speed)
-		current_pickup_speed += 2 * delta
+		global_position = (global_position + velocity * delta).move_toward(target.global_position, current_pickup_speed * delta)
+		current_pickup_speed += PICKUP_ACCELERATION * delta
+	elif velocity:
+		global_position += velocity * delta
+	else:
+		global_position = global_position.round() # lying still, so stay on a pixel (see Entity.snap_to_pixel)
 
 
 ## Play the pickup sound and remove this item

@@ -34,7 +34,7 @@ static func render(world_gen: WorldGeneration, cell_px: int = 4) -> Image:
 	area = area.grow(PADDING).intersection(grid.bounds)
 	var half_offset := Vector2i(area.size.x + GAP, 0)
 
-	var image := Image.create(area.size.x * 2 + GAP, area.size.y, false, Image.FORMAT_RGB8)
+	var image := Image.create_empty(area.size.x * 2 + GAP, area.size.y, false, Image.FORMAT_RGB8)
 	image.fill(WATER_COLOR)
 	for c in grid.land_cells:
 		var p: Vector2i = c - area.position

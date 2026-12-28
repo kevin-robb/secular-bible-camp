@@ -11,6 +11,9 @@ extends EditorExportPlugin
 ## A path that code puts together from pieces can't be found, except: a quoted folder path in a script,
 ## ending in "/", keeps everything directly in that folder.
 ## To keep something else, add it to ALWAYS_KEEP.
+##
+## Release exports for Linux also use the smaller engine that Tools/build_export_template.sh makes, if it's been built
+## for this version of Godot. Otherwise they use the normal export template.
 
 ## Only files in here are ever left out
 const FILTERED_DIR: String = "res://Assets/"
@@ -20,6 +23,9 @@ const TEXT_EXTENSIONS: Array[String] = ["gd", "tscn", "tres", "gdshader", "gdsha
 const BINARY_EXTENSIONS: Array[String] = ["scn", "res"]
 ## Sections of project.godot that only matter in the editor
 const EDITOR_SECTIONS: Array[String] = ["[editor_plugins]", "[file_customization]"]
+
+## Where Tools/build_export_template.sh puts the engine, by Godot version
+const SMALL_TEMPLATE: String = "res://bin/export_templates/%s/linux_release.x86_64"
 
 ## Files in FILTERED_DIR that the game uses
 var _used: Dictionary[String, bool] = { }
@@ -31,9 +37,33 @@ func _get_name() -> String:
 	return "UsedAssets"
 
 
-func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String, _flags: int) -> void:
+func _supports_platform(_platform: EditorExportPlatform) -> bool:
+	return true
+
+
+func _get_export_options_overrides(platform: EditorExportPlatform) -> Dictionary:
+	var template: String = _get_small_template()
+	if platform.get_os_name() != "Linux" or template.is_empty():
+		return { }
+	return { "custom_template/release": template }
+
+
+## Path of the smaller engine, or "" if it hasn't been built for this version of Godot
+func _get_small_template() -> String:
+	var version: Dictionary = Engine.get_version_info()
+	var number: String = "%d.%d" % [version.major, version.minor] + (".%d" % version.patch if version.patch else "")
+	var path: String = SMALL_TEMPLATE % "%s-%s" % [number, version.status]
+	return ProjectSettings.globalize_path(path) if FileAccess.file_exists(path) else ""
+
+
+func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _flags: int) -> void:
 	_used.clear()
 	_skipped_count = 0
+	if features.has("linux") and not is_debug:
+		if _get_small_template():
+			print("Export Used Assets: using the small engine from Tools/build_export_template.sh")
+		else:
+			print("Export Used Assets: using the normal engine; Tools/build_export_template.sh makes a much smaller one")
 	var to_scan: Array[String] = ["res://project.godot"]
 	_list_files("res://", to_scan)
 	for path in ALWAYS_KEEP:

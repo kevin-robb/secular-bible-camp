@@ -17,9 +17,6 @@ signal set_invincible(inv_time: float)
 ## Reference to owner's AnimatedSprite2D
 @export var animated_sprite_2d: AnimatedSprite2D
 
-## Material used for flash effect shader (when taking damage). If AnimatedSprite2D.material is set, that takes priority
-const FLASH_EFFECT_SHADER_MATERIAL: ShaderMaterial = preload("res://Objects/Shaders/flash_effect_shader_material.tres")
-
 ## Relative position for center of damage numbers to entity global position.
 var damage_numbers_position: Vector2
 
@@ -29,7 +26,7 @@ var damage_numbers_position: Vector2
 ## Invincibility time (sec) after taking any damage (for the player: see DevSettings)
 @export var invincibility_time: float = 0.0
 var invincible: bool = false
-var inv_timer: Timer
+var inv_timer: Timer # added when first needed
 
 @export var max_health: float = 10.0:
 	set(val):
@@ -44,8 +41,6 @@ var inv_timer: Timer
 
 func _ready() -> void:
 	assert(animated_sprite_2d, "Must set animated_sprite_2d")
-	if "material" in animated_sprite_2d and not animated_sprite_2d.material:
-		animated_sprite_2d.material = FLASH_EFFECT_SHADER_MATERIAL.duplicate()
 	damage_numbers_position = Vector2(0, -animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0).get_height() * 0.4)
 
 	if "stats" in owner:
@@ -70,10 +65,6 @@ func _ready() -> void:
 
 	# other nodes can emit a signal to start i-frames too
 	set_invincible.connect(on_start_invincibility)
-	inv_timer = Timer.new()
-	inv_timer.one_shot = true
-	inv_timer.timeout.connect(on_inv_timer_timeout)
-	add_child(inv_timer)
 
 
 ## Triggered when gaining HP from eating food
@@ -101,13 +92,7 @@ func _on_hitbox_damaged(attack: Attack) -> void:
 	else:
 		SoundManager.play_at(hurt_sound, owner.global_position, SoundManager.GROUP_ENTITY)
 
-	# Flash the sprite white using shader
-	if "material" in animated_sprite_2d and animated_sprite_2d.material:
-		var tween: Tween = get_tree().create_tween()
-		# should start out at 0 (no white overlay)
-		tween.tween_property(animated_sprite_2d.material, "shader_parameter/flashState", 1.0, 0.2).set_trans(Tween.TRANS_BACK)
-		tween.tween_property(animated_sprite_2d.material, "shader_parameter/flashState", 0.0, 0.2).set_trans(Tween.TRANS_BACK)
-		tween.play()
+	SpriteEffects.flash(animated_sprite_2d)
 
 	if health <= 0:
 		death()
@@ -135,6 +120,11 @@ func on_start_invincibility(inv_time: float) -> void:
 		inv_timer.timeout.disconnect(on_inv_timer_timeout)
 		inv_timer.stop()
 		inv_timer.timeout.connect(on_inv_timer_timeout)
+	if not inv_timer:
+		inv_timer = Timer.new()
+		inv_timer.one_shot = true
+		inv_timer.timeout.connect(on_inv_timer_timeout)
+		add_child(inv_timer)
 	# setup the new i-frame duration and start it
 	inv_timer.wait_time = inv_time
 	inv_timer.start()

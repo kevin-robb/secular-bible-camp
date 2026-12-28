@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://duu8afj47yc01" path="res://Objects/Shaders/flash_effect.gdshader" id="1_bkms1"]
 
 [resource]
-resource_local_to_scene = true
 shader = ExtResource("1_bkms1")
 shader_parameter/color = Color(1, 1, 1, 1)
 shader_parameter/flashState = 0.0
+shader_parameter/exposure = 1.0

@@ -9,7 +9,7 @@ var last_aoe_spawn_pos: Vector2
 
 
 func _ready() -> void:
-	top_level = true
+	z_index = 2 # in between other things, depending on how far down the screen it is
 	# Here, we reparent the node to the level (not the bullet) but store the parent as our follow target
 	# We do this because if the parent gets freed, all of the particles disappear immediately.
 	target = get_parent()

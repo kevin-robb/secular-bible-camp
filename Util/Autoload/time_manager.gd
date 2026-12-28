@@ -67,6 +67,7 @@ func _on_dev_settings_changed() -> void:
 ## Set the game time to a specific HH:MM:SS
 func set_game_time(hour: int, minute: int = 0, second: int = 0) -> void:
 	ingame_time_seconds = hour * SECONDS_PER_HOUR + minute * SECONDS_PER_MINUTE + second
+	last_time_interval = -1 # always tick, even if it's the same minute of another hour
 	# begin the background audio track for the initial day/night state
 	if is_nighttime(DevSettings.current.start_hour):
 		on_nighttime_start()
@@ -94,6 +95,14 @@ func _process(delta: float) -> void:
 	real_seconds_since_game_start += delta
 	ingame_time_seconds += delta * INGAME_SECONDS_PER_REAL_SECOND
 	_recalculate_time()
+
+
+## Call a time_tick listener with the current time, so it doesn't have to wait for the next tick
+func emit_time_to(listener: Callable) -> void:
+	@warning_ignore("integer_division")
+	var minutes: int = int(ingame_time_seconds) / SECONDS_PER_MINUTE
+	@warning_ignore("integer_division")
+	listener.call(ingame_time_seconds, minutes / MINUTES_PER_DAY, minutes % MINUTES_PER_DAY / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR)
 
 
 ## Based on current in-game time, check for transitions and emit signals if needed

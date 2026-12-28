@@ -23,6 +23,7 @@ var _windows_started: int = 0
 
 func enter() -> void:
 	entity.velocity = Vector2.ZERO
+	entity.snap_to_pixel()
 	entity.current_speed = 0.0
 	entity.attacking = true
 	_sprite = entity.animated_sprite_2d

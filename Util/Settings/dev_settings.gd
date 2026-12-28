@@ -32,6 +32,9 @@ static var current: DevSettings:
 @export var skip_main_menu: bool = false
 ## Keep the mouse inside the window while playing
 @export var capture_mouse: bool = false
+## Draw as many frames per second as the monitor shows, and no more. Without it, the image can tear, and the game
+## uses as much of the computer as it can.
+@export var vsync: bool = true
 ## Folder that screenshots are saved in
 @export var screenshots_dir: String = "user://screenshots"
 ## Player speed multiplier for the "super speed" developer key

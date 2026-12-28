@@ -266,6 +266,7 @@ idle_sound = ExtResource("a_chicken_cluck")
 aggro_sound = ExtResource("a_chicken_angry")
 hurt_sound = ExtResource("a_enemy_hurt")
 sprite_frames = SubResource("SpriteFrames_e4ubl")
+ground_y = 7.0
 atlas_texture_variants = Array[Texture2D]([ExtResource("1_xm1ne"), ExtResource("2_gv27a"), ExtResource("3_x0jq3"), ExtResource("4_f66os"), ExtResource("5_e23y4")])
 floor_collision_area = SubResource("CapsuleShape2D_floor")
 floor_collision_area_position = Vector2(0, 8)

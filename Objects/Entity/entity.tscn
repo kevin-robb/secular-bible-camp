@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://cobbchgtmwr24" path="res://Objects/Entity/entity.gd" id="1_entity"]
 [ext_resource type="Script" uid="uid://dre8wuv1keiqw" path="res://Util/Components/hitbox.gd" id="2_hitbox"]
 [ext_resource type="Script" uid="uid://bampycth6k45h" path="res://Util/Components/hurtbox.gd" id="3_hurtbox"]
-[ext_resource type="Material" uid="uid://dqp2i3500hbfg" path="res://Objects/Shaders/flash_effect_shader_material.tres" id="4_shader"]
 [ext_resource type="Script" uid="uid://06rx7xxapo4o" path="res://Util/Components/entity_animation.gd" id="6_anim"]
-[ext_resource type="PackedScene" uid="uid://cs2tmj6ktvng3" path="res://UI/Scenes/health_bar.tscn" id="7_hbar"]
 [ext_resource type="Script" uid="uid://ceqihdb370cg3" path="res://Util/Components/health.gd" id="8_health"]
 [ext_resource type="Script" uid="uid://cb58rb6xuq0h5" path="res://Objects/Entity/entity_state_machine.gd" id="9_sm"]
 [ext_resource type="Script" uid="uid://tad5jtydjjjj" path="res://Objects/Entity/States/entity_idle.gd" id="10_idle"]
@@ -76,15 +74,10 @@ rotation = 1.57079
 shape = SubResource("CapsuleShape2D_floor")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466200788]
-material = ExtResource("4_shader")
 
 [node name="EntityAnimation" type="Node" parent="." unique_id=499008813 node_paths=PackedStringArray("animated_sprite_2d")]
 script = ExtResource("6_anim")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
-
-[node name="HealthBar" parent="." unique_id=2091764075 node_paths=PackedStringArray("health") instance=ExtResource("7_hbar")]
-visible = false
-health = NodePath("../Health")
 
 [node name="Health" type="Node" parent="." unique_id=427932006 node_paths=PackedStringArray("hitbox", "animated_sprite_2d")]
 script = ExtResource("8_health")

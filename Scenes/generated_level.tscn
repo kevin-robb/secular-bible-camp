@@ -7,6 +7,16 @@
 [ext_resource type="Script" uid="uid://hr0utdgaoyuh" path="res://Util/Components/enemy_spawner.gd" id="4_73nn6"]
 [ext_resource type="PackedScene" uid="uid://csv8m50kp3gk4" path="res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/base/scenes/sprout_lands_tile_map.tscn" id="5_r0mdn"]
 
+[ext_resource type="Script" path="res://Objects/World/water_surface.gd" id="6_water"]
+[ext_resource type="Shader" path="res://Objects/Shaders/water.gdshader" id="7_water"]
+[ext_resource type="Texture2D" uid="uid://5kldkg5ewmow" path="res://Assets/SproutLands/addons/sprout_lands_premium_tilesets/assets/Tilesets/ground_tiles/water_frames/Water.png" id="8_water"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("7_water")
+shader_parameter/frames = ExtResource("8_water")
+shader_parameter/frame_count = 4
+shader_parameter/frames_per_second = 2.0
+
 [node name="GeneratedLevel" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_level")
@@ -25,6 +35,10 @@ script = ExtResource("4_73nn6")
 
 [node name="Background" type="Node2D" parent="."]
 z_index = -2
+
+[node name="WaterSurface" type="Node2D" parent="Background"]
+material = SubResource("ShaderMaterial_water")
+script = ExtResource("6_water")
 
 [node name="SproutLandsTileMap" parent="Background" instance=ExtResource("5_r0mdn")]
 

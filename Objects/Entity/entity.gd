@@ -20,20 +20,20 @@ extends CharacterBody2D
 @onready var hitbox: Hitbox = $Hitbox
 ## Collision area *for the player to take damage*
 @onready var hitbox_collision: CollisionShape2D = $Hitbox/CollisionShape2D
-@onready var health: Health = $Health
-@onready var health_bar: HealthBar = $HealthBar
-@onready var floor_collision: CollisionShape2D = $FloorCollision
-@onready var interaction_area: InteractionArea = $InteractionArea
-@onready var interaction_area_collision: CollisionShape2D = $InteractionArea/CollisionShape2D
+# (some of these are removed if the stats say they aren't needed, see _remove_unused_nodes())
+@onready var health: Health = get_node_or_null(^"Health")
+@onready var floor_collision: CollisionShape2D = get_node_or_null(^"FloorCollision")
+@onready var interaction_area: InteractionArea = get_node_or_null(^"InteractionArea")
+@onready var interaction_area_collision: CollisionShape2D = get_node_or_null(^"InteractionArea/CollisionShape2D")
 ## Hurtbox *for the player to take damage*
-@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var hurtbox: Hurtbox = get_node_or_null(^"Hurtbox")
 ## Collision area *for the player to take damage*
-@onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var hurtbox_collision: CollisionShape2D = get_node_or_null(^"Hurtbox/CollisionShape2D")
 ## Hurts the player during melee attacks (see EntityStats.melee_attack_area and the Attacking state)
-@onready var melee_hurtbox: Hurtbox = $MeleeHurtbox
-@onready var melee_hurtbox_collision: CollisionShape2D = $MeleeHurtbox/CollisionShape2D
-@onready var entity_animation: EntityAnimation = $EntityAnimation
-@onready var state_machine: EntityStateMachine = $EntityStateMachine
+@onready var melee_hurtbox: Hurtbox = get_node_or_null(^"MeleeHurtbox")
+@onready var melee_hurtbox_collision: CollisionShape2D = get_node_or_null(^"MeleeHurtbox/CollisionShape2D")
+@onready var entity_animation: EntityAnimation = get_node_or_null(^"EntityAnimation")
+@onready var state_machine: EntityStateMachine = get_node_or_null(^"EntityStateMachine")
 
 ## Whether this entity is "alive"; set to false after killed, broken, or disappeared on interaction
 var alive: bool = true
@@ -65,8 +65,22 @@ var restore_interacted: bool = false
 ## interacting takes the player to another level (or resets this one), overriding stats.interact_behavior
 var level_transition: LevelTransition
 
+## Entities that have a light_occluder
+const LIGHT_BLOCKERS_GROUP: StringName = &"light_blockers"
+## Physics layers: "Enemy" (so it can be hit), "Walls" (blocks the player), and "Light Blockers"
+const LAYER_ENEMY: int = 4
+const LAYER_WALLS: int = 128
+const LAYER_LIGHT_BLOCKERS: int = 256
 ## Blocks the player's light, for solid objects (see PlayerLight)
 var light_occluder: LightOccluder2D
+const HEALTH_BAR_SCENE: PackedScene = preload("res://UI/Scenes/health_bar.tscn")
+## Added when first hurt, since most entities never are
+var health_bar: HealthBar
+var health_bar_color: Color = Color.GREEN:
+	set(value):
+		health_bar_color = value
+		if is_instance_valid(health_bar):
+			health_bar.self_modulate = value
 ## Plays the sounds in stats that aren't tied to an event here; null if there are none
 var entity_sounds: EntitySounds
 
@@ -82,19 +96,49 @@ func _enter_tree() -> void:
 
 
 func _initialize_runtime_stats() -> void:
-	randomize()
-	var runtime_stats: EntityStats = stats.duplicate(true)
-	runtime_stats.id = stats.id # the copy has no resource_path to look it up from
-	runtime_stats.setup()
-	stats = runtime_stats
-	_apply_level_transition()
+	# not a deep copy: shapes, sprites, loot tables, etc. are never changed, so all entities can share them
+	# ...and those that stay in place don't change their stats either
+	if stats.can_move or level_transition or stats.interact_behavior == EntityStats.INTERACT_BEHAVIOR.TRIGGER_LEVEL_TRANSITION:
+		var runtime_stats: EntityStats = stats.duplicate()
+		runtime_stats.id = stats.id # the copy has no resource_path to look it up from
+		runtime_stats.setup()
+		stats = runtime_stats
+		_apply_level_transition()
+	else:
+		stats = stats.get_shared_runtime_stats()
 	_stats_initialized = true
+	_remove_unused_nodes()
 	var sprite := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite and stats.sprite_frames:
 		sprite.sprite_frames = stats.sprite_frames
 	var health_node := get_node_or_null("Health") as Health
 	if health_node:
 		health_node.hurt_sound = stats.hurt_sound
+
+
+## Free the parts this entity doesn't use before they enter the tree. There are hundreds of trees, rocks, etc. in
+## a level, so this matters for how long it takes to load and how much memory it needs.
+func _remove_unused_nodes() -> void:
+	var unused: Array[NodePath] = []
+	if not stats.breakable:
+		unused.append_array([^"Health"])
+	if not stats.interactible:
+		unused.append(^"InteractionArea")
+	if not stats.has_collision:
+		unused.append(^"FloorCollision")
+	var can_aggro: bool = stats.aggro_on_hit or stats.respond_aggro_group != "None"
+	if not stats.do_contact_damage and not (can_aggro and stats.hurtbox_area != null):
+		unused.append(^"Hurtbox")
+	if not (stats.can_move and stats.has_melee_attack and stats.melee_attack_area):
+		unused.append(^"MeleeHurtbox")
+	if not stats.can_move:
+		unused.append(^"EntityAnimation")
+		if not stats.interactible or stats.interact_behavior != EntityStats.INTERACT_BEHAVIOR.TALK:
+			unused.append(^"EntityStateMachine")
+	for path in unused:
+		var node: Node = get_node_or_null(path)
+		if node:
+			node.free()
 
 
 func _ready() -> void:
@@ -129,6 +173,10 @@ func update_from_stats() -> void:
 		melee_hurtbox_collision.position = stats.melee_attack_area_position
 	if is_instance_valid(animated_sprite_2d):
 		animated_sprite_2d.position = stats.sprite_frames_position
+		if not Engine.is_editor_hint():
+			# Draw it in the same place, but with its position on the ground, which is what y-sorting goes by
+			animated_sprite_2d.position.y = stats.ground_y
+			animated_sprite_2d.offset.y = stats.sprite_frames_position.y - stats.ground_y
 
 	if not Engine.is_editor_hint() and not _setup_done:
 		setup_from_stats()
@@ -166,11 +214,12 @@ func setup_from_stats() -> void:
 	_setup_done = true
 
 	z_index = stats.z_index
-	collision_layer = 132 if stats.blocks_player else 4
+	collision_layer = LAYER_ENEMY | LAYER_WALLS if stats.blocks_player else LAYER_ENEMY
+	if not stats.can_move:
+		snap_to_pixel()
 	death_anim_offset = stats.death_anim_offset
 
 	if stats.sprite_frames:
-		animated_sprite_2d.sprite_frames = stats.sprite_frames.duplicate(true)
 		if animated_sprite_2d.sprite_frames.has_animation("idle"):
 			animated_sprite_2d.play("idle")
 	animated_sprite_2d.modulate = Color("ffffff")
@@ -184,14 +233,9 @@ func setup_from_stats() -> void:
 	if is_instance_valid(hitbox_collision):
 		hitbox_collision.disabled = false
 
-	if stats.breakable:
-		if is_instance_valid(health_bar):
-			health_bar.self_modulate = Color(1.0, 0.0, 0.0) if stats.do_contact_damage else Color(0.0, 1.0, 0.0)
-	else:
-		if is_instance_valid(health):
-			health.queue_free()
-		if is_instance_valid(health_bar):
-			health_bar.queue_free()
+	health_bar_color = Color.RED if stats.do_contact_damage else Color.GREEN
+	if is_instance_valid(health):
+		health.health_changed.connect(_on_health_changed)
 
 	if stats.respond_aggro_group != "None":
 		add_to_group(stats.respond_aggro_group)
@@ -199,8 +243,7 @@ func setup_from_stats() -> void:
 	aggro = stats.can_move and (stats.do_contact_damage or stats.has_melee_attack) and stats.player_response == EntityStats.PLAYER_RESPONSE.CHASE
 	if aggro and stats.has_melee_attack:
 		stats.follow_radius = 0.0 # keep closing in until within melee range
-		if is_instance_valid(health_bar):
-			health_bar.self_modulate = Color(1.0, 0.0, 0.0)
+		health_bar_color = Color.RED
 
 	if stats.interactible:
 		interaction_area.interact = Callable(self, "_on_interact")
@@ -212,40 +255,27 @@ func setup_from_stats() -> void:
 			var player_hud: PlayerHUD = get_tree().get_first_node_in_group("player_hud")
 			interaction_area.area_registered.connect(player_hud.toggle_crafting_menu)
 			interaction_area.use_only_for_proximity = true
-	else:
-		interaction_area.queue_free()
 
-	if not stats.has_collision:
-		floor_collision.queue_free()
-	elif stats.blocks_player and stats.blocks_light and not stats.can_move and stats.floor_collision_area:
+	if stats.has_collision and stats.blocks_player and stats.blocks_light and not stats.can_move and stats.floor_collision_area:
 		_add_light_occluder()
 
-	var can_aggro: bool = stats.aggro_on_hit or stats.respond_aggro_group != "None"
 	if stats.do_contact_damage:
 		stats.follow_radius = 0.0
-		hurtbox.disabled = false
-	elif can_aggro and stats.hurtbox_area != null:
-		hurtbox.disabled = true
-	else:
-		hurtbox.queue_free()
+	if is_instance_valid(hurtbox):
+		hurtbox.disabled = not stats.do_contact_damage # may be turned on later, by enable_aggro()
 
-	if stats.can_move and stats.has_melee_attack and stats.melee_attack_area:
+	if is_instance_valid(melee_hurtbox):
 		melee_hurtbox.damage_override = stats.melee_attack_damage
 		melee_hurtbox.knockback_override = stats.melee_attack_knockback
 		set_melee_hurtbox_active(false)
-	elif is_instance_valid(melee_hurtbox):
-		melee_hurtbox.queue_free()
 
 	if not stats.can_move:
-		if is_instance_valid(entity_animation):
-			entity_animation.queue_free()
-		if stats.interact_behavior != EntityStats.INTERACT_BEHAVIOR.TALK and is_instance_valid(state_machine):
-			state_machine.queue_free()
-		if stats.pick_random_static_idle_frame and animated_sprite_2d.sprite_frames.has_animation("idle"):
-			while animated_sprite_2d.sprite_frames.get_frame_count("idle") > 1:
-				var rmv_frame: int = randi_range(0, animated_sprite_2d.sprite_frames.get_frame_count("idle") - 1)
-				animated_sprite_2d.sprite_frames.remove_frame("idle", rmv_frame)
-		animated_sprite_2d.play("idle")
+		var frame_count: int = animated_sprite_2d.sprite_frames.get_frame_count("idle")
+		if stats.pick_random_static_idle_frame:
+			animated_sprite_2d.frame = randi() % maxi(frame_count, 1)
+		if stats.pick_random_static_idle_frame or frame_count <= 1:
+			animated_sprite_2d.pause() # nothing to animate
+	_fit_on_screen_rect()
 
 	if EntitySounds.is_needed(stats):
 		entity_sounds = EntitySounds.new(self)
@@ -255,6 +285,22 @@ func setup_from_stats() -> void:
 		_restore_interacted_state()
 
 
+## Stand exactly on a pixel. Otherwise things that aren't moving are rounded to the pixels of the screen differently
+## as the camera moves, and seem to wobble against each other.
+func snap_to_pixel() -> void:
+	position = position.round()
+
+
+## Everything about this entity stops while it's off-screen, so make sure that's when all of it is
+func _fit_on_screen_rect() -> void:
+	var texture: Texture2D = animated_sprite_2d.sprite_frames.get_frame_texture("idle", 0)
+	if texture:
+		var rect := Rect2(stats.sprite_frames_position - texture.get_size() / 2.0, texture.get_size())
+		if stats.can_move: # may be mirrored
+			rect = rect.merge(Rect2(Vector2(-rect.end.x, rect.position.y), rect.size))
+		($VisibleOnScreenEnabler2D as VisibleOnScreenEnabler2D).rect = rect
+
+
 ## Block the player's light with the same shape that blocks the player (see PlayerLight)
 func _add_light_occluder() -> void:
 	light_occluder = LightOccluder2D.new()
@@ -262,7 +308,17 @@ func _add_light_occluder() -> void:
 	light_occluder.occluder.polygon = _get_shape_outline(floor_collision.shape)
 	light_occluder.transform = floor_collision.transform
 	add_child(light_occluder)
+	collision_layer |= LAYER_LIGHT_BLOCKERS
+	add_to_group(LIGHT_BLOCKERS_GROUP)
 	animated_sprite_2d.light_mask = PlayerLight.MASK_BLOCKERS
+
+
+## How much of the player's light reaches this, from 0 to 1. Only for things that block light themselves: their
+## sprites ignore shadows, or they'd be blacked out by their own, so PlayerLight works out whether they're behind
+## something else.
+func set_light_exposure(exposure: float) -> void:
+	animated_sprite_2d.light_mask = PlayerLight.MASK_BLOCKERS if exposure > 0.0 else 0
+	SpriteEffects.set_parameter(animated_sprite_2d, SpriteEffects.EXPOSURE, exposure if exposure > 0.0 else 1.0)
 
 
 ## Approximate a collision shape as a polygon
@@ -371,8 +427,7 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 	aggro = true
 	stats.do_contact_damage = true
 	stats.player_response = EntityStats.PLAYER_RESPONSE.CHASE
-	if is_instance_valid(health_bar):
-		health_bar.self_modulate = health_bar.color
+	health_bar_color = HealthBar.DEFAULT_COLOR
 	if is_instance_valid(hurtbox):
 		hurtbox.disabled = false
 	stats.follow_radius = 0.0
@@ -380,6 +435,17 @@ func enable_aggro(aggressor_position: Vector2) -> void:
 	stats.detection_radius = stats.aggro_radius
 	if entity_sounds:
 		entity_sounds.play_aggro()
+
+
+func _on_health_changed(new_health: float) -> void:
+	if is_instance_valid(health_bar) or new_health >= health.max_health:
+		return
+	health_bar = HEALTH_BAR_SCENE.instantiate()
+	health_bar.health = health
+	health_bar.color = health_bar_color
+	health_bar.max_health = health.max_health
+	add_child(health_bar)
+	health_bar.on_health_changed(new_health)
 
 
 ## Called by Hitbox when damaged
@@ -415,6 +481,7 @@ func on_death() -> void:
 	if light_occluder:
 		light_occluder.queue_free()
 		light_occluder = null
+		remove_from_group(LIGHT_BLOCKERS_GROUP)
 	if is_instance_valid(interaction_area):
 		interaction_area.queue_free()
 	if world_grid and grid_size != Vector2i.ZERO:

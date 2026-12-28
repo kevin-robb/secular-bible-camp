@@ -37,6 +37,11 @@ picked. It fades into another shortly before it ends, or into itself if there's 
 - Fade time: `crossfade_time` in the developer settings, or `AudioTrack.crossfade_time` for one track
 - Hours: `day_hour`, `night_hour`, `dawn_length`, `dusk_length` in the developer settings
 
+## File size
+
+Audio is most of the size of the exported game. `Resources/Audio/Ambience` has smaller copies of the ambience and rain in
+Assets, made with `ffmpeg -i in.mp3 -vn -c:a libvorbis -q:a 2 out.ogg`.
+
 ## Limits
 
 Sounds over a limit are skipped: `max_sounds`, `max_pickup_sounds`, and `max_entity_sounds` in the developer settings
