@@ -28,6 +28,9 @@ var using_action := false
 var current_action_anim: String
 ## Magnitude of velocity, saved by PlayerMovement and used to decide which animation to play
 var current_speed: float = 0.0
+## Current aim direction on the active input device, used for facing and the AimIndicator.
+## Kept when the aim/move inputs are released, so it's also the last known direction.
+var aim_angle: float = 0.0
 
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
@@ -53,6 +56,36 @@ func _exit_tree() -> void:
 	Console.remove_command("noclip")
 	Console.remove_command("godmode")
 	Console.remove_command("speed")
+
+
+## Runs before the child nodes' _physics_process, so they all see this frame's aim
+func _physics_process(_delta: float) -> void:
+	if alive:
+		aim_angle = get_aim_angle(InputManager.active_device == InputManager.Device.KEYBOARD_AND_MOUSE)
+
+
+## Direction held on the aim keys / right stick (ZERO if none)
+static func get_aim_input() -> Vector2:
+	return Input.get_vector("weapon_aim_left", "weapon_aim_right", "weapon_aim_up", "weapon_aim_down")
+
+
+## Angle weapons would fire at right now, before inaccuracy
+## @param to_mouse Whether to aim at the mouse cursor, rather than with the aim keys / right stick
+func get_aim_angle(to_mouse: bool) -> float:
+	if to_mouse:
+		# For Mouse+Keyboard, cursor = mouse position
+		return (get_global_mouse_position() - global_position).angle()
+	# For Controller, need to project direction based on Right-stick aiming
+	# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
+	var aim_vec: Vector2 = get_aim_input()
+	if aim_vec != Vector2.ZERO:
+		return aim_vec.angle()
+	# Not holding right stick; use direction of motion instead
+	var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if move_vec != Vector2.ZERO:
+		return move_vec.angle()
+	# Not holding left or right stick; keep the last known direction
+	return aim_angle
 
 
 ## Capture dev key inputs

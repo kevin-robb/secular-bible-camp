@@ -14,6 +14,7 @@ extends MenuBase
 @onready var input_scheme_option_button: OptionButton = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/InputSchemeOptionButton
 @onready var back_button: Button = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/BackButton
 @onready var controls_hud_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/ControlsHudCheckBox
+@onready var aim_indicator_check_box: CheckBox = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/AimIndicatorCheckBox
 
 
 ## Read current options from config, assign them across the codebase, then disable self until activated
@@ -86,6 +87,11 @@ func _ready() -> void:
 	controls_hud_check_box.set_pressed_no_signal(GlobalSettings.show_controls_hud)
 	controls_hud_check_box.toggled.connect(_on_controls_hud_check_box_toggled)
 
+	# Init aim direction arrow toggle
+	GlobalSettings.always_show_aim_indicator = ConfigFileHandler.load_setting("interface", "always_show_aim_indicator", false)
+	aim_indicator_check_box.set_pressed_no_signal(GlobalSettings.always_show_aim_indicator)
+	aim_indicator_check_box.toggled.connect(_on_aim_indicator_check_box_toggled)
+
 	# Init input device options (auto-detect, or lock prompts/cursor to one device)
 	for mode in InputManager.DEVICE_MODES:
 		input_scheme_option_button.add_item(InputManager.DEVICE_MODE_NAMES[mode], mode) # item id = saved mode value
@@ -117,6 +123,11 @@ func toggle_visible(on: bool) -> void:
 ## Callback when the "Show controls on screen" checkbox is clicked (saved by GlobalSettings)
 func _on_controls_hud_check_box_toggled(toggled_on: bool) -> void:
 	GlobalSettings.show_controls_hud = toggled_on
+
+
+## Callback when the "Always show aim direction" checkbox is clicked (saved by GlobalSettings)
+func _on_aim_indicator_check_box_toggled(toggled_on: bool) -> void:
+	GlobalSettings.always_show_aim_indicator = toggled_on
 
 
 ## Show the actual window mode, and only allow picking a resolution in windowed modes

@@ -27,6 +27,14 @@ var show_controls_hud: bool = true:
 		ConfigFileHandler.save_setting("interface", "show_controls_hud", value)
 		show_controls_hud_changed.emit(value)
 
+## Whether the aim direction arrow is always shown around the player, on any input device (otherwise
+## only while using the aim keys in keyboard-only mode). Setting it saves to settings.ini.
+## Loaded from config by OptionsMenu at startup.
+var always_show_aim_indicator: bool = false:
+	set(value):
+		always_show_aim_indicator = value
+		ConfigFileHandler.save_setting("interface", "always_show_aim_indicator", value)
+
 ## Supported input peripheral types
 enum INPUT_SCHEMES { KEYBOARD_AND_MOUSE, GAMEPAD, KEYBOARD_ONLY, TOUCH_SCREEN } # first three match InputManager.Device
 ## Which type of input is currently in use; kept in sync automatically by InputManager

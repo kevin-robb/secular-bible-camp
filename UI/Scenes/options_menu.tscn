@@ -121,6 +121,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Show controls on screen"
 
+[node name="AimIndicatorCheckBox" type="CheckBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Always show aim direction"
+
 [node name="KeybindingsButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1629829399]
 layout_mode = 2
 text = "Change Keybindings"

@@ -141,18 +141,18 @@ func _physics_process(_delta: float) -> void:
 		return
 	non_interruptable_anim_active = false
 	## --------- Determine Facing Direction ----------
-	var facing_direction: DIRECTION = get_discrete_direction(player_camera.aim_position - entity.global_position) if player_camera else DIRECTION.NONE
+	var facing_direction: DIRECTION = get_discrete_direction(Vector2.from_angle(entity.aim_angle)) if player_camera else DIRECTION.NONE
 	var moving_direction: DIRECTION = get_discrete_direction(entity.velocity)
 	var anim_speed_scale: float = 1
 	var anim_direction: DIRECTION # directional animation to use overall
-	## 1. [Player only] If clicking, face towards cursor
+	## 1. [Player only] If firing, face towards aim direction
 	if player_camera and entity.using_action:
 		# if player is moving opposite to direction they're facing, play animation in reverse
 		if is_opposite(facing_direction, moving_direction):
 			anim_speed_scale *= -1 # play anim in reverse
 		anim_direction = facing_direction
 	elif moving_direction == DIRECTION.NONE:
-		## 2. [Player only] If not moving, face towards cursor
+		## 2. [Player only] If not moving, face towards aim direction
 		if facing_direction != DIRECTION.NONE:
 			anim_direction = facing_direction
 		## 3. If not moving, keep last facing direction
