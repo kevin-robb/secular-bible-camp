@@ -10,6 +10,9 @@ signal acquire_ammo(type: Item.AMMO_TYPE, amount: int)
 @warning_ignore("unused_signal")
 signal gain_hp_from_food(type: Item.AMMO_TYPE, amount: int)
 
+## How long (seconds) a diagonal aim is kept after releasing one of its two keys
+const DIAGONAL_GRACE_TIME: float = 0.1
+
 ## The player's inventory
 var inventory: Inventory = Inventory.new()
 # --- Stats needed for generic EntityAnimation ---
@@ -31,6 +34,10 @@ var current_speed: float = 0.0
 ## Current aim direction on the active input device, used for facing and the AimIndicator.
 ## Kept when the aim/move inputs are released, so it's also the last known direction.
 var aim_angle: float = 0.0
+## Direction currently held on the aim or move inputs, after the diagonal grace period (ZERO if none)
+var _held_aim: Vector2 = Vector2.ZERO
+## How long only one key of a held diagonal has been down
+var _diagonal_release_time: float = 0.0
 
 @onready var floor_collision: CollisionShape2D = $FloorCollision
 @onready var hit_collision: CollisionShape2D = $"Hitbox/Hit Collision"
@@ -59,8 +66,9 @@ func _exit_tree() -> void:
 
 
 ## Runs before the child nodes' _physics_process, so they all see this frame's aim
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if alive:
+		_update_held_aim(delta)
 		aim_angle = get_aim_angle(InputManager.active_device == InputManager.Device.KEYBOARD_AND_MOUSE)
 
 
@@ -75,17 +83,29 @@ func get_aim_angle(to_mouse: bool) -> float:
 	if to_mouse:
 		# For Mouse+Keyboard, cursor = mouse position
 		return (get_global_mouse_position() - global_position).angle()
-	# For Controller, need to project direction based on Right-stick aiming
+	# For Controller/keyboard, use the held direction, or keep the last known one
+	return aim_angle if _held_aim == Vector2.ZERO else _held_aim.angle()
+
+
+## Update _held_aim from the aim keys / right stick, or the direction of motion if those aren't held.
+## Going from a diagonal to one of its two keys only counts after DIAGONAL_GRACE_TIME, so letting go
+## of both keys at slightly different moments keeps the diagonal.
+func _update_held_aim(delta: float) -> void:
 	# Ref: https://gamedevartisan.com/tutorials/godot-fundamentals/controller-support
-	var aim_vec: Vector2 = get_aim_input()
-	if aim_vec != Vector2.ZERO:
-		return aim_vec.angle()
-	# Not holding right stick; use direction of motion instead
-	var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if move_vec != Vector2.ZERO:
-		return move_vec.angle()
-	# Not holding left or right stick; keep the last known direction
-	return aim_angle
+	var input: Vector2 = get_aim_input()
+	if input == Vector2.ZERO:
+		input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var was_diagonal: bool = _held_aim.x != 0 and _held_aim.y != 0
+	var is_single_key: bool = (input.x == 0) != (input.y == 0)
+	if (
+			was_diagonal and is_single_key and input.dot(_held_aim) > 0
+			and InputManager.active_device != InputManager.Device.GAMEPAD
+	):
+		_diagonal_release_time += delta
+		if _diagonal_release_time < DIAGONAL_GRACE_TIME:
+			return # may be about to release the other key too
+	_diagonal_release_time = 0.0
+	_held_aim = input
 
 
 ## Capture dev key inputs

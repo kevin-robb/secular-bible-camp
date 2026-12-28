@@ -18,7 +18,8 @@ func _ready() -> void:
 	visible = false
 
 
-func _process(_delta: float) -> void:
+## In step with the player's aim, which updates just before this
+func _physics_process(_delta: float) -> void:
 	visible = _should_show()
 	if visible:
 		var to_mouse: bool = InputManager.active_device == InputManager.Device.KEYBOARD_AND_MOUSE
