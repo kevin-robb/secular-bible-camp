@@ -2,11 +2,9 @@
 class_name ToolExample
 extends EditorScript
 
-"""
-Run this script by pressing Ctrl+Shift+P,
-and search or scroll to Editor Scripts section.
-(Requires Godot 4.5+)
-"""
+# Run this script by pressing Ctrl+Shift+P,
+# and search or scroll to Editor Scripts section.
+# (Requires Godot 4.5+)
 
 ## Popup window instance
 var window: Window
@@ -30,7 +28,7 @@ func _run() -> void:
 	# but we can use an anonymous (lambda) function
 	#window.close_requested.connect(_on_close_requested)
 	window.close_requested.connect(
-		func():
+		func() -> void:
 			window.queue_free()
 	)
 

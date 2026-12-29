@@ -6,6 +6,6 @@ const upgrade_text: String = "Attribute"
 @export var attribute: WeaponStats.BULLET_ATTRIBUTE = WeaponStats.BULLET_ATTRIBUTE.NONE
 
 
-func apply_upgrade(bullet: Bullet):
+func apply_upgrade(bullet: Bullet) -> void:
 	assert(attribute != WeaponStats.BULLET_ATTRIBUTE.NONE, "Must specify the attribute to apply")
 	bullet.stats.attributes.append(attribute)

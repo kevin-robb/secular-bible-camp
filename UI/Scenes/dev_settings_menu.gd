@@ -163,7 +163,10 @@ func _create_control(info: Dictionary, row: Row) -> Control:
 			box.add_child(spin_box)
 			spin_box.share(slider) # they show the same value from now on
 			spin_box.value_changed.connect(func(value: float) -> void:
-				_change(setting, roundi(value) if info.type == TYPE_INT else value)
+				if info.type == TYPE_INT:
+					_change(setting, roundi(value))
+				else:
+					_change(setting, value)
 			)
 			row.show_value = func(value: float) -> void:
 				spin_box.set_value_no_signal(value)

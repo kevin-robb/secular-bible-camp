@@ -110,8 +110,8 @@ func _get_voice(sound: SoundEffect, key: String, group: StringName, player_type:
 	var same_sound: int = 0
 	var same_group: int = 0
 	var total: int = 0
-	var free_voice: Voice
-	var oldest_unimportant: Voice
+	var free_voice: Voice = null
+	var oldest_unimportant: Voice = null
 	for voice in _voices:
 		if not voice.is_playing():
 			# the one unused for longest, so sounds played a lot stay loaded
